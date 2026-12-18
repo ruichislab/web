@@ -24,14 +24,14 @@ En el uso diario destacan dos problemas:
 Garantizar la fiabilidad exige tres frentes: ajustar preferencias, inspeccionar neuronas y probar defensas contra ataques simulados.
 
 ```
-Texto del usuario ──► [ Red Principal ] ──► [ Sparse Autoencoder ]
+Texto del usuario ─-> [ Red Principal ] ─-> [ Sparse Autoencoder ]
                             │                       │
-                            │ (Activaciones)        ▼
+                            │ (Activaciones)        v
                             │               Aísla conceptos puros:
                             │               (engaño, armas, sesgos)
-                            ▼                       │
-                        Respuesta                   ▼
-                        generada ◄── Modificación interna (Steering)
+                            v                       │
+                        Respuesta                   v
+                        generada <-─ Modificación interna (Steering)
 ```
 
 ### 2.1 Ajuste de preferencias (RLHF y DPO)

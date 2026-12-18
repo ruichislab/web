@@ -25,21 +25,21 @@ RAG desacopla con claridad el razonamiento lingüístico (a cargo del LLM) del a
 Un sistema RAG en producción procesa cada consulta mediante un canal de cuatro fases consecutivas:
 
 ```text
-[ Documentos fuente ] ──► [ Segmentación (Chunking) ]
+[ Documentos fuente ] ─-> [ Segmentación (Chunking) ]
                                     │
           ┌─────────────────────────┴────────────────────────┐
-          ▼                                                  ▼
+          v                                                  v
    [ Índice BM25 (Léxico) ]                       [ Índice Vectorial (Embeddings) ]
           │                                                  │
           └─────────────────────────┬────────────────────────┘
-                                    ▼
+                                    v
                        [ Fusión de Rangos (RRF) ]
                                     │
-                                    ▼
+                                    v
                       [ Reordenador (Cross-Encoder) ]
                                     │ (Top 3-5 fragmentos)
-                                    ▼
-                         [ LLM Generador ] ──► [ Respuesta con citas ]
+                                    v
+                         [ LLM Generador ] ─-> [ Respuesta con citas ]
 ```
 
 ### Paso 1: Segmentación documental (Chunking)

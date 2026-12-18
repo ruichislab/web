@@ -3,51 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fine-Tuning, LoRA y QLoRA — Enciclopedia IA | Ruichis Lab</title>
+  <title>Fine-Tuning, LoRA y QLoRA - Enciclopedia IA | Ruichis Lab</title>
   <meta name="description" content="Cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros LoRA y QLoRA.">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://ruichislab.com/enciclopedia/fine-tuning-lora.html">
-  <meta property="og:type" content="article">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/encyclopedia/fine-tuning-lora.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/enciclopedia/fine-tuning-lora.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/encyclopedia/fine-tuning-lora.html">
+
   <meta property="og:site_name" content="Ruichis Lab">
-  <meta property="og:title" content="Fine-Tuning, LoRA y QLoRA — Enciclopedia IA | Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fine-Tuning, LoRA y QLoRA - Enciclopedia IA | Ruichis Lab">
   <meta property="og:description" content="Cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros LoRA y QLoRA.">
   <meta property="og:url" content="https://ruichislab.com/enciclopedia/fine-tuning-lora.html">
-  <meta property="og:image" content="https://ruichislab.com/src/assets/covers/productividad-asimetrica-es.jpg">
+  <meta property="og:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta property="og:image:alt" content="Fine-Tuning, LoRA y QLoRA">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fine-Tuning, LoRA y QLoRA | Ruichis Lab">
+  <meta name="twitter:title" content="Fine-Tuning, LoRA y QLoRA - Enciclopedia IA | Ruichis Lab">
   <meta name="twitter:description" content="Cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros LoRA y QLoRA.">
-  <link rel="stylesheet" href="../src/estilos/variables.css">
-  <link rel="stylesheet" href="../src/estilos/components.css">
-  <link rel="stylesheet" href="../src/estilos/modules.css">
-  <link rel="stylesheet" href="../src/estilos/main.css">
-  <link rel="stylesheet" href="../src/estilos/editorial.css">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta name="theme-color" content="#D4AF37">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/variables.css">
+  <link rel="stylesheet" href="/src/estilos/components.css">
+  <link rel="stylesheet" href="/src/estilos/modules.css">
+  <link rel="stylesheet" href="/src/estilos/main.css">
+  <link rel="stylesheet" href="/src/estilos/editorial.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "TechArticle",
-      "headline": "Fine-Tuning, LoRA y QLoRA",
-      "description": "Cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros LoRA y QLoRA.",
-      "inLanguage": "es",
-      "dateModified": "2026-11-12",
-      "author": {
-        "@type": "Organization",
-        "name": "Ruichis Lab",
-        "url": "https://ruichislab.com/"
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Ruichis Lab",
-        "url": "https://ruichislab.com/"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://ruichislab.com/enciclopedia/fine-tuning-lora.html"
-      }
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -56,13 +69,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Inicio",
-          "item": "https://ruichislab.com/"
+          "item": "https://ruichislab.com/es/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Enciclopedia IA",
-          "item": "https://ruichislab.com/pages/enciclopedia.html"
+          "item": "https://ruichislab.com/enciclopedia/"
         },
         {
           "@type": "ListItem",
@@ -71,33 +84,128 @@
           "item": "https://ruichislab.com/enciclopedia/fine-tuning-lora.html"
         }
       ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Fine-Tuning, LoRA y QLoRA",
+      "description": "Cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros LoRA y QLoRA.",
+      "inLanguage": "es",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/enciclopedia/fine-tuning-lora.html"
+      }
     }
   ]
 }
   </script>
 </head>
 <body>
-  <header style="border-bottom:1px solid rgba(212,175,55,0.25);padding:1rem 1.5rem;">
-    <div style="max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-      <a href="../" style="font-weight:800;letter-spacing:0.08em;text-decoration:none;color:#D4AF37;">RUICHIS LAB</a>
-      <nav style="display:flex;gap:1rem;font-size:0.9rem;">
-        <a href="../pages/enciclopedia.html">Índice Enciclopedia (30)</a>
-        <a href="../#enciclopedia-ia">Lector Interactivo</a>
-        <a href="../#gimnasio-mental">Sudoku y Sopas Gratis</a>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> EDITORIAL INDEPENDIENTE</span>
+        <span class="topbar-tagline">Ediciones en Español e Inglés - Kindle, Tapa Blanda y Apps Offline</span>
+      </div>
+      <div class="topbar-right">
+        <a href="/juegos/ruichis-lab-juegos-mentales.html" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android</a>
+        <a href="https://www.amazon.com/s?k=Ruichis+Lab" target="_blank" rel="noopener noreferrer" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Libros en Amazon</a>
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/encyclopedia/fine-tuning-lora.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/enciclopedia/fine-tuning-lora.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Papel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/enciclopedia/" class="nav-link active"><span class="nav-text">ENCICLOPEDIA</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
       </nav>
     </div>
   </header>
-  <main class="container" style="max-width:860px;margin:2.5rem auto;padding:0 1.5rem 3rem;line-height:1.75;">
-    <p style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:#D4AF37;font-weight:700;">
-      🧠 undefined • NIVEL: AVANZADO • LECTURA: undefined
-    </p>
-    <article>
-      <h1>Fine-Tuning y LoRA: Cómo Adaptar Modelos de IA sin Gastar una Fortuna</h1>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/enciclopedia/">Enciclopedia IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Fine-Tuning, LoRA y QLoRA</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+            <a href="/enciclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Monografías</a>
+            <div class="ia-reader-badges">
+              <span class="ia-level-badge level-avanzado">Avanzado</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M10.9 11.1L19.5 2.5"/><path d="M16.5 5.5l2.5 2.5"/><path d="M14 8l2 2"/></svg> LLMs &amp; Modelos Abiertos</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main"><a href="#1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</a></li>
+              <li class="toc-sub"><a href="#la-hipotesis-que-abrio-el-camino">La hipótesis que abrió el camino</a></li>
+              <li class="toc-main"><a href="#2-como-funciona-por-dentro">2. Cómo funciona por dentro</a></li>
+              <li class="toc-sub"><a href="#el-truco-del-rango-reducido">El truco del rango reducido</a></li>
+              <li class="toc-sub"><a href="#la-formula-del-paso-hacia-adelante">La fórmula del paso hacia adelante</a></li>
+              <li class="toc-sub"><a href="#fusion-sin-penalizacion-de-velocidad">Fusión sin penalización de velocidad</a></li>
+              <li class="toc-sub"><a href="#que-anade-qlora">Qué añade QLoRA</a></li>
+              <li class="toc-main"><a href="#3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</a></li>
+              <li class="toc-main"><a href="#4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</a></li>
+              <li class="toc-sub"><a href="#limitaciones-y-riesgos-practicos">Limitaciones y riesgos prácticos</a></li>
+              <li class="toc-main"><a href="#5-temas-relacionados">5. Temas relacionados</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="fine-tuning-lora" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <h1 id="fine-tuning-y-lora-como-adaptar-modelos-de-ia-sin-gastar-una-fortuna">Fine-Tuning y LoRA: Cómo Adaptar Modelos de IA sin Gastar una Fortuna</h1>
 <p>Entrenar un modelo de inteligencia artificial desde cero cuesta millones de dólares y semanas de supercomputación. Por eso, en la práctica se recurre al ajuste fino (<em>fine-tuning</em>): se toma un modelo base que ya domina el lenguaje o las imágenes y se le enseña una tarea concreta. Sin embargo, cuando los modelos alcanzaron decenas de miles de millones de parámetros, ajustar todos sus pesos a la vez chocó contra un muro: consumía cantidades colosales de memoria gráfica (VRAM) que solo los gigantes tecnológicos podían costear.</p>
 <p>Para democratizar este proceso nació la adaptación eficiente de parámetros (<em>Parameter-Efficient Fine-Tuning</em> o PEFT). Dentro de este enfoque destacan <strong>LoRA</strong> (<em>Low-Rank Adaptation</em>) y su variante comprimida <strong>QLoRA</strong>, técnicas que adaptan modelos punteros modificando menos del 1% de sus parámetros sin mermar su calidad.</p>
-<blockquote style="border-left:3px solid #D4AF37;padding:0.75rem 1rem;margin:1.25rem 0;background:rgba(212,175,55,0.08);border-radius:0 8px 8px 0;"><strong>En pocas palabras:</strong> LoRA funciona como añadir notas adhesivas con instrucciones específicas a una enciclopedia ya impresa, logrando que el modelo aprenda nuevas tareas sin necesidad de reescribir ni reimprimir sus miles de millones de páginas originales.</blockquote>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>1. De dónde viene y cómo se entiende fácil</h2>
+<blockquote><strong>En pocas palabras:</strong> LoRA funciona como añadir notas adhesivas con instrucciones específicas a una enciclopedia ya impresa, logrando que el modelo aprenda nuevas tareas sin necesidad de reescribir ni reimprimir sus miles de millones de páginas originales.</blockquote>
+<hr>
+<h2 id="1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</h2>
 <p>Imagine que contrata a un traductor con veinte años de experiencia. Si necesita que redacte contratos bajo las leyes de un país concreto, no le enseña a hablar desde la infancia: le entrega una guía breve con la terminología jurídica local.</p>
 <p>El método clásico, llamado ajuste completo (<em>Full Fine-Tuning</em> o FFT), intentaba reeducar a todo el modelo. Al actualizar cada parámetro durante el entrenamiento supervisado (<em>Supervised Fine-Tuning</em> o SFT) con el optimizador AdamW en precisión estándar de 16 bits (FP16 o BF16, 2 bytes por número), la memoria necesaria por parámetro se dispara:</p>
 <ul>
@@ -107,24 +215,24 @@
 <li><strong>Copia maestra en 32 bits:</strong> 4 bytes.</li>
 </ul>
 <p>El total alcanza <strong>16 bytes por parámetro</strong>. Para un modelo de 70.000 millones de parámetros (70B), el ajuste completo supera los 1.100 gigabytes (GB) de VRAM solo para alojar los pesos y el optimizador, exigiendo clústeres de tarjetas Nvidia A100 o H100 inaccesibles para equipos independientes.</p>
-<h3>La hipótesis que abrió el camino</h3>
+<h3 id="la-hipotesis-que-abrio-el-camino">La hipótesis que abrió el camino</h3>
 <p>En diciembre de 2020, Armen Aghajanyan y su equipo en Meta formularon la <strong>hipótesis de la dimensión intrínseca</strong>. Probaron que las adaptaciones que necesita un modelo preentrenado no requieren alterar todo su volumen de parámetros: las soluciones útiles se concentran en un subespacio geométrico diminuto.</p>
 <p>Con esa base teórica, Edward Hu y su equipo en Microsoft Research presentaron <strong>LoRA</strong> en junio de 2021: congelar el modelo base intacto y capturar el aprendizaje nuevo mediante dos matrices auxiliares muy estrechas. En mayo de 2023, Tim Dettmers y colaboradores en la Universidad de Washington publicaron <strong>QLoRA</strong>, reduciendo el modelo base a 4 bits para permitir ajustar un modelo de 70B en una única estación de trabajo con 48 GB de VRAM.</p>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>2. Cómo funciona por dentro</h2>
-<h3>El truco del rango reducido</h3>
+<hr>
+<h2 id="2-como-funciona-por-dentro">2. Cómo funciona por dentro</h2>
+<h3 id="el-truco-del-rango-reducido">El truco del rango reducido</h3>
 <p>Las redes neuronales procesan información multiplicando datos por matrices de pesos. Si una matriz lineal original W₀ mide 4.096 × 4.096 números, contiene 16,7 millones de parámetros.</p>
 <p>En vez de calcular una matriz de actualización completa ΔW (delta W) de 16,7 millones de números, LoRA descompone el cambio en el producto de dos matrices delgadas, B y A, mediante un valor pequeño llamado <strong>rango</strong> (r, comúnmente 8, 16 o 32):</p>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-text">ΔW = B × A</code></pre>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">ΔW = B × A</code></pre></div>
 <p>Si elegimos r = 16:</p>
 <ul>
 <li>La matriz <strong>A</strong> tiene tamaño 16 × 4.096 (65.536 números).</li>
 <li>La matriz <strong>B</strong> tiene tamaño 4.096 × 16 (65.536 números).</li>
 </ul>
 <p>Al multiplicarse, B × A reconstruye la dimensión original de 4.096 × 4.096, pero el entrenamiento solo calcula gradientes para 131.072 parámetros en lugar de 16,7 millones: un ahorro superior al 99% en esa capa.</p>
-<h3>La fórmula del paso hacia adelante</h3>
+<h3 id="la-formula-del-paso-hacia-adelante">La fórmula del paso hacia adelante</h3>
 <p>Cuando entran datos (x) a la capa, el modelo suma la salida original congelada y la corrección de bajo rango:</p>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-text">salida = x × W₀ + (α ÷ r) × (x × Aᵀ × Bᵀ)</code></pre>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">salida = x × W₀ + (α ÷ r) × (x × Aᵀ × Bᵀ)</code></pre></div>
 <p>Donde:</p>
 <ul>
 <li><strong>x:</strong> vector de datos de entrada.</li>
@@ -133,18 +241,18 @@
 <li><strong>Factor de escala (α ÷ r):</strong> la constante alfa (α) estabiliza el entrenamiento si cambiamos el valor del rango r.</li>
 </ul>
 <p>Para no distorsionar el modelo al inicio, A se inicializa con números aleatorios pequeños y B se llena de <strong>ceros</strong>. Al comenzar, B × A es cero y el modelo arranca comportándose de forma idéntica al original.</p>
-<h3>Fusión sin penalización de velocidad</h3>
+<h3 id="fusion-sin-penalizacion-de-velocidad">Fusión sin penalización de velocidad</h3>
 <p>Al terminar el entrenamiento, los pesos adaptadores se suman directamente a la matriz base:</p>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-text">W_final = W₀ + (α ÷ r) × (B × A)</code></pre>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">W_final = W₀ + (α ÷ r) × (B × A)</code></pre></div>
 <p>Esta <strong>fusión de pesos</strong> (<em>weight merging</em>) genera un archivo de modelo estándar. En producción, responde a la misma velocidad del modelo original, con cero latencia añadida.</p>
-<h3>Qué añade QLoRA</h3>
+<h3 id="que-anade-qlora">Qué añade QLoRA</h3>
 <p>QLoRA reduce aún más el consumo mediante tres innovaciones:</p>
 <ol>
 <li><strong>Tipo de datos NormalFloat4 (NF4):</strong> comprime los pesos base a 4 bits adaptándose a su distribución normal en campana, perdiendo mucha menos precisión que la cuantización uniforme.</li>
 <li><strong>Doble cuantización:</strong> comprime las constantes de escala del primer paso, ahorrando 0,37 bits por parámetro.</li>
 <li><strong>Paginación de memoria:</strong> traslada picos de memoria del optimizador a la RAM del sistema vía CUDA para evitar errores de memoria agotada (<em>Out of Memory</em>).</li>
 </ol>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-python">import torch
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import torch
 import torch.nn as nn
 
 class CapaLoRA(nn.Module):
@@ -168,39 +276,101 @@ class CapaLoRA(nn.Module):
         &quot;&quot;&quot;Suma el adaptador a la base para inferencia rápida.&quot;&quot;&quot;
         if not self.fusionado:
             self.lineal.weight.data += (self.lora_B @ self.lora_A) * self.escala
-            self.fusionado = True</code></pre>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>3. Dónde se usa hoy en la vida real</h2>
+            self.fusionado = True</code></pre></div>
+<hr>
+<h2 id="3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</h2>
 <ul>
 <li><strong>Modelos de conversación e instrucciones:</strong> transforma modelos abiertos como LLaMA, Mistral o Qwen en asistentes específicos mediante conjuntos de datos de preguntas y respuestas.</li>
 <li><strong>Especialización técnica vertical:</strong> entrena modelos en medicina (informes diagnósticos) o derecho (análisis contractual) sin borrar su fluidez lingüística general.</li>
-<li>*<em>Servicio compartido eficiente (</em>multi-tenant<em>):</em>* herramientas como vLLM y LoRAX mantienen un solo modelo base grande en VRAM y conmutan adaptadores ligeros (50 a 100 MB) según el usuario, recortando costes operativos en más del 80%.</li>
+<li>**Servicio compartido eficiente (<em>multi-tenant</em>):** herramientas como vLLM y LoRAX mantienen un solo modelo base grande en VRAM y conmutan adaptadores ligeros (50 a 100 MB) según el usuario, recortando costes operativos en más del 80%.</li>
 <li><strong>Generación de imágenes y estilos artísticos:</strong> en generadores como Stable Diffusion o Flux, los creadores comparten adaptadores LoRA muy compactos para plasmar personajes o estilos visuales concretos.</li>
 </ul>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>4. Qué hace bien, qué falla y qué riesgos tiene</h2>
-<div style="overflow-x:auto;margin:1.25rem 0;"><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">Criterio</th><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">Ajuste Completo (FFT)</th><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">LoRA</th><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">QLoRA</th></tr></thead><tbody><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Parámetros entrenados</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">100%</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">0,05% al 1%</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">0,05% al 1%</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Precisión del modelo base</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">16 bits (FP16/BF16)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">16 bits (FP16/BF16)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">4 bits (NF4)</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>VRAM requerida (modelo 70B)</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">&gt; 1.100 GB</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">160 a 200 GB</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">48 a 55 GB</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Velocidad al responder</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Nativa</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Nativa (tras fusionar)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Nativa (tras fusionar)</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Riesgo de olvido catastrófico</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Alto</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Mínimo (base fija)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Mínimo (base fija)</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Tamaño del archivo resultante</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">~140 GB</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">50 a 200 MB</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">50 a 200 MB</td></tr></tbody></table></div>
-<h3>Limitaciones y riesgos prácticos</h3>
+<hr>
+<h2 id="4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Criterio</th><th>Ajuste Completo (FFT)</th><th>LoRA</th><th>QLoRA</th></tr></thead><tbody><tr><td><strong>Parámetros entrenados</strong></td><td>100%</td><td>0,05% al 1%</td><td>0,05% al 1%</td></tr><tr><td><strong>Precisión del modelo base</strong></td><td>16 bits (FP16/BF16)</td><td>16 bits (FP16/BF16)</td><td>4 bits (NF4)</td></tr><tr><td><strong>VRAM requerida (modelo 70B)</strong></td><td>&gt; 1.100 GB</td><td>160 a 200 GB</td><td>48 a 55 GB</td></tr><tr><td><strong>Velocidad al responder</strong></td><td>Nativa</td><td>Nativa (tras fusionar)</td><td>Nativa (tras fusionar)</td></tr><tr><td><strong>Riesgo de olvido catastrófico</strong></td><td>Alto</td><td>Mínimo (base fija)</td><td>Mínimo (base fija)</td></tr><tr><td><strong>Tamaño del archivo resultante</strong></td><td>~140 GB</td><td>50 a 200 MB</td><td>50 a 200 MB</td></tr></tbody></table></div>
+<h3 id="limitaciones-y-riesgos-practicos">Limitaciones y riesgos prácticos</h3>
 <ul>
 <li><strong>Aprender destrezas frente a memorizar datos:</strong> LoRA destaca ajustando estilo, formato y razonamiento. Si se pretende memorizar miles de documentos nuevos no presentes en el preentrenamiento, conviene complementarlo con Generación Aumentada por Recuperación (RAG).</li>
 <li><strong>Sobrecarga de tiempo en QLoRA:</strong> descomprimir pesos de 4 a 16 bits en cada iteración hace que el entrenamiento en QLoRA tome entre un 20% y un 35% más de tiempo que con LoRA estándar en 16 bits.</li>
 <li><strong>Interferencias al fusionar adaptadores:</strong> combinar varios adaptadores LoRA mediante promedios ponderados puede generar conflictos si modificaron los mismos circuitos neuronales para tareas incompatibles.</li>
 </ul>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>5. Temas relacionados</h2>
+<hr>
+<h2 id="5-temas-relacionados">5. Temas relacionados</h2>
 <ul>
 <li><strong>Modelos de Lenguaje Masivos (LLMs) y Transformers:</strong> la arquitectura modular sobre la que se conectan los adaptadores LoRA.</li>
 <li><strong>Generación Aumentada por Recuperación (RAG):</strong> método complementario que aporta datos externos actualizados sin modificar los parámetros del modelo.</li>
 <li><strong>Cuantización para Inferencia (AWQ, GPTQ, GGUF):</strong> técnicas para comprimir modelos terminados y ejecutarlos en equipos de consumo.</li>
 <li><strong>Alineamiento con Preferencias Humanas (DPO y RLHF):</strong> métodos de optimización de respuestas comúnmente aplicados mediante adaptadores LoRA.</li>
 </ul>
-    </article>
-    <section style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(212,175,55,0.25);"><h2>Seguir explorando en la Enciclopedia IA</h2><ul><li><a href="llms-modelos-lenguaje.html">💬 Grandes Modelos de Lenguaje (LLMs)</a> — Cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura.</li>
-<li><a href="ia-open-source-local.html">🏠 IA Open-Source y Modelos Locales en Tu PC</a> — Diferencia entre pesos abiertos y código abierto, modelos como Llama, Mistral o Qwen, y cómo correr IA gratis y privada sin internet en tu equipo.</li>
-<li><a href="hardware-gpu-inferencia.html">🖥️ Hardware de IA, GPUs y Cuantización</a> — Por qué la IA necesita GPUs y TPUs, qué es la cuantización (FP8, INT4, GGUF) y cómo KV-Cache y PagedAttention aceleran las respuestas.</li></ul></section>
-    <p style="margin-top:2rem;">
-      <a href="../#enciclopedia-ia" class="btn-hero-primary" style="display:inline-block;padding:0.85rem 1.5rem;text-decoration:none;">📚 Abrir en el Lector Interactivo de Ruichis Lab →</a>
-    </p>
+              </div>
+
+              <div class="ia-related-section"><h3>Conceptos Relacionados</h3><div class="ia-related-grid"><a href="/enciclopedia/llms-modelos-lenguaje.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg></span>
+          <div><strong>Grandes Modelos de Lenguaje (LLMs)</strong><span>Intermedio - 8 min</span></div>
+        </a>
+                <a href="/enciclopedia/ia-open-source-local.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></span>
+          <div><strong>IA Open-Source y Modelos Locales en Tu PC</strong><span>Intermedio - 7 min</span></div>
+        </a>
+                <a href="/enciclopedia/hardware-gpu-inferencia.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.2h.01"/><path d="M8 16.8h.01"/></svg></span>
+          <div><strong>Hardware de IA, GPUs y Cuantización</strong><span>Avanzado - 8 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/enciclopedia/prompt-engineering.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Anterior</span><strong>Cómo Dar Buenas Instrucciones (Prompting)</strong></a>
+                <a href="/enciclopedia/ia-multimodal.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Siguiente <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>IA Multimodal: Texto, Imagen, Audio y Acción</strong></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
   </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/enciclopedia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg> Enciclopedia IA (30 Monografías)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+          <p style="margin-top:0.85rem;font-size:0.8rem;">
+            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script src="/src/js/icons.js"></script>
+  
+  <script src="/src/js/site.js"></script>
 </body>
 </html>

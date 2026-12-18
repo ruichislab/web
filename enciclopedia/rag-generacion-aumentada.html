@@ -3,51 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAG: Conectar la IA a Tus Documentos — Enciclopedia IA | Ruichis Lab</title>
+  <title>RAG: Conectar la IA a Tus Documentos - Enciclopedia IA | Ruichis Lab</title>
   <meta name="description" content="Cómo hacer que un modelo responda usando tus propios PDFs o bases de datos actualizadas en lugar de adivinar o alucinar información.">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html">
-  <meta property="og:type" content="article">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/encyclopedia/rag-retrieval-augmented-generation.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/encyclopedia/rag-retrieval-augmented-generation.html">
+
   <meta property="og:site_name" content="Ruichis Lab">
-  <meta property="og:title" content="RAG: Conectar la IA a Tus Documentos — Enciclopedia IA | Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RAG: Conectar la IA a Tus Documentos - Enciclopedia IA | Ruichis Lab">
   <meta property="og:description" content="Cómo hacer que un modelo responda usando tus propios PDFs o bases de datos actualizadas en lugar de adivinar o alucinar información.">
   <meta property="og:url" content="https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html">
-  <meta property="og:image" content="https://ruichislab.com/src/assets/covers/productividad-asimetrica-es.jpg">
+  <meta property="og:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta property="og:image:alt" content="RAG: Conectar la IA a Tus Documentos">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="RAG: Conectar la IA a Tus Documentos | Ruichis Lab">
+  <meta name="twitter:title" content="RAG: Conectar la IA a Tus Documentos - Enciclopedia IA | Ruichis Lab">
   <meta name="twitter:description" content="Cómo hacer que un modelo responda usando tus propios PDFs o bases de datos actualizadas en lugar de adivinar o alucinar información.">
-  <link rel="stylesheet" href="../src/estilos/variables.css">
-  <link rel="stylesheet" href="../src/estilos/components.css">
-  <link rel="stylesheet" href="../src/estilos/modules.css">
-  <link rel="stylesheet" href="../src/estilos/main.css">
-  <link rel="stylesheet" href="../src/estilos/editorial.css">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta name="theme-color" content="#D4AF37">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/variables.css">
+  <link rel="stylesheet" href="/src/estilos/components.css">
+  <link rel="stylesheet" href="/src/estilos/modules.css">
+  <link rel="stylesheet" href="/src/estilos/main.css">
+  <link rel="stylesheet" href="/src/estilos/editorial.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "TechArticle",
-      "headline": "RAG: Conectar la IA a Tus Documentos",
-      "description": "Cómo hacer que un modelo responda usando tus propios PDFs o bases de datos actualizadas en lugar de adivinar o alucinar información.",
-      "inLanguage": "es",
-      "dateModified": "2026-11-12",
-      "author": {
-        "@type": "Organization",
-        "name": "Ruichis Lab",
-        "url": "https://ruichislab.com/"
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Ruichis Lab",
-        "url": "https://ruichislab.com/"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html"
-      }
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -56,13 +69,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Inicio",
-          "item": "https://ruichislab.com/"
+          "item": "https://ruichislab.com/es/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Enciclopedia IA",
-          "item": "https://ruichislab.com/pages/enciclopedia.html"
+          "item": "https://ruichislab.com/enciclopedia/"
         },
         {
           "@type": "ListItem",
@@ -71,33 +84,127 @@
           "item": "https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html"
         }
       ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "RAG: Conectar la IA a Tus Documentos",
+      "description": "Cómo hacer que un modelo responda usando tus propios PDFs o bases de datos actualizadas en lugar de adivinar o alucinar información.",
+      "inLanguage": "es",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html"
+      }
     }
   ]
 }
   </script>
 </head>
 <body>
-  <header style="border-bottom:1px solid rgba(212,175,55,0.25);padding:1rem 1.5rem;">
-    <div style="max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;">
-      <a href="../" style="font-weight:800;letter-spacing:0.08em;text-decoration:none;color:#D4AF37;">RUICHIS LAB</a>
-      <nav style="display:flex;gap:1rem;font-size:0.9rem;">
-        <a href="../pages/enciclopedia.html">Índice Enciclopedia (30)</a>
-        <a href="../#enciclopedia-ia">Lector Interactivo</a>
-        <a href="../#gimnasio-mental">Sudoku y Sopas Gratis</a>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> EDITORIAL INDEPENDIENTE</span>
+        <span class="topbar-tagline">Ediciones en Español e Inglés - Kindle, Tapa Blanda y Apps Offline</span>
+      </div>
+      <div class="topbar-right">
+        <a href="/juegos/ruichis-lab-juegos-mentales.html" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android</a>
+        <a href="https://www.amazon.com/s?k=Ruichis+Lab" target="_blank" rel="noopener noreferrer" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Libros en Amazon</a>
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/encyclopedia/rag-retrieval-augmented-generation.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/enciclopedia/rag-generacion-aumentada.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Papel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/enciclopedia/" class="nav-link active"><span class="nav-text">ENCICLOPEDIA</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
       </nav>
     </div>
   </header>
-  <main class="container" style="max-width:860px;margin:2.5rem auto;padding:0 1.5rem 3rem;line-height:1.75;">
-    <p style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:#D4AF37;font-weight:700;">
-      🧠 undefined • NIVEL: INTERMEDIO • LECTURA: undefined
-    </p>
-    <article>
-      <h1>RAG: Generación Aumentada por Recuperación</h1>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/enciclopedia/">Enciclopedia IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">RAG: Conectar la IA a Tus Documentos</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+            <a href="/enciclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Monografías</a>
+            <div class="ia-reader-badges">
+              <span class="ia-level-badge level-intermedio">Intermedio</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Agentes, RAG &amp; Prompts</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main"><a href="#1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</a></li>
+              <li class="toc-main"><a href="#2-como-funciona-por-dentro">2. Cómo funciona por dentro</a></li>
+              <li class="toc-sub"><a href="#paso-1-segmentacion-documental-chunking">Paso 1: Segmentación documental (Chunking)</a></li>
+              <li class="toc-sub"><a href="#paso-2-busqueda-hibrida-bm25-embeddings">Paso 2: Búsqueda híbrida (BM25 + Embeddings)</a></li>
+              <li class="toc-sub"><a href="#paso-3-reordenamiento-contextual-reranking">Paso 3: Reordenamiento contextual (Reranking)</a></li>
+              <li class="toc-sub"><a href="#paso-4-de-fragmentos-aislados-a-redes-con-graphrag">Paso 4: De fragmentos aislados a redes con GraphRAG</a></li>
+              <li class="toc-main"><a href="#3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</a></li>
+              <li class="toc-main"><a href="#4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</a></li>
+              <li class="toc-sub"><a href="#limitaciones-y-riesgos-practicos">Limitaciones y riesgos prácticos:</a></li>
+              <li class="toc-main"><a href="#5-temas-relacionados">5. Temas relacionados</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="rag-generacion-aumentada" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <h1 id="rag-generacion-aumentada-por-recuperacion">RAG: Generación Aumentada por Recuperación</h1>
 <p>Un modelo de lenguaje grande (LLM, por sus siglas en inglés) redacta con notable fluidez y razona sobre problemas complejos, pero su conocimiento fáctico queda congelado el día en que termina su entrenamiento. Si una persona le pregunta por las ventas del último trimestre de una empresa, una directiva médica aprobada ayer o un manual confidencial, el modelo no tiene forma de saberlo: en el mejor de los casos admitirá su ignorancia; en el peor, inventará una respuesta convincente pero falsa (lo que en inteligencia artificial se conoce como alucinación).</p>
 <p>La Generación Aumentada por Recuperación (conocida universalmente por su sigla en inglés RAG, <em>Retrieval-Augmented Generation</em>) resuelve este problema uniendo dos piezas: un motor de búsqueda documental y un modelo generativo. En vez de exigirle al modelo que memorice toda la información en sus parámetros internos, el sistema busca los pasajes pertinentes en una base de datos externa y se los entrega como material de lectura antes de redactar la respuesta.</p>
-<blockquote style="border-left:3px solid #D4AF37;padding:0.75rem 1rem;margin:1.25rem 0;background:rgba(212,175,55,0.08);border-radius:0 8px 8px 0;"><strong>En pocas palabras:</strong> RAG equivale a permitir que un estudiante consulte apuntes y libros actualizados durante un examen en lugar de obligarlo a responder todo de memoria.</blockquote>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>1. De dónde viene y cómo se entiende fácil</h2>
+<blockquote><strong>En pocas palabras:</strong> RAG equivale a permitir que un estudiante consulte apuntes y libros actualizados durante un examen en lugar de obligarlo a responder todo de memoria.</blockquote>
+<hr>
+<h2 id="1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</h2>
 <p>El concepto de RAG fue presentado formalmente a finales de 2020 por Patrick Lewis y su equipo en Facebook AI Research (FAIR), junto con el University College London y la Universidad de Nueva York, en el artículo de investigación <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. Hasta ese momento, para incorporar información nueva a un modelo de lenguaje se recurría a dos caminos costosos: reentrenar la red desde cero o aplicarle un ajuste fino (<em>fine-tuning</em>). Ambos métodos exigían semanas de cómputo y corrían el riesgo de provocar <em>olvido catastrófico</em>, donde el modelo pierde destrezas previas al sobreescribir sus parámetros.</p>
 <p>Para entender la diferencia intuitiva, imaginemos a dos médicos en una guardia de hospital:</p>
 <ul>
@@ -105,76 +212,138 @@
 <li><strong>El médico asistido por RAG:</strong> Cuenta con la misma formación y capacidad de razonamiento, pero ante un caso clínico difícil abre al instante las guías actualizadas del hospital, revisa la ficha del paciente y, con la evidencia en mano, prescribe el tratamiento exacto.</li>
 </ul>
 <p>RAG desacopla con claridad el razonamiento lingüístico (a cargo del LLM) del almacenamiento de los hechos (en una base de datos externa). Si una ley cambia, un producto se descontinúa o un empleado se incorpora al equipo, no hace falta reentrenar el modelo: basta con actualizar el archivo correspondiente en el almacén documental.</p>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>2. Cómo funciona por dentro</h2>
+<hr>
+<h2 id="2-como-funciona-por-dentro">2. Cómo funciona por dentro</h2>
 <p>Un sistema RAG en producción procesa cada consulta mediante un canal de cuatro fases consecutivas:</p>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-text">[ Documentos fuente ] ──► [ Segmentación (Chunking) ]
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">[ Documentos fuente ] ─-&gt; [ Segmentación (Chunking) ]
                                     │
           ┌─────────────────────────┴────────────────────────┐
-          ▼                                                  ▼
+          v                                                  v
    [ Índice BM25 (Léxico) ]                       [ Índice Vectorial (Embeddings) ]
           │                                                  │
           └─────────────────────────┬────────────────────────┘
-                                    ▼
+                                    v
                        [ Fusión de Rangos (RRF) ]
                                     │
-                                    ▼
+                                    v
                       [ Reordenador (Cross-Encoder) ]
                                     │ (Top 3-5 fragmentos)
-                                    ▼
-                         [ LLM Generador ] ──► [ Respuesta con citas ]</code></pre>
-<h3>Paso 1: Segmentación documental (Chunking)</h3>
+                                    v
+                         [ LLM Generador ] ─-&gt; [ Respuesta con citas ]</code></pre></div>
+<h3 id="paso-1-segmentacion-documental-chunking">Paso 1: Segmentación documental (Chunking)</h3>
 <p>Un manual extenso no puede enviarse entero al buscador ni a la ventana de contexto del modelo sin diluir los datos críticos. El texto se divide en bloques manejables (habitualmente de 200 a 500 palabras). Para asegurar que ninguna idea quede cortada a la mitad, se aplica un solapamiento del 10% al 20% entre bloques contiguos.</p>
-<h3>Paso 2: Búsqueda híbrida (BM25 + Embeddings)</h3>
+<h3 id="paso-2-busqueda-hibrida-bm25-embeddings">Paso 2: Búsqueda híbrida (BM25 + Embeddings)</h3>
 <p>La búsqueda semántica tradicional transforma el texto en vectores numéricos (<em>embeddings</em>) para medir afinidad conceptual:</p>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-text">Similitud coseno = (vector_A · vector_B) ÷ (||vector_A|| × ||vector_B||)</code></pre>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Similitud coseno = (vector_A · vector_B) ÷ (||vector_A|| × ||vector_B||)</code></pre></div>
 <p>Esto permite relacionar &quot;dolor de cabeza&quot; con &quot;cefalea&quot;, pero falla al buscar códigos de error, números de contrato o nombres propios poco comunes. Por ello, los sistemas modernos combinan vectores con el algoritmo léxico BM25, desarrollado por Stephen Robertson y Karen Spärck Jones en los años 90. BM25 premia la coincidencia exacta de términos clave ponderando la frecuencia de las palabras y la extensión del texto:</p>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-text">Puntaje BM25 = ∑ [ IDF(palabra_i) × (frecuencia × (k1 + 1)) ÷ (frecuencia + k1 × (1 - b + b × (longitud_doc ÷ longitud_promedio))) ]</code></pre>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Puntaje BM25 = ∑ [ IDF(palabra_i) × (frecuencia × (k1 + 1)) ÷ (frecuencia + k1 × (1 - b + b × (longitud_doc ÷ longitud_promedio))) ]</code></pre></div>
 <p>Para fusionar ambas listas sin que las diferencias de escala distorsionen la selección, se utiliza la Fusión por Rangos Recíprocos (RRF, introducida por Cormack, Clarke y Büttcher en 2009):</p>
-<pre style="padding:1rem;border-radius:8px;overflow-x:auto;background:#111827;color:#E5E7EB;"><code class="language-python">def fusion_rrf(ranking_denso: list[str], ranking_lexico: list[str], k: int = 60) -&gt; list[tuple[str, float]]:
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">def fusion_rrf(ranking_denso: list[str], ranking_lexico: list[str], k: int = 60) -&gt; list[tuple[str, float]]:
     &quot;&quot;&quot;Combina listas densas y léxicas sumando el inverso de sus posiciones relativas.&quot;&quot;&quot;
     puntajes: dict[str, float] = {}
     for pos, doc_id in enumerate(ranking_denso):
         puntajes[doc_id] = puntajes.get(doc_id, 0.0) + 1.0 / (k + pos + 1)
     for pos, doc_id in enumerate(ranking_lexico):
         puntajes[doc_id] = puntajes.get(doc_id, 0.0) + 1.0 / (k + pos + 1)
-    return sorted(puntajes.items(), key=lambda elem: elem[1], reverse=True)</code></pre>
-<h3>Paso 3: Reordenamiento contextual (Reranking)</h3>
+    return sorted(puntajes.items(), key=lambda elem: elem[1], reverse=True)</code></pre></div>
+<h3 id="paso-3-reordenamiento-contextual-reranking">Paso 3: Reordenamiento contextual (Reranking)</h3>
 <p>Los modelos bi-encoder generan vectores separados para la consulta y los documentos muy rápido, pero sacrifican sutilezas sintácticas. Un modelo clasificador cruzado (<em>Cross-Encoder</em>) toma los 30 o 50 mejores pasajes y evalúa la consulta y el fragmento juntos en una sola pasada de atención profunda, filtrando los 3 a 5 fragmentos más determinantes para el prompt final.</p>
-<h3>Paso 4: De fragmentos aislados a redes con GraphRAG</h3>
+<h3 id="paso-4-de-fragmentos-aislados-a-redes-con-graphrag">Paso 4: De fragmentos aislados a redes con GraphRAG</h3>
 <p>Cuando la consulta exige sintetizar un archivo completo (por ejemplo: <em>&quot;¿Cuáles son las vulnerabilidades recurrentes en las auditorías de los últimos tres años?&quot;</em>), el RAG tradicional falla porque solo extrae fragmentos sueltos. En 2024, Microsoft Research presentó <strong>GraphRAG</strong>: extrae entidades y relaciones para construir un grafo de conocimiento, agrupa las entidades en comunidades temáticas mediante el algoritmo Leiden y genera resúmenes jerárquicos. De este modo, el sistema responde tanto preguntas puntuales de detalle como consultas de síntesis global.</p>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>3. Dónde se usa hoy en la vida real</h2>
+<hr>
+<h2 id="3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</h2>
 <ul>
 <li><strong>Soporte técnico y atención al cliente:</strong> Asistentes conectados a repositorios vivos en Notion o Jira. Si una política comercial cambia hoy, el sistema responde con la nueva directiva de inmediato sin reentrenar.</li>
 <li><strong>Auditoría jurídica y fiscal:</strong> Despachos legales que analizan contratos, sentencias y códigos procesales. El sistema destaca la cláusula específica, compara antecedentes y cita el folio y párrafo original exacto.</li>
 <li><strong>Medicina basada en evidencia:</strong> Plataformas clínicas que indexan publicaciones de PubMed y vademécums. El personal médico consulta interacciones farmacológicas y recibe recomendaciones respaldadas por bibliografía primaria auditable.</li>
 <li><strong>Ingeniería de software:</strong> Asistentes de desarrollo que indexan repositorios privados y especificaciones de arquitectura para guiar al equipo con código y convenciones reales de su propia organización.</li>
 </ul>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>4. Qué hace bien, qué falla y qué riesgos tiene</h2>
-<div style="overflow-x:auto;margin:1.25rem 0;"><table style="width:100%;border-collapse:collapse;"><thead><tr><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">Criterio</th><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">RAG Híbrido + Reordenador</th><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">GraphRAG</th><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">Ajuste Fino (<em>Fine-Tuning</em>)</th><th style="text-align:left;padding:0.6rem;border-bottom:2px solid #D4AF37;">LLM Aislado</th></tr></thead><tbody><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Actualización de datos</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Instantánea (añadir o quitar archivos)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Rápida (recalcular grafo)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Muy costosa y lenta</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Imposible sin entrenar</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Trazabilidad y citas</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Exactas (enlace al fragmento original)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Altas (citas a entidades y resúmenes)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Nula (caja negra paramétrica)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Nula (suele inventar fuentes)</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Precisión en términos exactos</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Sobresaliente (gracias a BM25)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Alta (nodos léxicos)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Regular</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Baja</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Síntesis global del corpus</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Limitada (recupera fragmentos sueltos)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Sobresaliente (resúmenes jerárquicos)</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Regular</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Regular</td></tr><tr><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);"><strong>Riesgo de alucinación</strong></td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Muy bajo</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Mínimo</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Moderado a alto</td><td style="padding:0.6rem;border-bottom:1px solid rgba(255,255,255,0.12);">Alto</td></tr></tbody></table></div>
-<h3>Limitaciones y riesgos prácticos:</h3>
+<hr>
+<h2 id="4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Criterio</th><th>RAG Híbrido + Reordenador</th><th>GraphRAG</th><th>Ajuste Fino (<em>Fine-Tuning</em>)</th><th>LLM Aislado</th></tr></thead><tbody><tr><td><strong>Actualización de datos</strong></td><td>Instantánea (añadir o quitar archivos)</td><td>Rápida (recalcular grafo)</td><td>Muy costosa y lenta</td><td>Imposible sin entrenar</td></tr><tr><td><strong>Trazabilidad y citas</strong></td><td>Exactas (enlace al fragmento original)</td><td>Altas (citas a entidades y resúmenes)</td><td>Nula (caja negra paramétrica)</td><td>Nula (suele inventar fuentes)</td></tr><tr><td><strong>Precisión en términos exactos</strong></td><td>Sobresaliente (gracias a BM25)</td><td>Alta (nodos léxicos)</td><td>Regular</td><td>Baja</td></tr><tr><td><strong>Síntesis global del corpus</strong></td><td>Limitada (recupera fragmentos sueltos)</td><td>Sobresaliente (resúmenes jerárquicos)</td><td>Regular</td><td>Regular</td></tr><tr><td><strong>Riesgo de alucinación</strong></td><td>Muy bajo</td><td>Mínimo</td><td>Moderado a alto</td><td>Alto</td></tr></tbody></table></div>
+<h3 id="limitaciones-y-riesgos-practicos">Limitaciones y riesgos prácticos:</h3>
 <ul>
-<li>*<em>Pérdida en el medio (</em>Lost in the Middle<em>):</em>* Si el recuperador introduce fragmentos irrelevantes o contradictorios, el modelo puede pasar por alto el dato clave si queda situado en el centro de un contexto extenso.</li>
+<li>**Pérdida en el medio (<em>Lost in the Middle</em>):** Si el recuperador introduce fragmentos irrelevantes o contradictorios, el modelo puede pasar por alto el dato clave si queda situado en el centro de un contexto extenso.</li>
 <li><strong>Latencia acumulada:</strong> Consultar índices, calcular similitudes y reordenar candidatos añade milisegundos valiosos antes de emitir la primera palabra (<em>Time-to-First-Token</em>).</li>
 <li><strong>Inyección indirecta de instrucciones:</strong> Si un atacante introduce texto malicioso en un documento indexado (como una directiva oculta para revelar secretos), el recuperador podría enviarlo al modelo y alterar su comportamiento.</li>
 </ul>
-<hr style="border:none;border-top:1px solid rgba(212,175,55,0.25);margin:2rem 0;">
-<h2>5. Temas relacionados</h2>
+<hr>
+<h2 id="5-temas-relacionados">5. Temas relacionados</h2>
 <ul>
 <li><strong>Bases de datos vectoriales:</strong> Motores optimizados para almacenar y consultar vectores mediante algoritmos de grafos navegables como HNSW.</li>
-<li>*<em>Incrustaciones (</em>embeddings<em>) y Cross-Encoders:</em>* Redes basadas en Transformers especializadas en mapeo semántico y puntuación de relevancia cruzada.</li>
+<li>**Incrustaciones (<em>embeddings</em>) y Cross-Encoders:** Redes basadas en Transformers especializadas en mapeo semántico y puntuación de relevancia cruzada.</li>
 <li><strong>Grafos de conocimiento:</strong> Estructuras formadas por nodos (conceptos) y aristas (relaciones), base operativa de GraphRAG.</li>
 <li><strong>Ajuste fino con LoRA / QLoRA:</strong> Técnicas complementarias para adaptar el tono o formato de salida, mientras RAG suministra los hechos verificables.</li>
 </ul>
-    </article>
-    <section style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(212,175,55,0.25);"><h2>Seguir explorando en la Enciclopedia IA</h2><ul><li><a href="embeddings-espacios-vectoriales.html">🧭 Embeddings y Búsqueda por Significado</a> — Cómo la IA convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras.</li>
-<li><a href="agentes-autonomos.html">🕵️ Agentes Autónomos, Herramientas y MCP</a> — Cuando la IA deja de solo responder y empieza a actuar: planificar pasos, usar calculadoras o APIs, conectarse por MCP y colaborar entre agentes.</li>
-<li><a href="evaluacion-benchmarks.html">📊 Cómo Se Evalúa la IA y Qué Miden los Tests</a> — Qué significan MMLU, HumanEval o SWE-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos.</li></ul></section>
-    <p style="margin-top:2rem;">
-      <a href="../#enciclopedia-ia" class="btn-hero-primary" style="display:inline-block;padding:0.85rem 1.5rem;text-decoration:none;">📚 Abrir en el Lector Interactivo de Ruichis Lab →</a>
-    </p>
+              </div>
+
+              <div class="ia-related-section"><h3>Conceptos Relacionados</h3><div class="ia-related-grid"><a href="/enciclopedia/embeddings-espacios-vectoriales.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg></span>
+          <div><strong>Embeddings y Búsqueda por Significado</strong><span>Intermedio - 6 min</span></div>
+        </a>
+                <a href="/enciclopedia/agentes-autonomos.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg></span>
+          <div><strong>Agentes Autónomos, Herramientas y MCP</strong><span>Avanzado - 8 min</span></div>
+        </a>
+                <a href="/enciclopedia/evaluacion-benchmarks.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg></span>
+          <div><strong>Cómo Se Evalúa la IA y Qué Miden los Tests</strong><span>Intermedio - 7 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/enciclopedia/embeddings-espacios-vectoriales.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Anterior</span><strong>Embeddings y Búsqueda por Significado</strong></a>
+                <a href="/enciclopedia/agentes-autonomos.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Siguiente <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Agentes Autónomos, Herramientas y MCP</strong></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
   </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/enciclopedia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg> Enciclopedia IA (30 Monografías)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+          <p style="margin-top:0.85rem;font-size:0.8rem;">
+            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script src="/src/js/icons.js"></script>
+  
+  <script src="/src/js/site.js"></script>
 </body>
 </html>

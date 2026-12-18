@@ -25,16 +25,16 @@ Un robot inteligente opera en un ciclo continuo de tres etapas: **percibir** lo 
 ```text
 Entorno físico real 
   │  (Cámaras RGB-D, LiDAR láser, sensores táctiles, IMU)
-  ▼
+  v
 Percepción y mapa espacial (SLAM)
   │  (Coordenadas tridimensionales y nubes de puntos)
-  ▼
+  v
 Cerebro de control (Redes neuronales / Modelos VLA)
   │  (Cálculo de fuerzas elásticas y trayectorias)
-  ▼
+  v
 Actuadores y motores eléctricos
   │  (Par de torsión τ aplicado a cada articulación)
-  ▼
+  v
 Nuevo estado físico y corrección continua
 ```
 

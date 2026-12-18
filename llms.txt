@@ -1,52 +1,64 @@
 # Ruichis Lab
 
-> Editorial independiente enfocada en el foco profundo, la productividad asimétrica, el entrenamiento cognitivo sin anuncios y la divulgación rigurosa de Inteligencia Artificial.
+> Independent publisher and software studio focused on deep focus, large-print puzzle books, ad-free web games, offline Android games, and a bilingual 30-monograph AI Encyclopedia.
 
-Sitio oficial: https://ruichislab.com/
-Contacto: contacto@ruichislab.com
-Ubicación: Bogotá, Colombia
+Official site (English default): https://ruichislab.com/
+Spanish mirror: https://ruichislab.com/es/
+Contact: contacto@ruichislab.com
+Location: Bogota, Colombia
 
-## Gimnasio Mental (Gratis y Sin Anuncios)
-- [Gimnasio Mental Interactivo](https://ruichislab.com/pages/gimnasio-mental.html): Suite cognitiva PWA offline con Sudoku Maestro 9x9 y Sopas de Letras Pro.
-- [Sudoku Online Gratis sin Anuncios](https://ruichislab.com/juegos/sudoku-online-gratis.html): Reto del Día, 4 niveles de dificultad, notas a lápiz, entrada rápida, modo 3 Vidas y pistas lógicas paso a paso.
-- [Sopas de Letras Pro en 8 Direcciones](https://ruichislab.com/juegos/sopas-de-letras-gratis.html): 5 categorías temáticas (Cultura General y Biología), tableros 12x12 a 16x16, Sopa del Día y modo impresión.
+## Books on Amazon
+- [Books Catalog (EN)](https://ruichislab.com/books/) | [Catalogo (ES)](https://ruichislab.com/libros/)
+- [The Big Book of Sudoku](https://ruichislab.com/books/the-big-book-of-sudoku.html) | [ES](https://ruichislab.com/libros/the-big-book-of-sudoku.html): 320 progressive Sudoku puzzles across 4 difficulty levels (Easy to Expert), 2 per page in a large easy-to-read format with full solutions and a strategy guide.
+- [Asymmetric Productivity](https://ruichislab.com/books/asymmetric-productivity-en.html) | [ES](https://ruichislab.com/libros/asymmetric-productivity-en.html): The international English edition on cognitive leverage, autonomous workflows, and eliminating attentional residue for high-output creators.
+- [Productividad Asimétrica](https://ruichislab.com/books/productividad-asimetrica-es.html) | [ES](https://ruichislab.com/libros/productividad-asimetrica-es.html): Deep cognitive isolation, algorithmic leverage, and modular systems to multiply impact inside 120-minute focus blocks. Spanish edition.
+- [100 Grandes Sopas de Letras de Cultura General](https://ruichislab.com/books/sopas-cultura-general.html) | [ES](https://ruichislab.com/libros/sopas-cultura-general.html): 100 themed Spanish word search puzzles with 1,200 curated words hidden in 8 directions. Pocket format with clear typography and full solutions.
+- [100 Grandes Sopas de Letras de Biología](https://ruichislab.com/books/sopas-biologia.html) | [ES](https://ruichislab.com/libros/sopas-biologia.html): 100 specialized biology word searches in Spanish featuring 1,200 rigorous life-science terms in comfortable, eye-friendly grids.
 
-## Catálogo Editorial en Amazon
-- [Catálogo Completo de Libros](https://ruichislab.com/libros/index.html)
-- [Productividad Asimétrica (Español)](https://ruichislab.com/libros/productividad-asimetrica-es.html): El arte de hacer en dos horas lo que a otros les lleva una semana (ASIN: B0HD2MY2HN).
-- [Asymmetric Productivity (English Edition)](https://ruichislab.com/libros/asymmetric-productivity-en.html): The Art of Doing in Two Hours What Takes Others a Week (ASIN: B0HJ42QFCV).
-- [100 Grandes Sopas de Letras de Cultura General (Vol. I)](https://ruichislab.com/libros/sopas-cultura-general.html): Colección Letras y Retos, 1.200 palabras en 8 direcciones.
-- [100 Grandes Sopas de Letras de Biología (Vol. II)](https://ruichislab.com/libros/sopas-biologia.html): Colección Letras y Retos, 1.200 términos de ciencias de la vida.
+## Mental Gym (Free & Ad-Free Web Games)
+- [Mental Gym (EN)](https://ruichislab.com/mental-gym/) | [Gimnasio Mental (ES)](https://ruichislab.com/gimnasio-mental/)
+- [Free Online Sudoku (EN)](https://ruichislab.com/games/free-online-sudoku.html) | [Sudoku Online Gratis (ES)](https://ruichislab.com/juegos/sudoku-online-gratis.html)
+- [Free Word Search (EN)](https://ruichislab.com/games/free-word-search.html) | [Sopas de Letras Gratis (ES)](https://ruichislab.com/juegos/sopas-de-letras-gratis.html)
 
-## Enciclopedia Universal de Inteligencia Artificial (30 Monografías Verificadas)
-- [Índice Completo de la Enciclopedia IA](https://ruichislab.com/pages/enciclopedia.html)
-- [Qué es la Inteligencia Artificial](https://ruichislab.com/enciclopedia/que-es-ia.html)
-- [Machine Learning](https://ruichislab.com/enciclopedia/machine-learning.html)
-- [Redes Neuronales Artificiales](https://ruichislab.com/enciclopedia/redes-neuronales.html)
-- [Deep Learning](https://ruichislab.com/enciclopedia/deep-learning.html)
-- [Transformers y Atención](https://ruichislab.com/enciclopedia/transformers-atencion.html)
-- [Grandes Modelos de Lenguaje (LLMs)](https://ruichislab.com/enciclopedia/llms-modelos-lenguaje.html)
-- [Aprendizaje por Refuerzo y RLHF](https://ruichislab.com/enciclopedia/aprendizaje-por-refuerzo.html)
-- [Visión Computacional](https://ruichislab.com/enciclopedia/vision-computacional.html)
-- [Modelos de Difusión](https://ruichislab.com/enciclopedia/modelos-difusion.html)
-- [Embeddings y Espacios Vectoriales](https://ruichislab.com/enciclopedia/embeddings-espacios-vectoriales.html)
-- [RAG: Generación Aumentada por Recuperación](https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html)
-- [Agentes Autónomos y MCP](https://ruichislab.com/enciclopedia/agentes-autonomos.html)
-- [Prompt Engineering](https://ruichislab.com/enciclopedia/prompt-engineering.html)
-- [Fine-Tuning, LoRA y QLoRA](https://ruichislab.com/enciclopedia/fine-tuning-lora.html)
-- [IA Multimodal](https://ruichislab.com/enciclopedia/ia-multimodal.html)
-- [Hardware, GPU e Inferencia](https://ruichislab.com/enciclopedia/hardware-gpu-inferencia.html)
-- [Evaluación y Benchmarks](https://ruichislab.com/enciclopedia/evaluacion-benchmarks.html)
-- [Alineamiento y Seguridad](https://ruichislab.com/enciclopedia/alineamiento-seguridad.html)
-- [Ética, Privacidad y Regulación (EU AI Act)](https://ruichislab.com/enciclopedia/etica-privacidad-regulacion.html)
-- [Historia y Fronteras AGI](https://ruichislab.com/enciclopedia/historia-fronteras-agi.html)
-- [IA en Medicina y Salud](https://ruichislab.com/enciclopedia/ia-en-medicina-salud.html)
-- [IA en Educación y Aprendizaje](https://ruichislab.com/enciclopedia/ia-en-educacion-aprendizaje.html)
-- [IA en Negocios y Productividad](https://ruichislab.com/enciclopedia/ia-en-negocios-productividad.html)
-- [IA para Programación y Desarrollo](https://ruichislab.com/enciclopedia/ia-en-codigo-desarrollo.html)
-- [IA de Voz y Audio](https://ruichislab.com/enciclopedia/voz-audio-sintesis.html)
-- [Video Generativo y Simulación](https://ruichislab.com/enciclopedia/video-generativo-simulacion.html)
-- [Robótica e IA Física](https://ruichislab.com/enciclopedia/robotica-ia-fisica.html)
-- [Datos de Entrenamiento y Calidad](https://ruichislab.com/enciclopedia/datos-entrenamiento-calidad.html)
-- [IA Open-Source y Modelos Locales](https://ruichislab.com/enciclopedia/ia-open-source-local.html)
-- [Ciberseguridad y Deepfakes](https://ruichislab.com/enciclopedia/ciberseguridad-deepfakes-ia.html)
+## Android App (Google Play)
+- [Ruichis Lab: Mental Games (EN)](https://ruichislab.com/games/ruichis-lab-mental-games.html) | [Juegos mentales (ES)](https://ruichislab.com/juegos/ruichis-lab-juegos-mentales.html): 3D Chess, 3D Checkers, Sudoku Pro, Word Search (~6 MB, 100% offline, zero ads, 5 languages).
+- Google Play: https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales
+- Privacy Policy (ES): https://ruichislab.com/juegosmentales/privacidad.html | (EN): https://ruichislab.com/juegosmentales/privacy.html
+
+## Software & Tools
+- [Software Hub (EN)](https://ruichislab.com/software/) | [ES](https://ruichislab.com/es/software/)
+- [Ruichis Lock AES-256 (EN)](https://ruichislab.com/software/ruichis-lock.html) | [ES](https://ruichislab.com/es/software/ruichis-lock.html)
+- [RuichisLab Book Ranker (EN)](https://ruichislab.com/software/book-ranker.html) | [ES](https://ruichislab.com/es/software/book-ranker.html)
+
+## Universal AI Encyclopedia (30 Bilingual Monographs)
+- [AI Encyclopedia Index (EN)](https://ruichislab.com/encyclopedia/) | [Indice Enciclopedia IA (ES)](https://ruichislab.com/enciclopedia/)
+- [Foundations of Artificial Intelligence](https://ruichislab.com/encyclopedia/what-is-ai.html) | [Fundamentos de la Inteligencia Artificial](https://ruichislab.com/enciclopedia/que-es-ia.html)
+- [Machine Learning: How Machines Learn](https://ruichislab.com/encyclopedia/machine-learning.html) | [Machine Learning: Cómo Aprenden las Máquinas](https://ruichislab.com/enciclopedia/machine-learning.html)
+- [Neural Networks & Backpropagation](https://ruichislab.com/encyclopedia/neural-networks.html) | [Redes Neuronales y Backpropagation](https://ruichislab.com/enciclopedia/redes-neuronales.html)
+- [Deep Learning & Scaling Laws](https://ruichislab.com/encyclopedia/deep-learning.html) | [Deep Learning y Leyes de Escalamiento](https://ruichislab.com/enciclopedia/deep-learning.html)
+- [Transformer Architecture & Self-Attention](https://ruichislab.com/encyclopedia/transformers-attention.html) | [Arquitectura Transformer y Auto-Atención](https://ruichislab.com/enciclopedia/transformers-atencion.html)
+- [Large Language Models (LLMs)](https://ruichislab.com/encyclopedia/llms-language-models.html) | [Grandes Modelos de Lenguaje (LLMs)](https://ruichislab.com/enciclopedia/llms-modelos-lenguaje.html)
+- [Reinforcement Learning, RLHF & DPO](https://ruichislab.com/encyclopedia/reinforcement-learning.html) | [Aprendizaje por Refuerzo, RLHF y DPO](https://ruichislab.com/enciclopedia/aprendizaje-por-refuerzo.html)
+- [Computer Vision: From CNNs to ViT & YOLO](https://ruichislab.com/encyclopedia/computer-vision.html) | [Visión Computacional: De CNNs a ViT y YOLO](https://ruichislab.com/enciclopedia/vision-computacional.html)
+- [Diffusion Models & Image Generation](https://ruichislab.com/encyclopedia/diffusion-models.html) | [Modelos de Difusión y Creación de Imágenes](https://ruichislab.com/enciclopedia/modelos-difusion.html)
+- [Embeddings & Vector Search](https://ruichislab.com/encyclopedia/embeddings-vector-spaces.html) | [Embeddings y Búsqueda por Significado](https://ruichislab.com/enciclopedia/embeddings-espacios-vectoriales.html)
+- [RAG: Connecting AI to Your Documents](https://ruichislab.com/encyclopedia/rag-retrieval-augmented-generation.html) | [RAG: Conectar la IA a Tus Documentos](https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html)
+- [Autonomous Agents, Tools & MCP](https://ruichislab.com/encyclopedia/autonomous-agents-mcp.html) | [Agentes Autónomos, Herramientas y MCP](https://ruichislab.com/enciclopedia/agentes-autonomos.html)
+- [Prompt Engineering & Structured Instructions](https://ruichislab.com/encyclopedia/prompt-engineering.html) | [Cómo Dar Buenas Instrucciones (Prompting)](https://ruichislab.com/enciclopedia/prompt-engineering.html)
+- [Fine-Tuning, LoRA & QLoRA](https://ruichislab.com/encyclopedia/fine-tuning-lora.html) | [Fine-Tuning, LoRA y QLoRA](https://ruichislab.com/enciclopedia/fine-tuning-lora.html)
+- [Multimodal AI: Text, Image, Audio & Action](https://ruichislab.com/encyclopedia/multimodal-ai.html) | [IA Multimodal: Texto, Imagen, Audio y Acción](https://ruichislab.com/enciclopedia/ia-multimodal.html)
+- [AI Hardware, GPUs & Quantization](https://ruichislab.com/encyclopedia/ai-hardware-gpu-inference.html) | [Hardware de IA, GPUs y Cuantización](https://ruichislab.com/enciclopedia/hardware-gpu-inferencia.html)
+- [AI Evaluation & Benchmarks](https://ruichislab.com/encyclopedia/ai-evaluation-benchmarks.html) | [Cómo Se Evalúa la IA y Qué Miden los Tests](https://ruichislab.com/enciclopedia/evaluacion-benchmarks.html)
+- [AI Safety, Alignment & Interpretability](https://ruichislab.com/encyclopedia/ai-alignment-safety.html) | [Seguridad, Alineamiento e Interpretabilidad](https://ruichislab.com/enciclopedia/alineamiento-seguridad.html)
+- [AI Ethics, Privacy & Regulation (EU AI Act)](https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html) | [Ética, Privacidad y Leyes de IA (EU AI Act)](https://ruichislab.com/enciclopedia/etica-privacidad-regulacion.html)
+- [History of AI & Frontiers Toward AGI](https://ruichislab.com/encyclopedia/ai-history-agi-frontiers.html) | [Historia de la IA y Fronteras hacia la AGI](https://ruichislab.com/enciclopedia/historia-fronteras-agi.html)
+- [AI in Medicine, Diagnostics & Drug Discovery](https://ruichislab.com/encyclopedia/ai-in-medicine-healthcare.html) | [IA en Medicina, Diagnóstico y Fármacos](https://ruichislab.com/enciclopedia/ia-en-medicina-salud.html)
+- [AI in Education & Critical Thinking](https://ruichislab.com/encyclopedia/ai-in-education-learning.html) | [IA en Educación y Pensamiento Crítico](https://ruichislab.com/enciclopedia/ia-en-educacion-aprendizaje.html)
+- [AI in Business, Workflows & Real ROI](https://ruichislab.com/encyclopedia/ai-in-business-productivity.html) | [IA en Empresas, Flujos y Retorno Real](https://ruichislab.com/enciclopedia/ia-en-negocios-productividad.html)
+- [AI for Coding & Software Engineering](https://ruichislab.com/encyclopedia/ai-in-coding-software.html) | [IA para Programación y Software](https://ruichislab.com/enciclopedia/ia-en-codigo-desarrollo.html)
+- [Voice AI, Transcription & Speech Synthesis](https://ruichislab.com/encyclopedia/voice-audio-synthesis.html) | [IA de Voz, Transcripción y Síntesis](https://ruichislab.com/enciclopedia/voz-audio-sintesis.html)
+- [Generative Video & Temporal Simulation](https://ruichislab.com/encyclopedia/generative-video-simulation.html) | [Video Generativo y Simulación Temporal](https://ruichislab.com/enciclopedia/video-generativo-simulacion.html)
+- [Intelligent Robotics & Physical AI](https://ruichislab.com/encyclopedia/robotics-physical-ai.html) | [Robótica Inteligente e IA Física](https://ruichislab.com/enciclopedia/robotica-ia-fisica.html)
+- [Training Data Quality & Synthetic Data](https://ruichislab.com/encyclopedia/training-data-quality.html) | [Datos de Entrenamiento y Datos Sintéticos](https://ruichislab.com/enciclopedia/datos-entrenamiento-calidad.html)
+- [Open-Source AI & Local Models on Your PC](https://ruichislab.com/encyclopedia/open-source-local-ai.html) | [IA Open-Source y Modelos Locales en Tu PC](https://ruichislab.com/enciclopedia/ia-open-source-local.html)
+- [Cybersecurity, Deepfakes & Digital Defense](https://ruichislab.com/encyclopedia/cybersecurity-deepfakes-ai.html) | [Ciberseguridad, Deepfakes y Defensa Digital](https://ruichislab.com/enciclopedia/ciberseguridad-deepfakes-ia.html)

@@ -1,24 +1,24 @@
 {
-  "name": "Ruichis Lab — Editorial & Gimnasio Mental",
+  "name": "Ruichis Lab — Books, Mental Gym & Offline Games",
   "short_name": "Ruichis Lab",
-  "description": "Suite cognitiva gratuita sin anuncios: Sopas de Letras Pro y Sudoku Maestro 9x9 de Ruichis Lab, jugable sin conexión como app nativa.",
-  "start_url": "./#gimnasio-mental",
-  "scope": "./",
+  "description": "Independent publisher of The Big Book of Sudoku and free ad-free brain games: Sudoku Master 9x9 and Word Search Pro playable offline.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "categories": ["games", "puzzle", "education"],
-  "background_color": "#0B0F19",
+  "categories": ["games", "puzzle", "education", "books"],
+  "background_color": "#090D16",
   "theme_color": "#D4AF37",
-  "lang": "es",
+  "lang": "en",
   "icons": [
     {
-      "src": "assets/icons/icon-192.png",
+      "src": "/assets/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/icons/icon-512.png",
+      "src": "/assets/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
@@ -26,14 +26,19 @@
   ],
   "shortcuts": [
     {
-      "name": "Sudoku Maestro (Reto del Día)",
+      "name": "Free Online Sudoku",
       "short_name": "Sudoku",
-      "url": "./#sudoku"
+      "url": "/games/free-online-sudoku.html"
     },
     {
-      "name": "Sopas de Letras Pro",
-      "short_name": "Sopas Pro",
-      "url": "./#sopa"
+      "name": "Free Word Search",
+      "short_name": "Word Search",
+      "url": "/games/free-word-search.html"
+    },
+    {
+      "name": "Mental Gym (ES)",
+      "short_name": "Gimnasio ES",
+      "url": "/gimnasio-mental/"
     }
   ]
 }

@@ -2,6 +2,111 @@
 // Gimnasio Mental Ruichis Lab — Suite Cognitiva: Sopas de Letras Pro (8 Direcciones) & Sudoku Maestro 9x9
 
 (function () {
+  const PAGE_LANG = (typeof document !== "undefined" && document.documentElement && document.documentElement.lang === "en") ? "en" : "es";
+  const IS_EN = PAGE_LANG === "en";
+  const iconSvg = (name, cls) => (window.RuichisIcons && typeof window.RuichisIcons.svg === "function")
+    ? window.RuichisIcons.svg(name, cls || "rl-icon-sm")
+    : "";
+
+  const I18N = {
+    dayOne: IS_EN ? "Day" : "Día",
+    dayMany: IS_EN ? "Days" : "Días",
+    dayLowerOne: IS_EN ? "day" : "día",
+    dayLowerMany: IS_EN ? "days" : "días",
+    soundOn: IS_EN ? "Sound: ON" : "Sonido: ON",
+    soundOff: IS_EN ? "Sound: OFF" : "Sonido: OFF",
+    zenEnter: IS_EN ? "Focus Mode" : "Modo Zen",
+    zenExit: IS_EN ? "Exit Focus" : "Salir de Modo Zen",
+    wordsToFind: (n) => IS_EN ? `Words to Find (${n})` : `Palabras a Encontrar (${n})`,
+    dailySopaBar: IS_EN
+      ? "<strong>Daily Puzzle</strong>: the same grid and words for everyone today. Drag or click start and end letters."
+      : "<strong>Sopa del Día</strong>: mismo tablero y palabras para toda la comunidad hoy. Arrastra o haz clic en inicio y fin.",
+    defaultSopaBar: IS_EN
+      ? "Drag across letters or click the first and last letter of each word (8 directions)."
+      : "Arrastra sobre las letras o haz clic en la primera y última letra de cada palabra (8 direcciones).",
+    findWordTitle: IS_EN ? "Find this word in the grid" : "Buscar esta palabra en el tablero",
+    viewDefLabel: IS_EN ? "View definition" : "Ver significado",
+    wordFoundMsg: (w) => IS_EN ? `Found <strong>${w}</strong>.` : `Excelente. Has encontrado <strong>${w}</strong>.`,
+    sopaHintMsg: (w) => IS_EN ? `Hint: First letter of <strong>${w}</strong> highlighted on the grid.` : `Pista: Primera letra de <strong>${w}</strong> resaltada en la cuadrícula.`,
+    sopaRevealConfirm: IS_EN ? "Reveal the full solution for this Word Search?" : "¿Deseas revelar la solución completa de esta Sopa de Letras?",
+    sopaSolvedMsg: IS_EN ? "Board fully solved." : "Tablero resuelto por completo.",
+    sopaVictoryMsg: (m, s) => IS_EN ? `Completed in <strong>${m}m ${s}s</strong>.` : `Has completado el reto en <strong>${m}m ${s}s</strong>.`,
+    sopaCopied: IS_EN ? "Result Copied" : "Resultado Copiado",
+    sopaModeLabel: (mode) => {
+      const m = IS_EN
+        ? { "12": "12x12 Standard", "14": "14x14 Challenge", "16": "16x16 Expert", "diario": "Daily Puzzle" }
+        : { "12": "12x12 Normal", "14": "14x14 Desafío", "16": "16x16 Experto", "diario": "Sopa del Día" };
+      return m[mode] || mode;
+    },
+    sopaShare: (theme, label, timeStr, total) => IS_EN
+      ? `Word Search Pro - Ruichis Lab\nTheme: ${theme}\nMode: ${label}\nTime: ${timeStr} | Words: ${total}/${total}\nPlay free without ads: https://ruichislab.com/games/free-word-search.html`
+      : `Sopas de Letras Pro - Ruichis Lab\nTema: ${theme}\nModo: ${label}\nTiempo: ${timeStr} | Palabras: ${total}/${total}\nJuega gratis sin anuncios: https://ruichislab.com/juegos/sopas-de-letras-gratis.html`,
+    noteHeading: IS_EN ? "Ruichis Lab Glossary Note" : "Nota Editorial Ruichis Lab",
+    livesOn: IS_EN ? "3 Lives: ON" : "3 Vidas: ON",
+    livesOff: IS_EN ? "3 Lives: OFF" : "3 Vidas: OFF",
+    dayLetters: IS_EN ? ["S", "M", "T", "W", "T", "F", "S"] : ["D", "L", "M", "X", "J", "V", "S"],
+    completedLabel: IS_EN ? "Completed" : "Completado",
+    todayLabel: IS_EN ? "Today" : "Hoy",
+    pauseLabel: IS_EN ? "Pause" : "Pausar",
+    resumeLabel: IS_EN ? "Resume" : "Reanudar",
+    dailySudokuBar: (key) => IS_EN
+      ? `<strong>Daily Challenge (${key})</strong> active. Aim for your fastest clean solve.`
+      : `<strong>Reto del Día (${key})</strong> activo. Compite por el mejor tiempo sin errores.`,
+    defaultSudokuBar: IS_EN
+      ? "Select a cell and use the number pad (1-9), toggle <strong>Pencil Notes</strong>, or enable <strong>Fast Entry</strong> to fill digits quickly."
+      : "Selecciona una celda y usa el teclado numérico (1-9), activa <strong>Notas (Lápiz)</strong> o pulsa <strong>Entrada Rápida</strong> para rellenar dígitos al instante.",
+    conflictRuleMsg: (num, r, c) => IS_EN
+      ? `The digit <strong>${num}</strong> at (${r}, ${c}) repeats a number in its row, column, or 3x3 box.`
+      : `El número <strong>${num}</strong> en (${r}, ${c}) repite un dígito en su fila, columna o bloque 3x3.`,
+    conflictWrongMsg: (num, r, c) => IS_EN
+      ? `The digit <strong>${num}</strong> does not belong in (${r}, ${c}). Correct it or press <strong>Clear</strong>.`
+      : `El número <strong>${num}</strong> no corresponde a la celda (${r}, ${c}). Puedes corregirlo o pulsar <strong>Borrar</strong>.`,
+    cellFixedMsg: IS_EN ? "Cell corrected. Keep going." : "Celda corregida. Sigue completando el tablero.",
+    autoCandidatesMsg: IS_EN
+      ? "<strong>Auto-candidates generated</strong> for every empty cell."
+      : "<strong>Auto-candidatos calculados</strong> para todas las celdas vacías.",
+    hintSingleMsg: (r, c, n) => IS_EN
+      ? `<strong>Logical Hint (Naked Single):</strong> Only <strong>${n}</strong> fits at (${r}, ${c}) because every other digit appears in its row, column, or 3x3 box.`
+      : `<strong>Pista Lógica (Único Candidato):</strong> En (${r}, ${c}) solo cabe el <strong>${n}</strong> porque el resto ya aparece en su fila, columna o bloque 3x3.`,
+    hintStratMsg: (r, c, n, cnt) => IS_EN
+      ? `<strong>Strategic Hint:</strong> Cell (${r}, ${c}) solved with <strong>${n}</strong> (${cnt} candidates available).`
+      : `<strong>Pista Estratégica:</strong> Celda (${r}, ${c}) completada con <strong>${n}</strong> (tenía ${cnt} candidatos posibles).`,
+    verifyOkMsg: IS_EN
+      ? "All entered cells are currently valid."
+      : "Excelente. Todas las celdas ingresadas hasta ahora son 100% correctas.",
+    verifyErrMsg: (n) => IS_EN
+      ? `Found <strong>${n}</strong> incorrect cell(s), highlighted in red.`
+      : `Se encontraron <strong>${n}</strong> celdas con errores (resaltadas en rojo).`,
+    sudokuVictoryMsg: (m, s, err) => IS_EN
+      ? `SUDOKU SOLVED. Time: <strong>${m}m ${s}s</strong> | Mistakes: <strong>${err}</strong>.`
+      : `SUDOKU RESUELTO. Tiempo total: <strong>${m}m ${s}s</strong> | Errores: <strong>${err}</strong>.`,
+    sudokuPerfectSub: IS_EN
+      ? "Perfect solve with zero mistakes."
+      : "Partida perfecta sin un solo error. Precisión lógica absoluta.",
+    sudokuDoneSub: IS_EN
+      ? "You completed all 81 cells correctly."
+      : "Has completado las 81 celdas correctamente.",
+    diffLabels: IS_EN
+      ? { facil: "Easy", medio: "Medium", dificil: "Hard", experto: "Expert", diario: "Daily Challenge" }
+      : { facil: "Fácil", medio: "Medio", dificil: "Difícil", experto: "Experto", diario: "Reto del Día" },
+    sudokuShare: (label, timeStr, mistakes, isPerfect) => IS_EN
+      ? `Sudoku Master - Ruichis Lab\nMode: ${label}\nTime: ${timeStr} | Mistakes: ${mistakes}${isPerfect ? " (Perfect)" : ""}\nPlay free without ads: https://ruichislab.com/games/free-online-sudoku.html`
+      : `Sudoku Maestro - Ruichis Lab\nModo: ${label}\nTiempo: ${timeStr} | Errores: ${mistakes}${isPerfect ? " (Partida Perfecta)" : ""}\nJuega gratis sin anuncios: https://ruichislab.com/juegos/sudoku-online-gratis.html`,
+    installIos: IS_EN
+      ? "Install Ruichis Lab as a Web App on iOS:\n\n1. Tap Share in Safari.\n2. Choose Add to Home Screen.\n3. Launch full-screen offline anytime."
+      : "Instalar Ruichis Lab como App en iOS:\n\n1. Toca el botón Compartir en Safari.\n2. Selecciona Agregar a pantalla de inicio.\n3. Ábrela en pantalla completa sin conexión.",
+    installOther: IS_EN
+      ? "Install Ruichis Lab as a Web App:\n\n- Chrome / Edge (desktop): click the Install icon in the address bar.\n- Android: open the browser menu and select Install app or Add to Home screen."
+      : "Instalar Ruichis Lab como App:\n\n- Chrome / Edge (PC): haz clic en el icono Instalar en la barra de direcciones.\n- Android: abre el menú y elige Instalar aplicación o Agregar a pantalla principal.",
+    printSopaImprint: IS_EN ? "RUICHIS LAB - LETTERS & CHALLENGES COLLECTION" : "RUICHIS LAB - COLECCIÓN LETRAS Y RETOS",
+    printSopaFooter: (t) => IS_EN ? `Sample grid from <strong>${t}</strong> - Ruichis Lab - ruichislab.com` : `Muestra física del libro <strong>${t}</strong> - Ruichis Lab - ruichislab.com`,
+    printSudokuImprint: IS_EN ? "RUICHIS LAB - DEEP FOCUS TRAINING" : "RUICHIS LAB - ENTRENAMIENTO DE FOCO PROFUNDO",
+    printSudokuTitle: (d) => IS_EN ? `Sudoku Master 9x9 - Level: ${d}` : `Sudoku Maestro 9x9 - Nivel: ${d}`,
+    printSudokuFooter: IS_EN
+      ? "Generated free at <strong>Ruichis Lab</strong> - Explore The Big Book of Sudoku on Amazon - ruichislab.com"
+      : "Generado gratis en <strong>Ruichis Lab</strong> - Descubre The Big Book of Sudoku en Amazon - ruichislab.com"
+  };
+
   // =========================================================================
   // SISTEMA DE AUDIO HÁPTICO (WEB AUDIO API SINTETIZADA NATIVA)
   // =========================================================================
@@ -297,6 +402,192 @@
 
   TEMAS_SOPA.ia_cibernetica = TEMAS_SOPA.productividad_sistemas;
 
+  const TEMAS_SOPA_EN = {
+    cultura_historia: {
+      nombre: "World History & Civilizations",
+      libroTitulo: "100 Grandes Sopas de Letras de Cultura General (Vol. I - Spanish Edition)",
+      libroUrl: "/books/sopas-cultura-general.html",
+      libroId: "sopas-cultura-general",
+      descripcion: "Track foundational terms from ancient civilizations, classical history, and turning points in human knowledge.",
+      palabras: [
+        "MESOPOTAMIA", "ALEXANDRIA", "RENAISSANCE", "PRINTING",
+        "ACROPOLIS", "PHILOSOPHY", "CARTHAGE", "BYZANTIUM",
+        "CHRONICLE", "MANUSCRIPT", "DYNASTY", "ORACLE",
+        "BABYLON", "SPARTA", "PARTHENON", "PARCHMENT",
+        "REPUBLIC", "SENATE", "EMPIRE", "ARCHIVE"
+      ],
+      glosario: {
+        MESOPOTAMIA: "Cradle of cuneiform writing and the earliest codified laws in human history.",
+        ALEXANDRIA: "Home of the famed ancient library and center of Hellenistic scholarship.",
+        RENAISSANCE: "Cultural revival uniting humanism, perspective art, and empirical science.",
+        PRINTING: "Gutenberg's movable-type revolution that democratized books worldwide.",
+        ACROPOLIS: "Fortified citadel above Athens and enduring emblem of classical democracy.",
+        PHILOSOPHY: "Systematic inquiry into truth, ethics, logic, and the nature of reality.",
+        CARTHAGE: "Major Mediterranean maritime power and historic rival of the Roman Republic.",
+        BYZANTIUM: "Eastern Roman Empire that preserved classical law and learning for a millennium.",
+        CHRONICLE: "Ordered historical account preserving major events across time.",
+        MANUSCRIPT: "Hand-copied and often illuminated text created before mechanized printing.",
+        DYNASTY: "Succession of rulers from the same lineage shaping long historical eras.",
+        ORACLE: "Sacred site where ancient societies sought counsel on fate and leadership.",
+        BABYLON: "Ancient capital renowned for monumental architecture and Hammurabi's Code.",
+        SPARTA: "Greek city-state known for civic discipline, austerity, and military rigor.",
+        PARTHENON: "Doric temple to Athena crowning the Acropolis, peak of classical proportion.",
+        PARCHMENT: "Treated animal-skin writing surface that gradually replaced fragile papyrus.",
+        REPUBLIC: "Civic government grounded in law, magistracies, and public representation.",
+        SENATE: "Supreme deliberative assembly guiding politics in ancient Rome.",
+        EMPIRE: "Extensive political order uniting diverse territories under central authority.",
+        ARCHIVE: "Dedicated repository safeguarding historical records and legal documents."
+      }
+    },
+    cultura_arte: {
+      nombre: "Art, Literature & Philosophy",
+      libroTitulo: "100 Grandes Sopas de Letras de Cultura General (Vol. I - Spanish Edition)",
+      libroUrl: "/books/sopas-cultura-general.html",
+      libroId: "sopas-cultura-general",
+      descripcion: "Aesthetic movements, literary forms, and master techniques spanning universal art and letters.",
+      palabras: [
+        "AVANTGARDE", "BAROQUE", "SYMBOLISM", "METAPHOR",
+        "SONNET", "SCULPTURE", "PERSPECTIVE", "CANVAS",
+        "ANTHOLOGY", "EPISTLE", "AESTHETIC", "ALTARPIECE",
+        "CHIAROSCURO", "FRESCO", "ODYSSEY", "TRAGEDY",
+        "ESSAY", "POETICS", "MUSEUM", "CANON"
+      ],
+      glosario: {
+        AVANTGARDE: "Experimental movements that overturned artistic conventions in the 20th century.",
+        BAROQUE: "Style famed for dramatic lighting, movement, and emotional tension.",
+        SYMBOLISM: "Poetic pursuit of indirect meaning and sensory correspondence.",
+        METAPHOR: "Bridge between two ideas that reveals a hidden resemblance.",
+        SONNET: "Fourteen-line poetic form balanced by tight meter and rhyme.",
+        SCULPTURE: "Three-dimensional shaping of stone, wood, bronze, or clay in space.",
+        PERSPECTIVE: "Geometric method developed in the Renaissance to depict realistic depth.",
+        CANVAS: "Stretched woven surface central to oil and acrylic painting.",
+        ANTHOLOGY: "Curated gathering of defining poems, stories, or essays.",
+        EPISTLE: "Literary work framed as a thoughtful letter or treatise.",
+        AESTHETIC: "Philosophical study of beauty, craft, and sensory perception.",
+        ALTARPIECE: "Monumental painted or carved artwork framed behind a historic altar.",
+        CHIAROSCURO: "Bold contrast between light and shadow creating sculptural volume.",
+        FRESCO: "Mural painting technique bonded directly into wet lime plaster.",
+        ODYSSEY: "Classical epic celebrating ingenuity, endurance, and the voyage home.",
+        TRAGEDY: "Dramatic form probing moral dilemmas, fate, and catharsis.",
+        ESSAY: "Concise reflective prose examining an idea with clarity and style.",
+        POETICS: "Principles and craft underlying literary and artistic composition.",
+        MUSEUM: "Public institution preserving, studying, and exhibiting cultural heritage.",
+        CANON: "Body of enduring works considered exemplary within a tradition."
+      }
+    },
+    biologia_celula: {
+      nombre: "Cell Biology, Genetics & Molecular Life",
+      libroTitulo: "100 Grandes Sopas de Letras de Biología (Vol. II - Spanish Edition)",
+      libroUrl: "/books/sopas-biologia.html",
+      libroId: "sopas-biologia",
+      descripcion: "Explore the microscopic engine of life across cell organelles, molecular genetics, and biochemistry.",
+      palabras: [
+        "MITOCHONDRIA", "RIBOSOME", "CHROMOSOME", "GENOME",
+        "ENZYME", "NUCLEOTIDE", "MEIOSIS", "PROTEIN",
+        "SYNAPSE", "CHLOROPLAST", "CYTOPLASM", "OSMOSIS",
+        "MEMBRANE", "LYSOSOME", "MUTATION", "MITOSIS",
+        "GLUCOSE", "NEURON", "TISSUE", "NUCLEUS"
+      ],
+      glosario: {
+        MITOCHONDRIA: "Power-generating organelle responsible for cellular respiration and ATP.",
+        RIBOSOME: "Molecular machine that translates mRNA instructions into proteins.",
+        CHROMOSOME: "Structured bundle of DNA and proteins carrying hereditary information.",
+        GENOME: "Complete set of genetic instructions encoded inside an organism.",
+        ENZYME: "Protein catalyst that accelerates vital biochemical reactions.",
+        NUCLEOTIDE: "Building block of DNA and RNA made of base, sugar, and phosphate.",
+        MEIOSIS: "Cell division halving chromosome count to produce gametes.",
+        PROTEIN: "Chain of amino acids performing structural and signaling roles.",
+        SYNAPSE: "Junction where neurons exchange chemical or electrical signals.",
+        CHLOROPLAST: "Plant organelle capturing sunlight for photosynthesis.",
+        CYTOPLASM: "Cellular fluid housing organelles and metabolic pathways.",
+        OSMOSIS: "Passive diffusion of water across a semipermeable membrane.",
+        MEMBRANE: "Selective lipid bilayer bounding and protecting each cell.",
+        LYSOSOME: "Enzyme-rich vesicle that breaks down and recycles cellular waste.",
+        MUTATION: "Heritable change in DNA sequence driving genetic variation.",
+        MITOSIS: "Cell division creating two genetically identical daughter cells.",
+        GLUCOSE: "Core sugar molecule serving as primary cellular fuel.",
+        NEURON: "Excitable nerve cell built to transmit information rapidly.",
+        TISSUE: "Coordinated group of specialized cells sharing a common role.",
+        NUCLEUS: "Eukaryotic command center safeguarding DNA and transcription."
+      }
+    },
+    biologia_ecosistemas: {
+      nombre: "Botany, Ecology & Evolution",
+      libroTitulo: "100 Grandes Sopas de Letras de Biología (Vol. II - Spanish Edition)",
+      libroUrl: "/books/sopas-biologia.html",
+      libroId: "sopas-biologia",
+      descripcion: "Ecological systems, plant physiology, and evolutionary mechanics from the life sciences.",
+      palabras: [
+        "PHOTOSYNTHESIS", "BIODIVERSITY", "SYMBIOSIS", "TAXONOMY",
+        "ENDEMIC", "POLLINATION", "PHYLOGENY", "BIOME",
+        "ADAPTATION", "MYCELIUM", "STOMATA", "SPECIES",
+        "HABITAT", "ECOSYSTEM", "PREDATOR", "FAUNA",
+        "FLORA", "CHLOROPHYLL", "SAP", "CORAL"
+      ],
+      glosario: {
+        PHOTOSYNTHESIS: "Conversion of sunlight into chemical energy producing glucose.",
+        BIODIVERSITY: "Variety of living species and ecosystems sustaining resilience.",
+        SYMBIOSIS: "Close, ongoing biological relationship between distinct species.",
+        TAXONOMY: "Science classifying organisms by shared traits and ancestry.",
+        ENDEMIC: "Species naturally restricted to a single geographic region.",
+        POLLINATION: "Transfer of pollen enabling reproduction in flowering plants.",
+        PHYLOGENY: "Evolutionary family tree tracing divergence across lineages.",
+        BIOME: "Large ecological zone defined by climate, flora, and fauna.",
+        ADAPTATION: "Heritable trait enhancing survival in a specific environment.",
+        MYCELIUM: "Underground fungal network recycling nutrients across forests.",
+        STOMATA: "Microscopic leaf pores regulating gas exchange and transpiration.",
+        SPECIES: "Population group capable of interbreeding and producing fertile offspring.",
+        HABITAT: "Specific environment providing food, shelter, and conditions for life.",
+        ECOSYSTEM: "Dynamic web of living organisms interacting with their physical habitat.",
+        PREDATOR: "Organism that shapes food webs by hunting other species.",
+        FAUNA: "Animal life characteristic of a region or geological era.",
+        FLORA: "Plant communities naturally occurring within a territory.",
+        CHLOROPHYLL: "Green pigment harvesting solar photons in leaves and algae.",
+        SAP: "Fluid transporting water, minerals, and sugars through plant vessels.",
+        CORAL: "Colonial marine organism building reefs rich in ocean life."
+      }
+    },
+    productividad_sistemas: {
+      nombre: "Asymmetric Productivity & Deep Focus",
+      libroTitulo: "Asymmetric Productivity (ASIN: B0HJ42QFCV)",
+      libroUrl: "/books/asymmetric-productivity-en.html",
+      libroId: "asymmetric-productivity-en",
+      descripcion: "Core concepts of deep execution, cognitive isolation, algorithmic leverage, and modular systems.",
+      palabras: [
+        "ASYMMETRY", "ALGORITHM", "HEURISTIC", "SYSTEMS",
+        "ATTENTION", "LEVERAGE", "EXECUTION", "MODULAR",
+        "ISOLATION", "SYNAPSE", "IMPACT", "CLARITY",
+        "DISCIPLINE", "PRECISION", "SYNTHESIS", "JUDGMENT",
+        "FLOW", "MASTERY", "RHYTHM", "METHOD"
+      ],
+      glosario: {
+        ASYMMETRY: "Leverage principle where a small share of critical actions drives most results.",
+        ALGORITHM: "Ordered finite sequence of steps solving a complex task reliably.",
+        HEURISTIC: "Practical mental shortcut accelerating decisions under uncertainty.",
+        SYSTEMS: "Repeatable process architecture minimizing friction and decision fatigue.",
+        ATTENTION: "Scarcest cognitive resource: undivided focus powering deep craft.",
+        LEVERAGE: "Tools or systems that multiply output without linearly adding hours.",
+        EXECUTION: "Disciplined turning of intent into finished work inside focus blocks.",
+        MODULAR: "Decoupled design letting each component improve independently.",
+        ISOLATION: "Intentional removal of notifications and distractions during deep work.",
+        SYNAPSE: "Neural pathway strengthened by deliberate practice and recovery.",
+        IMPACT: "Tangible value delivered compared to reactive busywork.",
+        CLARITY: "Mental sharpness gained by stripping goals down to essentials.",
+        DISCIPLINE: "Consistent action anchored in systems rather than fleeting mood.",
+        PRECISION: "Exact definition of scope, priorities, and execution windows.",
+        SYNTHESIS: "Ability to distill sprawling complexity into clear principles.",
+        JUDGMENT: "Strategic discernment separating noisy urgency from lasting value.",
+        FLOW: "Total cognitive immersion where performance and ease peak together.",
+        MASTERY: "Deep competence forged through deliberate cycles of practice and feedback.",
+        RHYTHM: "Sustainable cadence balancing intense focus blocks with true rest.",
+        METHOD: "Ordered, repeatable procedure turning ideas into reliable outcomes."
+      }
+    }
+  };
+  TEMAS_SOPA_EN.ia_cibernetica = TEMAS_SOPA_EN.productividad_sistemas;
+
+  const ACTIVE_TEMAS_SOPA = IS_EN ? TEMAS_SOPA_EN : TEMAS_SOPA;
+
   const DIRECCIONES_8 = [
     { dr: 0, dc: 1, nombre: "Horizontal →" },
     { dr: 1, dc: 0, nombre: "Vertical ↓" },
@@ -367,13 +658,21 @@
       const container = document.getElementById("gimnasio-mental-app");
       if (!container) return;
 
+      const only = container.getAttribute("data-game-only");
+      const hasSopa = Boolean(document.getElementById("panel-juego-sopa")) && only !== "sudoku";
+      const hasSudoku = Boolean(document.getElementById("panel-juego-sudoku")) && only !== "sopa";
+
       this.updateStatsDisplay();
       this.bindInstallButton();
       this.bindAudioToggle();
       this.bindZenMode();
-      this.bindHubSwitching();
-      this.initSopaGame();
-      this.initSudokuGame();
+      if (hasSopa && hasSudoku) {
+        this.bindHubSwitching();
+      }
+      if (hasSopa) this.initSopaGame();
+      if (hasSudoku) this.initSudokuGame();
+      if (hasSudoku && !hasSopa) this.activeGame = "sudoku";
+      else if (hasSopa && !hasSudoku) this.activeGame = "sopa";
     }
 
     bindInstallButton() {
@@ -399,9 +698,9 @@
           } catch (e) {}
           window.__deferredPwaPrompt = null;
         } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-          alert("📲 Instalar Ruichis Lab como App Nativa en iOS:\n\n1. Toca el botón Compartir (cuadro con flecha ↑) en Safari.\n2. Selecciona «Agregar a pantalla de inicio».\n3. ¡Listo! Se abrirá en pantalla completa sin navegador.");
+          alert(I18N.installIos);
         } else {
-          alert("📲 Instalar Ruichis Lab como App Nativa:\n\n• En Chrome / Edge (PC): haz clic en el ícono ⊕ («Instalar») en la barra de direcciones o en Menú (⋮) → «Instalar Ruichis Lab».\n• En Android: abre el menú (⋮) → «Instalar aplicación» o «Agregar a la pantalla principal».");
+          alert(I18N.installOther);
         }
       });
     }
@@ -411,7 +710,7 @@
       const elSolved = document.getElementById("gym-solved-count");
       const elStreak = document.getElementById("gym-streak-count");
       if (elSolved) elSolved.textContent = stats.solved;
-      if (elStreak) elStreak.textContent = `${stats.streak} ${stats.streak === 1 ? "Día" : "Días"}`;
+      if (elStreak) elStreak.textContent = `${stats.streak} ${stats.streak === 1 ? I18N.dayOne : I18N.dayMany}`;
     }
 
     bindAudioToggle() {
@@ -420,8 +719,8 @@
       const updateLabel = () => {
         const icon = document.getElementById("sound-icon");
         const text = document.getElementById("sound-text");
-        if (icon) icon.textContent = GymAudio.enabled ? "🔊" : "🔇";
-        if (text) text.textContent = GymAudio.enabled ? "Sonido: ON" : "Sonido: OFF";
+        if (icon) icon.innerHTML = iconSvg(GymAudio.enabled ? "volume-on" : "volume-off");
+        if (text) text.textContent = GymAudio.enabled ? I18N.soundOn : I18N.soundOff;
       };
       updateLabel();
       btn.addEventListener("click", () => {
@@ -438,7 +737,7 @@
 
       btn.addEventListener("click", () => {
         const isZen = app.classList.toggle("zen-mode");
-        btn.innerHTML = isZen ? "✕ Salir de Modo Zen" : "⛶ Modo Zen";
+        btn.innerHTML = `${iconSvg(isZen ? "minimize" : "maximize")} ${isZen ? I18N.zenExit : I18N.zenEnter}`;
         btn.classList.toggle("active", isZen);
         if (isZen) {
           document.body.style.overflow = "hidden";
@@ -484,7 +783,7 @@
       if (sudokuPanel) sudokuPanel.style.display = this.activeGame === "sudoku" ? "block" : "none";
 
       if (this.activeGame === "sopa") {
-        if (options.tema && TEMAS_SOPA[options.tema]) {
+        if (options.tema && ACTIVE_TEMAS_SOPA[options.tema]) {
           const select = document.getElementById("sopa-tema-select");
           if (select) select.value = options.tema;
           this.sopaTemaActual = options.tema;
@@ -589,7 +888,7 @@
     }
 
     generarNuevaSopa() {
-      const config = TEMAS_SOPA[this.sopaTemaActual] || TEMAS_SOPA.cultura_historia;
+      const config = ACTIVE_TEMAS_SOPA[this.sopaTemaActual] || ACTIVE_TEMAS_SOPA.cultura_historia;
       const isDiario = this.sopaMode === "diario";
       const N = isDiario ? 14 : (parseInt(this.sopaMode, 10) || 14);
       this.sopaSize = N;
@@ -771,13 +1070,13 @@
 
       if (descEl) descEl.textContent = config.descripcion;
       if (counterEl) counterEl.textContent = `0 / ${words.length}`;
-      if (panelTitleEl) panelTitleEl.textContent = `Palabras a Encontrar (${words.length})`;
+      if (panelTitleEl) panelTitleEl.textContent = I18N.wordsToFind(words.length);
       if (fillEl) fillEl.style.width = "0%";
       if (statusEl) {
         statusEl.className = "puzzle-status-bar";
         statusEl.innerHTML = this.sopaMode === "diario"
-          ? "📅 <strong>Sopa del Día</strong>: mismo tablero y palabras para toda la comunidad hoy. Arrastra o haz clic en inicio y fin."
-          : "Arrastra sobre las letras o haz clic en la primera y última letra de cada palabra (8 direcciones).";
+          ? I18N.dailySopaBar
+          : I18N.defaultSopaBar;
       }
       if (libroTitEl) libroTitEl.textContent = config.libroTitulo;
       if (libroLinkEl) libroLinkEl.href = config.libroUrl;
@@ -787,10 +1086,10 @@
           .map((p) => {
             const def = config.glosario && config.glosario[p] ? config.glosario[p] : "";
             return `
-            <li class="sopa-word-chip" data-word="${p}" title="${def ? def : 'Buscar esta palabra en el tablero'}">
-              <span class="chip-bullet">◆</span>
+            <li class="sopa-word-chip" data-word="${p}" title="${def ? def : I18N.findWordTitle}">
+              <span class="chip-bullet" aria-hidden="true"></span>
               <span class="chip-text">${p}</span>
-              ${def ? `<button type="button" class="btn-word-info" data-word-def="${def}" aria-label="Ver significado">ℹ️</button>` : ""}
+              ${def ? `<button type="button" class="btn-word-info" data-word-def="${def}" aria-label="${I18N.viewDefLabel}">${iconSvg("info", "rl-icon-xs")}</button>` : ""}
             </li>
           `;
           })
@@ -800,7 +1099,7 @@
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
             const def = btn.getAttribute("data-word-def");
-            alert(`📖 Nota Editorial Ruichis Lab:\n\n${def}`);
+            alert(`${I18N.noteHeading}:\n\n${def}`);
           });
         });
       }
@@ -988,7 +1287,7 @@
 
         this.marcarPalabraEncontradaUI(acertada);
         this.renderSopaSvgOverlay();
-        this.mostrarMensajeFeedback(`¡Excelente! Has encontrado <strong>${acertada.word}</strong>.`, "success");
+        this.mostrarMensajeFeedback(I18N.wordFoundMsg(acertada.word), "success");
 
         if (this.sopaFoundCount === this.sopaPlacements.length) {
           this.victoriaSopa();
@@ -1119,13 +1418,13 @@
       if (cellEl) {
         cellEl.classList.add("hint-pulse");
         GymAudio.playTone(720, "sine", 0.2, 0.05);
-        this.mostrarMensajeFeedback(`💡 Pista: Primera letra de <strong>${randomP.word}</strong> resaltada en la cuadrícula.`, "warning");
+        this.mostrarMensajeFeedback(I18N.sopaHintMsg(randomP.word), "warning");
         setTimeout(() => cellEl.classList.remove("hint-pulse"), 3500);
       }
     }
 
     resolverSopaCompleta() {
-      if (!confirm("¿Deseas revelar la solución completa de esta Sopa de Letras?")) return;
+      if (!confirm(I18N.sopaRevealConfirm)) return;
       this.sopaPlacements.forEach(p => {
         if (!p.found) {
           p.found = true;
@@ -1133,7 +1432,7 @@
         }
       });
       this.renderSopaSvgOverlay();
-      this.mostrarMensajeFeedback("Tablero resuelto por completo.", "info");
+      this.mostrarMensajeFeedback(I18N.sopaSolvedMsg, "info");
     }
 
     victoriaSopa() {
@@ -1163,15 +1462,15 @@
       this.actualizarMejorTiempoSopaUI();
 
       this.mostrarMensajeFeedback(
-        `🏆 ¡FELICITACIONES! Has completado el reto en <strong>${mins}m ${secs}s</strong>.`,
+        I18N.sopaVictoryMsg(mins, secs),
         "success"
       );
 
       const modeLabels = {
-        "12": "12×12 Normal",
-        "14": "14×14 Desafío",
-        "16": "16×16 Experto",
-        "diario": "📅 Sopa del Día"
+        "12": I18N.sopaModeLabel("12"),
+        "14": I18N.sopaModeLabel("14"),
+        "16": I18N.sopaModeLabel("16"),
+        "diario": I18N.sopaModeLabel("diario")
       };
       const overlay = document.getElementById("sopa-victory-overlay");
       const timeEl = document.getElementById("sopa-victory-time");
@@ -1189,22 +1488,18 @@
     }
 
     compartirResultadoSopa(btn) {
-      const config = TEMAS_SOPA[this.sopaTemaActual] || TEMAS_SOPA.cultura_historia;
-      const modeLabels = {
-        "12": "12×12 Normal",
-        "14": "14×14 Desafío",
-        "16": "16×16 Experto",
-        "diario": `Sopa del Día (${this.obtenerFechaHoyKey()})`
-      };
-      const label = modeLabels[this.sopaMode] || `${this.sopaSize}×${this.sopaSize}`;
+      const config = ACTIVE_TEMAS_SOPA[this.sopaTemaActual] || ACTIVE_TEMAS_SOPA.cultura_historia;
+      const label = this.sopaMode === "diario"
+        ? `${I18N.sopaModeLabel("diario")} (${this.obtenerFechaHoyKey()})`
+        : I18N.sopaModeLabel(this.sopaMode);
       const timeStr = this.formatearTiempoMMSS(this.sopaSeconds);
       const total = this.sopaPlacements.length;
-      const shareText = `🔤 Sopas de Letras Pro — Ruichis Lab\nTema: ${config.nombre}\nModo: ${label}\n⏱️ Tiempo: ${timeStr} | 🎯 Palabras: ${total}/${total}\nJuega gratis sin anuncios: https://ruichislab.com/#sopa`;
+      const shareText = I18N.sopaShare(config.nombre, label, timeStr, total);
 
       const markCopied = () => {
         if (!btn) return;
         const orig = btn.innerHTML;
-        btn.innerHTML = "✅ ¡Resultado Copiado!";
+        btn.innerHTML = `${iconSvg("check")} ${I18N.sopaCopied}`;
         setTimeout(() => { btn.innerHTML = orig; }, 2200);
       };
 
@@ -1278,7 +1573,7 @@
           this.sudokuLivesMode = !this.sudokuLivesMode;
           btnLivesMode.classList.toggle("active", this.sudokuLivesMode);
           btnLivesMode.setAttribute("aria-pressed", this.sudokuLivesMode ? "true" : "false");
-          btnLivesMode.textContent = this.sudokuLivesMode ? "❤️ 3 Vidas: ON" : "❤️ 3 Vidas: OFF";
+          btnLivesMode.innerHTML = `${iconSvg("heart")} ${this.sudokuLivesMode ? I18N.livesOn : I18N.livesOff}`;
           this.actualizarContadorErroresSudoku();
           GymAudio.click();
         });
@@ -1434,11 +1729,11 @@
       const streak = this.calcularRachaDiariaSudoku(datesSet);
 
       if (streakEl) {
-        streakEl.textContent = `${streak} ${streak === 1 ? "día" : "días"}`;
+        streakEl.textContent = `${streak} ${streak === 1 ? I18N.dayLowerOne : I18N.dayLowerMany}`;
       }
       if (!strip) return;
 
-      const dayLetters = ["D", "L", "M", "X", "J", "V", "S"];
+      const dayLetters = I18N.dayLetters;
       const items = [];
       for (let offset = 6; offset >= 0; offset--) {
         const dt = new Date();
@@ -1448,7 +1743,7 @@
         const isToday = offset === 0;
         const letter = dayLetters[dt.getDay()];
         items.push(
-          `<span class="daily-day-dot ${done ? "completed" : ""} ${isToday ? "today" : ""}" title="${key}${done ? " — Completado" : isToday ? " — Hoy" : ""}">${done ? "✓" : letter}</span>`
+          `<span class="daily-day-dot ${done ? "completed" : ""} ${isToday ? "today" : ""}" title="${key}${done ? " - " + I18N.completedLabel : isToday ? " - " + I18N.todayLabel : ""}">${done ? iconSvg("check", "rl-icon-xs") : letter}</span>`
         );
       }
       strip.innerHTML = items.join("");
@@ -1493,7 +1788,7 @@
       const pauseOverlay = document.getElementById("sudoku-pause-overlay");
       const btnPausa = document.getElementById("btn-sudoku-pausa");
       if (pauseOverlay) pauseOverlay.hidden = !this.sudokuPaused;
-      if (btnPausa) btnPausa.innerHTML = this.sudokuPaused ? "▶️ Reanudar" : "⏸️ Pausar";
+      if (btnPausa) btnPausa.innerHTML = `${iconSvg(this.sudokuPaused ? "play" : "pause")} ${this.sudokuPaused ? I18N.resumeLabel : I18N.pauseLabel}`;
       GymAudio.click();
     }
 
@@ -1580,7 +1875,7 @@
       const statsOverlay = document.getElementById("sudoku-stats-overlay");
       if (statsOverlay) statsOverlay.hidden = true;
       const btnPausa = document.getElementById("btn-sudoku-pausa");
-      if (btnPausa) btnPausa.innerHTML = "⏸️ Pausar";
+      if (btnPausa) btnPausa.innerHTML = `${iconSvg("pause")} ${I18N.pauseLabel}`;
 
       this.actualizarContadorErroresSudoku();
       this.actualizarMejorTiempoUI();
@@ -1588,8 +1883,8 @@
       if (msg) {
         msg.className = "puzzle-status-bar";
         msg.innerHTML = this.sudokuDifficulty === "diario"
-          ? `📅 <strong>Reto del Día (${this.obtenerFechaHoyKey()})</strong> activo. ¡Compite por el mejor tiempo sin errores!`
-          : 'Selecciona una celda y usa el teclado numérico (1–9), activa <strong>✏️ Notas (Lápiz)</strong> o pulsa <strong>⚡ Entrada Rápida</strong> para rellenar dígitos al instante.';
+          ? I18N.dailySudokuBar(this.obtenerFechaHoyKey())
+          : I18N.defaultSudokuBar;
       }
 
       this.iniciarTimerSudoku(0);
@@ -1942,8 +2237,8 @@
             const hayConflicto = this.tieneConflictoReglaSudoku(r, c, num);
             msg.className = "puzzle-status-bar warning";
             msg.innerHTML = hayConflicto
-              ? `❌ El número <strong>${num}</strong> en (${r + 1}, ${c + 1}) repite un dígito en su fila, columna o bloque 3×3.`
-              : `❌ El número <strong>${num}</strong> no corresponde a la celda (${r + 1}, ${c + 1}). Puedes corregirlo o pulsar <strong>🧹 Borrar</strong>.`;
+              ? I18N.conflictRuleMsg(num, r + 1, c + 1)
+              : I18N.conflictWrongMsg(num, r + 1, c + 1);
           }
 
           if (this.sudokuLivesMode && this.sudokuMistakes >= 3) {
@@ -1963,7 +2258,7 @@
 
           if (msg && msg.classList.contains("warning")) {
             msg.className = "puzzle-status-bar";
-            msg.innerHTML = "✔️ Celda corregida. Sigue completando el tablero.";
+            msg.innerHTML = I18N.cellFixedMsg;
           }
         }
       }
@@ -2057,7 +2352,7 @@
       }
       GymAudio.playTone(700, "sine", 0.12, 0.05);
       const msg = document.getElementById("sudoku-status-msg");
-      if (msg) msg.innerHTML = "✨ <strong>Auto-candidatos calculados</strong> para todas las celdas vacías.";
+      if (msg) msg.innerHTML = I18N.autoCandidatesMsg;
     }
 
     obtenerCandidatosValidos(r, c) {
@@ -2107,8 +2402,8 @@
       if (msg) {
         msg.className = "puzzle-status-bar";
         msg.innerHTML = esCandidatoUnico
-          ? `💡 <strong>Pista Lógica (Único Candidato):</strong> En (${mejor.r + 1}, ${mejor.c + 1}) solo cabe el <strong>${numCorrecto}</strong> porque el resto ya aparecen en su fila, columna o bloque 3×3.`
-          : `💡 <strong>Pista Estratégica:</strong> Celda (${mejor.r + 1}, ${mejor.c + 1}) completada con <strong>${numCorrecto}</strong> (tenía ${mejor.candidatos.size} candidatos posibles).`;
+          ? I18N.hintSingleMsg(mejor.r + 1, mejor.c + 1, numCorrecto)
+          : I18N.hintStratMsg(mejor.r + 1, mejor.c + 1, numCorrecto, mejor.candidatos.size);
       }
     }
 
@@ -2131,11 +2426,11 @@
         if (errores === 0) {
           GymAudio.foundWord();
           msg.className = "puzzle-status-bar success";
-          msg.innerHTML = "✔️ ¡Excelente! Todas las celdas ingresadas hasta ahora son 100% correctas.";
+          msg.innerHTML = I18N.verifyOkMsg;
         } else {
           GymAudio.error();
           msg.className = "puzzle-status-bar warning";
-          msg.innerHTML = `⚠️ Se encontraron <strong>${errores}</strong> celdas con errores (resaltadas en rojo).`;
+          msg.innerHTML = I18N.verifyErrMsg(errores);
         }
       }
     }
@@ -2159,7 +2454,7 @@
         const btn = document.querySelector(`[data-sudoku-num="${n}"]`);
         if (btn) {
           const remEl = btn.querySelector(".numpad-rem");
-          if (remEl) remEl.textContent = rem > 0 ? rem : "✓";
+          if (remEl) remEl.textContent = rem > 0 ? rem : "OK";
           btn.classList.toggle("digit-complete", rem <= 0);
         }
       }
@@ -2190,13 +2485,7 @@
       const mins = Math.floor(this.sudokuSeconds / 60);
       const secs = this.sudokuSeconds % 60;
       const formattedTime = this.formatearTiempoMMSS(this.sudokuSeconds);
-      const diffLabels = {
-        facil: "Fácil",
-        medio: "Medio",
-        dificil: "Difícil",
-        experto: "Experto",
-        diario: "Reto del Día"
-      };
+      const diffLabels = I18N.diffLabels;
 
       let isNewRecord = false;
       try {
@@ -2226,7 +2515,7 @@
       const msg = document.getElementById("sudoku-status-msg");
       if (msg) {
         msg.className = "puzzle-status-bar success";
-        msg.innerHTML = `🏆 ¡SUDOKU RESUELTO CON ÉXITO! Tiempo total: <strong>${mins}m ${secs}s</strong> • Errores: <strong>${this.sudokuMistakes}</strong>.`;
+        msg.innerHTML = I18N.sudokuVictoryMsg(mins, secs, this.sudokuMistakes);
       }
 
       const overlay = document.getElementById("sudoku-victory-overlay");
@@ -2242,8 +2531,8 @@
       if (recordBadge) recordBadge.hidden = !isNewRecord;
       if (subtitleEl) {
         subtitleEl.textContent = this.sudokuMistakes === 0
-          ? "¡Partida perfecta sin un solo error! Precisión lógica absoluta."
-          : "Has completado las 81 celdas correctamente.";
+          ? I18N.sudokuPerfectSub
+          : I18N.sudokuDoneSub;
       }
       if (overlay) overlay.hidden = false;
       this.lanzarConfetiEn(".sudoku-board-frame");
@@ -2288,11 +2577,11 @@
 
       if (listEl) {
         const niveles = [
-          { key: "facil", label: "Fácil" },
-          { key: "medio", label: "Medio" },
-          { key: "dificil", label: "Difícil" },
-          { key: "experto", label: "Experto" },
-          { key: "diario", label: "📅 Reto del Día" }
+          { key: "facil", label: I18N.diffLabels.facil },
+          { key: "medio", label: I18N.diffLabels.medio },
+          { key: "dificil", label: I18N.diffLabels.dificil },
+          { key: "experto", label: I18N.diffLabels.experto },
+          { key: "diario", label: I18N.diffLabels.diario }
         ];
         listEl.innerHTML = niveles
           .map(n => {
@@ -2307,22 +2596,16 @@
     }
 
     compartirResultadoSudoku(btn) {
-      const diffLabels = {
-        facil: "Fácil",
-        medio: "Medio",
-        dificil: "Difícil",
-        experto: "Experto",
-        diario: `Reto del Día (${this.obtenerFechaHoyKey()})`
-      };
-      const label = diffLabels[this.sudokuDifficulty] || "Medio";
+      const label = this.sudokuDifficulty === "diario"
+        ? `${I18N.diffLabels.diario} (${this.obtenerFechaHoyKey()})`
+        : (I18N.diffLabels[this.sudokuDifficulty] || I18N.diffLabels.medio);
       const timeStr = this.formatearTiempoMMSS(this.sudokuSeconds);
-      const perfect = this.sudokuMistakes === 0 ? " ✨ ¡Partida Perfecta!" : "";
-      const shareText = `🧩 Sudoku Maestro — Ruichis Lab\nModo: ${label}\n⏱️ Tiempo: ${timeStr} | ❌ Errores: ${this.sudokuMistakes}${perfect}\nJuega gratis sin anuncios: https://ruichislab.com/#gimnasio-mental`;
+      const shareText = I18N.sudokuShare(label, timeStr, this.sudokuMistakes, this.sudokuMistakes === 0);
 
       const markCopied = () => {
         if (!btn) return;
         const orig = btn.innerHTML;
-        btn.innerHTML = "✅ ¡Resultado Copiado!";
+        btn.innerHTML = `${iconSvg("check")} ${I18N.sopaCopied}`;
         setTimeout(() => { btn.innerHTML = orig; }, 2200);
       };
 
@@ -2343,7 +2626,7 @@
       if (!win) return;
 
       if (tipo === "sopa") {
-        const config = TEMAS_SOPA[this.sopaTemaActual] || TEMAS_SOPA.cultura_historia;
+        const config = ACTIVE_TEMAS_SOPA[this.sopaTemaActual] || ACTIVE_TEMAS_SOPA.cultura_historia;
         const rowsHtml = this.sopaGrid
           .map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`)
           .join("");
@@ -2357,7 +2640,7 @@
 
         win.document.write(`
           <!DOCTYPE html>
-          <html lang="es">
+          <html lang="${PAGE_LANG}">
           <head>
             <meta charset="UTF-8">
             <title>${config.nombre} — Ruichis Lab</title>
@@ -2376,14 +2659,14 @@
           </head>
           <body>
             <div class="header">
-              <div class="imprint">RUICHIS LAB • COLECCIÓN LETRAS Y RETOS</div>
+              <div class="imprint">${I18N.printSopaImprint}</div>
               <h1>${config.nombre} (${this.sopaSize}×${this.sopaSize})</h1>
               <p class="desc">${config.descripcion}</p>
             </div>
             <table class="grid">${rowsHtml}</table>
             <div class="words-box">${wordsHtml}</div>
             <div class="footer">
-              Muestra física del libro <strong>${config.libroTitulo}</strong> • Ruichis Lab • ruichislab.com
+              ${I18N.printSopaFooter(config.libroTitulo)}
             </div>
             <script>window.onload = () => { window.print(); };</script>
           </body>
@@ -2406,7 +2689,7 @@
 
         win.document.write(`
           <!DOCTYPE html>
-          <html lang="es">
+          <html lang="${PAGE_LANG}">
           <head>
             <meta charset="UTF-8">
             <title>Sudoku Maestro (${this.sudokuDifficulty.toUpperCase()}) — Ruichis Lab</title>
@@ -2421,12 +2704,12 @@
           </head>
           <body>
             <div class="header">
-              <div class="imprint">RUICHIS LAB • ENTRENAMIENTO DE FOCO PROFUNDO</div>
-              <h1>Sudoku Maestro 9×9 — Nivel: ${this.sudokuDifficulty.toUpperCase()}</h1>
+              <div class="imprint">${I18N.printSudokuImprint}</div>
+              <h1>${I18N.printSudokuTitle((I18N.diffLabels[this.sudokuDifficulty] || this.sudokuDifficulty).toUpperCase())}</h1>
             </div>
             <table class="sudoku">${rowsHtml}</table>
             <div class="footer">
-              Generado en el Gimnasio Mental de <strong>Ruichis Lab</strong> • Descubre nuestros libros en Amazon KDP • ruichislab.com
+              ${I18N.printSudokuFooter}
             </div>
             <script>window.onload = () => { window.print(); };</script>
           </body>

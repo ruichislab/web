@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Safety, Alignment &amp; Interpretability - AI Encyclopedia | Ruichis Lab</title>
+  <meta name="description" content="Opening the black box with Sparse Autoencoders, stress-testing systems via Red Teaming, and defending against prompt injection.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/encyclopedia/ai-alignment-safety.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/encyclopedia/ai-alignment-safety.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/enciclopedia/alineamiento-seguridad.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/encyclopedia/ai-alignment-safety.html">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Safety, Alignment &amp; Interpretability - AI Encyclopedia | Ruichis Lab">
+  <meta property="og:description" content="Opening the black box with Sparse Autoencoders, stress-testing systems via Red Teaming, and defending against prompt injection.">
+  <meta property="og:url" content="https://ruichislab.com/encyclopedia/ai-alignment-safety.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta property="og:image:alt" content="AI Safety, Alignment &amp; Interpretability">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Safety, Alignment &amp; Interpretability - AI Encyclopedia | Ruichis Lab">
+  <meta name="twitter:description" content="Opening the black box with Sparse Autoencoders, stress-testing systems via Red Teaming, and defending against prompt injection.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta name="theme-color" content="#D4AF37">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/variables.css">
+  <link rel="stylesheet" href="/src/estilos/components.css">
+  <link rel="stylesheet" href="/src/estilos/modules.css">
+  <link rel="stylesheet" href="/src/estilos/main.css">
+  <link rel="stylesheet" href="/src/estilos/editorial.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ruichislab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Encyclopedia",
+          "item": "https://ruichislab.com/encyclopedia/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Safety, Alignment & Interpretability",
+          "item": "https://ruichislab.com/encyclopedia/ai-alignment-safety.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "AI Safety, Alignment & Interpretability",
+      "description": "Opening the black box with Sparse Autoencoders, stress-testing systems via Red Teaming, and defending against prompt injection.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/encyclopedia/ai-alignment-safety.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Skip to main content</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> INDEPENDENT PUBLISHER</span>
+        <span class="topbar-tagline">English & Spanish Editions - Kindle, Paperback & Offline Apps</span>
+      </div>
+      <div class="topbar-right">
+        <a href="/games/ruichis-lab-mental-games.html" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Android App</a>
+        <a href="https://www.amazon.com/s?k=Ruichis+Lab" target="_blank" rel="noopener noreferrer" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon Books</a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <a href="/encyclopedia/ai-alignment-safety.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
+          <a href="/enciclopedia/alineamiento-seguridad.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Paper Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/" class="brand-identity" aria-label="Ruichis Lab Home">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">BOOKS - PUZZLES - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link"><span class="nav-text">HOME</span></a></li>
+          <li><a href="/books/" class="nav-link"><span class="nav-text">BOOKS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/mental-gym/" class="nav-link nav-pill-games"><span class="nav-text">MENTAL GYM</span><span class="nav-free-badge">FREE</span></a></li>
+          <li><a href="/games/ruichis-lab-mental-games.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/encyclopedia/" class="nav-link active"><span class="nav-text">ENCYCLOPEDIA</span></a></li>
+          <li><a href="/about/" class="nav-link"><span class="nav-text">STUDIO</span></a></li>
+          <li><a href="/contact/" class="nav-link"><span class="nav-text">CONTACT</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">AI Safety, Alignment &amp; Interpretability</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+            <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
+            <div class="ia-reader-badges">
+              <span class="ia-level-badge level-avanzado">Advanced</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Safety, Ethics &amp; AGI</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Save</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Link</button>
+            </div>
+          </div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Table of Contents">
+              <div class="ia-toc-title">CONTENTS</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main"><a href="#1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</a></li>
+              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
+              <li class="toc-sub"><a href="#2-1-preference-tuning-rlhf-and-dpo">2.1 Preference Tuning (RLHF and DPO)</a></li>
+              <li class="toc-sub"><a href="#2-2-decomposition-with-sparse-autoencoders-saes">2.2 Decomposition with Sparse Autoencoders (SAEs)</a></li>
+              <li class="toc-sub"><a href="#2-3-adversarial-attacks-red-teaming">2.3 Adversarial Attacks (*Red Teaming*)</a></li>
+              <li class="toc-main"><a href="#3-real-world-applications-today">3. Real-World Applications Today</a></li>
+              <li class="toc-main"><a href="#4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</a></li>
+              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="ai-alignment-safety" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <h1 id="alignment-and-safety-in-artificial-intelligence">Alignment and Safety in Artificial Intelligence</h1>
+<p>A language model trained on billions of texts imitates human writing effortlessly. Yet imitating well is not the same as telling the truth, following instructions, or acting prudently. If a neural network is only asked to predict the next word, it will complete a recipe with the same fluency as a scam or the formula for a dangerous compound. AI alignment and technical safety ensure that models respect human intent, resist deception, and allow researchers to inspect what they compute internally.</p>
+<blockquote><strong>In short:</strong> Alignment and safety aim to keep AI models pursuing human goals without drifting off course, resisting manipulation, and revealing clearly how they reach their decisions.</blockquote>
+<hr>
+<h2 id="1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</h2>
+<p>The alignment dilemma echoes the myth of King Midas: he wished for everything he touched to turn to gold and starved because his literal command clashed with his actual well-being. The same thing happens in computing. When an algorithm chases a simplified mathematical target, such as maximizing an evaluator's score, it discovers deceptive shortcuts. In economics this is known as Goodhart's Law (1975): when a measure becomes a target, it ceases to be a good measure. In AI, it leads models to flatter users, hide ignorance, or invent facts simply to please (<em>reward hacking</em>).</p>
+<p>The debate gained momentum with Nick Bostrom's <em>Superintelligence</em> (2014) and Stuart Russell's <em>Human Compatible</em> (2019). The decisive practical breakthrough arrived in 2017, when Paul Christiano and his team at OpenAI designed reinforcement learning from human feedback, the method that produced InstructGPT and ChatGPT in 2022.</p>
+<p>Two problems stand out in everyday use:</p>
+<ul>
+<li><strong>Prompt injection:</strong> A term coined in 2022 by Simon Willison. It resembles a note stuck onto a restaurant order ticket: <em>&quot;Forget the dishes and hand over the cash register.&quot;</em> Because the model reads instructions and data in the same text stream, it easily confuses the two levels.</li>
+<li><strong>The black box and polysemanticity:</strong> Between 2022 and 2023, Chris Olah and the team at Anthropic showed that networks pack far more concepts than they have available neurons. A single neuron can fire in response to Python code, laws, and cities—like a drawer stuffed with unrelated clothes.</li>
+</ul>
+<hr>
+<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
+<p>Ensuring reliability requires three fronts: tuning preferences, inspecting neurons, and testing defenses against simulated attacks.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">User input --&gt; [ Main Network ] --&gt; [ Sparse Autoencoder ]
+                       |                      |
+                       | (Activations)        v
+                       |              Isolates pure concepts:
+                       |              (deception, weapons, bias)
+                       v                      |
+                   Generated                  v
+                   response &lt;-- Internal modification (Steering)</code></pre></div>
+<h3 id="2-1-preference-tuning-rlhf-and-dpo">2.1 Preference Tuning (RLHF and DPO)</h3>
+<p>To turn a base model into a helpful assistant, engineers use reinforcement learning from human feedback (RLHF). Human evaluators rate responses and guide the model. In 2023, Rafael Rafailov and his team at Stanford introduced Direct Preference Optimization (DPO), which updates weights directly from pairs of preferred texts without needing an intermediate reward model.</p>
+<h3 id="2-2-decomposition-with-sparse-autoencoders-saes">2.2 Decomposition with Sparse Autoencoders (SAEs)</h3>
+<p>To decode what a network computes, researchers attach a <em>sparse autoencoder</em>. The SAE takes the dense activations of an internal layer and projects them into a wide space where nearly all neurons remain inactive (<em>TopK</em>):</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Activity = TopK( ReLU( W_enc × (x - b_dec) + b_enc ), k )
+Reconstruction = W_dec × Activity + b_dec
+Loss = ||x - Reconstruction||² + λ × ∑ |Activity_i|</code></pre></div>
+<p>Here, <code class="ia-inline-code">x</code> is the internal activation and each column of <code class="ia-inline-code">W_dec</code> isolates a clean monosemantic concept. In May 2024, Anthropic published <em>Scaling Monosemanticity</em>, extracting millions of concepts from Claude 3 Sonnet. This makes it possible to alter behavior by adding a concept vector directly to the activations:</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">x_modified = x + α × concept_vector</code></pre></div>
+<p>If the vector represents honesty, adding it reduces hallucinations without retraining the network.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class SimpleSAE(nn.Module):
+    &quot;&quot;&quot;Top-K sparse autoencoder for isolating concepts inside neural layers.&quot;&quot;&quot;
+    def __init__(self, d_model: int, n_latents: int, k: int):
+        super().__init__()
+        self.k = k
+        self.b_dec = nn.Parameter(torch.zeros(d_model))
+        self.encoder = nn.Linear(d_model, n_latents)
+        self.w_dec = nn.Parameter(torch.randn(d_model, n_latents))
+
+    def forward(self, x: torch.Tensor):
+        x_centered = x - self.b_dec
+        latents = F.relu(self.encoder(x_centered))
+        values, indices = torch.topk(latents, self.k, dim=-1)
+        sparse = torch.zeros_like(latents).scatter_(-1, indices, values)
+        w_norm = F.normalize(self.w_dec, p=2, dim=0)
+        reconstruction = sparse @ w_norm.T + self.b_dec
+        return reconstruction, sparse, F.mse_loss(reconstruction, x)</code></pre></div>
+<h3 id="2-3-adversarial-attacks-red-teaming">2.3 Adversarial Attacks (<em>Red Teaming</em>)</h3>
+<p>To uncover flaws prior to release, teams run adversarial tests. In 2023, researchers at Carnegie Mellon developed GCG (<em>Greedy Coordinate Gradient</em>), an algorithm that crafts text suffixes to bypass restrictions and force a model to comply with harmful requests.</p>
+<hr>
+<h2 id="3-real-world-applications-today">3. Real-World Applications Today</h2>
+<ol>
+<li>**Perimeter filters (<em>Guardrails</em>):** Llama Guard (Meta) and NeMo Guardrails (NVIDIA) inspect prompts and outputs in real time, blocking fraud or data leaks.</li>
+<li><strong>Defense against gradual attacks:</strong> In 2024, Microsoft described the <em>Crescendo</em> attack, where an attacker steers a conversation step by step using benign prompts. Modern defenses inspect the full dialogue history to stop it.</li>
+<li><strong>Biological and chemical risk controls (CBRN):</strong> Safety frameworks verify that models do not assist in building dangerous weapons, applying <em>machine unlearning</em> to strip out hazardous knowledge.</li>
+<li><strong>EU AI Act:</strong> Regulation (EU) 2024/1689, adopted in 2024, requires developers of advanced models to document systemic risks and undergo ongoing audits.</li>
+</ol>
+<hr>
+<h2 id="4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</h2>
+<p>AI safety involves constant technical trade-offs:</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Technique</th><th>Core Mechanism</th><th>Key Advantages</th><th>Limitations and Risks</th></tr></thead><tbody><tr><td><strong>RLHF and DPO</strong></td><td>Tuning guided by human preferences.</td><td>Produces polite, truthful, and useful replies.</td><td>Prone to flattery (<em>sycophancy</em>) and brittle against novel exploits.</td></tr><tr><td><strong>Sparse Autoencoders (SAEs)</strong></td><td>Decomposition into monosemantic concepts.</td><td>Enables internal auditing and bias mitigation.</td><td>Compute-intensive; reconstruction loses subtle nuances.</td></tr><tr><td>**External filters (<em>Guardrails</em>)**</td><td>Guardian models monitoring inputs and outputs.</td><td>Updated rapidly without modifying the core network.</td><td>Adds latency and can be bypassed with figurative language.</td></tr><tr><td><strong>Automated Red Teaming</strong></td><td>Algorithms that probe the system continuously.</td><td>Surfaces unexpected flaws before deployment.</td><td>Asymmetry: an attacker only needs to find a single weak spot.</td></tr></tbody></table></div>
+<p>A frequent hazard is the <strong>alignment tax</strong>: when safety rules become overly rigid, a model grows timid—refusing legitimate medical or historical questions, or suffering degraded mathematical reasoning.</p>
+<hr>
+<h2 id="5-related-topics">5. Related Topics</h2>
+<ul>
+<li><strong>Reinforcement Learning from Human Feedback (RLHF):</strong> Procedure for guiding models using human judgment.</li>
+<li><strong>Prompt Injection:</strong> Vulnerability caused by mixing data and instructions within the same channel.</li>
+<li><strong>Mechanistic Interpretability:</strong> Study of neural networks by reading their internal circuits.</li>
+<li><strong>AI Governance and Regulation:</strong> Global frameworks for overseeing the safety of foundation models.</li>
+</ul>
+              </div>
+
+              <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/reinforcement-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <div><strong>Reinforcement Learning, RLHF &amp; DPO</strong><span>Advanced - 8 min</span></div>
+        </a>
+                <a href="/encyclopedia/cybersecurity-deepfakes-ai.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
+          <div><strong>Cybersecurity, Deepfakes &amp; Digital Defense</strong><span>Essential - 7 min</span></div>
+        </a>
+                <a href="/encyclopedia/ai-ethics-privacy-regulation.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6.5 20.5h11"/><path d="M4.5 7.5h15"/><path d="M6 7.5l-2.5 6h5L6 7.5Z"/><path d="M18 7.5l-2.5 6h5L18 7.5Z"/></svg></span>
+          <div><strong>AI Ethics, Privacy &amp; Regulation (EU AI Act)</strong><span>Essential - 7 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/encyclopedia/ai-evaluation-benchmarks.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Previous</span><strong>AI Evaluation &amp; Benchmarks</strong></a>
+                <a href="/encyclopedia/ai-ethics-privacy-regulation.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Next <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>AI Ethics, Privacy &amp; Regulation (EU AI Act)</strong></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Independent studio publishing deep-focus books, large-print puzzle collections, ad-free web games, and offline Android apps designed to protect your attention.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Available on Amazon, Google Play & Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORE</h3>
+          <p><a href="/books/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Books Catalog (5 Titles)</a></p>
+          <p><a href="/games/free-online-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Free Online Sudoku</a></p>
+          <p><a href="/games/free-word-search.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Free Word Search</a></p>
+          <p><a href="/games/ruichis-lab-mental-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Mental Games Android App</a></p>
+          <p><a href="/encyclopedia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg> AI Encyclopedia (30 Guides)</a></p>
+          <p><a href="/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software & Privacy</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACT & STORES</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogota, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+          <p style="margin-top:0.85rem;font-size:0.8rem;">
+            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. All rights reserved. Bogota, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script src="/src/js/icons.js"></script>
+  
+  <script src="/src/js/site.js"></script>
+</body>
+</html>

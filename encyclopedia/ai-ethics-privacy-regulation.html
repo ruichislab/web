@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Ethics, Privacy &amp; Regulation (EU AI Act) - AI Encyclopedia | Ruichis Lab</title>
+  <meta name="description" content="Real-world algorithmic bias, differential privacy and federated learning, and the risk tiers required by the EU AI Act.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/enciclopedia/etica-privacidad-regulacion.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Ethics, Privacy &amp; Regulation (EU AI Act) - AI Encyclopedia | Ruichis Lab">
+  <meta property="og:description" content="Real-world algorithmic bias, differential privacy and federated learning, and the risk tiers required by the EU AI Act.">
+  <meta property="og:url" content="https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta property="og:image:alt" content="AI Ethics, Privacy &amp; Regulation (EU AI Act)">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Ethics, Privacy &amp; Regulation (EU AI Act) - AI Encyclopedia | Ruichis Lab">
+  <meta name="twitter:description" content="Real-world algorithmic bias, differential privacy and federated learning, and the risk tiers required by the EU AI Act.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/icons/icon-512.png">
+  <meta name="theme-color" content="#D4AF37">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/variables.css">
+  <link rel="stylesheet" href="/src/estilos/components.css">
+  <link rel="stylesheet" href="/src/estilos/modules.css">
+  <link rel="stylesheet" href="/src/estilos/main.css">
+  <link rel="stylesheet" href="/src/estilos/editorial.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ruichislab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Encyclopedia",
+          "item": "https://ruichislab.com/encyclopedia/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Ethics, Privacy & Regulation (EU AI Act)",
+          "item": "https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "AI Ethics, Privacy & Regulation (EU AI Act)",
+      "description": "Real-world algorithmic bias, differential privacy and federated learning, and the risk tiers required by the EU AI Act.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Skip to main content</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> INDEPENDENT PUBLISHER</span>
+        <span class="topbar-tagline">English & Spanish Editions - Kindle, Paperback & Offline Apps</span>
+      </div>
+      <div class="topbar-right">
+        <a href="/games/ruichis-lab-mental-games.html" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Android App</a>
+        <a href="https://www.amazon.com/s?k=Ruichis+Lab" target="_blank" rel="noopener noreferrer" class="topbar-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon Books</a>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <a href="/encyclopedia/ai-ethics-privacy-regulation.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
+          <a href="/enciclopedia/etica-privacidad-regulacion.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Paper Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/" class="brand-identity" aria-label="Ruichis Lab Home">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">BOOKS - PUZZLES - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link"><span class="nav-text">HOME</span></a></li>
+          <li><a href="/books/" class="nav-link"><span class="nav-text">BOOKS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/mental-gym/" class="nav-link nav-pill-games"><span class="nav-text">MENTAL GYM</span><span class="nav-free-badge">FREE</span></a></li>
+          <li><a href="/games/ruichis-lab-mental-games.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/encyclopedia/" class="nav-link active"><span class="nav-text">ENCYCLOPEDIA</span></a></li>
+          <li><a href="/about/" class="nav-link"><span class="nav-text">STUDIO</span></a></li>
+          <li><a href="/contact/" class="nav-link"><span class="nav-text">CONTACT</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">AI Ethics, Privacy &amp; Regulation (EU AI Act)</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+            <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
+            <div class="ia-reader-badges">
+              <span class="ia-level-badge level-esencial">Essential</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6.5 20.5h11"/><path d="M4.5 7.5h15"/><path d="M6 7.5l-2.5 6h5L6 7.5Z"/><path d="M18 7.5l-2.5 6h5L18 7.5Z"/></svg> Safety, Ethics &amp; AGI</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Save</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Link</button>
+            </div>
+          </div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Table of Contents">
+              <div class="ia-toc-title">CONTENTS</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main"><a href="#1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</a></li>
+              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
+              <li class="toc-sub"><a href="#1-algorithmic-fairness-metrics">1. Algorithmic Fairness Metrics</a></li>
+              <li class="toc-sub"><a href="#2-differential-privacy-dp">2. Differential Privacy (ε, δ-DP)</a></li>
+              <li class="toc-sub"><a href="#3-federated-learning-fedavg">3. Federated Learning (*FedAvg*)</a></li>
+              <li class="toc-main"><a href="#3-real-world-applications-today">3. Real-World Applications Today</a></li>
+              <li class="toc-main"><a href="#4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</a></li>
+              <li class="toc-sub"><a href="#the-hidden-tension-between-privacy-and-fairness">The Hidden Tension Between Privacy and Fairness</a></li>
+              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="ai-ethics-privacy-regulation" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <h1 id="ethics-privacy-and-regulation-in-artificial-intelligence">Ethics, Privacy, and Regulation in Artificial Intelligence</h1>
+<p>Artificial intelligence has moved out of the laboratory and directly shapes society: it decides who receives a bank loan, which applicants advance in hiring, and how emergency-room patients are prioritized. When a model makes mistakes or inherits historical prejudices, the harm is not theoretical—it hurts real people. Designing trustworthy systems demands far more than maximizing overall accuracy; it requires preventing unfair discrimination, safeguarding private data, and establishing clear legal accountability when technology fails.</p>
+<blockquote><strong>In short:</strong> Ethics and regulation in artificial intelligence ensure that algorithms make fair decisions without discriminating against vulnerable groups, protect the confidentiality of personal data, and remain accountable under the law when they cause harm.</blockquote>
+<hr>
+<h2 id="1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</h2>
+<p>Imagine a court reviewing thousands of rulings from the past century to train a computer to set bail. If certain communities faced disproportionate arrests for the same offenses during that century, the system will not learn justice—it will learn to replicate historical discrimination behind a facade of mathematical rigor.</p>
+<p>For decades, computer science judged models solely by their overall percentage of correct predictions (<em>accuracy</em>). If a system was right 95% of the time, it was deemed good. In the 2010s, however, researchers confirmed that errors were not random: they systematically penalized disadvantaged minorities. In 2016, an investigative report by ProPublica on the U.S. criminal risk algorithm COMPAS found that it falsely labeled Black defendants as future reoffenders nearly twice as often as white defendants with identical records.</p>
+<p>Simply hiding sensitive variables (such as race or gender) does not fix the problem either. Neural networks easily latch onto indirect <em>proxy</em> variables: using ZIP codes, shopping habits, or occupation, an algorithm accurately reconstructs the very protected attributes designers tried to omit.</p>
+<p>At the same time, an urgent privacy concern emerged. Centralizing millions of clinical records on corporate servers opened the door to <em>membership inference</em> attacks, allowing an intruder to determine whether a specific person has a disease by probing a model's responses. To block this, researcher Cynthia Dwork and colleagues formulated <strong>Differential Privacy</strong> in 2006, providing mathematically provable anonymity guarantees. Later, in 2017, H. Brendan McMahan and his team at Google introduced <strong>Federated Learning</strong>, showing that neural networks can be trained without extracting raw data from a user's device.</p>
+<p>Voluntary guidelines proved insufficient to curb abuses. Consequently, in 2024 the European Union adopted the <strong>European Union Artificial Intelligence Act</strong> (<em>EU AI Act</em>, Regulation (EU) 2024/1689), the world's first binding regulatory standard for auditing and penalizing algorithmic misuse.</p>
+<hr>
+<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
+<p>Technical oversight of artificial intelligence rests on three pillars: fairness auditing, formal noise injection, and decentralized training.</p>
+<h3 id="1-algorithmic-fairness-metrics">1. Algorithmic Fairness Metrics</h3>
+<p>Defining what counts as a fair outcome depends on the chosen criterion:</p>
+<ul>
+<li><strong>Demographic parity:</strong> Requires the algorithm to select the same proportion of candidates from each group, regardless of baseline differences.</li>
+<li><strong>Equal opportunity:</strong> Formulated by Moritz Hardt, Eric Price, and Nathan Srebro in 2016, requiring qualified individuals (Y = 1) to have the same probability of acceptance regardless of group membership (A = 0 or A = 1):</li>
+</ul>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">P(Prediction = 1 | Group = 0, Actual = 1) = P(Prediction = 1 | Group = 1, Actual = 1)</code></pre></div>
+<p>In 2016, Jon Kleinberg, Sendhil Mullainathan, and Manish Raghavan proved the <strong>impossibility theorem of fairness</strong>: except in idealized cases where all groups share identical base rates or the model makes zero errors, it is mathematically impossible to satisfy all formal notions of fairness simultaneously. Choosing a metric is always a moral and legal decision.</p>
+<h3 id="2-differential-privacy-dp">2. Differential Privacy (ε, δ-DP)</h3>
+<p>Differential privacy acts like a probabilistic veil: it guarantees that the output of a statistical analysis over a group barely changes whether a specific individual's record is added to or removed from the dataset.</p>
+<p>An algorithm M satisfies (ε, δ)-differential privacy if, for any two neighboring databases D and D' differing in a single individual, and for every possible outcome S:</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">P( M(D) ∈ S ) ≤ exp(ε) × P( M(D') ∈ S ) + δ</code></pre></div>
+<ul>
+<li><strong>Epsilon (ε):</strong> Privacy budget. Smaller values give stronger anonymity (and inject more noise), at the cost of lower result accuracy.</li>
+<li><strong>Delta (δ):</strong> Residual failure probability for data leakage, typically set to a negligible value.</li>
+</ul>
+<p>To protect sensitive counts, the <strong>Laplace Mechanism</strong> adds statistical noise proportional to the query's sensitivity (the maximum change one individual can cause in the total):</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import numpy as np
+
+def count_with_privacy(true_count: int, epsilon: float = 0.5) -&gt; float:
+    &quot;&quot;&quot;Add Laplace noise to guarantee differential privacy.&quot;&quot;&quot;
+    sensitivity = 1.0  # A single individual changes the count by at most 1
+    scale = sensitivity / epsilon
+    noise = np.random.laplace(loc=0.0, scale=scale)
+    return true_count + noise
+
+# Example: 350 people with a confidential medical condition
+protected_count = count_with_privacy(true_count=350, epsilon=0.5)</code></pre></div>
+<h3 id="3-federated-learning-fedavg">3. Federated Learning (<em>FedAvg</em>)</h3>
+<p>Rather than uploading medical records or messages to a central server, the model travels to local phones or computers. Each device trains the network on its own data and returns only numerical weight updates. The central server aggregates those updates using the <em>FedAvg</em> algorithm:</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">w_{t+1} = ∑ [ (n_k ÷ n) × w_{t+1}^k ]</code></pre></div>
+<p>Here <code class="ia-inline-code">w_{t+1}</code> is the updated global model, <code class="ia-inline-code">w_{t+1}^k</code> are the weights computed by participant <code class="ia-inline-code">k</code>, and <code class="ia-inline-code">n_k ÷ n</code> is the fraction of total data contributed by that node.</p>
+<hr>
+<h2 id="3-real-world-applications-today">3. Real-World Applications Today</h2>
+<ol>
+<li><strong>Smart keyboards and mobile devices:</strong> Text prediction systems from Google (Android) and Apple (iOS) learn new words using federated learning and local differential privacy. Personal messages never leave the phone.</li>
+<li><strong>International collaborative medicine:</strong> Hospitals across countries train joint models to detect rare diseases in medical imaging without exchanging patient records, simultaneously complying with Europe's GDPR and the U.S. HIPAA law.</li>
+<li><strong>Official population statistics:</strong> The U.S. Census Bureau applied differential privacy to the 2020 census so it could publish detailed reports without letting attackers deduce families' incomes or ethnicities by cross-referencing public tables.</li>
+<li><strong>Risk tiers of the EU AI Act:</strong> The European framework organizes systems into four categories:</li>
+</ol>
+<ul>
+<li><em>Unacceptable (banned):</em> Social scoring and real-time mass biometric surveillance in public spaces.</li>
+<li><em>High risk (employment, banking, healthcare, justice):</em> Requires data bias audits, technical documentation, and mandatory human oversight.</li>
+<li><em>Specific transparency:</em> Obligation to notify users when they interact with a chatbot or view AI-generated media (<em>deepfakes</em>).</li>
+<li><em>General-purpose AI models (GPAI):</em> Systems with cumulative training compute exceeding 10²⁵ FLOPs must assess systemic risks and disclose copyrighted works used in training.</li>
+</ul>
+<hr>
+<h2 id="4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Mechanism / Approach</th><th>Main Advantages</th><th>Technical Limitations</th><th>Critical Risks</th></tr></thead><tbody><tr><td><strong>Differential Privacy</strong></td><td>Provable mathematical protection against any computational attacker.</td><td>Lowers accuracy when a strict epsilon is enforced (privacy–utility trade-off).</td><td>Noise can erase patterns in minority groups with few records.</td></tr><tr><td><strong>Federated Learning</strong></td><td>Raw data never leaves the user's device or server.</td><td>High battery usage and network congestion across synchronization rounds.</td><td>Vulnerable to <em>model poisoning</em> and gradient inversion attacks.</td></tr><tr><td><strong>Fairness Metrics</strong></td><td>Detect and mitigate historical bias in hiring and lending.</td><td>Impossibility theorems prevent satisfying every metric at once.</td><td>Risk of reverse discrimination if adjustments ignore sociological context.</td></tr><tr><td><strong>Regulation (EU AI Act)</strong></td><td>Creates legal certainty and protects fundamental rights.</td><td>High compliance costs for smaller firms and risk of slowing innovation.</td><td>Regulatory arbitrage: relocating R&amp;D to jurisdictions without binding laws.</td></tr></tbody></table></div>
+<h3 id="the-hidden-tension-between-privacy-and-fairness">The Hidden Tension Between Privacy and Fairness</h3>
+<p>Injecting statistical noise to enforce differential privacy can inadvertently harm minorities. If a medical dataset contains 98% records from one group and only 2% from another, the noise barely affects the majority group but can drown out the minority signal, multiplying diagnostic errors for that group. Both dimensions must therefore be audited together.</p>
+<hr>
+<h2 id="5-related-topics">5. Related Topics</h2>
+<ul>
+<li><strong>Machine Learning:</strong> Foundations of statistical training to which privacy and fairness constraints are applied.</li>
+<li><strong>Deep Learning:</strong> High-complexity neural networks whose opacity calls for periodic bias audits.</li>
+<li><strong>Explainability and Interpretability (XAI):</strong> Methods such as SHAP and LIME that justify to regulators why an algorithm reached a particular decision.</li>
+<li><strong>AI Alignment and Safety:</strong> Techniques aimed at ensuring advanced models respect human values and the ethical standards set by society.</li>
+</ul>
+              </div>
+
+              <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/ai-alignment-safety.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
+          <div><strong>AI Safety, Alignment &amp; Interpretability</strong><span>Advanced - 8 min</span></div>
+        </a>
+                <a href="/encyclopedia/training-data-quality.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg></span>
+          <div><strong>Training Data Quality &amp; Synthetic Data</strong><span>Intermediate - 7 min</span></div>
+        </a>
+                <a href="/encyclopedia/cybersecurity-deepfakes-ai.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
+          <div><strong>Cybersecurity, Deepfakes &amp; Digital Defense</strong><span>Essential - 7 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/encyclopedia/ai-alignment-safety.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Previous</span><strong>AI Safety, Alignment &amp; Interpretability</strong></a>
+                <a href="/encyclopedia/ai-history-agi-frontiers.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Next <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>History of AI &amp; Frontiers Toward AGI</strong></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Independent studio publishing deep-focus books, large-print puzzle collections, ad-free web games, and offline Android apps designed to protect your attention.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Available on Amazon, Google Play & Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORE</h3>
+          <p><a href="/books/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Books Catalog (5 Titles)</a></p>
+          <p><a href="/games/free-online-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Free Online Sudoku</a></p>
+          <p><a href="/games/free-word-search.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Free Word Search</a></p>
+          <p><a href="/games/ruichis-lab-mental-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Mental Games Android App</a></p>
+          <p><a href="/encyclopedia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg> AI Encyclopedia (30 Guides)</a></p>
+          <p><a href="/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software & Privacy</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACT & STORES</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogota, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+          <p style="margin-top:0.85rem;font-size:0.8rem;">
+            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. All rights reserved. Bogota, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script src="/src/js/icons.js"></script>
+  
+  <script src="/src/js/site.js"></script>
+</body>
+</html>

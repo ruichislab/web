@@ -29,17 +29,17 @@ La protección contra estos fraudes articula tres líneas coordinadas: detecció
        [ Archivo Multimedia / Correo / Conexión Entrante ]
                                │
             ┌──────────────────┴──────────────────┐
-            ▼                                     ▼
+            v                                     v
    ¿Contiene metadatos C2PA?             ¿Es contenido crudo?
             │                                     │
    ┌────────┴────────┐                   ┌────────┴────────┐
-   │ SÍ              │ NO                ▼                 ▼
-   ▼                 ▼            Forense Frecuencial  Biometría Viva
+   │ SÍ              │ NO                v                 v
+   v                 v            Forense Frecuencial  Biometría Viva
 Valida firma PKI   Alerta de     (Transformada DCT /   (Micro-pulso rPPG /
 contra cert. X.509  origen no     redes neuronales)     reflejos corneales)
 y hashes SHA-256   certificado           │                 │
    │                                     └────────┬────────┘
-   ▼                                              ▼
+   v                                              v
 [ Origen Legítimo ]                     [ Nivel de Manipulación ]
 ```
 

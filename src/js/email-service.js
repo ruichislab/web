@@ -1,117 +1,72 @@
-// Configuración de EmailJS para Ruichis Lab
-// Este archivo configura el envío directo de emails sin necesidad de backend
+// src/js/email-service.js
+// Bilingual contact form delivery via mailto fallback and clipboard copy (zero emojis).
 
-class EmailService {
-  constructor() {
-    this.initialized = false;
-    this.init();
+(function (root) {
+  'use strict';
+
+  function getLang() {
+    if (typeof document !== 'undefined' && document.documentElement) {
+      return document.documentElement.lang === 'es' ? 'es' : 'en';
+    }
+    return 'en';
   }
 
-  init() {
-    // Cargar EmailJS si no está disponible
-    if (typeof emailjs === 'undefined') {
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
-      script.onload = () => {
-        this.initializeEmailJS();
-      };
-      document.head.appendChild(script);
-    } else {
-      this.initializeEmailJS();
+  class EmailService {
+    constructor(lang) {
+      this.lang = lang || getLang();
+      this.recipient = 'contacto@ruichislab.com';
+    }
+
+    buildPayload(params) {
+      const isEs = this.lang === 'es';
+      const subject = `[Ruichis Lab] ${params.tipo || (isEs ? 'Consulta' : 'Inquiry')} - ${params.nombre || ''}`.trim();
+      const dateStr = new Date().toLocaleString(isEs ? 'es-CO' : 'en-US');
+      const body = isEs
+        ? `Nombre: ${params.nombre}\nEmail: ${params.email}\nTipo de consulta: ${params.tipo}\n\nMensaje:\n${params.mensaje}\n\n---\nEnviado desde ruichislab.com/contacto/\nFecha: ${dateStr}`
+        : `Name: ${params.nombre}\nEmail: ${params.email}\nTopic: ${params.tipo}\n\nMessage:\n${params.mensaje}\n\n---\nSent from ruichislab.com/contact/\nDate: ${dateStr}`;
+      return { subject, body };
+    }
+
+    async sendEmail(params) {
+      const isEs = this.lang === 'es';
+      const { subject, body } = this.buildPayload(params);
+      const mailtoLink = `mailto:${this.recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const plainCopy = isEs
+        ? `Para: ${this.recipient}\nAsunto: ${subject}\n\n${body}`
+        : `To: ${this.recipient}\nSubject: ${subject}\n\n${body}`;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(plainCopy);
+        }
+      } catch (e) {
+        // Ignore clipboard errors in restricted browsers
+      }
+
+      try {
+        window.location.href = mailtoLink;
+        return {
+          success: true,
+          method: 'mailto',
+          message: isEs
+            ? 'Se abrió tu cliente de correo con el mensaje preparado (y copiamos una copia al portapapeles). También puedes escribir directamente a contacto@ruichislab.com.'
+            : 'Your email client was opened with your message ready (and a copy was saved to your clipboard). You can also email contacto@ruichislab.com directly.'
+        };
+      } catch (e) {
+        return {
+          success: false,
+          method: 'manual',
+          message: isEs
+            ? 'Por favor envía tu mensaje directamente a contacto@ruichislab.com.'
+            : 'Please send your message directly to contacto@ruichislab.com.'
+        };
+      }
     }
   }
 
-  initializeEmailJS() {
-    // Inicializar EmailJS con la clave pública
-    // NOTA: Estas claves deben ser reemplazadas con las reales de EmailJS
-    try {
-      emailjs.init("YOUR_PUBLIC_KEY"); // Reemplazar con la clave real
-      this.initialized = true;
-      console.log('EmailJS inicializado correctamente');
-    } catch (error) {
-      console.log('EmailJS no disponible, usando fallback');
-      this.initialized = false;
-    }
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = EmailService;
+  } else {
+    root.EmailService = EmailService;
   }
-
-  async sendEmail(templateParams) {
-    if (!this.initialized) {
-      return this.fallbackMethod(templateParams);
-    }
-
-    try {
-      const response = await emailjs.send(
-        'YOUR_SERVICE_ID', // Reemplazar con el Service ID real
-        'YOUR_TEMPLATE_ID', // Reemplazar con el Template ID real
-        templateParams
-      );
-      
-      return {
-        success: true,
-        message: 'Email enviado correctamente',
-        response: response
-      };
-    } catch (error) {
-      console.error('Error enviando email:', error);
-      return this.fallbackMethod(templateParams);
-    }
-  }
-
-  fallbackMethod(templateParams) {
-    // Método fallback usando mailto
-    const subject = `[Ruichis Lab] ${templateParams.tipo} - Consulta de ${templateParams.nombre}`;
-    const body = `Nombre: ${templateParams.nombre}
-Email: ${templateParams.email}
-Tipo de consulta: ${templateParams.tipo}
-
-Mensaje:
-${templateParams.mensaje}
-
----
-Enviado desde el formulario de contacto de Ruichis Lab
-Fecha: ${new Date().toLocaleString('es-ES')}`;
-
-    const mailtoLink = `mailto:contacto@ruichislab.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    
-    try {
-      window.open(mailtoLink, '_blank');
-      return {
-        success: true,
-        message: 'Se ha abierto tu cliente de email con el mensaje preparado',
-        method: 'mailto'
-      };
-    } catch (error) {
-      return this.clipboardFallback(templateParams, subject, body);
-    }
-  }
-
-  clipboardFallback(templateParams, subject, body) {
-    const emailContent = `Para: contacto@ruichislab.com
-Asunto: ${subject}
-
-${body}`;
-
-    try {
-      navigator.clipboard.writeText(emailContent);
-      return {
-        success: true,
-        message: 'Información copiada al portapapeles. Puedes pegarla en tu cliente de email.',
-        method: 'clipboard'
-      };
-    } catch (error) {
-      return {
-        success: false,
-        message: 'No se pudo enviar el email automáticamente',
-        content: emailContent,
-        method: 'manual'
-      };
-    }
-  }
-}
-
-// Exportar para uso global
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = EmailService;
-} else {
-  window.EmailService = EmailService;
-}
+})(typeof window !== 'undefined' ? window : globalThis);
