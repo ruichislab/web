@@ -387,12 +387,9 @@ ${ld}
   <div class="editorial-topbar">
     <div class="container">
       <div class="topbar-left">
-        <span class="topbar-badge">${ic('book', 'rl-icon-xs')} ${isEn ? 'INDEPENDENT PUBLISHER' : 'EDITORIAL INDEPENDIENTE'}</span>
-        <span class="topbar-tagline">${isEn ? 'English & Spanish Editions - Kindle, Paperback & Offline Apps' : 'Ediciones en Español e Inglés - Kindle, Tapa Blanda y Apps Offline'}</span>
+        <span class="topbar-colophon">${isEn ? 'RUICHIS LAB — BOGOTA, COLOMBIA' : 'RUICHIS LAB — BOGOTÁ, COLOMBIA'}</span>
       </div>
       <div class="topbar-right">
-        <a href="${isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html'}" class="topbar-link">${ic('android', 'rl-icon-xs')} ${isEn ? 'Android App' : 'App Android'}</a>
-        <a href="${ED.amazonAuthorSearch}" target="_blank" rel="noopener noreferrer" class="topbar-link">${ic('amazon', 'rl-icon-xs')} ${isEn ? 'Amazon Books' : 'Libros en Amazon'}</a>
         <div class="lang-switcher" role="group" aria-label="${isEn ? 'Language' : 'Idioma'}">
           <a href="${enPath}" class="lang-switch-btn${isEn ? ' active' : ''}" data-set-lang="en" hreflang="en"${isEn ? ' aria-current="true"' : ''}>EN</a>
           <a href="${esPath}" class="lang-switch-btn${!isEn ? ' active' : ''}" data-set-lang="es" hreflang="es"${!isEn ? ' aria-current="true"' : ''}>ES</a>
@@ -479,10 +476,46 @@ ${ld}
 
   <script src="/src/js/icons.js"></script>
   ${extraScripts}
+  <script src="/src/js/retention.js"></script>
   <script src="/src/js/site.js"></script>
 </body>
 </html>
 `;
+}
+
+function renderSectionMarker(num, label) {
+  return `<div class="editorial-section-marker"><span class="editorial-section-num">${esc(num)} / ${esc(label)}</span><span class="editorial-section-rule" aria-hidden="true"></span></div>`;
+}
+
+function renderAppTrio(lang, interactiveLightbox = false) {
+  const isEn = lang === 'en';
+  const wrap = (shot, cls, extraW) => {
+    const alt = esc(isEn ? shot.altEn : shot.altEs);
+    const cap = esc(isEn ? shot.captionEn : shot.captionEs);
+    if (interactiveLightbox) {
+      return `<figure class="trio-phone ${cls}" style="margin:0;"><button type="button" class="phone-frame-btn" data-lightbox-src="${shot.src}" data-lightbox-alt="${alt}" data-lightbox-caption="${cap}" aria-label="${cap}"><img src="${shot.src}" alt="${alt}" width="${extraW}" height="${extraW * 2}"></button></figure>`;
+    }
+    return `<div class="trio-phone ${cls}"><img src="${shot.src}" alt="${alt}" loading="lazy" width="${extraW}" height="${extraW * 2}"></div>`;
+  };
+  return `<div class="app-stage-trio">
+    ${wrap(JM.screenshots[0], 'left', 148)}
+    ${wrap(JM.screenshots[1], 'center', 178)}
+    ${wrap(JM.screenshots[2], 'right', 148)}
+  </div>`;
+}
+
+function renderRetentionNext(lang, items) {
+  const isEn = lang === 'en';
+  return `<section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">${isEn ? 'KEEP EXPLORING' : 'SIGUE EXPLORANDO'}</span>
+    <div class="retention-next-grid">
+      ${items.map((it) => `<a href="${it.href}" class="retention-next-card"${it.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
+        <span class="retention-next-kicker">${esc(it.kicker)}</span>
+        <h3>${esc(it.title)}</h3>
+        <p>${esc(it.desc)}</p>
+      </a>`).join('\n      ')}
+    </div>
+  </section>`;
 }
 
 function renderBookCard(book, lang) {
@@ -596,45 +629,27 @@ function buildHome(lang) {
           <div class="hero-editorial-grid">
             <div class="hero-copy-col">
               <div class="hero-kicker">
-                <span>${isEn ? 'INDEPENDENT STUDIO - BOOKS, LOGIC & OFFLINE SOFTWARE' : 'ESTUDIO EDITORIAL - LIBROS, LÓGICA Y SOFTWARE OFFLINE'}</span>
+                <span>${isEn ? 'INDEPENDENT STUDIO - BOOKS, LOGIC & OFFLINE APPS' : 'ESTUDIO EDITORIAL - LIBROS, LÓGICA Y APPS OFFLINE'}</span>
               </div>
               <h1 class="hero-headline">
                 ${isEn
-                  ? 'Books for Deep Focus, <span class="gold-italic">Brain Training</span>, and Ad-Free Strategy Games.'
-                  : 'Obras de Foco Profundo, <span class="gold-italic">Productividad Asimétrica</span> y Juegos de Lógica.'}
+                  ? 'Sharp Minds Need <span class="gold-italic">Calm Tools</span> and Better Puzzles.'
+                  : 'Mentes Lúcidas Necesitan <span class="gold-italic">Herramientas Limpias</span> y Retos Reales.'}
               </h1>
               <p class="hero-lead">
                 ${isEn
-                  ? 'Ruichis Lab crafts deep-focus books, large-print puzzle collections including <strong>The Big Book of Sudoku</strong>, free ad-free web games, and the offline Android suite <strong>Ruichis Lab: Mental Games</strong>.'
-                  : 'En <strong>Ruichis Lab</strong> creamos libros de foco profundo, cuadernos de pasatiempos como <strong>The Big Book of Sudoku</strong>, juegos web sin anuncios y la app Android offline <strong>Ruichis Lab: Juegos mentales</strong>.'}
+                  ? 'Deep-focus books, large-print puzzle editions like <strong>The Big Book of Sudoku</strong>, ad-free web games, and the offline Android suite <strong>Ruichis Lab: Mental Games</strong>.'
+                  : 'Libros de foco profundo, ediciones impresas como <strong>The Big Book of Sudoku</strong>, juegos web sin anuncios y la app Android offline <strong>Ruichis Lab: Juegos mentales</strong>.'}
               </p>
               <div class="hero-actions">
-                <a href="${baseBook}" class="btn-editorial primary">${ic('books', 'rl-icon-sm')} ${isEn ? 'Explore 5 Books' : 'Ver Catálogo (5 Libros)'}</a>
-                <a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}" class="btn-editorial emerald">${ic('grid-sudoku', 'rl-icon-sm')} ${isEn ? 'Play Free Sudoku' : 'Jugar Sudoku Gratis'}</a>
-                <a href="${ED.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn-editorial outline">${ic('google-play', 'rl-icon-sm')} ${isEn ? 'Android App' : 'App en Google Play'}</a>
+                <a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}" class="btn-editorial primary">${ic('grid-sudoku', 'rl-icon-sm')} ${isEn ? 'Play Free Sudoku' : 'Jugar Sudoku Gratis'}</a>
+                <a href="${baseBook}" class="btn-editorial outline">${ic('books', 'rl-icon-sm')} ${isEn ? 'Explore 5 Books' : 'Ver 5 Libros'}</a>
               </div>
-              <div class="hero-disciplines-row">
-                <a href="${baseBook}" class="discipline-card" style="text-decoration:none;color:inherit;">
-                  <div class="discipline-icon">${ic('book', 'rl-icon-md')}</div>
-                  <div class="discipline-text">
-                    <strong>${isEn ? '5 Amazon Books' : '5 Libros en Amazon'}</strong>
-                    <span>${isEn ? 'Sudoku, Word Search & Deep Focus' : 'Sudoku, Sopas y Productividad'}</span>
-                  </div>
-                </a>
-                <a href="${isEn ? '/mental-gym/' : '/gimnasio-mental/'}" class="discipline-card" style="text-decoration:none;color:inherit;">
-                  <div class="discipline-icon">${ic('grid-sudoku', 'rl-icon-md')}</div>
-                  <div class="discipline-text">
-                    <strong>${isEn ? 'Free Mental Gym' : 'Gimnasio Mental Gratis'}</strong>
-                    <span>${isEn ? 'Sudoku 9x9 & Word Search, no ads' : 'Sudoku 9x9 y Sopas, sin anuncios'}</span>
-                  </div>
-                </a>
-                <a href="${isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html'}" class="discipline-card" style="text-decoration:none;color:inherit;">
-                  <div class="discipline-icon">${ic('smartphone', 'rl-icon-md')}</div>
-                  <div class="discipline-text">
-                    <strong>${isEn ? 'Offline Android Suite' : 'App Android 100% Offline'}</strong>
-                    <span>${isEn ? '3D Chess, Checkers, Sudoku & Words' : 'Ajedrez 3D, Damas 3D, Sudoku y Sopas'}</span>
-                  </div>
-                </a>
+              <div class="hero-proof-strip">
+                <span class="hero-proof-item">${ic('book', 'rl-icon-xs')} ${isEn ? '5 Amazon Books' : '5 Libros en Amazon'}</span>
+                <span class="hero-proof-item">${ic('wifi-off', 'rl-icon-xs')} ${isEn ? '6 MB Offline Android App' : 'App Android 6 MB Offline'}</span>
+                <span class="hero-proof-item">${ic('shield-lock', 'rl-icon-xs')} ${isEn ? 'Zero Ads & Tracking' : 'Cero Anuncios'}</span>
+                <span class="hero-proof-item">${ic('brain', 'rl-icon-xs')} ${isEn ? '30 AI Guides' : '30 Monografías IA'}</span>
               </div>
             </div>
 
@@ -653,12 +668,12 @@ function buildHome(lang) {
                   <img id="showcase-cover-img" src="${esc(firstBook.portada)}" alt="${esc(firstLoc.titulo)} cover" width="180" height="270">
                 </a>
                 <div class="showcase-info">
-                  <h2 id="showcase-title" style="font-size:1.45rem;margin-bottom:0.35rem;">${esc(firstLoc.titulo)}</h2>
+                  <h2 id="showcase-title" style="font-size:1.4rem;margin-bottom:0.35rem;">${esc(firstLoc.titulo)}</h2>
                   <div class="showcase-author" id="showcase-author">${esc(firstLoc.autor)} - ${esc(firstLoc.categoriaLabel)}</div>
                   <p class="showcase-desc" id="showcase-desc">${esc(firstLoc.descripcionCorta)}</p>
                   <div class="showcase-actions">
-                    <a href="${baseBook}${firstBook.id}.html" class="btn-book-detail" id="showcase-btn-ficha">${ic('file-text', 'rl-icon-xs')} ${isEn ? 'Details & Excerpt' : 'Ver Ficha'}</a>
-                    <a id="showcase-btn-amazon" href="${esc(firstBook.amazonUrl)}" target="_blank" rel="noopener noreferrer" class="btn-book-amazon">${ic('amazon', 'rl-icon-xs')} ${isEn ? 'Amazon' : 'Ver en Amazon'}</a>
+                    <a href="${baseBook}${firstBook.id}.html" class="btn-book-detail" id="showcase-btn-ficha">${ic('file-text', 'rl-icon-xs')} ${isEn ? 'Details' : 'Ver Ficha'}</a>
+                    <a id="showcase-btn-amazon" href="${esc(firstBook.amazonUrl)}" target="_blank" rel="noopener noreferrer" class="btn-book-amazon">${ic('amazon', 'rl-icon-xs')} Amazon</a>
                   </div>
                 </div>
               </div>
@@ -670,19 +685,75 @@ function buildHome(lang) {
         </div>
       </section>
 
+      <section id="daily-ritual" class="daily-ritual-band">
+        <div class="container">
+          ${renderSectionMarker('01', isEn ? 'DAILY RITUAL' : 'RITUAL DIARIO')}
+          <div class="daily-ritual-card reveal-on-scroll">
+            <div>
+              <div class="ritual-date-tag">${ic('calendar', 'rl-icon-xs')} <span id="ritual-today-date">${TODAY}</span> - ${isEn ? 'STREAK:' : 'RACHA:'} <span id="ritual-streak-val">0 ${isEn ? 'days' : 'días'}</span></div>
+              <h2 class="section-heading" style="margin-bottom:0.6rem;">${isEn ? '60-Second Focus Warm-Up' : 'Calentamiento Mental de 60 Segundos'}</h2>
+              <p class="section-sub" style="margin-top:0;">${isEn
+                ? 'Start your session right here with today\'s unique 4x4 Mini Sudoku. Progress stays privately in your browser so every visit picks up your streak.'
+                : 'Arranca tu sesión aquí mismo con el Mini Sudoku 4x4 único de hoy. Tu progreso y racha se guardan de forma privada en tu navegador.'}</p>
+              <div class="ritual-checklist">
+                <a href="#daily-ritual" class="ritual-check-row" id="ritual-row-mini">
+                  <span class="ritual-check-left"><span class="ritual-status-dot"></span>${isEn ? 'Daily 4x4 Mini Sudoku' : 'Mini Sudoku 4x4 del Día'}</span>
+                  <span class="ritual-status-meta" id="ritual-meta-mini">${isEn ? '60 SEC' : '60 SEG'}</span>
+                </a>
+                <a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}" class="ritual-check-row" id="ritual-row-sudoku">
+                  <span class="ritual-check-left"><span class="ritual-status-dot"></span>${isEn ? 'Full 9x9 Daily Sudoku' : 'Sudoku 9x9 Reto del Día'}</span>
+                  <span class="ritual-status-meta" id="ritual-meta-sudoku">${isEn ? 'PLAY 9x9' : 'JUGAR 9x9'}</span>
+                </a>
+                <a href="${isEn ? '/encyclopedia/' : '/enciclopedia/'}" class="ritual-check-row" id="ritual-row-ia">
+                  <span class="ritual-check-left"><span class="ritual-status-dot"></span>${isEn ? 'AI Encyclopedia Progress' : 'Progreso Enciclopedia IA'}</span>
+                  <span class="ritual-status-meta" id="ritual-meta-ia">0 / 30</span>
+                </a>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                <a href="${isEn ? '/games/free-word-search.html' : '/juegos/sopas-de-letras-gratis.html'}" class="btn-editorial outline" style="padding:0.65rem 1.15rem;font-size:0.84rem;">${ic('search-grid', 'rl-icon-xs')} ${isEn ? 'Word Search Pro' : 'Sopas de Letras Pro'}</a>
+                <a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}" class="btn-editorial emerald" style="padding:0.65rem 1.15rem;font-size:0.84rem;">${ic('play', 'rl-icon-xs')} ${isEn ? 'Full 9x9 Sudoku' : 'Sudoku 9x9 Completo'}</a>
+              </div>
+            </div>
+
+            <div class="mini-sudoku-shell" aria-label="${isEn ? 'Daily 4x4 Mini Sudoku' : 'Mini Sudoku 4x4 del día'}">
+              <div class="mini-sudoku-topbar">
+                <span>${isEn ? 'MINI SUDOKU 4x4' : 'MINI SUDOKU 4x4'}</span>
+                <span class="mini-sudoku-timer">${ic('clock', 'rl-icon-xs')} <span id="mini-sudoku-timer">00:00</span></span>
+              </div>
+              <div id="mini-sudoku-grid" class="mini-sudoku-grid"></div>
+              <div class="mini-sudoku-pad" role="group" aria-label="${isEn ? 'Digit pad' : 'Teclado numérico'}">
+                <button type="button" class="mini-pad-btn" data-mini-digit="1">1</button>
+                <button type="button" class="mini-pad-btn" data-mini-digit="2">2</button>
+                <button type="button" class="mini-pad-btn" data-mini-digit="3">3</button>
+                <button type="button" class="mini-pad-btn" data-mini-digit="4">4</button>
+                <button type="button" class="mini-pad-btn" data-mini-digit="0" aria-label="${isEn ? 'Clear cell' : 'Borrar celda'}">${ic('eraser', 'rl-icon-sm')}</button>
+              </div>
+              <div id="mini-sudoku-msg" class="mini-sudoku-msg">${isEn ? 'Tap an empty cell and enter 1-4.' : 'Toca una celda vacía e ingresa 1-4.'}</div>
+              <div id="mini-sudoku-done" class="mini-sudoku-done" hidden>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;">
+                  <a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}" class="btn-editorial emerald" style="padding:0.55rem 0.95rem;font-size:0.78rem;">${isEn ? 'Try 9x9 Daily' : 'Probar 9x9'}</a>
+                  <a href="${baseBook}the-big-book-of-sudoku.html" class="btn-editorial outline" style="padding:0.55rem 0.95rem;font-size:0.78rem;">${isEn ? '320-Puzzle Book' : 'Libro 320 Puzzles'}</a>
+                  <button type="button" class="btn-puzzle-tool" id="mini-sudoku-reset">${ic('refresh', 'rl-icon-xs')}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="catalogo-libros" class="editorial-section">
         <div class="container">
-          <div class="section-header-editorial" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;">
+          ${renderSectionMarker('02', isEn ? 'PUBLISHED EDITIONS' : 'EDICIONES PUBLICADAS')}
+          <div class="section-header-editorial">
             <div>
-              <span class="section-kicker">${isEn ? 'AMAZON KDP CATALOG - PAPERBACK & KINDLE' : 'CATÁLOGO AMAZON KDP - TAPA BLANDA Y KINDLE'}</span>
-              <h2 class="section-heading">${isEn ? 'Published Books by Ruichis Lab' : 'Libros Publicados por Ruichis Lab'}</h2>
+              <h2 class="section-heading">${isEn ? 'Books Built for Real Focus' : 'Libros de Foco y Retos en Amazon'}</h2>
               <p class="section-sub">${isEn
-                ? 'Explore our five independent editions covering progressive Sudoku puzzles, themed word searches, and asymmetric deep-focus strategy.'
-                : 'Explora nuestras cinco obras independientes: Sudoku progresivo, sopas de letras temáticas y productividad asimétrica.'}</p>
+                ? 'Five independent editions on Amazon: progressive Sudoku puzzles, themed word search volumes, and asymmetric productivity.'
+                : 'Cinco obras independientes en Amazon: Sudoku progresivo, colecciones de sopas de letras y productividad asimétrica.'}</p>
             </div>
-            <a href="${baseBook}" class="btn-editorial outline" style="flex-shrink:0;">${ic('books', 'rl-icon-sm')} ${isEn ? 'Full Catalog' : 'Catálogo Completo'}</a>
+            <a href="${baseBook}" class="btn-editorial outline" style="flex-shrink:0;">${ic('books', 'rl-icon-sm')} ${isEn ? 'Full Catalog (5)' : 'Catálogo Completo (5)'}</a>
           </div>
-          <div class="books-grid">
+          <div class="books-grid reveal-on-scroll">
             ${LIBROS.slice(0, 4).map((b) => renderBookCard(b, lang)).join('\n')}
           </div>
         </div>
@@ -690,18 +761,28 @@ function buildHome(lang) {
 
       <section id="gimnasio-mental" class="editorial-section gimnasio-mental-section">
         <div class="container">
-          <div class="section-header-editorial" style="display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;">
+          ${renderSectionMarker('03', isEn ? 'ANDROID & MENTAL GYM' : 'ANDROID Y GIMNASIO MENTAL')}
+          <div class="home-app-banner reveal-on-scroll" style="margin-top:0;margin-bottom:2rem;">
             <div>
-              <span class="section-kicker">${isEn ? 'FREE WEB ARENA & OFFLINE ANDROID APP' : 'ARENA WEB GRATIS Y APP ANDROID OFFLINE'}</span>
-              <h2 class="section-heading">${isEn ? 'Mental Gym & Mobile Games' : 'Gimnasio Mental y Juegos Android'}</h2>
-              <p class="section-sub">${isEn
-                ? 'Play directly in your browser without ads, or carry 3D Chess, 3D Checkers, Sudoku Pro, and Word Search offline on Android.'
-                : 'Juega gratis desde el navegador sin anuncios, o lleva Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras sin conexión en Android.'}</p>
+              <span class="section-kicker">${isEn ? 'NEW ON GOOGLE PLAY - ANDROID' : 'NUEVO EN GOOGLE PLAY - ANDROID'}</span>
+              <h2 class="section-heading" style="margin-bottom:0.65rem;">${isEn ? 'Ruichis Lab: Mental Games' : 'Ruichis Lab: Juegos mentales'}</h2>
+              <p style="color:var(--text-secondary);line-height:1.68;max-width:none;">${isEn
+                ? 'Four classic strategy and logic games inside one ~6 MB offline Android app: Three.js 3D Chess, 3D Checkers, Sudoku Pro, and Word Search across 5 languages. Zero ads, zero tracking, zero INTERNET permission.'
+                : 'Cuatro clásicos de estrategia y lógica en una app Android de ~6 MB que funciona 100% sin conexión: Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras en 5 idiomas. Cero anuncios y cero rastreo.'}</p>
+              <div class="app-spec-pills">
+                <span class="app-spec-pill">${ic('wifi-off', 'rl-icon-xs')} 100% Offline</span>
+                <span class="app-spec-pill">${ic('shield-lock', 'rl-icon-xs')} ${isEn ? 'Zero Ads' : 'Sin Anuncios'}</span>
+                <span class="app-spec-pill">${ic('download', 'rl-icon-xs')} ~6 MB</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                <a href="${ED.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn-google-play">${ic('google-play', 'rl-icon-sm')} ${isEn ? 'Get it on Google Play' : 'Descargar en Google Play'}</a>
+                <a href="${isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html'}" class="btn-editorial outline">${ic('smartphone', 'rl-icon-sm')} ${isEn ? 'See Screenshots' : 'Ver Capturas'}</a>
+              </div>
             </div>
-            <a href="${isEn ? '/mental-gym/' : '/gimnasio-mental/'}" class="btn-editorial emerald" style="flex-shrink:0;">${ic('play', 'rl-icon-sm')} ${isEn ? 'Open Mental Gym' : 'Abrir Gimnasio Mental'}</a>
+            ${renderAppTrio(lang, false)}
           </div>
 
-          <div class="gym-hub-grid" style="margin-bottom:0;grid-template-columns:repeat(auto-fit, minmax(min(290px, 100%), 1fr));">
+          <div class="gym-hub-grid reveal-on-scroll" style="margin-bottom:0;grid-template-columns:repeat(auto-fit, minmax(min(290px, 100%), 1fr));">
             <a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}" class="gym-hub-card" style="text-decoration:none;">
               <div class="hub-card-header">
                 <span class="hub-card-badge">${isEn ? 'PURE LOGIC - 9x9' : 'LÓGICA PURA - 9x9'}</span>
@@ -722,47 +803,32 @@ function buildHome(lang) {
               <div class="hub-card-tags"><span>${isEn ? '100+ Words' : '100+ Palabras'}</span><span>${isEn ? 'Play Free' : 'Jugar Gratis'}</span></div>
             </a>
           </div>
-
-          <div class="home-app-banner">
-            <div>
-              <span class="section-kicker">${isEn ? 'NEW ON GOOGLE PLAY - ANDROID' : 'NUEVO EN GOOGLE PLAY - ANDROID'}</span>
-              <h3 style="font-size:1.75rem;margin-bottom:0.65rem;">${isEn ? 'Ruichis Lab: Mental Games' : 'Ruichis Lab: Juegos mentales'}</h3>
-              <p style="color:var(--text-secondary);line-height:1.68;max-width:none;">${isEn
-                ? 'Four classic strategy and logic games in one ~6 MB offline app: 3D Chess (Three.js), 3D Checkers, Sudoku Pro, and Word Search across 5 languages. Zero ads, zero tracking, zero invasive permissions.'
-                : 'Cuatro clásicos de estrategia y lógica en una sola app offline de ~6 MB: Ajedrez 3D (Three.js), Damas 3D, Sudoku Pro y Sopa de Letras en 5 idiomas. Cero anuncios, cero rastreo y cero permisos invasivos.'}</p>
-              <div class="app-spec-pills">
-                <span class="app-spec-pill">${ic('wifi-off', 'rl-icon-xs')} 100% Offline</span>
-                <span class="app-spec-pill">${ic('shield-lock', 'rl-icon-xs')} ${isEn ? 'Zero Ads' : 'Sin Anuncios'}</span>
-                <span class="app-spec-pill">${ic('download', 'rl-icon-xs')} ~6 MB</span>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-                <a href="${ED.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn-google-play">${ic('google-play', 'rl-icon-sm')} ${isEn ? 'Get it on Google Play' : 'Descargar en Google Play'}</a>
-                <a href="${isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html'}" class="btn-editorial outline">${ic('smartphone', 'rl-icon-sm')} ${isEn ? 'See Screenshots & Details' : 'Ver Capturas y Detalles'}</a>
-              </div>
-            </div>
-            <div class="home-app-preview-pair">
-              <img src="/src/assets/apps/juegos-mentales-menu.jpg" alt="${esc(isEn ? JM.screenshots[0].altEn : JM.screenshots[0].altEs)}" loading="lazy" width="180" height="360">
-              <img src="/src/assets/apps/juegos-mentales-chess-3d.jpg" alt="${esc(isEn ? JM.screenshots[1].altEn : JM.screenshots[1].altEs)}" loading="lazy" width="180" height="360">
-            </div>
-          </div>
         </div>
       </section>
 
       <section id="ecosistema-digital" class="editorial-section" style="border-bottom:none;">
         <div class="container">
-          <div class="section-header-editorial">
-            <span class="section-kicker">${isEn ? 'SOFTWARE, PRIVACY & OPEN KNOWLEDGE' : 'SOFTWARE, PRIVACIDAD Y CONOCIMIENTO ABIERTO'}</span>
-            <h2 class="section-heading">${isEn ? 'Digital Lab & AI Encyclopedia' : 'Laboratorio Digital y Enciclopedia IA'}</h2>
-          </div>
-          <div class="digital-lab-grid">
-            <article class="lab-tool-card">
-              <div>
-                <span class="lab-tool-badge">${isEn ? 'FREE LIBRARY - 30 GUIDES' : 'BIBLIOTECA ABIERTA - 30 MONOGRAFÍAS'}</span>
-                <h3>${isEn ? 'Universal AI Encyclopedia' : 'Enciclopedia Universal de IA'}</h3>
-                <p>${isEn ? 'Thirty clear, fact-checked monographs covering Machine Learning, Transformers, LLMs, RAG, Agents, Medicine, Robotics, Local AI, and Safety.' : 'Treinta monografías verificadas en lenguaje claro: desde Machine Learning y Transformers hasta RAG, Agentes, Medicina, Robótica y Seguridad.'}</p>
+          ${renderSectionMarker('04', isEn ? 'DAILY READ & SOFTWARE LAB' : 'LECTURA DIARIA Y SOFTWARE')}
+          <div id="daily-ia-spotlight" class="daily-read-card reveal-on-scroll">
+            <div>
+              <span class="section-kicker">${isEn ? "TODAY'S 6-MINUTE AI READ" : 'LECTURA IA RECOMENDADA DE HOY'}</span>
+              <div id="daily-ia-meta" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-bottom:0.45rem;">${esc(isEn ? IA_ARTS[0].categoriaLabelEn + ' - ' + IA_ARTS[0].tiempoLecturaEn : IA_ARTS[0].categoriaLabel + ' - ' + IA_ARTS[0].tiempoLectura)}</div>
+              <h2 id="daily-ia-title" style="font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:0.65rem;">${esc(isEn ? IA_ARTS[0].tituloEn : IA_ARTS[0].titulo)}</h2>
+              <p id="daily-ia-desc" style="color:var(--text-secondary);line-height:1.68;max-width:none;margin-bottom:1.25rem;">${esc(isEn ? IA_ARTS[0].resumenEn : IA_ARTS[0].resumen)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+                <a id="daily-ia-cta" href="${isEn ? '/encyclopedia/' + IA_ARTS[0].enId + '.html' : '/enciclopedia/' + IA_ARTS[0].id + '.html'}" class="btn-editorial primary">${ic('brain', 'rl-icon-sm')} ${isEn ? 'Read Today\'s Guide' : 'Leer Guía de Hoy'}</a>
+                <a id="daily-ia-resume" href="#" class="btn-editorial outline" hidden></a>
+                <a href="${isEn ? '/encyclopedia/' : '/enciclopedia/'}" class="topbar-link" style="text-decoration:none;">${isEn ? 'Browse all 30 guides' : 'Ver las 30 monografías'} ${ic('arrow-right', 'rl-icon-xs')}</a>
               </div>
-              <div style="margin-top:1rem;"><a href="${isEn ? '/encyclopedia/' : '/enciclopedia/'}" class="btn-book-detail">${ic('brain', 'rl-icon-xs')} ${isEn ? 'Read Encyclopedia' : 'Abrir Enciclopedia IA'}</a></div>
-            </article>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--primary-color);font-weight:700;margin-bottom:0.55rem;letter-spacing:0.08em;">${isEn ? 'YOUR READING PROGRESS' : 'TU PROGRESO DE LECTURA'}</div>
+              <div class="ia-progress-track" style="height:9px;margin-bottom:0.65rem;"><div id="home-ia-progress-fill" class="ia-progress-fill"></div></div>
+              <div id="home-ia-progress-text" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-secondary);">0 / 30 ${isEn ? 'guides read' : 'monografías leídas'}</div>
+            </div>
+          </div>
+
+          <div class="digital-lab-grid reveal-on-scroll" style="grid-template-columns:repeat(auto-fit, minmax(min(300px, 100%), 1fr));">
             <article class="lab-tool-card">
               <div>
                 <span class="lab-tool-badge">MICROSOFT STORE - WINDOWS</span>
@@ -824,7 +890,7 @@ function buildHome(lang) {
       jsonLdGraph: ld,
       bodyHtml,
       extraHead: autoDetectHead,
-      extraScripts: '<script src="/src/js/catalogo-datos.js"></script>',
+      extraScripts: '<script src="/src/js/catalogo-datos.js"></script>\n  <script src="/src/js/enciclopedia-datos.js"></script>',
       changefreq: 'weekly',
       priority: isEn ? '1.0' : '0.95'
     })
@@ -988,6 +1054,10 @@ function buildBooks(lang) {
               </section>
             </div>
           </div>
+          ${renderRetentionNext(lang, [
+            { href: gameUrl, kicker: isEn ? 'TRY IT FREE ONLINE' : 'PRUÉBALO GRATIS ONLINE', title: gameLabel, desc: isEn ? 'Jump straight into the browser edition with zero ads or downloads.' : 'Juega directamente desde el navegador sin anuncios ni descargas.' },
+            { href: isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html', kicker: isEn ? 'ANDROID OFFLINE APP' : 'APP ANDROID OFFLINE', title: isEn ? 'Ruichis Lab: Mental Games' : 'Ruichis Lab: Juegos mentales', desc: isEn ? 'Carry 3D Chess, 3D Checkers, Sudoku Pro, and Word Search offline (~6 MB).' : 'Lleva Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras sin conexión (~6 MB).' }
+          ])}
         </div>
       </section>`;
 
@@ -1602,12 +1672,7 @@ function buildAndroidApp(lang) {
             </div>
           </div>
           <div style="display:flex;justify-content:center;">
-            <figure class="phone-frame" style="max-width:295px;width:100%;">
-              <button type="button" class="phone-frame-btn" data-lightbox-src="${JM.screenshots[0].src}" data-lightbox-alt="${esc(isEn ? JM.screenshots[0].altEn : JM.screenshots[0].altEs)}" data-lightbox-caption="${esc(isEn ? JM.screenshots[0].captionEn : JM.screenshots[0].captionEs)}">
-                <img src="${JM.screenshots[0].src}" alt="${esc(isEn ? JM.screenshots[0].altEn : JM.screenshots[0].altEs)}" width="295" height="590">
-              </button>
-              <figcaption>${esc(isEn ? JM.screenshots[0].captionEn : JM.screenshots[0].captionEs)}</figcaption>
-            </figure>
+            ${renderAppTrio(lang, true)}
           </div>
         </div>
       </div>
@@ -1964,7 +2029,7 @@ function buildEncyclopedia(lang) {
     const search = [title, summary, catLabel, ...tags].join(' ').toLowerCase();
 
     return `
-          <a href="${basePath}${slug}.html" class="ia-article-card" data-article-id="${slug}" data-cat="${art.categoria}" data-level="${level}" data-search="${esc(search)}">
+          <a href="${basePath}${slug}.html" class="ia-article-card" data-article-id="${slug}" data-canonical-id="${art.id}" data-cat="${art.categoria}" data-level="${level}" data-search="${esc(search)}">
             <div class="ia-card-top">
               <span class="ia-card-icon-box">${ic(art.icon, 'rl-icon-md')}</span>
               <div class="ia-card-meta-pills">
@@ -1997,6 +2062,12 @@ function buildEncyclopedia(lang) {
             <div class="ia-stat-pill"><strong>${isEn ? 'Free' : 'Gratis'}</strong> ${isEn ? 'No Ads' : 'Sin Anuncios'}</div>
           </div>
         </header>
+
+        <div class="ia-curriculum-bar">
+          <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--primary-color);font-weight:700;letter-spacing:0.08em;">${isEn ? 'YOUR PROGRESS' : 'TU PROGRESO'}</div>
+          <div class="ia-progress-track"><div id="ia-curriculum-fill" class="ia-progress-fill"></div></div>
+          <div id="ia-curriculum-text" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">0 / 30</div>
+        </div>
 
         <div class="ia-controls-panel">
           <div class="ia-search-row">
@@ -2127,7 +2198,7 @@ function buildEncyclopedia(lang) {
               </ul>
             </nav>
 
-            <article id="ia-static-article" data-article-id="${slug}" class="ia-reader-article">
+            <article id="ia-static-article" data-article-id="${slug}" data-canonical-id="${art.id}" class="ia-reader-article">
               <div class="ia-markdown-body">
                 ${parsed.html}
               </div>
@@ -2144,6 +2215,10 @@ function buildEncyclopedia(lang) {
               </div>
             </article>
           </div>
+          ${renderRetentionNext(lang, [
+            { href: isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html', kicker: isEn ? '3-MINUTE FOCUS RESET' : 'PAUSA COGNITIVA', title: isEn ? 'Play Free 9x9 Sudoku' : 'Jugar Sudoku 9x9 Gratis', desc: isEn ? 'Clear attention residue after reading with one quick ad-free puzzle.' : 'Despeja el residuo atencional tras leer con un tablero rápido sin anuncios.' },
+            { href: isEn ? '/books/asymmetric-productivity-en.html' : '/libros/productividad-asimetrica-es.html', kicker: isEn ? 'FROM RUICHIS LAB PRESS' : 'EDITORIAL RUICHIS LAB', title: isEn ? 'Asymmetric Productivity' : 'Productividad Asimétrica', desc: isEn ? 'Learn the 2-hour deep execution system on Amazon Kindle and paperback.' : 'Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.' }
+          ])}
         </div>
       </section>`;
 

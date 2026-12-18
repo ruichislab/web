@@ -1,37 +1,38 @@
 :root {
-  /* Paleta Editorial Literaria & Cognitiva (Dark Obsidian + Oro Editorial + Esmeralda) */
-  --primary-color: #D4AF37;       /* Oro Editorial Clásico */
-  --primary-hover: #E6C65A;       /* Oro Iluminado */
-  --secondary-color: #00A8FF;     /* Azul Cian Cognitivo */
-  --accent-color: #10B981;        /* Esmeralda Gimnasio Mental */
-  --accent-amber: #F59E0B;        /* Ámbar Amazon KDP */
+  /* Editorial Palette: Warm Obsidian Ink & Antique Brushed Brass */
+  --primary-color: #D6B25E;       /* Antique Brushed Brass */
+  --primary-hover: #E7C97D;       /* Warm Lit Brass */
+  --secondary-color: #5FA8D3;     /* Muted Editorial Steel Blue */
+  --accent-color: #1DA67A;        /* Refined Forest Emerald (Play & Android) */
+  --accent-amber: #C9973E;        /* Burnished Amber (Amazon KDP) */
 
-  /* Superficies Oscuras de Alto Contraste */
-  --background-primary: #090D16;  /* Tinta Obsidiana Profunda */
-  --background-secondary: #111827;/* Pizarra Editorial */
-  --background-tertiary: #1A2333; /* Superficie Elevada */
-  --surface-card: rgba(17, 24, 39, 0.88);
-  --surface-glass: rgba(13, 19, 33, 0.85);
+  /* Warm Obsidian Surfaces */
+  --background-primary: #0B0C0E;  /* Deep Obsidian Ink */
+  --background-secondary: #121419;/* Warm Slate */
+  --background-tertiary: #191C23; /* Elevated Surface */
+  --surface-card: #13151B;
+  --surface-elevated: #1A1D25;
+  --surface-glass: rgba(11, 12, 14, 0.86);
 
-  /* Textos */
-  --text-primary: #F8FAFC;        /* Marfil Puro */
-  --text-secondary: #CBD5E1;      /* Gris Plata Lectura */
-  --text-muted: #94A3B8;          /* Metadatos / Subtítulos */
-  --border-color: rgba(212, 175, 55, 0.22);
-  --border-subtle: rgba(255, 255, 255, 0.08);
+  /* Typography Colors */
+  --text-primary: #F5F2EB;        /* Warm Ivory */
+  --text-secondary: #C2BEB4;      /* Warm Stone */
+  --text-muted: #8C887E;          /* Archival Grey */
+  --border-color: rgba(214, 178, 94, 0.22);
+  --border-subtle: rgba(245, 242, 235, 0.08);
 
-  /* Estados */
-  --success-color: #10B981;
-  --warning-color: #F59E0B;
-  --danger-color: #F43F5E;
-  --info-color: #38BDF8;
+  /* Semantic States */
+  --success-color: #1DA67A;
+  --warning-color: #D6B25E;
+  --danger-color: #E05A6D;
+  --info-color: #5FA8D3;
 
-  /* Tipografía Editorial & Técnica */
+  /* Editorial & Technical Typography */
   --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Roboto Mono', monospace;
 
-  /* Escala Tipográfica */
+  /* Type Scale */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -42,7 +43,7 @@
   --text-4xl: 2.65rem;
   --text-5xl: 3.4rem;
 
-  /* Espaciado */
+  /* Spacing */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
@@ -52,21 +53,21 @@
   --spacing-3xl: 4rem;
   --spacing-4xl: 5rem;
 
-  /* Sombras */
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
-  --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.55);
-  --shadow-book: -8px 12px 28px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(212, 175, 55, 0.12);
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.58);
+  --shadow-book: -10px 14px 30px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(214, 178, 94, 0.08);
 
-  /* Bordes y Radios */
+  /* Radii */
   --border-radius-sm: 6px;
   --border-radius-md: 10px;
   --border-radius-lg: 16px;
   --border-radius-xl: 22px;
   --border-width: 1px;
 
-  /* Transiciones */
-  --transition-fast: 0.15s ease;
+  /* Transitions */
+  --transition-fast: 0.16s ease;
   --transition-base: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Z-index */
@@ -76,20 +77,23 @@
   --z-tooltip: 2100;
 }
 
-/* Modo Papel Cálido (Lectura Diurna Opcional) */
+/* Warm Paper Mode: Archival Vellum & Burnished Ink */
 body.theme-paper {
-  --background-primary: #F7F3EA;
-  --background-secondary: #EFE9DA;
-  --background-tertiary: #E5DEC9;
-  --surface-card: #FCF9F2;
-  --surface-glass: rgba(247, 243, 234, 0.92);
-  --text-primary: #18181B;
-  --text-secondary: #3F3F46;
-  --text-muted: #64748B;
-  --primary-color: #9A6F0B;
-  --primary-hover: #7C5806;
-  --secondary-color: #0284C7;
-  --border-color: rgba(154, 111, 11, 0.28);
-  --border-subtle: rgba(24, 24, 27, 0.1);
-  --shadow-book: -6px 10px 22px rgba(24, 24, 27, 0.22);
+  --background-primary: #F6F2E8;
+  --background-secondary: #EDE7D9;
+  --background-tertiary: #E3DBCA;
+  --surface-card: #FBF9F4;
+  --surface-elevated: #FFFFFF;
+  --surface-glass: rgba(246, 242, 232, 0.90);
+  --text-primary: #151412;
+  --text-secondary: #3E3C37;
+  --text-muted: #6C6960;
+  --primary-color: #8F6812;
+  --primary-hover: #6E4F0B;
+  --secondary-color: #2B6A8E;
+  --accent-color: #0D7A57;
+  --accent-amber: #9E6E16;
+  --border-color: rgba(143, 104, 18, 0.24);
+  --border-subtle: rgba(21, 20, 18, 0.09);
+  --shadow-book: -8px 12px 24px rgba(21, 20, 18, 0.20);
 }

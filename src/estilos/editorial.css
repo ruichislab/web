@@ -5222,3 +5222,863 @@ a.ia-article-card.is-bookmarked .ia-card-cat::after {
 @media (max-width: 1080px) {
   .nav-editorial .nav-link { font-size: 0.85rem; }
 }
+
+/* ==========================================================================
+   16. EDITORIAL REDESIGN & HIGH-RETENTION INTERACTIVE SYSTEM
+   ========================================================================== */
+
+/* Subtle tactile paper/film grain overlay (zero heavy assets) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body.theme-paper::before {
+  opacity: 0.032;
+}
+
+/* Scrollbar harmonized with Warm Obsidian / Brass */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 178, 94, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Calmer, ultra-clean Topbar */
+.editorial-topbar {
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.38rem 0;
+}
+
+body.theme-paper .editorial-topbar {
+  background: var(--background-secondary);
+  border-bottom-color: var(--border-subtle);
+}
+
+.topbar-colophon {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Architectural Sticky Header (zero neon glow) */
+.header-cyber {
+  background: var(--surface-glass);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+  padding: 0.72rem 0;
+}
+
+body.theme-paper .header-cyber {
+  background: var(--surface-glass);
+  box-shadow: 0 1px 0 rgba(21, 20, 18, 0.06);
+}
+
+.brand-monogram {
+  background: linear-gradient(145deg, rgba(214, 178, 94, 0.18), rgba(214, 178, 94, 0.04));
+  border: 1px solid rgba(214, 178, 94, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  width: 40px;
+  height: 40px;
+  font-size: 1.15rem;
+}
+
+body.theme-paper .brand-monogram {
+  background: #151412;
+  color: #D6B25E;
+  border-color: #151412;
+}
+
+.nav-editorial .nav-link.active {
+  color: var(--primary-color);
+  background: transparent;
+  border-bottom-color: var(--primary-color);
+  border-radius: 0;
+}
+
+.nav-editorial .nav-link.nav-pill-games {
+  background: rgba(29, 166, 122, 0.10);
+  border: 1px solid rgba(29, 166, 122, 0.28);
+  border-radius: 999px;
+  padding: 0.36rem 0.72rem;
+}
+
+.nav-editorial .nav-link.nav-pill-games:hover {
+  background: rgba(29, 166, 122, 0.18);
+  border-color: var(--accent-color);
+}
+
+/* Understated Editorial Hero (single warm overhead wash, fits cleanly above fold) */
+.hero-editorial {
+  padding: 3.1rem 0 3.6rem;
+  background:
+    radial-gradient(ellipse 72% 55% at 50% -8%, rgba(214, 178, 94, 0.11) 0%, transparent 65%),
+    var(--background-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+body.theme-paper .hero-editorial {
+  background:
+    radial-gradient(ellipse 72% 55% at 50% -8%, rgba(143, 104, 18, 0.08) 0%, transparent 65%),
+    var(--background-primary);
+}
+
+.hero-editorial-grid {
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-headline {
+  font-size: clamp(2.45rem, 4.1vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  margin-bottom: 1.15rem;
+}
+
+.hero-lead {
+  font-size: 1.04rem;
+  line-height: 1.68;
+  margin-bottom: 1.65rem;
+  max-width: 54ch;
+}
+
+.hero-actions {
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Harmonized Buttons (Brass Primary, Emerald Secondary, Architectural Outline) */
+.btn-editorial.primary {
+  background: var(--primary-color);
+  color: #0B0C0E;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 22px rgba(214, 178, 94, 0.20);
+}
+
+.btn-editorial.primary:hover {
+  background: var(--primary-hover);
+  color: #0B0C0E;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 26px rgba(214, 178, 94, 0.28);
+}
+
+body.theme-paper .btn-editorial.primary {
+  background: #151412;
+  color: #F5F2EB;
+  box-shadow: 0 8px 20px rgba(21, 20, 18, 0.16);
+}
+
+body.theme-paper .btn-editorial.primary:hover {
+  background: #2B2925;
+  color: #F5F2EB;
+}
+
+.btn-editorial.emerald {
+  background: var(--accent-color);
+  color: #061A13;
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 22px rgba(29, 166, 122, 0.18);
+}
+
+.btn-editorial.emerald:hover {
+  background: #25BD8C;
+  color: #061A13;
+}
+
+body.theme-paper .btn-editorial.emerald {
+  background: #0D7A57;
+  color: #FFFFFF;
+  border-color: #0D7A57;
+}
+
+body.theme-paper .btn-editorial.emerald:hover {
+  background: #096145;
+  color: #FFFFFF;
+}
+
+.btn-book-amazon {
+  background: linear-gradient(135deg, #D6B25E 0%, #B8913D 100%);
+  color: #0B0C0E;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-book-amazon:hover {
+  filter: brightness(1.07);
+  color: #0B0C0E;
+}
+
+body.theme-paper .btn-book-amazon {
+  background: #8F6812;
+  color: #FFFFFF;
+}
+
+body.theme-paper .btn-book-amazon:hover {
+  background: #6E4F0B;
+  color: #FFFFFF;
+}
+
+/* Editorial Proof Line below Hero CTAs */
+.hero-proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.hero-proof-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.hero-proof-item .rl-icon {
+  color: var(--primary-color);
+}
+
+/* Elevated 3D Showcase Box */
+.hero-showcase-box {
+  background: linear-gradient(180deg, #161922 0%, #111319 100%);
+  border: 1px solid rgba(214, 178, 94, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 28px 65px rgba(0, 0, 0, 0.56);
+  padding: 1.75rem;
+}
+
+body.theme-paper .hero-showcase-box {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F2E7 100%);
+  border-color: rgba(143, 104, 18, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 22px 48px rgba(21, 20, 18, 0.10);
+}
+
+.showcase-cover-wrap img,
+.showcase-info {
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.hero-showcase-box.is-swapping .showcase-cover-wrap img,
+.hero-showcase-box.is-swapping .showcase-info {
+  opacity: 0.25;
+  transform: translateY(4px);
+}
+
+/* Architectural Book Cards */
+.book-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 28px rgba(0, 0, 0, 0.30);
+}
+
+body.theme-paper .book-card {
+  background: var(--surface-elevated);
+  border-color: rgba(21, 20, 18, 0.09);
+  box-shadow: 0 10px 28px rgba(21, 20, 18, 0.06);
+}
+
+.book-card:hover {
+  border-color: rgba(214, 178, 94, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px rgba(0, 0, 0, 0.44);
+}
+
+body.theme-paper .book-card:hover {
+  box-shadow: 0 18px 36px rgba(21, 20, 18, 0.11);
+}
+
+/* Numbered Editorial Section Header Rule */
+.editorial-section-marker {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.editorial-section-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  white-space: nowrap;
+}
+
+.editorial-section-rule {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, var(--border-color) 0%, transparent 100%);
+}
+
+/* Tighten vertical rhythm */
+.editorial-section {
+  padding: 4.25rem 0;
+}
+
+/* ==========================================================================
+   RETENTION 1: DAILY 4x4 MINI SUDOKU WARM-UP BAND
+   ========================================================================== */
+.daily-ritual-band {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(180deg, rgba(214, 178, 94, 0.03) 0%, transparent 100%);
+}
+
+body.theme-paper .daily-ritual-band {
+  background: linear-gradient(180deg, rgba(143, 104, 18, 0.04) 0%, transparent 100%);
+}
+
+.daily-ritual-card {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 2.75rem;
+  align-items: center;
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-xl);
+  padding: 2.4rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 50px rgba(0, 0, 0, 0.34);
+}
+
+body.theme-paper .daily-ritual-card {
+  background: var(--surface-elevated);
+  box-shadow: 0 16px 40px rgba(21, 20, 18, 0.07);
+}
+
+.ritual-date-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 0.65rem;
+}
+
+.ritual-checklist {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.4rem 0 1.6rem;
+}
+
+.ritual-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 0.95rem;
+  border-radius: var(--border-radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+body.theme-paper .ritual-check-row {
+  background: var(--background-primary);
+}
+
+.ritual-check-row:hover {
+  border-color: var(--border-color);
+}
+
+.ritual-check-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ritual-status-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+}
+
+.ritual-check-row.is-done .ritual-status-dot {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #061A13;
+}
+
+body.theme-paper .ritual-check-row.is-done .ritual-status-dot {
+  color: #FFFFFF;
+}
+
+.ritual-status-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ritual-check-row.is-done .ritual-status-meta {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+/* 4x4 Interactive Mini Sudoku Widget */
+.mini-sudoku-shell {
+  background: var(--background-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-lg);
+  padding: 1.35rem;
+  position: relative;
+}
+
+body.theme-paper .mini-sudoku-shell {
+  background: var(--background-primary);
+  border-color: rgba(21, 20, 18, 0.12);
+}
+
+.mini-sudoku-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.mini-sudoku-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.mini-sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 1rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-card);
+}
+
+.mini-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.mini-cell:nth-child(4n) {
+  border-right: none;
+}
+.mini-cell:nth-child(n+13) {
+  border-bottom: none;
+}
+.mini-cell:nth-child(4n+2) {
+  border-right: 2px solid rgba(214, 178, 94, 0.55);
+}
+.mini-cell:nth-child(n+5):nth-child(-n+8) {
+  border-bottom: 2px solid rgba(214, 178, 94, 0.55);
+}
+
+.mini-cell.is-given {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.035);
+  cursor: default;
+}
+
+body.theme-paper .mini-cell.is-given {
+  background: rgba(21, 20, 18, 0.05);
+}
+
+.mini-cell.is-user {
+  color: var(--primary-color);
+}
+
+.mini-cell.is-selected {
+  background: rgba(214, 178, 94, 0.22);
+  box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+
+.mini-cell.is-error {
+  color: var(--danger-color);
+  background: rgba(224, 90, 109, 0.14);
+}
+
+.mini-sudoku-pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.mini-pad-btn {
+  min-height: 44px;
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mini-pad-btn:hover {
+  background: rgba(214, 178, 94, 0.16);
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.mini-sudoku-msg {
+  text-align: center;
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  min-height: 1.25rem;
+}
+
+.mini-sudoku-msg.is-success {
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.mini-sudoku-msg.is-error {
+  color: var(--danger-color);
+}
+
+.mini-sudoku-done {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.mini-sudoku-done[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   RETENTION 2: STAGGERED 3-PHONE ANDROID SHOWCASE
+   ========================================================================== */
+.app-stage-trio {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem 0 0.75rem;
+  min-height: 360px;
+}
+
+.trio-phone {
+  position: relative;
+  background: #0A0B0E;
+  border: 1px solid rgba(214, 178, 94, 0.28);
+  border-radius: 22px;
+  padding: 6px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
+  flex-shrink: 0;
+}
+
+body.theme-paper .trio-phone {
+  border-color: rgba(21, 20, 18, 0.2);
+  box-shadow: 0 20px 42px rgba(21, 20, 18, 0.22);
+}
+
+.trio-phone img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 18.2;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 16px;
+}
+
+.trio-phone.left {
+  width: 148px;
+  transform: translateX(28px) translateY(18px) rotate(-6deg) scale(0.92);
+  opacity: 0.92;
+  z-index: 1;
+}
+
+.trio-phone.center {
+  width: 178px;
+  z-index: 3;
+  border-color: rgba(214, 178, 94, 0.52);
+  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75);
+}
+
+.trio-phone.right {
+  width: 148px;
+  transform: translateX(-28px) translateY(18px) rotate(6deg) scale(0.92);
+  opacity: 0.92;
+  z-index: 2;
+}
+
+.app-stage-trio:hover .trio-phone.left {
+  transform: translateX(10px) translateY(12px) rotate(-8deg) scale(0.94);
+}
+.app-stage-trio:hover .trio-phone.right {
+  transform: translateX(-10px) translateY(12px) rotate(8deg) scale(0.94);
+}
+.app-stage-trio:hover .trio-phone.center {
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* ==========================================================================
+   RETENTION 3: DAILY AI READ SPOTLIGHT & READING PROGRESS
+   ========================================================================== */
+.daily-read-card {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2rem;
+  align-items: center;
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-xl);
+  padding: 2rem 2.2rem;
+  margin-bottom: 2rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body.theme-paper .daily-read-card {
+  background: var(--surface-elevated);
+}
+
+.ia-curriculum-bar {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ia-progress-track {
+  flex: 1;
+  min-width: 180px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+body.theme-paper .ia-progress-track {
+  background: rgba(21, 20, 18, 0.1);
+}
+
+.ia-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a.ia-article-card.is-read {
+  border-color: rgba(29, 166, 122, 0.35);
+}
+
+a.ia-article-card.is-read .ia-card-cat::before {
+  content: "READ / ";
+  color: var(--accent-color);
+  font-weight: 800;
+}
+
+html[lang="es"] a.ia-article-card.is-read .ia-card-cat::before {
+  content: "LEÍDO / ";
+}
+
+/* ==========================================================================
+   RETENTION 4: CONTEXTUAL "KEEP EXPLORING" STRIP
+   ========================================================================== */
+.retention-next-strip {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.retention-next-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.retention-next-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 1.4rem 1.55rem;
+  border-radius: var(--border-radius-lg);
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.retention-next-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.retention-next-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.retention-next-card h3 {
+  font-size: 1.18rem;
+  margin: 0;
+}
+
+.retention-next-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: none;
+}
+
+/* Subtle Scroll Reveal (safe fallback: only hides when JS marks html.js-ready) */
+html.js-ready .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-ready .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-ready .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .trio-phone {
+    transition: none;
+  }
+}
+
+/* Responsive adjustments for redesigned sections */
+@media (max-width: 960px) {
+  .hero-editorial-grid,
+  .daily-ritual-card,
+  .daily-read-card,
+  .retention-next-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-editorial {
+    padding: 2.25rem 0 2.75rem;
+  }
+
+  .app-stage-trio {
+    min-height: 310px;
+  }
+
+  .trio-phone.left,
+  .trio-phone.right {
+    width: 120px;
+  }
+
+  .trio-phone.center {
+    width: 146px;
+  }
+}
+
+/* Guarantee HTML hidden attribute overrides flex/grid button classes */
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .daily-ritual-card,
+  .daily-read-card {
+    padding: 1.4rem;
+  }
+
+  .trio-phone.left {
+    width: 102px;
+    transform: translateX(18px) translateY(14px) rotate(-5deg) scale(0.92);
+  }
+  .trio-phone.right {
+    width: 102px;
+    transform: translateX(-18px) translateY(14px) rotate(5deg) scale(0.92);
+  }
+  .trio-phone.center {
+    width: 128px;
+  }
+  .app-stage-trio {
+    min-height: 270px;
+  }
+
+  .topbar-colophon {
+    display: none;
+  }
+}

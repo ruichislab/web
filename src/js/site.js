@@ -137,10 +137,14 @@
     const books = window.RUICHIS_CATALOGO.libros.filter((b) => b.destacado);
     if (!books.length) return;
 
+    const boxEl = thumbsContainer.closest('.hero-showcase-box');
     const baseBookPath = IS_EN ? '/books/' : '/libros/';
     let currentIdx = 0;
+    let swapTimer = null;
+    let autoTimer = null;
+    let pausedByUser = false;
 
-    const update = (idx) => {
+    const applyBook = (idx) => {
       currentIdx = (idx + books.length) % books.length;
       const book = books[currentIdx];
       const loc = book[LANG] || book.en;
@@ -174,18 +178,53 @@
       });
     };
 
+    const update = (idx, animate = true) => {
+      if (!animate || !boxEl) {
+        applyBook(idx);
+        return;
+      }
+      if (swapTimer) clearTimeout(swapTimer);
+      boxEl.classList.add('is-swapping');
+      swapTimer = setTimeout(() => {
+        applyBook(idx);
+        boxEl.classList.remove('is-swapping');
+      }, 150);
+    };
+
+    const stopAuto = () => {
+      pausedByUser = true;
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+
     thumbsContainer.querySelectorAll('.showcase-thumb').forEach((btn) => {
       btn.addEventListener('click', () => {
-        update(parseInt(btn.getAttribute('data-showcase-idx'), 10) || 0);
+        stopAuto();
+        update(parseInt(btn.getAttribute('data-showcase-idx'), 10) || 0, true);
       });
     });
 
     const prevBtn = document.getElementById('showcase-prev-btn');
     const nextBtn = document.getElementById('showcase-next-btn');
-    if (prevBtn) prevBtn.addEventListener('click', () => update(currentIdx - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => update(currentIdx + 1));
+    if (prevBtn) prevBtn.addEventListener('click', () => { stopAuto(); update(currentIdx - 1, true); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { stopAuto(); update(currentIdx + 1, true); });
 
-    update(0);
+    if (boxEl) {
+      boxEl.addEventListener('mouseenter', stopAuto, { once: true });
+      boxEl.addEventListener('focusin', stopAuto, { once: true });
+    }
+
+    update(0, false);
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      autoTimer = setInterval(() => {
+        if (!pausedByUser && !document.hidden) {
+          update(currentIdx + 1, true);
+        }
+      }, 9000);
+    }
   }
 
   // --- 6. Books Catalog Filter & Search (progressive enhancement over static HTML cards) ---
