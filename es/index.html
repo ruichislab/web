@@ -3,38 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruichis Lab | Libros en Amazon, Sudoku Gratis y App Juegos mentales</title>
-  <meta name="description" content="Editorial independiente: The Big Book of Sudoku (320 puzzles), Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales y Enciclopedia de IA con 30 monografías.">
+  <title>Ruichis Lab | Libros, Sudoku Gratis y App Juegos mentales</title>
+  <meta name="description" content="Descubre The Big Book of Sudoku, Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales (6 MB offline) y 30 guías IA.">
   <meta name="author" content="Ruichis Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://ruichislab.com/es/">
   <link rel="alternate" hreflang="en" href="https://ruichislab.com/">
   <link rel="alternate" hreflang="es" href="https://ruichislab.com/es/">
   <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Guías IA" href="https://ruichislab.com/es/feed.xml">
 
   <meta property="og:site_name" content="Ruichis Lab">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ruichis Lab | Libros en Amazon, Sudoku Gratis y App Juegos mentales">
-  <meta property="og:description" content="Editorial independiente: The Big Book of Sudoku (320 puzzles), Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales y Enciclopedia de IA con 30 monografías.">
+  <meta property="og:title" content="Ruichis Lab | Libros, Sudoku Gratis y App Juegos mentales">
+  <meta property="og:description" content="Descubre The Big Book of Sudoku, Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales (6 MB offline) y 30 guías IA.">
   <meta property="og:url" content="https://ruichislab.com/es/">
-  <meta property="og:image" content="https://ruichislab.com/src/assets/covers/the-big-book-of-sudoku.jpg">
-  <meta property="og:image:alt" content="The Big Book of Sudoku - Ruichis Lab">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Ruichis Lab — Libros, Juegos y Apps Offline">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ruichis Lab | Libros en Amazon, Sudoku Gratis y App Juegos mentales">
-  <meta name="twitter:description" content="Editorial independiente: The Big Book of Sudoku (320 puzzles), Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales y Enciclopedia de IA con 30 monografías.">
-  <meta name="twitter:image" content="https://ruichislab.com/src/assets/covers/the-big-book-of-sudoku.jpg">
+  <meta name="twitter:title" content="Ruichis Lab | Libros, Sudoku Gratis y App Juegos mentales">
+  <meta name="twitter:description" content="Descubre The Big Book of Sudoku, Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales (6 MB offline) y 30 guías IA.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
   <meta name="theme-color" content="#D4AF37">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="preload" as="image" href="/src/assets/covers/the-big-book-of-sudoku.webp" type="image/webp">
 
-  <link rel="stylesheet" href="/src/estilos/variables.css">
-  <link rel="stylesheet" href="/src/estilos/components.css">
-  <link rel="stylesheet" href="/src/estilos/modules.css">
-  <link rel="stylesheet" href="/src/estilos/main.css">
-  <link rel="stylesheet" href="/src/estilos/editorial.css">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,6 +88,14 @@
       "inLanguage": "es",
       "publisher": {
         "@id": "https://ruichislab.com/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://ruichislab.com/enciclopedia/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
       }
     },
     {
@@ -222,7 +231,7 @@
               <div class="showcase-main">
                 <a href="/libros/the-big-book-of-sudoku.html" class="showcase-cover-wrap book-3d-stage" id="showcase-cover-trigger">
                   <div class="book-3d-spine"></div>
-                  <img id="showcase-cover-img" src="/src/assets/covers/the-big-book-of-sudoku.jpg" alt="The Big Book of Sudoku cover" width="180" height="270">
+                  <picture><source type="image/webp" srcset="/src/assets/covers/the-big-book-of-sudoku.webp"><img src="/src/assets/covers/the-big-book-of-sudoku.jpg" alt="The Big Book of Sudoku cover" id="showcase-cover-img" width="180" height="270" fetchpriority="high"></picture>
                 </a>
                 <div class="showcase-info">
                   <h2 id="showcase-title" style="font-size:1.4rem;margin-bottom:0.35rem;">The Big Book of Sudoku</h2>
@@ -235,11 +244,11 @@
                 </div>
               </div>
               <div class="showcase-thumbs" id="showcase-thumbs-container" aria-label="Seleccionar libro">
-                <button type="button" class="showcase-thumb active" data-showcase-idx="0" title="The Big Book of Sudoku"><img src="/src/assets/covers/the-big-book-of-sudoku.jpg" alt="The Big Book of Sudoku" loading="lazy" width="60" height="90"></button>
-            <button type="button" class="showcase-thumb" data-showcase-idx="1" title="Asymmetric Productivity"><img src="/src/assets/covers/asymmetric-productivity-en.jpg" alt="Asymmetric Productivity" loading="lazy" width="60" height="90"></button>
-            <button type="button" class="showcase-thumb" data-showcase-idx="2" title="Productividad Asimétrica"><img src="/src/assets/covers/productividad-asimetrica-es.jpg" alt="Productividad Asimétrica" loading="lazy" width="60" height="90"></button>
-            <button type="button" class="showcase-thumb" data-showcase-idx="3" title="100 Grandes Sopas de Letras de Cultura General"><img src="/src/assets/covers/100-sopas-cultura-general.jpg" alt="100 Grandes Sopas de Letras de Cultura General" loading="lazy" width="60" height="90"></button>
-            <button type="button" class="showcase-thumb" data-showcase-idx="4" title="100 Grandes Sopas de Letras de Biología"><img src="/src/assets/covers/100-sopas-biologia.jpg" alt="100 Grandes Sopas de Letras de Biología" loading="lazy" width="60" height="90"></button>
+                <button type="button" class="showcase-thumb active" data-showcase-idx="0" data-webp="/src/assets/covers/the-big-book-of-sudoku.webp" title="The Big Book of Sudoku"><picture><source type="image/webp" srcset="/src/assets/covers/the-big-book-of-sudoku.webp"><img src="/src/assets/covers/the-big-book-of-sudoku.jpg" alt="The Big Book of Sudoku" loading="lazy" width="60" height="90"></picture></button>
+            <button type="button" class="showcase-thumb" data-showcase-idx="1" data-webp="/src/assets/covers/asymmetric-productivity-en.webp" title="Asymmetric Productivity"><picture><source type="image/webp" srcset="/src/assets/covers/asymmetric-productivity-en.webp"><img src="/src/assets/covers/asymmetric-productivity-en.jpg" alt="Asymmetric Productivity" loading="lazy" width="60" height="90"></picture></button>
+            <button type="button" class="showcase-thumb" data-showcase-idx="2" data-webp="/src/assets/covers/productividad-asimetrica-es.webp" title="Productividad Asimétrica"><picture><source type="image/webp" srcset="/src/assets/covers/productividad-asimetrica-es.webp"><img src="/src/assets/covers/productividad-asimetrica-es.jpg" alt="Productividad Asimétrica" loading="lazy" width="60" height="90"></picture></button>
+            <button type="button" class="showcase-thumb" data-showcase-idx="3" data-webp="/src/assets/covers/100-sopas-cultura-general.webp" title="100 Grandes Sopas de Letras de Cultura General"><picture><source type="image/webp" srcset="/src/assets/covers/100-sopas-cultura-general.webp"><img src="/src/assets/covers/100-sopas-cultura-general.jpg" alt="100 Grandes Sopas de Letras de Cultura General" loading="lazy" width="60" height="90"></picture></button>
+            <button type="button" class="showcase-thumb" data-showcase-idx="4" data-webp="/src/assets/covers/100-sopas-biologia.webp" title="100 Grandes Sopas de Letras de Biología"><picture><source type="image/webp" srcset="/src/assets/covers/100-sopas-biologia.webp"><img src="/src/assets/covers/100-sopas-biologia.jpg" alt="100 Grandes Sopas de Letras de Biología" loading="lazy" width="60" height="90"></picture></button>
               </div>
             </aside>
           </div>
@@ -310,39 +319,36 @@
             </div>
             <a href="/libros/" class="btn-editorial outline" style="flex-shrink:0;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo Completo (5)</a>
           </div>
-          <div class="books-grid reveal-on-scroll">
+          <div class="books-grid home-books-grid reveal-on-scroll">
             
-      <article class="book-card" data-book-id="the-big-book-of-sudoku" data-category="pasatiempos" data-search="the big book of sudoku letters &amp; challenges collection - 320 sudokus progresivos - fácil a experto (4 niveles) colección letras y retos letters &amp; challenges collection una colección pensada para desconectarse de las pantallas, relajar la mente y mantener el pensamiento lógico afilado. the big book of sudoku reúne 320 tableros progresivos repartidos en 4 niveles (fácil, medio, difícil y experto), presentados en formato grande con 2 sudokus por página, guía de estrategia y solucionario completo al final. aunque la edición está en inglés, el sudoku es un reto numérico universal apto para jugadores de cualquier idioma. b0ht2hjg9d">
+      <article class="book-card is-featured-wide" data-book-id="the-big-book-of-sudoku" data-category="pasatiempos" data-search="the big book of sudoku letters &amp; challenges collection - 320 sudokus progresivos - fácil a experto (4 niveles) colección letras y retos letters &amp; challenges collection una colección pensada para desconectarse de las pantallas, relajar la mente y mantener el pensamiento lógico afilado. the big book of sudoku reúne 320 tableros progresivos repartidos en 4 niveles (fácil, medio, difícil y experto), presentados en formato grande con 2 sudokus por página, guía de estrategia y solucionario completo al final. aunque la edición está en inglés, el sudoku es un reto numérico universal apto para jugadores de cualquier idioma. b0ht2hjg9d">
+        <div class="book-card-media">
+          <a href="/libros/the-big-book-of-sudoku.html" class="book-cover-frame book-3d-stage" aria-label="The Big Book of Sudoku">
+            <div class="book-3d-spine"></div>
+            <span class="book-lang-pill">EN</span>
+            <picture><source type="image/webp" srcset="/src/assets/covers/the-big-book-of-sudoku.webp"><img src="/src/assets/covers/the-big-book-of-sudoku.jpg" alt="The Big Book of Sudoku cover" loading="lazy" decoding="async" width="280" height="420"></picture>
+          </a>
+        </div>
         <div class="book-card-body">
-          <div class="book-card-columns">
-            <div class="book-cover-col">
-              <a href="/libros/the-big-book-of-sudoku.html" class="book-cover-frame book-3d-stage" aria-label="The Big Book of Sudoku">
-                <div class="book-3d-spine"></div>
-                <span class="book-lang-pill">EN</span>
-                <img src="/src/assets/covers/the-big-book-of-sudoku.jpg" alt="The Big Book of Sudoku cover" loading="lazy" decoding="async" width="240" height="360">
-              </a>
-            </div>
-            <div class="book-meta-col">
-              <div class="book-badges-row">
-                <span class="book-imprint-tag">Colección Letras y Retos</span>
-                <span class="book-asin-badge">ASIN: B0HT2HJG9D</span>
-              </div>
-              <h3 class="book-title"><a href="/libros/the-big-book-of-sudoku.html">The Big Book of Sudoku</a></h3>
-              <p class="book-subtitle">Letters &amp; Challenges Collection - 320 Sudokus Progresivos - Fácil a Experto (4 Niveles)</p>
-              <div class="book-specs-row">
-                <span class="book-format-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Tapa Blanda - Formato Grande - 2 Sudokus por Página</span>
-                <span class="book-author-badge">Idioma: <strong>Inglés (Universal numérico)</strong></span>
-              </div>
-              <p class="book-synopsis">Una colección pensada para desconectarse de las pantallas, relajar la mente y mantener el pensamiento lógico afilado. The Big Book of Sudoku reúne 320 tableros progresivos repartidos en 4 niveles (Fácil, Medio, Difícil y Experto), presentados en formato grande con 2 sudokus por página, guía de estrategia y solucionario completo al final. Aunque la edición está en inglés, el Sudoku es un reto numérico universal apto para jugadores de cualquier idioma.</p>
-              <div class="book-card-actions">
-                <a href="/libros/the-big-book-of-sudoku.html" class="btn-book-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Ficha y Extracto</a>
-                <a href="https://www.amazon.com/dp/B0HT2HJG9D" target="_blank" rel="noopener noreferrer" class="btn-book-amazon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Ver en Amazon</a>
-              </div>
-            </div>
+          <div class="book-badges-row">
+            <span class="book-imprint-tag">EDICIÓN DESTACADA - Colección Letras y Retos</span>
+            <span class="book-asin-badge">ASIN: B0HT2HJG9D</span>
+          </div>
+          <h3 class="book-title book-card-title"><a href="/libros/the-big-book-of-sudoku.html">The Big Book of Sudoku</a></h3>
+          <p class="book-subtitle">Letters &amp; Challenges Collection - 320 Sudokus Progresivos - Fácil a Experto (4 Niveles)</p>
+          <div class="book-specs-row">
+            <span class="book-format-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Tapa Blanda - Formato Grande - 2 Sudokus por Página</span>
+            <span class="book-author-badge">Idioma: <strong>Inglés (Universal numérico)</strong></span>
+          </div>
+          <p class="book-synopsis book-card-desc">Una colección pensada para desconectarse de las pantallas, relajar la mente y mantener el pensamiento lógico afilado. The Big Book of Sudoku reúne 320 tableros progresivos repartidos en 4 niveles (Fácil, Medio, Difícil y Experto), presentados en formato grande con 2 sudokus por página, guía de estrategia y solucionario completo al final. Aunque la edición está en inglés, el Sudoku es un reto numérico universal apto para jugadores de cualquier idioma.</p>
+          <div class="book-card-actions">
+            <a href="/libros/the-big-book-of-sudoku.html" class="btn-book-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Ficha y Extracto</a>
+            <a href="https://www.amazon.com/dp/B0HT2HJG9D" target="_blank" rel="noopener noreferrer" class="btn-book-amazon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Ver en Amazon</a>
+            <a href="/guias/como-jugar-sudoku.html" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Guía Sudoku</a>
           </div>
         </div>
       </article>
-
+            
       <article class="book-card" data-book-id="asymmetric-productivity-en" data-category="productividad" data-search="asymmetric productivity the art of doing in two hours what takes others a week (edición en inglés) productividad asimétrica ruichis lab la edición en inglés del manifiesto de ruichis lab sobre apalancamiento cognitivo. descubre cómo ingenieros, escritores y creadores independientes sustituyen el desgaste lineal por sistemas de ejecución asimétrica, protocolos de aislamiento cognitivo y flujos de trabajo autónomos. b0hj42qfcv">
         <div class="book-card-body">
           <div class="book-card-columns">
@@ -350,7 +356,7 @@
               <a href="/libros/asymmetric-productivity-en.html" class="book-cover-frame book-3d-stage" aria-label="Asymmetric Productivity">
                 <div class="book-3d-spine"></div>
                 <span class="book-lang-pill">EN</span>
-                <img src="/src/assets/covers/asymmetric-productivity-en.jpg" alt="Asymmetric Productivity cover" loading="lazy" decoding="async" width="240" height="360">
+                <picture><source type="image/webp" srcset="/src/assets/covers/asymmetric-productivity-en.webp"><img src="/src/assets/covers/asymmetric-productivity-en.jpg" alt="Asymmetric Productivity cover" loading="lazy" decoding="async" width="240" height="360"></picture>
               </a>
             </div>
             <div class="book-meta-col">
@@ -381,7 +387,7 @@
               <a href="/libros/productividad-asimetrica-es.html" class="book-cover-frame book-3d-stage" aria-label="Productividad Asimétrica">
                 <div class="book-3d-spine"></div>
                 <span class="book-lang-pill">ES</span>
-                <img src="/src/assets/covers/productividad-asimetrica-es.jpg" alt="Productividad Asimétrica cover" loading="lazy" decoding="async" width="240" height="360">
+                <picture><source type="image/webp" srcset="/src/assets/covers/productividad-asimetrica-es.webp"><img src="/src/assets/covers/productividad-asimetrica-es.jpg" alt="Productividad Asimétrica cover" loading="lazy" decoding="async" width="240" height="360"></picture>
               </a>
             </div>
             <div class="book-meta-col">
@@ -412,7 +418,7 @@
               <a href="/libros/sopas-cultura-general.html" class="book-cover-frame book-3d-stage" aria-label="100 Grandes Sopas de Letras de Cultura General">
                 <div class="book-3d-spine"></div>
                 <span class="book-lang-pill">ES</span>
-                <img src="/src/assets/covers/100-sopas-cultura-general.jpg" alt="100 Grandes Sopas de Letras de Cultura General cover" loading="lazy" decoding="async" width="240" height="360">
+                <picture><source type="image/webp" srcset="/src/assets/covers/100-sopas-cultura-general.webp"><img src="/src/assets/covers/100-sopas-cultura-general.jpg" alt="100 Grandes Sopas de Letras de Cultura General cover" loading="lazy" decoding="async" width="240" height="360"></picture>
               </a>
             </div>
             <div class="book-meta-col">
@@ -430,6 +436,37 @@
               <div class="book-card-actions">
                 <a href="/libros/sopas-cultura-general.html" class="btn-book-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Ficha y Extracto</a>
                 <a href="https://www.amazon.com/s?k=100+Grandes+Sopas+de+Letras+de+Cultura+General+Ruichis+Lab" target="_blank" rel="noopener noreferrer" class="btn-book-amazon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Ver en Amazon</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="book-card" data-book-id="sopas-biologia" data-category="pasatiempos" data-search="100 grandes sopas de letras de biología colección letras y retos (vol. ii) - célula - genética - botánica - zoología - evolución colección letras y retos colección letras y retos explora los fundamentos de las ciencias de la vida mientras ejercitas tu agilidad mental. el volumen ii de la colección letras y retos reúne 1.200 términos esenciales de biología celular, genética molecular, botánica, zoología, ecología y evolución. ">
+        <div class="book-card-body">
+          <div class="book-card-columns">
+            <div class="book-cover-col">
+              <a href="/libros/sopas-biologia.html" class="book-cover-frame book-3d-stage" aria-label="100 Grandes Sopas de Letras de Biología">
+                <div class="book-3d-spine"></div>
+                <span class="book-lang-pill">ES</span>
+                <picture><source type="image/webp" srcset="/src/assets/covers/100-sopas-biologia.webp"><img src="/src/assets/covers/100-sopas-biologia.jpg" alt="100 Grandes Sopas de Letras de Biología cover" loading="lazy" decoding="async" width="240" height="360"></picture>
+              </a>
+            </div>
+            <div class="book-meta-col">
+              <div class="book-badges-row">
+                <span class="book-imprint-tag">Colección Letras y Retos</span>
+                <span class="book-asin-badge">VOLUMEN II - CIENCIAS BIOLÓGICAS</span>
+              </div>
+              <h3 class="book-title"><a href="/libros/sopas-biologia.html">100 Grandes Sopas de Letras de Biología</a></h3>
+              <p class="book-subtitle">Colección Letras y Retos (Vol. II) - Célula - Genética - Botánica - Zoología - Evolución</p>
+              <div class="book-specs-row">
+                <span class="book-format-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Edición Bolsillo 5&quot; x 8&quot; - 132 págs.</span>
+                <span class="book-author-badge">Idioma: <strong>Español</strong></span>
+              </div>
+              <p class="book-synopsis">Explora los fundamentos de las ciencias de la vida mientras ejercitas tu agilidad mental. El Volumen II de la Colección Letras y Retos reúne 1.200 términos esenciales de biología celular, genética molecular, botánica, zoología, ecología y evolución.</p>
+              <div class="book-card-actions">
+                <a href="/libros/sopas-biologia.html" class="btn-book-detail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Ficha y Extracto</a>
+                <a href="https://www.amazon.com/s?k=100+Grandes+Sopas+de+Letras+de+Biologia+Ruichis+Lab" target="_blank" rel="noopener noreferrer" class="btn-book-amazon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Ver en Amazon</a>
               </div>
             </div>
           </div>
@@ -458,9 +495,9 @@
               </div>
             </div>
             <div class="app-stage-trio">
-    <div class="trio-phone left"><img src="/src/assets/apps/juegos-mentales-menu.jpg" alt="Menú principal de Ruichis Lab: Juegos mentales con Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras" loading="lazy" width="148" height="296"></div>
-    <div class="trio-phone center"><img src="/src/assets/apps/juegos-mentales-chess-3d.jpg" alt="Tablero de Ajedrez 3D en mármol dentro de la app Ruichis Lab: Juegos mentales" loading="lazy" width="178" height="356"></div>
-    <div class="trio-phone right"><img src="/src/assets/apps/juegos-mentales-sudoku-pro.jpg" alt="Tablero de Sudoku Pro en nivel Experto dentro de la app Ruichis Lab: Juegos mentales" loading="lazy" width="148" height="296"></div>
+    <div class="trio-phone left"><picture><source type="image/webp" srcset="/src/assets/apps/juegos-mentales-menu.webp"><img src="/src/assets/apps/juegos-mentales-menu.jpg" alt="Menú principal de Ruichis Lab: Juegos mentales con Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras" loading="lazy" decoding="async" width="148" height="296"></picture></div>
+    <div class="trio-phone center"><picture><source type="image/webp" srcset="/src/assets/apps/juegos-mentales-chess-3d.webp"><img src="/src/assets/apps/juegos-mentales-chess-3d.jpg" alt="Tablero de Ajedrez 3D en mármol dentro de la app Ruichis Lab: Juegos mentales" loading="lazy" decoding="async" width="178" height="356"></picture></div>
+    <div class="trio-phone right"><picture><source type="image/webp" srcset="/src/assets/apps/juegos-mentales-sudoku-pro.webp"><img src="/src/assets/apps/juegos-mentales-sudoku-pro.jpg" alt="Tablero de Sudoku Pro en nivel Experto dentro de la app Ruichis Lab: Juegos mentales" loading="lazy" decoding="async" width="148" height="296"></picture></div>
   </div>
           </div>
 
@@ -547,6 +584,8 @@
           <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
           <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
           <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
           <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
           <p><a href="/enciclopedia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg> Enciclopedia IA (30 Monografías)</a></p>
           <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
@@ -563,6 +602,8 @@
           </div>
           <p style="margin-top:0.85rem;font-size:0.8rem;">
             <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
+            &nbsp;&middot;&nbsp;
+            <a href="/es/feed.xml">RSS</a>
           </p>
         </div>
       </div>
@@ -575,10 +616,10 @@
 
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
-  <script src="/src/js/icons.js"></script>
-  <script src="/src/js/catalogo-datos.js"></script>
-  <script src="/src/js/enciclopedia-datos.js"></script>
-  <script src="/src/js/retention.js"></script>
-  <script src="/src/js/site.js"></script>
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/catalogo-datos.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
 </body>
 </html>

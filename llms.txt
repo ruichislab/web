@@ -4,6 +4,7 @@
 
 Official site (English default): https://ruichislab.com/
 Spanish mirror: https://ruichislab.com/es/
+RSS Feeds: https://ruichislab.com/feed.xml (EN) | https://ruichislab.com/es/feed.xml (ES)
 Contact: contacto@ruichislab.com
 Location: Bogota, Colombia
 
@@ -19,6 +20,10 @@ Location: Bogota, Colombia
 - [Mental Gym (EN)](https://ruichislab.com/mental-gym/) | [Gimnasio Mental (ES)](https://ruichislab.com/gimnasio-mental/)
 - [Free Online Sudoku (EN)](https://ruichislab.com/games/free-online-sudoku.html) | [Sudoku Online Gratis (ES)](https://ruichislab.com/juegos/sudoku-online-gratis.html)
 - [Free Word Search (EN)](https://ruichislab.com/games/free-word-search.html) | [Sopas de Letras Gratis (ES)](https://ruichislab.com/juegos/sopas-de-letras-gratis.html)
+
+## Strategy & Offline Guides
+- [How to Play Sudoku: 6 Core Techniques (EN)](https://ruichislab.com/guides/how-to-play-sudoku.html) | [Como Jugar Sudoku (ES)](https://ruichislab.com/guias/como-jugar-sudoku.html)
+- [Offline Brain Training Games Without Ads (EN)](https://ruichislab.com/guides/offline-brain-training-games.html) | [Juegos Mentales sin Internet (ES)](https://ruichislab.com/guias/juegos-mentales-sin-internet.html)
 
 ## Android App (Google Play)
 - [Ruichis Lab: Mental Games (EN)](https://ruichislab.com/games/ruichis-lab-mental-games.html) | [Juegos mentales (ES)](https://ruichislab.com/juegos/ruichis-lab-juegos-mentales.html): 3D Chess, 3D Checkers, Sudoku Pro, Word Search (~6 MB, 100% offline, zero ads, 5 languages).

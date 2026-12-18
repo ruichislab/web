@@ -165,6 +165,17 @@
       if (imgEl) {
         imgEl.src = book.portada;
         imgEl.alt = `${loc.titulo} cover`;
+        const pic = imgEl.closest('picture');
+        const srcEl = pic ? pic.querySelector('source[type="image/webp"]') : null;
+        if (srcEl) {
+          const thumbEl = thumbsContainer.querySelector(`.showcase-thumb[data-showcase-idx="${currentIdx}"]`);
+          const webpSrc = thumbEl ? thumbEl.getAttribute('data-webp') : '';
+          if (webpSrc) {
+            srcEl.setAttribute('srcset', webpSrc);
+          } else {
+            srcEl.removeAttribute('srcset');
+          }
+        }
       }
       if (titleEl) titleEl.textContent = loc.titulo;
       if (authorEl) authorEl.textContent = `${loc.autor} - ${loc.categoriaLabel}`;
@@ -291,12 +302,21 @@
 
     const mainSrc = btn.getAttribute('data-main-src');
     const altSrc = btn.getAttribute('data-alt-src');
+    const mainWebp = btn.getAttribute('data-main-webp') || '';
+    const altWebp = btn.getAttribute('data-alt-webp') || '';
     const altLabel = btn.getAttribute('data-alt-label') || T.showAltCover;
     let showingAlt = false;
 
     btn.addEventListener('click', () => {
       showingAlt = !showingAlt;
       img.src = showingAlt ? altSrc : mainSrc;
+      const pic = img.closest('picture');
+      const srcEl = pic ? pic.querySelector('source[type="image/webp"]') : null;
+      if (srcEl) {
+        const nextWebp = showingAlt ? altWebp : mainWebp;
+        if (nextWebp) srcEl.setAttribute('srcset', nextWebp);
+        else srcEl.removeAttribute('srcset');
+      }
       btn.innerHTML = `${icon('book', 'rl-icon-sm')} ${showingAlt ? T.backToMainCover : altLabel}`;
     });
   }
@@ -331,6 +351,13 @@
     let activeLevel = 'todos';
     let onlySaved = false;
     let query = '';
+    try {
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam && qParam.trim()) {
+        query = qParam.trim().toLowerCase();
+        if (searchInput) searchInput.value = qParam.trim();
+      }
+    } catch (e) {}
 
     const updateBookmarkCount = () => {
       const saved = loadBookmarks();

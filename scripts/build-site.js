@@ -9,10 +9,130 @@
 const fs = require('fs');
 const path = require('path');
 
+const crypto = require('crypto');
+
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://ruichislab.com';
 const TODAY = '2026-12-18';
+const TODAY_RFC822 = 'Fri, 18 Dec 2026 12:00:00 GMT';
 const ORG_LOGO = `${SITE}/assets/icons/icon-512.png`;
+const OG_EN = `${SITE}/assets/og/ruichis-lab-og-en.jpg`;
+const OG_ES = `${SITE}/assets/og/ruichis-lab-og-es.jpg`;
+const OG_APP = `${SITE}/assets/og/mental-games-og.jpg`;
+
+const IMAGE_DIMS = {
+  '/assets/og/ruichis-lab-og-en.jpg': { w: 1200, h: 630, type: 'image/jpeg' },
+  '/assets/og/ruichis-lab-og-es.jpg': { w: 1200, h: 630, type: 'image/jpeg' },
+  '/assets/og/mental-games-og.jpg': { w: 1200, h: 630, type: 'image/jpeg' },
+  '/assets/icons/icon-512.png': { w: 512, h: 512, type: 'image/png' },
+  '/src/assets/covers/the-big-book-of-sudoku.jpg': { w: 800, h: 1199, type: 'image/jpeg' },
+  '/src/assets/covers/asymmetric-productivity-en.jpg': { w: 600, h: 804, type: 'image/jpeg' },
+  '/src/assets/covers/productividad-asimetrica-es.jpg': { w: 600, h: 804, type: 'image/jpeg' },
+  '/src/assets/covers/herramientas-asimetricas.jpg': { w: 600, h: 803, type: 'image/jpeg' },
+  '/src/assets/covers/100-sopas-cultura-general.jpg': { w: 600, h: 973, type: 'image/jpeg' },
+  '/src/assets/covers/100-sopas-cultura-wrap.jpg': { w: 1200, h: 938, type: 'image/jpeg' },
+  '/src/assets/covers/100-sopas-biologia.jpg': { w: 600, h: 973, type: 'image/jpeg' },
+  '/src/assets/covers/100-sopas-biologia-wrap.jpg': { w: 1200, h: 938, type: 'image/jpeg' },
+  '/src/assets/apps/juegos-mentales-chess-3d.jpg': { w: 720, h: 1438, type: 'image/jpeg' },
+  '/src/assets/apps/juegos-mentales-menu.jpg': { w: 540, h: 960, type: 'image/jpeg' },
+  '/src/assets/apps/juegos-mentales-sudoku-pro.jpg': { w: 720, h: 1452, type: 'image/jpeg' }
+};
+
+function getOgMeta(ogUrl) {
+  const rel = ogUrl.startsWith(SITE) ? ogUrl.slice(SITE.length) : ogUrl;
+  return IMAGE_DIMS[rel] || { w: 1200, h: 630, type: 'image/jpeg' };
+}
+
+function webpSibling(relSrc) {
+  if (!relSrc || !/\.jpe?g$/i.test(relSrc)) return '';
+  const candidate = relSrc.replace(/\.jpe?g$/i, '.webp');
+  const full = path.join(ROOT, candidate.replace(/^\/+/, ''));
+  return fs.existsSync(full) ? candidate : '';
+}
+
+function pictureHtml(relSrc, alt, imgAttrs = '') {
+  const webp = webpSibling(relSrc);
+  const imgTag = `<img src="${esc(relSrc)}" alt="${esc(alt)}"${imgAttrs ? ' ' + imgAttrs : ''}>`;
+  if (!webp) return imgTag;
+  return `<picture><source type="image/webp" srcset="${esc(webp)}">${imgTag}</picture>`;
+}
+
+function fitTitle(raw, suffix = ' | Ruichis Lab', max = 62) {
+  const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  const full = suffix && !clean.endsWith(suffix.trim()) ? `${clean}${suffix}` : clean;
+  if (full.length <= max) return full;
+  if (!suffix) return clean.slice(0, max - 3).replace(/\s+\S*$/, '') + '...';
+  const budget = max - suffix.length;
+  let cut = clean.slice(0, budget);
+  const lastSpace = cut.lastIndexOf(' ');
+  if (lastSpace > budget * 0.6) cut = cut.slice(0, lastSpace);
+  cut = cut.replace(/[,:;—–-]+$/, '').trim();
+  return `${cut}${suffix}`;
+}
+
+function fitDescription(raw, max = 158) {
+  const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  let cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  if (lastSpace > max * 0.65) cut = cut.slice(0, lastSpace);
+  return cut.replace(/[,;:\s—–-]+$/, '') + '.';
+}
+
+function parseMinutesToIso(str) {
+  const m = String(str || '').match(/(\d+)/);
+  return `PT${m ? m[1] : '5'}M`;
+}
+
+function countWords(md) {
+  return String(md || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[#>*_`[\]()|—–-]/g, ' ')
+    .split(/\s+/)
+    .filter((w) => w.length > 0).length;
+}
+
+function minifyCssSafe(css) {
+  // Token-protect quoted strings and url(...) (preserves inline SVG data URIs verbatim)
+  const tokens = [];
+  const stash = (m) => {
+    const idx = tokens.length;
+    tokens.push(m);
+    return `__RLCSS_${idx}__`;
+  };
+  let out = css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/url\((?:[^()'"]|'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")*\)/gi, stash)
+    .replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g, stash);
+  out = out
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
+    .replace(/;}/g, '}')
+    .trim();
+  out = out.replace(/__RLCSS_(\d+)__/g, (_, i) => tokens[Number(i)]);
+  return out;
+}
+
+function buildCssBundle() {
+  const files = ['variables.css', 'components.css', 'modules.css', 'main.css', 'editorial.css'];
+  let rawTotal = 0;
+  const combined = files
+    .map((f) => {
+      const txt = fs.readFileSync(path.join(ROOT, 'src', 'estilos', f), 'utf8');
+      rawTotal += Buffer.byteLength(txt, 'utf8');
+      return txt;
+    })
+    .join('\n');
+  const min = minifyCssSafe(combined);
+  fs.writeFileSync(path.join(ROOT, 'src', 'estilos', 'bundle.min.css'), min, 'utf8');
+  const hash = crypto.createHash('sha1').update(min).digest('hex').slice(0, 8);
+  const minBytes = Buffer.byteLength(min, 'utf8');
+  console.log(`CSS bundle built: ${(rawTotal / 1024).toFixed(1)}KB -> ${(minBytes / 1024).toFixed(1)}KB (${Math.round((1 - minBytes / rawTotal) * 100)}% saved, v=${hash})`);
+  return hash;
+}
+
+const CSS_BUNDLE_VER = buildCssBundle();
 
 const icons = require(path.join(ROOT, 'src', 'js', 'icons.js'));
 const catalogo = require(path.join(ROOT, 'src', 'js', 'catalogo-datos.js'));
@@ -305,22 +425,28 @@ function renderShell(opts) {
     title,
     description,
     ogType = 'website',
-    ogImage = `${SITE}/src/assets/covers/the-big-book-of-sudoku.jpg`,
+    ogImage = null,
     ogImageAlt = 'Ruichis Lab',
     activeNav = '',
     jsonLdGraph = [],
     bodyHtml,
     extraHead = '',
     extraScripts = '',
+    preloadImage = '',
+    robotsContent = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     changefreq = 'weekly',
     priority = '0.8',
     registerSitemap = true
   } = opts;
 
   const isEn = lang === 'en';
+  const finalOgImage = ogImage || (isEn ? OG_EN : OG_ES);
+  const ogMeta = getOgMeta(finalOgImage);
   const enUrl = `${SITE}${enPath}`;
   const esUrl = `${SITE}${esPath}`;
   const canonicalUrl = `${SITE}${canonicalPath || (isEn ? enPath : esPath)}`;
+  const rssHref = isEn ? '/feed.xml' : '/es/feed.xml';
+  const rssTitle = isEn ? 'Ruichis Lab — Books, Puzzles & AI Guides' : 'Ruichis Lab — Libros, Retos y Guías IA';
 
   if (registerSitemap) {
     sitemapEntries.push({
@@ -332,6 +458,18 @@ function renderShell(opts) {
     });
   }
 
+  let preloadTag = '';
+  if (preloadImage) {
+    const webp = webpSibling(preloadImage);
+    const pHref = webp || preloadImage;
+    const pType = webp ? 'image/webp' : (/\.png$/i.test(pHref) ? 'image/png' : 'image/jpeg');
+    preloadTag = `\n  <link rel="preload" as="image" href="${esc(pHref)}" type="${pType}">`;
+  }
+
+  const deferredExtraScripts = extraScripts
+    ? extraScripts.replace(/<script\s+src="/g, '<script defer src="')
+    : '';
+
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLdGraph }, null, 2);
 
   return `<!DOCTYPE html>
@@ -342,11 +480,12 @@ function renderShell(opts) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="Ruichis Lab">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="${esc(robotsContent)}">
   <link rel="canonical" href="${canonicalUrl}">
   <link rel="alternate" hreflang="en" href="${enUrl}">
   <link rel="alternate" hreflang="es" href="${esUrl}">
   <link rel="alternate" hreflang="x-default" href="${enUrl}">
+  <link rel="alternate" type="application/rss+xml" title="${esc(rssTitle)}" href="${SITE}${rssHref}">
 
   <meta property="og:site_name" content="Ruichis Lab">
   <meta property="og:locale" content="${isEn ? 'en_US' : 'es_ES'}">
@@ -355,22 +494,21 @@ function renderShell(opts) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image" content="${finalOgImage}">
+  <meta property="og:image:width" content="${ogMeta.w}">
+  <meta property="og:image:height" content="${ogMeta.h}">
+  <meta property="og:image:type" content="${ogMeta.type}">
   <meta property="og:image:alt" content="${esc(ogImageAlt)}">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${ogImage}">
+  <meta name="twitter:image" content="${finalOgImage}">
   <meta name="theme-color" content="#D4AF37">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">${preloadTag}
 
-  <link rel="stylesheet" href="/src/estilos/variables.css">
-  <link rel="stylesheet" href="/src/estilos/components.css">
-  <link rel="stylesheet" href="/src/estilos/modules.css">
-  <link rel="stylesheet" href="/src/estilos/main.css">
-  <link rel="stylesheet" href="/src/estilos/editorial.css">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=${CSS_BUNDLE_VER}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -446,6 +584,8 @@ ${ld}
           <p><a href="${isEn ? '/books/' : '/libros/'}">${ic('books', 'rl-icon-xs')} ${isEn ? 'Books Catalog (5 Titles)' : 'Catálogo de Libros (5 Títulos)'}</a></p>
           <p><a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}">${ic('grid-sudoku', 'rl-icon-xs')} ${isEn ? 'Free Online Sudoku' : 'Sudoku Online Gratis'}</a></p>
           <p><a href="${isEn ? '/games/free-word-search.html' : '/juegos/sopas-de-letras-gratis.html'}">${ic('search-grid', 'rl-icon-xs')} ${isEn ? 'Free Word Search' : 'Sopas de Letras Gratis'}</a></p>
+          <p><a href="${isEn ? '/guides/how-to-play-sudoku.html' : '/guias/como-jugar-sudoku.html'}">${ic('book', 'rl-icon-xs')} ${isEn ? 'How to Play Sudoku Guide' : 'Guía: Cómo Jugar Sudoku'}</a></p>
+          <p><a href="${isEn ? '/guides/offline-brain-training-games.html' : '/guias/juegos-mentales-sin-internet.html'}">${ic('wifi-off', 'rl-icon-xs')} ${isEn ? 'Offline Brain Games Guide' : 'Juegos Mentales sin Internet'}</a></p>
           <p><a href="${isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html'}">${ic('android', 'rl-icon-xs')} ${isEn ? 'Mental Games Android App' : 'App Android: Juegos mentales'}</a></p>
           <p><a href="${isEn ? '/encyclopedia/' : '/enciclopedia/'}">${ic('brain', 'rl-icon-xs')} ${isEn ? 'AI Encyclopedia (30 Guides)' : 'Enciclopedia IA (30 Monografías)'}</a></p>
           <p><a href="${isEn ? '/software/' : '/es/software/'}">${ic('shield-lock', 'rl-icon-xs')} ${isEn ? 'Software & Privacy' : 'Software y Privacidad'}</a></p>
@@ -462,6 +602,8 @@ ${ld}
           </div>
           <p style="margin-top:0.85rem;font-size:0.8rem;">
             <a href="${isEn ? '/juegosmentales/privacy.html' : '/juegosmentales/privacidad.html'}">${isEn ? 'Android App Privacy Policy' : 'Privacidad App Juegos mentales'}</a>
+            &nbsp;&middot;&nbsp;
+            <a href="${rssHref}">RSS</a>
           </p>
         </div>
       </div>
@@ -474,10 +616,10 @@ ${ld}
 
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="${isEn ? 'Back to top' : 'Volver arriba'}" title="${isEn ? 'Back to top' : 'Volver arriba'}">${ic('arrow-up', 'rl-icon-sm')}</button>
 
-  <script src="/src/js/icons.js"></script>
-  ${extraScripts}
-  <script src="/src/js/retention.js"></script>
-  <script src="/src/js/site.js"></script>
+  <script defer src="/src/js/icons.js"></script>
+  ${deferredExtraScripts}
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
 </body>
 </html>
 `;
@@ -493,9 +635,11 @@ function renderAppTrio(lang, interactiveLightbox = false) {
     const alt = esc(isEn ? shot.altEn : shot.altEs);
     const cap = esc(isEn ? shot.captionEn : shot.captionEs);
     if (interactiveLightbox) {
-      return `<figure class="trio-phone ${cls}" style="margin:0;"><button type="button" class="phone-frame-btn" data-lightbox-src="${shot.src}" data-lightbox-alt="${alt}" data-lightbox-caption="${cap}" aria-label="${cap}"><img src="${shot.src}" alt="${alt}" width="${extraW}" height="${extraW * 2}"></button></figure>`;
+      const pic = pictureHtml(shot.src, isEn ? shot.altEn : shot.altEs, `width="${extraW}" height="${extraW * 2}" decoding="async"`);
+      return `<figure class="trio-phone ${cls}" style="margin:0;"><button type="button" class="phone-frame-btn" data-lightbox-src="${shot.src}" data-lightbox-alt="${alt}" data-lightbox-caption="${cap}" aria-label="${cap}">${pic}</button></figure>`;
     }
-    return `<div class="trio-phone ${cls}"><img src="${shot.src}" alt="${alt}" loading="lazy" width="${extraW}" height="${extraW * 2}"></div>`;
+    const pic = pictureHtml(shot.src, isEn ? shot.altEn : shot.altEs, `loading="lazy" decoding="async" width="${extraW}" height="${extraW * 2}"`);
+    return `<div class="trio-phone ${cls}">${pic}</div>`;
   };
   return `<div class="app-stage-trio">
     ${wrap(JM.screenshots[0], 'left', 148)}
@@ -518,7 +662,7 @@ function renderRetentionNext(lang, items) {
   </section>`;
 }
 
-function renderBookCard(book, lang) {
+function renderBookCard(book, lang, featured = false) {
   const isEn = lang === 'en';
   const loc = book[lang];
   const basePath = isEn ? '/books/' : '/libros/';
@@ -527,6 +671,38 @@ function renderBookCard(book, lang) {
   const asinPill = book.asin
     ? `<span class="book-asin-badge">ASIN: ${esc(book.asin)}</span>`
     : `<span class="book-asin-badge">${esc(loc.badgeEspecial)}</span>`;
+  const pic = pictureHtml(book.portada, `${loc.titulo} cover`, `loading="lazy" decoding="async" width="${featured ? 280 : 240}" height="${featured ? 420 : 360}"`);
+
+  if (featured) {
+    return `
+      <article class="book-card is-featured-wide" data-book-id="${book.id}" data-category="${book.categoria}" data-search="${esc(searchStr)}">
+        <div class="book-card-media">
+          <a href="${href}" class="book-cover-frame book-3d-stage" aria-label="${esc(loc.titulo)}">
+            <div class="book-3d-spine"></div>
+            <span class="book-lang-pill">${esc(book.idiomaBadge)}</span>
+            ${pic}
+          </a>
+        </div>
+        <div class="book-card-body">
+          <div class="book-badges-row">
+            <span class="book-imprint-tag">${isEn ? 'FEATURED EDITION - ' : 'EDICIÓN DESTACADA - '}${esc(loc.categoriaLabel)}</span>
+            ${asinPill}
+          </div>
+          <h3 class="book-title book-card-title"><a href="${href}">${esc(loc.titulo)}</a></h3>
+          <p class="book-subtitle">${esc(loc.subtitulo)}</p>
+          <div class="book-specs-row">
+            <span class="book-format-badge">${ic('book', 'rl-icon-xs')} ${esc(loc.formato)}</span>
+            <span class="book-author-badge">${isEn ? 'Language:' : 'Idioma:'} <strong>${esc(loc.idioma)}</strong></span>
+          </div>
+          <p class="book-synopsis book-card-desc">${esc(loc.sinopsis)}</p>
+          <div class="book-card-actions">
+            <a href="${href}" class="btn-book-detail">${ic('file-text', 'rl-icon-xs')} ${isEn ? 'Details & Excerpt' : 'Ficha y Extracto'}</a>
+            <a href="${esc(book.amazonUrl)}" target="_blank" rel="noopener noreferrer" class="btn-book-amazon">${ic('amazon', 'rl-icon-xs')} ${isEn ? 'View on Amazon' : 'Ver en Amazon'}</a>
+            <a href="${isEn ? '/guides/how-to-play-sudoku.html' : '/guias/como-jugar-sudoku.html'}" class="btn-puzzle-tool" style="text-decoration:none;">${ic('grid-sudoku', 'rl-icon-xs')} ${isEn ? 'Strategy Guide' : 'Guía Sudoku'}</a>
+          </div>
+        </div>
+      </article>`;
+  }
 
   return `
       <article class="book-card" data-book-id="${book.id}" data-category="${book.categoria}" data-search="${esc(searchStr)}">
@@ -536,7 +712,7 @@ function renderBookCard(book, lang) {
               <a href="${href}" class="book-cover-frame book-3d-stage" aria-label="${esc(loc.titulo)}">
                 <div class="book-3d-spine"></div>
                 <span class="book-lang-pill">${esc(book.idiomaBadge)}</span>
-                <img src="${esc(book.portada)}" alt="${esc(loc.titulo)} cover" loading="lazy" decoding="async" width="240" height="360">
+                ${pic}
               </a>
             </div>
             <div class="book-meta-col">
@@ -619,7 +795,7 @@ function buildHome(lang) {
   </script>`;
 
   const thumbs = LIBROS.map(
-    (b, idx) => `<button type="button" class="showcase-thumb${idx === 0 ? ' active' : ''}" data-showcase-idx="${idx}" title="${esc(b[lang].titulo)}"><img src="${esc(b.portada)}" alt="${esc(b[lang].titulo)}" loading="lazy" width="60" height="90"></button>`
+    (b, idx) => `<button type="button" class="showcase-thumb${idx === 0 ? ' active' : ''}" data-showcase-idx="${idx}" data-webp="${esc(webpSibling(b.portada))}" title="${esc(b[lang].titulo)}">${pictureHtml(b.portada, b[lang].titulo, 'loading="lazy" width="60" height="90"')}</button>`
   ).join('\n            ');
 
   const bodyHtml = `
@@ -665,7 +841,7 @@ function buildHome(lang) {
               <div class="showcase-main">
                 <a href="${baseBook}${firstBook.id}.html" class="showcase-cover-wrap book-3d-stage" id="showcase-cover-trigger">
                   <div class="book-3d-spine"></div>
-                  <img id="showcase-cover-img" src="${esc(firstBook.portada)}" alt="${esc(firstLoc.titulo)} cover" width="180" height="270">
+                  ${pictureHtml(firstBook.portada, `${firstLoc.titulo} cover`, 'id="showcase-cover-img" width="180" height="270" fetchpriority="high"')}
                 </a>
                 <div class="showcase-info">
                   <h2 id="showcase-title" style="font-size:1.4rem;margin-bottom:0.35rem;">${esc(firstLoc.titulo)}</h2>
@@ -753,8 +929,9 @@ function buildHome(lang) {
             </div>
             <a href="${baseBook}" class="btn-editorial outline" style="flex-shrink:0;">${ic('books', 'rl-icon-sm')} ${isEn ? 'Full Catalog (5)' : 'Catálogo Completo (5)'}</a>
           </div>
-          <div class="books-grid reveal-on-scroll">
-            ${LIBROS.slice(0, 4).map((b) => renderBookCard(b, lang)).join('\n')}
+          <div class="books-grid home-books-grid reveal-on-scroll">
+            ${renderBookCard(LIBROS[0], lang, true)}
+            ${LIBROS.slice(1).map((b) => renderBookCard(b, lang, false)).join('\n')}
           </div>
         </div>
       </section>
@@ -858,7 +1035,15 @@ function buildHome(lang) {
       url: `${SITE}/`,
       name: 'Ruichis Lab',
       inLanguage: lang,
-      publisher: { '@id': `${SITE}/#organization` }
+      publisher: { '@id': `${SITE}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE}/${isEn ? 'encyclopedia' : 'enciclopedia'}/?q={search_term_string}`
+        },
+        'query-input': 'required name=search_term_string'
+      }
     },
     {
       '@type': 'ItemList',
@@ -879,13 +1064,14 @@ function buildHome(lang) {
       enPath: '/',
       esPath: '/es/',
       title: isEn
-        ? 'Ruichis Lab | The Big Book of Sudoku, Mental Games App & Free Puzzles'
-        : 'Ruichis Lab | Libros en Amazon, Sudoku Gratis y App Juegos mentales',
+        ? 'Ruichis Lab | Sudoku Book, Free Puzzles & Offline App'
+        : 'Ruichis Lab | Libros, Sudoku Gratis y App Juegos mentales',
       description: isEn
-        ? 'Independent publisher of The Big Book of Sudoku (320 puzzles), Asymmetric Productivity, free ad-free web games, the offline Android app Ruichis Lab: Mental Games, and a 30-guide AI Encyclopedia.'
-        : 'Editorial independiente: The Big Book of Sudoku (320 puzzles), Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales y Enciclopedia de IA con 30 monografías.',
-      ogImage: `${SITE}/src/assets/covers/the-big-book-of-sudoku.jpg`,
-      ogImageAlt: 'The Big Book of Sudoku - Ruichis Lab',
+        ? 'Explore The Big Book of Sudoku (320 puzzles), Asymmetric Productivity, ad-free web games, the 6 MB offline Android app, and 30 bilingual AI guides.'
+        : 'Descubre The Big Book of Sudoku, Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales (6 MB offline) y 30 guías IA.',
+      ogImage: isEn ? OG_EN : OG_ES,
+      ogImageAlt: isEn ? 'Ruichis Lab — Books, Puzzles & Offline Apps' : 'Ruichis Lab — Libros, Juegos y Apps Offline',
+      preloadImage: firstBook.portada,
       activeNav: 'home',
       jsonLdGraph: ld,
       bodyHtml,
@@ -955,11 +1141,12 @@ function buildBooks(lang) {
       enPath: '/books/',
       esPath: '/libros/',
       title: isEn
-        ? 'Books on Amazon - Sudoku, Word Search & Productivity | Ruichis Lab'
-        : 'Catálogo de Libros en Amazon - Sudoku, Sopas y Productividad | Ruichis Lab',
+        ? 'Books on Amazon: Sudoku & Productivity | Ruichis Lab'
+        : 'Libros en Amazon: Sudoku y Productividad | Ruichis Lab',
       description: isEn
-        ? 'Browse all 5 Ruichis Lab books on Amazon: The Big Book of Sudoku (320 puzzles), Asymmetric Productivity (EN/ES), and 100 Grandes Sopas de Letras (Vol. I & II).'
-        : 'Catálogo oficial de 5 libros de Ruichis Lab en Amazon: The Big Book of Sudoku (320 puzzles), Productividad Asimétrica (ES/EN) y 100 Grandes Sopas de Letras (Vol. I y II).',
+        ? 'Browse 5 Ruichis Lab books on Amazon: The Big Book of Sudoku (320 puzzles), Asymmetric Productivity (EN/ES), and 100 Grandes Sopas de Letras.'
+        : 'Catálogo de 5 libros en Amazon: The Big Book of Sudoku (320 retos), Productividad Asimétrica (ES/EN) y 100 Grandes Sopas de Letras (Vol. I y II).',
+      ogImage: isEn ? OG_EN : OG_ES,
       activeNav: 'books',
       jsonLdGraph: [
         orgJsonLd(),
@@ -1008,10 +1195,10 @@ function buildBooks(lang) {
           <div class="book-detail-grid">
             <div class="book-detail-cover-col">
               <div class="book-detail-cover-frame">
-                <img id="book-detail-cover-img" src="${esc(book.portada)}" alt="${esc(loc.titulo)} cover" width="320" height="480">
+                ${pictureHtml(book.portada, `${loc.titulo} cover`, 'id="book-detail-cover-img" width="320" height="480" fetchpriority="high"')}
               </div>
               ${altCover
-                ? `<button type="button" class="btn-puzzle-tool" id="btn-toggle-wrap-cover" data-main-src="${esc(book.portada)}" data-alt-src="${esc(altCover)}" data-alt-label="${esc(altLabel)}" style="width:100%;justify-content:center;">${ic('book', 'rl-icon-sm')} ${esc(altLabel)}</button>`
+                ? `<button type="button" class="btn-puzzle-tool" id="btn-toggle-wrap-cover" data-main-src="${esc(book.portada)}" data-alt-src="${esc(altCover)}" data-main-webp="${esc(webpSibling(book.portada))}" data-alt-webp="${esc(webpSibling(altCover))}" data-alt-label="${esc(altLabel)}" style="width:100%;justify-content:center;">${ic('book', 'rl-icon-sm')} ${esc(altLabel)}</button>`
                 : ''}
               <div class="book-detail-meta-box">
                 <div><strong>${isEn ? 'AUTHOR:' : 'AUTOR:'}</strong> ${esc(loc.autor)}</div>
@@ -1068,13 +1255,48 @@ function buildBooks(lang) {
       description: loc.sinopsis,
       inLanguage: book.idiomaBadge === 'EN' ? 'en' : 'es',
       bookFormat: 'https://schema.org/Paperback',
+      bookEdition: loc.formato,
       image: imgAbs,
       url: `${SITE}${bookPath}`,
       sameAs: book.amazonUrl,
+      offers: {
+        '@type': 'Offer',
+        url: book.amazonUrl,
+        availability: 'https://schema.org/InStock',
+        seller: { '@type': 'Organization', name: 'Amazon' }
+      },
       author: { '@id': `${SITE}/#organization` },
       publisher: { '@id': `${SITE}/#organization` }
     };
-    if (book.asin) bookSchema.isbn = undefined; // keep clean schema without fake ISBN
+    if (book.asin) {
+      bookSchema.identifier = {
+        '@type': 'PropertyValue',
+        propertyID: 'ASIN',
+        value: book.asin
+      };
+    }
+
+    const customBookTitle = {
+      'the-big-book-of-sudoku': isEn
+        ? 'The Big Book of Sudoku (320 Puzzles) | Ruichis Lab'
+        : 'The Big Book of Sudoku: 320 Retos | Ruichis Lab',
+      'asymmetric-productivity-en': isEn
+        ? 'Asymmetric Productivity (English Edition) | Ruichis Lab'
+        : 'Asymmetric Productivity (Edición Inglés) | Ruichis Lab',
+      'productividad-asimetrica-es': isEn
+        ? 'Productividad Asimétrica (Spanish Book) | Ruichis Lab'
+        : 'Productividad Asimétrica: Libro en Amazon | Ruichis Lab',
+      'sopas-cultura-general': isEn
+        ? '100 Word Search: General Knowledge | Ruichis Lab'
+        : '100 Sopas de Letras de Cultura General | Ruichis Lab',
+      'sopas-biologia': isEn
+        ? '100 Word Search: Biology Edition | Ruichis Lab'
+        : '100 Grandes Sopas de Letras de Biología | Ruichis Lab'
+    }[book.id] || fitTitle(loc.titulo, ' | Ruichis Lab', 62);
+
+    const bookDesc = book.id === 'the-big-book-of-sudoku' && !isEn
+      ? 'Libro en inglés con 320 sudokus progresivos (Fácil a Experto), letra grande, soluciones completas y guía de estrategias. Disponible en Amazon.'
+      : fitDescription(loc.descripcionCorta, 158);
 
     writeFile(
       isEn ? `books/${book.id}.html` : `libros/${book.id}.html`,
@@ -1082,13 +1304,12 @@ function buildBooks(lang) {
         lang,
         enPath: `/books/${book.id}.html`,
         esPath: `/libros/${book.id}.html`,
-        title: isEn
-          ? `${loc.titulo} - Book on Amazon | Ruichis Lab`
-          : `${loc.titulo} - Libro en Amazon | Ruichis Lab`,
-        description: loc.descripcionCorta,
+        title: customBookTitle,
+        description: bookDesc,
         ogType: 'book',
         ogImage: imgAbs,
         ogImageAlt: `${loc.titulo} cover`,
+        preloadImage: book.portada,
         activeNav: 'books',
         jsonLdGraph: [orgJsonLd(), bookSchema, breadcrumbJsonLd(bc)],
         bodyHtml,
@@ -1431,6 +1652,22 @@ function buildGames(lang) {
         </div>
 
         <div style="margin-top:2.5rem;">
+          <h2 style="margin-bottom:1rem;">${isEn ? 'Strategy Guides & Brain Training' : 'Guías de Estrategia y Entrenamiento'}</h2>
+          <div class="retention-next-grid" style="margin-top:0;">
+            <a href="${isEn ? '/guides/how-to-play-sudoku.html' : '/guias/como-jugar-sudoku.html'}" class="retention-next-card">
+              <span class="retention-next-kicker">${isEn ? 'STRATEGY GUIDE' : 'GUÍA PASO A PASO'}</span>
+              <h3>${isEn ? 'How to Play Sudoku: 6 Core Techniques' : 'Cómo Jugar Sudoku: 6 Técnicas Clave'}</h3>
+              <p>${isEn ? 'Learn scanning, naked singles, hidden singles, pencil marks, naked pairs, and box-line reduction.' : 'Domina escaneo, sencillos desnudos y ocultos, notas a lápiz, pares desnudos y reducción caja-línea.'}</p>
+            </a>
+            <a href="${isEn ? '/guides/offline-brain-training-games.html' : '/guias/juegos-mentales-sin-internet.html'}" class="retention-next-card">
+              <span class="retention-next-kicker">${isEn ? 'OFFLINE PLAY' : 'JUEGOS SIN INTERNET'}</span>
+              <h3>${isEn ? 'Offline Brain Training Without Ads' : 'Juegos Mentales sin Internet ni Anuncios'}</h3>
+              <p>${isEn ? 'Compare ad-free browser puzzles, our 6 MB Android suite, and large-print books for calm focus.' : 'Compara juegos web sin anuncios, nuestra app Android de 6 MB y libros impresos de letra grande.'}</p>
+            </a>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;">
           <h2 style="margin-bottom:1rem;">${isEn ? 'Companion Print Editions on Amazon' : 'Ediciones en Papel en Amazon'}</h2>
           <div class="books-grid">
             ${renderBookCard(LIBROS[0], lang)}
@@ -1447,12 +1684,12 @@ function buildGames(lang) {
       enPath: '/mental-gym/',
       esPath: '/gimnasio-mental/',
       title: isEn
-        ? 'Mental Gym - Free Ad-Free Sudoku, Word Search & Android App | Ruichis Lab'
-        : 'Gimnasio Mental Gratis - Sudoku, Sopas de Letras y App Android | Ruichis Lab',
+        ? 'Mental Gym: Free Sudoku & Word Search | Ruichis Lab'
+        : 'Gimnasio Mental: Sudoku y Sopas Gratis | Ruichis Lab',
       description: isEn
         ? 'Train focus and logic without ads: play Sudoku Master 9x9 and Word Search Pro free online or download Ruichis Lab: Mental Games on Google Play.'
-        : 'Entrena foco y lógica sin anuncios: juega Sudoku Maestro 9x9 y Sopas de Letras Pro gratis o descarga Ruichis Lab: Juegos mentales en Google Play.',
-      ogImage: `${SITE}/src/assets/apps/juegos-mentales-menu.jpg`,
+        : 'Entrena foco y lógica sin anuncios: juega Sudoku Maestro 9x9 y Sopas de Letras Pro gratis o descarga Juegos mentales en Google Play.',
+      ogImage: OG_APP,
       activeNav: 'gym',
       jsonLdGraph: [orgJsonLd(), breadcrumbJsonLd(hubBc)],
       bodyHtml: hubBody,
@@ -1494,6 +1731,60 @@ function buildGames(lang) {
           ${renderSudokuMarkup(lang)}
         </div>
         ${renderAndroidPromoStrip(lang)}
+        <article class="game-guide-section">
+          <span class="section-kicker">${isEn ? 'RULES & SOLVING GUIDE' : 'REGLAS Y GUÍA DE SOLUCIÓN'}</span>
+          <h2>${isEn ? 'How to Play 9x9 Sudoku Without Guessing' : 'Cómo Jugar Sudoku 9x9 sin Adivinar'}</h2>
+          <p>${isEn
+            ? 'Classic Sudoku uses a 9x9 grid divided into nine 3x3 boxes. Your goal is to place every digit from 1 to 9 exactly once in each row, each column, and each 3x3 box. Every board generated by Ruichis Lab Sudoku Master is mathematically verified to have one unique logical solution, so you never have to guess.'
+            : 'El Sudoku clásico utiliza una cuadrícula de 9x9 dividida en nueve bloques de 3x3. El objetivo es colocar los dígitos del 1 al 9 exactamente una vez en cada fila, columna y bloque. Todos los tableros de Sudoku Maestro se verifican algorítmicamente para garantizar una única solución lógica, sin necesidad de adivinar.'}</p>
+
+          <h3>${isEn ? 'Difficulty Levels Explained' : 'Niveles de Dificultad'}</h3>
+          <table class="guide-level-table">
+            <thead>
+              <tr>
+                <th>${isEn ? 'Level' : 'Nivel'}</th>
+                <th>${isEn ? 'Typical Flow' : 'Enfoque Principal'}</th>
+                <th>${isEn ? 'Recommended Tactics' : 'Técnicas Recomendadas'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>${isEn ? 'Easy' : 'Fácil'}</strong></td>
+                <td>${isEn ? 'Fast warm-up (3–6 min)' : 'Calentamiento rápido (3–6 min)'}</td>
+                <td>${isEn ? 'Cross-hatching and naked singles.' : 'Escaneo por filas/columnas y sencillos desnudos.'}</td>
+              </tr>
+              <tr>
+                <td><strong>${isEn ? 'Medium' : 'Medio'}</strong></td>
+                <td>${isEn ? 'Balanced daily focus (7–12 min)' : 'Foco diario equilibrado (7–12 min)'}</td>
+                <td>${isEn ? 'Hidden singles and selective pencil marks.' : 'Sencillos ocultos y notas a lápiz selectivas.'}</td>
+              </tr>
+              <tr>
+                <td><strong>${isEn ? 'Hard' : 'Difícil'}</strong></td>
+                <td>${isEn ? 'Structured deduction (12–20 min)' : 'Deducción estructurada (12–20 min)'}</td>
+                <td>${isEn ? 'Auto-candidates, naked pairs, and pointing pairs.' : 'Auto-candidatos, pares desnudos y pares apuntadores.'}</td>
+              </tr>
+              <tr>
+                <td><strong>${isEn ? 'Expert' : 'Experto'}</strong></td>
+                <td>${isEn ? 'Deep logic session (20+ min)' : 'Sesión profunda de lógica (20+ min)'}</td>
+                <td>${isEn ? 'Box-line reduction, locked candidates, and chain elimination.' : 'Reducción caja-línea, candidatos bloqueados y eliminación encadenada.'}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>${isEn ? 'Practical Tips for Faster, Cleaner Solves' : 'Consejos Prácticos para Resolver Más Rápido'}</h3>
+          <ul>
+            <li>${isEn ? '<strong>Scan frequent digits first:</strong> Start with any number that already appears 5 or 6 times on the board to lock in easy boxes quickly.' : '<strong>Escanea primero los dígitos repetidos:</strong> Empieza por los números que ya aparecen 5 o 6 veces para cerrar bloques rápidamente.'}</li>
+            <li>${isEn ? '<strong>Use Pencil Notes sparingly at first:</strong> Enable Notes mode only after exhausting obvious scans so the grid stays visually calm.' : '<strong>Usa las Notas a Lápiz con calma:</strong> Activa el modo Notas cuando agotes el escaneo directo para mantener el tablero despejado.'}</li>
+            <li>${isEn ? '<strong>Learn with Logical Hints:</strong> Our Hint engine highlights the next valid logical step instead of just dropping random answers.' : '<strong>Aprende con Pistas Lógicas:</strong> El botón de Pista señala el siguiente paso deducible para mejorar tu intuición.'}</li>
+            <li>${isEn ? '<strong>Switch to paper at night:</strong> Print any grid cleanly or continue with 320 progressive puzzles in The Big Book of Sudoku.' : '<strong>Descansa de la pantalla:</strong> Imprime cualquier tablero o continúa con los 320 retos progresivos de The Big Book of Sudoku.'}</li>
+          </ul>
+          <p style="margin-top:1.15rem;">
+            ${isEn
+              ? 'Want the full step-by-step manual? Read our <a href="/guides/how-to-play-sudoku.html">How to Play Sudoku: 6 Core Techniques</a> guide, explore <a href="/books/the-big-book-of-sudoku.html">The Big Book of Sudoku</a> on Amazon, or play offline inside <a href="/games/ruichis-lab-mental-games.html">Ruichis Lab: Mental Games</a> for Android.'
+              : '¿Quieres el manual completo paso a paso? Lee nuestra guía <a href="/guias/como-jugar-sudoku.html">Cómo Jugar Sudoku: 6 Técnicas Clave</a>, descubre <a href="/libros/the-big-book-of-sudoku.html">The Big Book of Sudoku</a> en Amazon o juega sin internet en <a href="/juegos/ruichis-lab-juegos-mentales.html">Ruichis Lab: Juegos mentales</a> para Android.'}
+          </p>
+        </article>
+
         <section style="margin-top:2.75rem;">
           <h2>${isEn ? 'Frequently Asked Questions' : 'Preguntas frecuentes'}</h2>
           <div class="editorial-faq-list">
@@ -1510,12 +1801,12 @@ function buildGames(lang) {
       enPath: '/games/free-online-sudoku.html',
       esPath: '/juegos/sudoku-online-gratis.html',
       title: isEn
-        ? 'Free Online Sudoku Without Ads (9x9, Daily Challenge & Hints) | Ruichis Lab'
-        : 'Sudoku Online Gratis sin Anuncios (9x9, Reto del Día y Pistas) | Ruichis Lab',
+        ? 'Free Online Sudoku (9x9, No Ads & Hints) | Ruichis Lab'
+        : 'Sudoku Online Gratis sin Anuncios (9x9) | Ruichis Lab',
       description: isEn
-        ? 'Play free Sudoku online with no ads at Ruichis Lab. Unique-solution 9x9 boards, Daily Challenge, pencil notes, auto-candidates, 3-lives mode, and logical hints.'
-        : 'Juega Sudoku online gratis y sin anuncios en Ruichis Lab. Tableros 9x9 con solución única, Reto del Día, notas a lápiz, entrada rápida, modo 3 vidas y pistas lógicas.',
-      ogImage: `${SITE}/src/assets/covers/the-big-book-of-sudoku.jpg`,
+        ? 'Play free Sudoku online with no ads. Unique-solution 9x9 boards, Daily Challenge, pencil notes, auto-candidates, 3-lives mode, and logical hints.'
+        : 'Juega Sudoku online gratis y sin anuncios. Tableros 9x9 con solución única, Reto del Día, notas a lápiz, modo 3 vidas y pistas lógicas.',
+      ogImage: isEn ? OG_EN : OG_ES,
       activeNav: 'gym',
       jsonLdGraph: [
         orgJsonLd(),
@@ -1573,6 +1864,27 @@ function buildGames(lang) {
           ${renderSopaMarkup(lang)}
         </div>
         ${renderAndroidPromoStrip(lang)}
+        <article class="game-guide-section">
+          <span class="section-kicker">${isEn ? 'HOW TO PLAY & PUZZLE GUIDE' : 'REGLAS Y GUÍA DE BÚSQUEDA'}</span>
+          <h2>${isEn ? 'Master 8-Direction Word Search Puzzles' : 'Domina las Sopas de Letras en 8 Direcciones'}</h2>
+          <p>${isEn
+            ? 'Every grid inside Ruichis Lab Word Search Pro places themed vocabulary across all eight real directions: left-to-right, right-to-left, top-to-bottom, bottom-to-top, and all four diagonals. Grids scale from relaxed 12x12 boards to dense 16x16 challenges with glossary definitions so every session sharpens both visual scanning and vocabulary.'
+            : 'Cada tablero de Sopas de Letras Pro distribuye las palabras en las ocho direcciones reales: horizontal, vertical, diagonal y en sentido inverso. Puedes elegir entre cuadrículas cómodas de 12x12 hasta retos de 16x16 acompañados de definiciones editoriales para entrenar atención visual y vocabulario al mismo tiempo.'}</p>
+
+          <h3>${isEn ? 'Smart Scanning Habits' : 'Técnicas de Escaneo Eficiente'}</h3>
+          <ul>
+            <li>${isEn ? '<strong>Hunt rare letters first:</strong> Look for distinctive characters (Q, Z, X, K, V, J) rather than common vowels like E or A.' : '<strong>Busca letras poco frecuentes primero:</strong> Fija la vista en consonantes distintivas (Q, Z, X, K, Ñ, J) en lugar de vocales comunes.'}</li>
+            <li>${isEn ? '<strong>Sweep diagonally in pairs:</strong> Reverse diagonals are the most overlooked direction; scan top-left to bottom-right deliberately.' : '<strong>Barrido diagonal consciente:</strong> Las diagonales invertidas suelen ocultarse más; recorre la cuadrícula en franjas paralelas.'}</li>
+            <li>${isEn ? '<strong>Click start and end letters:</strong> On touchscreens or trackpads, tapping the first and last letter locks the word cleanly with zero accidental drag misses.' : '<strong>Marca inicio y final:</strong> En móvil o portátil, toca la primera y última letra para trazar la palabra con precisión total.'}</li>
+            <li>${isEn ? '<strong>Enjoy screen-free editions:</strong> Explore our large-print <a href="/books/sopas-cultura-general.html">General Knowledge</a> and <a href="/books/sopas-biologia.html">Biology</a> word search volumes on Amazon.' : '<strong>Disfruta en papel:</strong> Explora nuestros libros de letra grande de <a href="/libros/sopas-cultura-general.html">Cultura General</a> y <a href="/libros/sopas-biologia.html">Biología</a> en Amazon.'}</li>
+          </ul>
+          <p style="margin-top:1.15rem;">
+            ${isEn
+              ? 'Want zero-distraction puzzles when flying or commuting? Read our <a href="/guides/offline-brain-training-games.html">Offline Brain Training Games Guide</a> or download <a href="/games/ruichis-lab-mental-games.html">Ruichis Lab: Mental Games</a> on Google Play.'
+              : '¿Buscas pasatiempos sin conexión para viajes o descansos? Lee nuestra guía <a href="/guias/juegos-mentales-sin-internet.html">Juegos Mentales sin Internet</a> o descarga <a href="/juegos/ruichis-lab-juegos-mentales.html">Ruichis Lab: Juegos mentales</a> en Google Play.'}
+          </p>
+        </article>
+
         <section style="margin-top:2.75rem;">
           <h2>${isEn ? 'Frequently Asked Questions' : 'Preguntas frecuentes'}</h2>
           <div class="editorial-faq-list">
@@ -1589,12 +1901,12 @@ function buildGames(lang) {
       enPath: '/games/free-word-search.html',
       esPath: '/juegos/sopas-de-letras-gratis.html',
       title: isEn
-        ? 'Free Online Word Search (8 Directions, Printable & No Ads) | Ruichis Lab'
-        : 'Sopas de Letras Online Gratis en 8 Direcciones (Imprimibles) | Ruichis Lab',
+        ? 'Free Online Word Search (8 Directions) | Ruichis Lab'
+        : 'Sopas de Letras Online Gratis (8 Dir.) | Ruichis Lab',
       description: isEn
-        ? 'Play free online Word Search puzzles in 8 directions with no ads: 5 themed categories, 12x12 to 16x16 grids, Daily Puzzle, glossary notes, and print mode.'
-        : 'Juega Sopas de Letras online gratis sin anuncios en Ruichis Lab: 8 direcciones, 5 categorías temáticas, tableros 12x12 a 16x16, Sopa del Día y modo impresión.',
-      ogImage: `${SITE}/src/assets/covers/100-sopas-cultura-general.jpg`,
+        ? 'Play free online Word Search in 8 directions with no ads: 5 themed categories, 12x12 to 16x16 grids, Daily Puzzle, glossary notes, and print mode.'
+        : 'Juega Sopas de Letras online gratis sin anuncios: 8 direcciones, 5 categorías temáticas, tableros 12x12 a 16x16, Sopa del Día y modo impresión.',
+      ogImage: isEn ? OG_EN : OG_ES,
       activeNav: 'gym',
       jsonLdGraph: [
         orgJsonLd(),
@@ -1687,7 +1999,7 @@ function buildAndroidApp(lang) {
           ${JM.screenshots.map((shot) => `
             <figure class="phone-frame">
               <button type="button" class="phone-frame-btn" data-lightbox-src="${shot.src}" data-lightbox-alt="${esc(isEn ? shot.altEn : shot.altEs)}" data-lightbox-caption="${esc(isEn ? shot.captionEn : shot.captionEs)}">
-                <img src="${shot.src}" alt="${esc(isEn ? shot.altEn : shot.altEs)}" loading="lazy" width="320" height="640">
+                ${pictureHtml(shot.src, isEn ? shot.altEn : shot.altEs, 'loading="lazy" decoding="async" width="320" height="640"')}
               </button>
               <figcaption>${esc(isEn ? shot.captionEn : shot.captionEs)}</figcaption>
             </figure>`).join('\n          ')}
@@ -1740,6 +2052,7 @@ function buildAndroidApp(lang) {
         <div style="margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:0.85rem;align-items:center;">
           <a href="${ED.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn-google-play">${ic('google-play', 'rl-icon-sm')} ${isEn ? 'Get it on Google Play' : 'Descargar en Google Play'}</a>
           <a href="${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}" class="btn-editorial outline">${ic('grid-sudoku', 'rl-icon-sm')} ${isEn ? 'Play Sudoku on Web' : 'Jugar Sudoku en la Web'}</a>
+          <a href="${isEn ? '/guides/offline-brain-training-games.html' : '/guias/juegos-mentales-sin-internet.html'}" class="btn-editorial outline">${ic('wifi-off', 'rl-icon-sm')} ${isEn ? 'Offline Games Guide' : 'Guía Juegos Offline'}</a>
           <a href="${isEn ? '/books/the-big-book-of-sudoku.html' : '/libros/the-big-book-of-sudoku.html'}" class="btn-editorial outline">${ic('book', 'rl-icon-sm')} The Big Book of Sudoku</a>
         </div>
       </div>
@@ -1760,13 +2073,14 @@ function buildAndroidApp(lang) {
       enPath: '/games/ruichis-lab-mental-games.html',
       esPath: '/juegos/ruichis-lab-juegos-mentales.html',
       title: isEn
-        ? 'Ruichis Lab: Mental Games (Android) - 3D Chess, Sudoku & Word Search Offline'
-        : 'Ruichis Lab: Juegos mentales (Android) - Ajedrez 3D, Damas, Sudoku y Sopas Offline',
+        ? 'Ruichis Lab: Mental Games (Offline Android) | Ruichis Lab'
+        : 'Juegos mentales: App Android Offline | Ruichis Lab',
       description: isEn
-        ? 'Download Ruichis Lab: Mental Games on Google Play. Four classic games (3D Chess, 3D Checkers, Sudoku Pro, Word Search) in ~6 MB, 100% offline, zero ads, and 5 languages.'
-        : 'Descarga Ruichis Lab: Juegos mentales en Google Play. Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras en ~6 MB, 100% offline, sin anuncios y en 5 idiomas.',
-      ogImage: `${SITE}/src/assets/apps/juegos-mentales-chess-3d.jpg`,
-      ogImageAlt: 'Ruichis Lab: Mental Games 3D Chess on Android',
+        ? 'Download Ruichis Lab: Mental Games on Google Play. 3D Chess, 3D Checkers, Sudoku Pro, and Word Search in ~6 MB, 100% offline, zero ads, 5 languages.'
+        : 'Descarga Ruichis Lab: Juegos mentales en Google Play. Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras en ~6 MB, 100% offline y sin anuncios.',
+      ogImage: OG_APP,
+      ogImageAlt: 'Ruichis Lab: Mental Games — 3D Chess, Sudoku Pro & Word Search on Android',
+      preloadImage: JM.screenshots[1].src,
       activeNav: 'android',
       jsonLdGraph: [
         orgJsonLd(),
@@ -1986,10 +2300,10 @@ function buildSoftware(lang) {
       lang,
       enPath: '/software/book-ranker.html',
       esPath: '/es/software/book-ranker.html',
-      title: isEn ? 'RuichisLab Book Ranker - Details & Privacy Policy | Ruichis Lab' : 'RuichisLab Book Ranker - Detalles y Política de Privacidad | Ruichis Lab',
+      title: isEn ? 'Book Ranker: KDP Tool & Privacy | Ruichis Lab' : 'Book Ranker: Extensión KDP y Privacidad | Ruichis Lab',
       description: isEn
-        ? '100% local Amazon KDP Chrome extension for estimating royalties, printing costs, and BSR. Read the full privacy policy.'
-        : 'Extensión Chrome 100% local para autores de Amazon KDP. Consulta su funcionamiento y política de privacidad completa.',
+        ? '100% local Amazon KDP Chrome extension for estimating royalties, printing costs, ad margins, and BSR metrics. Read the full privacy policy.'
+        : 'Extensión Chrome 100% local para autores de Amazon KDP: estima regalías, impresión y BSR. Consulta su funcionamiento y política de privacidad.',
       activeNav: 'software',
       jsonLdGraph: [orgJsonLd(), breadcrumbJsonLd(brBc)],
       bodyHtml: brBody,
@@ -2108,11 +2422,11 @@ function buildEncyclopedia(lang) {
       enPath: '/encyclopedia/',
       esPath: '/enciclopedia/',
       title: isEn
-        ? 'Universal AI Encyclopedia (30 Fact-Checked Guides) | Ruichis Lab'
-        : 'Enciclopedia Universal de Inteligencia Artificial (30 Monografías) | Ruichis Lab',
+        ? 'AI Encyclopedia: 30 Free Guides | Ruichis Lab'
+        : 'Enciclopedia IA: 30 Monografías | Ruichis Lab',
       description: isEn
-        ? 'Learn Artificial Intelligence in clear language with 30 fact-checked guides on Machine Learning, Neural Networks, Transformers, LLMs, RAG, Agents, Robotics, and Safety.'
-        : 'Aprende Inteligencia Artificial en lenguaje claro con 30 monografías verificadas sobre Machine Learning, Redes Neuronales, Transformers, LLMs, RAG, Agentes, Robótica y Seguridad.',
+        ? 'Learn AI in clear language with 30 fact-checked guides on Machine Learning, Transformers, LLMs, RAG, Autonomous Agents, Robotics, and Safety.'
+        : 'Aprende Inteligencia Artificial con 30 monografías claras sobre Machine Learning, Transformers, LLMs, RAG, Agentes Autónomos, Robótica y Seguridad.',
       activeNav: 'encyclopedia',
       jsonLdGraph: [
         orgJsonLd(),
@@ -2222,18 +2536,24 @@ function buildEncyclopedia(lang) {
         </div>
       </section>`;
 
+    const paddedDesc = summary.length < 120
+      ? `${summary} Free bilingual guide by Ruichis Lab.`
+      : fitDescription(summary, 158);
+    const wordCount = countWords(mdRaw);
+    const timeRequired = parseMinutesToIso(time);
+    const tagsArr = isEn ? art.tagsEn : art.tags;
+    const ogCard = isEn ? OG_EN : OG_ES;
+
     writeFile(
       isEn ? `encyclopedia/${art.enId}.html` : `enciclopedia/${art.id}.html`,
       renderShell({
         lang,
         enPath: `/encyclopedia/${art.enId}.html`,
         esPath: `/enciclopedia/${art.id}.html`,
-        title: isEn
-          ? `${title} - AI Encyclopedia | Ruichis Lab`
-          : `${title} - Enciclopedia IA | Ruichis Lab`,
-        description: summary,
+        title: fitTitle(title, ' | Ruichis Lab', 62),
+        description: fitDescription(paddedDesc, 158),
         ogType: 'article',
-        ogImage: ORG_LOGO,
+        ogImage: ogCard,
         ogImageAlt: title,
         activeNav: 'encyclopedia',
         jsonLdGraph: [
@@ -2242,8 +2562,13 @@ function buildEncyclopedia(lang) {
           {
             '@type': 'TechArticle',
             headline: title,
-            description: summary,
+            description: fitDescription(paddedDesc, 158),
             inLanguage: lang,
+            image: ogCard,
+            wordCount,
+            timeRequired,
+            keywords: Array.isArray(tagsArr) ? tagsArr.join(', ') : '',
+            datePublished: '2026-10-01',
             dateModified: TODAY,
             author: { '@id': `${SITE}/#organization` },
             publisher: { '@id': `${SITE}/#organization` },
@@ -2515,12 +2840,409 @@ function buildAndroidPrivacy() {
       enPath: '/juegosmentales/privacy.html',
       esPath: '/juegosmentales/privacidad.html',
       title: 'Privacy Policy - Ruichis Lab: Mental Games',
-      description: 'Official Privacy Policy for Ruichis Lab: Mental Games on Android. 100% offline with zero data collection or ads.',
+      description: 'Official Privacy Policy for Ruichis Lab: Mental Games on Android. 100% offline with zero data collection, zero ads, and no internet permission.',
       activeNav: 'android',
       jsonLdGraph: [orgJsonLd()],
       bodyHtml: enBody,
       changefreq: 'yearly',
       priority: '0.5'
+    })
+  );
+}
+
+// ============================================================================
+// 8B. EVERGREEN PILLAR GUIDES (/guides/* & /guias/*) — +4 CANONICAL PAGES
+// ============================================================================
+function buildGuides(lang) {
+  const isEn = lang === 'en';
+  const homeUrl = isEn ? '/' : '/es/';
+  const gymUrl = isEn ? '/mental-gym/' : '/gimnasio-mental/';
+  const sudokuGameUrl = isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html';
+  const wordSearchUrl = isEn ? '/games/free-word-search.html' : '/juegos/sopas-de-letras-gratis.html';
+  const appUrl = isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html';
+  const sudokuBookUrl = isEn ? '/books/the-big-book-of-sudoku.html' : '/libros/the-big-book-of-sudoku.html';
+  const wsBioUrl = isEn ? '/books/sopas-biologia.html' : '/libros/sopas-biologia.html';
+  const wsCultUrl = isEn ? '/books/sopas-cultura-general.html' : '/libros/sopas-cultura-general.html';
+
+  // --- Guide 1: How to Play Sudoku ---
+  const g1EnPath = '/guides/how-to-play-sudoku.html';
+  const g1EsPath = '/guias/como-jugar-sudoku.html';
+  const g1Path = isEn ? g1EnPath : g1EsPath;
+  const g1Bc = [
+    { name: isEn ? 'Home' : 'Inicio', url: homeUrl },
+    { name: isEn ? 'Mental Gym' : 'Gimnasio Mental', url: gymUrl },
+    { name: isEn ? 'How to Play Sudoku' : 'Cómo Jugar Sudoku', url: g1Path }
+  ];
+
+  const g1Steps = isEn
+    ? [
+        { num: '01', name: 'Cross-Hatching (Scanning)', text: 'Pick a digit that already appears frequently on the grid. Trace its rows and columns mentally across neighboring 3x3 boxes to find the only empty square left where it fits.' },
+        { num: '02', name: 'Naked Singles', text: 'Inspect any crowded row, column, or 3x3 box. When eight of the nine digits are already visible to an empty cell, the single missing number must go in that square.' },
+        { num: '03', name: 'Hidden Singles', text: 'Even if a square has multiple candidate digits, check whether one of those candidates can only appear in that single spot within its row, column, or 3x3 box.' },
+        { num: '04', name: 'Pencil Marks (Candidates)', text: 'Once direct scanning stalls, switch on Notes mode and write tiny candidate digits inside empty cells. Keeping candidates neat exposes patterns hidden to raw intuition.' },
+        { num: '05', name: 'Naked Pairs', text: 'When two cells in the same row, column, or box share the exact same two candidates (for example 3 and 7), those two digits are locked there and can be erased from every other cell in that unit.' },
+        { num: '06', name: 'Box/Line Reduction', text: 'If a candidate inside a 3x3 box is confined strictly to one row or column, remove that candidate from the rest of the same row or column outside the box to unlock new singles.' }
+      ]
+    : [
+        { num: '01', name: 'Escaneo Cruzado (Cross-Hatching)', text: 'Elige un número que ya aparezca varias veces en el tablero. Sigue sus filas y columnas mentalmente sobre los bloques 3x3 vecinos hasta hallar la única casilla libre donde encaja.' },
+        { num: '02', name: 'Sencillos Desnudos (Naked Singles)', text: 'Revisa las filas, columnas o bloques más llenos. Cuando ocho de los nueve dígitos ya inciden sobre una celda vacía, el único número faltante va obligatoriamente allí.' },
+        { num: '03', name: 'Sencillos Ocultos (Hidden Singles)', text: 'Aunque una celda admita varios candidatos, comprueba si uno de ellos solo puede ubicarse en esa única posición dentro de su fila, columna o bloque 3x3.' },
+        { num: '04', name: 'Notas a Lápiz (Candidatos)', text: 'Cuando el escaneo visual directo se detenga, activa el modo Notas y anota los posibles dígitos en pequeño. Mantener candidatos ordenados revela patrones ocultos.' },
+        { num: '05', name: 'Pares Desnudos (Naked Pairs)', text: 'Si dos casillas de la misma fila, columna o bloque comparten exactamente los mismos dos candidatos (por ejemplo 3 y 7), esos dígitos quedan reservados allí y se eliminan del resto de la unidad.' },
+        { num: '06', name: 'Reducción Caja-Línea', text: 'Si un candidato dentro de un bloque 3x3 solo aparece en una misma fila o columna, puedes borrar ese candidato del resto de dicha fila o columna fuera del bloque.' }
+      ];
+
+  const g1Faqs = isEn
+    ? [
+        { q: 'Do I ever need to guess in a valid Sudoku puzzle?', a: 'No. Every properly constructed Sudoku puzzle has exactly one unique logical solution. If you feel stuck, switching to structured Pencil Marks and checking Hidden Singles or Naked Pairs almost always reveals the next forced move.' },
+        { q: 'Is there any math required to play Sudoku?', a: 'None at all. Although Sudoku uses the symbols 1 through 9, you never add, subtract, or multiply them. It is purely a pattern-recognition and logical elimination game.' },
+        { q: 'How long does a typical 9x9 Sudoku take to solve?', a: 'Easy boards typically take 3 to 6 minutes, Medium puzzles take 7 to 12 minutes, and Hard or Expert grids can take 15 to 30+ minutes of calm, uninterrupted focus.' },
+        { q: 'Where can I practice Sudoku without ads?', a: 'Play unlimited ad-free boards right now in Ruichis Lab Free Online Sudoku, download Ruichis Lab: Mental Games on Android for 100% offline play, or solve 320 progressive puzzles in print with The Big Book of Sudoku on Amazon.' }
+      ]
+    : [
+        { q: '¿Es necesario adivinar en un Sudoku bien diseñado?', a: 'No. Todo Sudoku válido posee una única solución lógica. Si te sientes atascado, usar Notas a Lápiz ordenadas y buscar Sencillos Ocultos o Pares Desnudos suele desbloquear el siguiente paso.' },
+        { q: '¿Hace falta saber matemáticas para resolver Sudokus?', a: 'En absoluto. Aunque se usan los dígitos del 1 al 9, nunca se suman ni multiplican. Es puramente un ejercicio de reconocimiento de patrones y eliminación lógica.' },
+        { q: '¿Cuánto tiempo toma resolver un Sudoku 9x9?', a: 'Un nivel Fácil suele tomar entre 3 y 6 minutos, un Medio entre 7 y 12 minutos, y los tableros Difícil o Experto pueden ofrecer entre 15 y más de 30 minutos de concentración.' },
+        { q: '¿Dónde puedo practicar Sudoku gratis sin anuncios?', a: 'Puedes jugar ahora mismo en Sudoku Online Gratis de Ruichis Lab, descargar Juegos mentales en Android para jugar 100% offline o disfrutar de 320 retos en papel con The Big Book of Sudoku en Amazon.' }
+      ];
+
+  const g1Body = `
+    ${renderBreadcrumbHtml(g1Bc)}
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="section-kicker">${isEn ? 'PILLAR STRATEGY GUIDE - LOGIC & FOCUS' : 'GUÍA DE ESTRATEGIA - LÓGICA Y FOCO'}</span>
+        <h1>${isEn ? 'How to Play Sudoku: 6 Core Solving Techniques' : 'Cómo Jugar Sudoku: 6 Técnicas Esenciales Paso a Paso'}</h1>
+        <p class="subpage-lead">${isEn
+          ? 'Learn the exact rules of 9x9 Sudoku and six reliable deduction methods—from simple scanning to box/line reduction—so you can solve Easy through Expert puzzles without guessing.'
+          : 'Aprende las reglas exactas del Sudoku 9x9 y seis métodos fiables de deducción—desde el escaneo cruzado hasta la reducción caja-línea—para resolver niveles Fácil a Experto sin adivinar.'}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.35rem;">
+          <a href="${sudokuGameUrl}" class="btn-editorial emerald">${ic('grid-sudoku', 'rl-icon-sm')} ${isEn ? 'Practice Free Sudoku 9x9' : 'Practicar Sudoku 9x9 Gratis'}</a>
+          <a href="${sudokuBookUrl}" class="btn-editorial outline">${ic('book', 'rl-icon-sm')} The Big Book of Sudoku</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" style="border-bottom:none;">
+      <div class="container">
+        <article class="seo-guide-prose">
+          <h2>${isEn ? 'The One Rule Behind Every Sudoku Board' : 'La Regla Única Detrás de Cada Tablero'}</h2>
+          <p>${isEn
+            ? 'A standard Sudoku grid contains 81 squares arranged in a 9x9 square and subdivided into nine 3x3 boxes. You begin with a fixed set of given clues and fill the remaining squares so that <strong>every row, every column, and every 3x3 box contains the digits 1 through 9 exactly once</strong>.'
+            : 'Un tablero clásico de Sudoku tiene 81 casillas organizadas en 9x9 y divididas en nueve bloques de 3x3. Partes de un conjunto fijo de pistas y rellenas las celdas vacías para que <strong>cada fila, cada columna y cada bloque 3x3 contengan los dígitos del 1 al 9 exactamente una vez</strong>.'}</p>
+
+          <h2>${isEn ? '6 Core Techniques from Beginner to Expert' : '6 Técnicas Clave de Principiante a Experto'}</h2>
+          <p>${isEn
+            ? 'Most players hit a plateau only because they rely on random scanning. Work through these six techniques in order whenever a puzzle slows down:'
+            : 'La mayoría de jugadores se estancan solo porque escanean sin orden. Aplica estas seis técnicas en secuencia cada vez que un tablero se resista:'}</p>
+
+          <div class="strategy-steps-grid">
+            ${g1Steps.map((s) => `
+              <div class="strategy-step-card">
+                <span class="strategy-step-num">${isEn ? 'TECHNIQUE' : 'TÉCNICA'} ${s.num}</span>
+                <h3>${esc(s.name)}</h3>
+                <p>${esc(s.text)}</p>
+              </div>`).join('')}
+          </div>
+
+          <div class="guide-callout-box">
+            <p>${isEn
+              ? '<strong>Ready to practice these steps on real puzzles?</strong> Open our <a href="/games/free-online-sudoku.html">ad-free online 9x9 Sudoku</a> with built-in pencil notes and logical hints, carry Sudoku Pro offline in <a href="/games/ruichis-lab-mental-games.html">Ruichis Lab: Mental Games</a> for Android, or build a nightly screen-free habit with <a href="/books/the-big-book-of-sudoku.html">The Big Book of Sudoku</a> (320 progressive puzzles with full solutions).'
+              : '<strong>¿Listo para practicar en tableros reales?</strong> Abre nuestro <a href="/juegos/sudoku-online-gratis.html">Sudoku online 9x9 sin anuncios</a> con notas a lápiz y pistas lógicas, lleva Sudoku Pro sin conexión en <a href="/juegos/ruichis-lab-juegos-mentales.html">Ruichis Lab: Juegos mentales</a> para Android, o crea un hábito nocturno sin pantallas con <a href="/libros/the-big-book-of-sudoku.html">The Big Book of Sudoku</a> (320 retos progresivos con soluciones completas).'}</p>
+          </div>
+
+          <h2>${isEn ? 'Difficulty Progression at a Glance' : 'Progresión por Nivel de Dificultad'}</h2>
+          <table class="guide-level-table">
+            <thead>
+              <tr>
+                <th>${isEn ? 'Difficulty' : 'Dificultad'}</th>
+                <th>${isEn ? 'Primary Goal' : 'Objetivo'}</th>
+                <th>${isEn ? 'Techniques Used' : 'Técnicas Necesarias'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>${isEn ? 'Easy' : 'Fácil'}</strong></td><td>${isEn ? 'Speed & rhythm' : 'Agilidad y ritmo'}</td><td>${isEn ? 'Scanning + Naked Singles' : 'Escaneo + Sencillos Desnudos'}</td></tr>
+              <tr><td><strong>${isEn ? 'Medium' : 'Medio'}</strong></td><td>${isEn ? 'Pattern awareness' : 'Lectura de patrones'}</td><td>${isEn ? 'Hidden Singles + light notes' : 'Sencillos Ocultos + notas ligeras'}</td></tr>
+              <tr><td><strong>${isEn ? 'Hard' : 'Difícil'}</strong></td><td>${isEn ? 'Candidate elimination' : 'Eliminación sistemática'}</td><td>${isEn ? 'Full Pencil Marks + Naked Pairs' : 'Notas completas + Pares Desnudos'}</td></tr>
+              <tr><td><strong>${isEn ? 'Expert' : 'Experto'}</strong></td><td>${isEn ? 'Multi-unit deduction' : 'Deducción entre unidades'}</td><td>${isEn ? 'Box/Line Reduction + locked chains' : 'Reducción Caja-Línea + cadenas'}</td></tr>
+            </tbody>
+          </table>
+
+          <h2>${isEn ? 'Frequently Asked Questions' : 'Preguntas Frecuentes'}</h2>
+          <div class="faq-editorial-list">
+            ${g1Faqs.map((f) => `<details class="faq-editorial-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n            ')}
+          </div>
+        </article>
+
+        ${renderRetentionNext(lang, [
+          { href: sudokuGameUrl, kicker: isEn ? 'PLAY NOW' : 'JUGAR AHORA', title: isEn ? 'Free Online Sudoku Master' : 'Sudoku Maestro Online Gratis', desc: isEn ? 'Test scanning, pencil notes, and logical hints with zero ads.' : 'Pon a prueba escaneo, notas a lápiz y pistas lógicas sin anuncios.' },
+          { href: sudokuBookUrl, kicker: isEn ? 'AMAZON PAPERBACK' : 'LIBRO EN AMAZON', title: 'The Big Book of Sudoku', desc: isEn ? '320 progressive puzzles from Easy to Expert with full solutions.' : '320 sudokus progresivos (Fácil a Experto) con soluciones completas.' }
+        ])}
+      </div>
+    </section>`;
+
+  writeFile(
+    isEn ? 'guides/how-to-play-sudoku.html' : 'guias/como-jugar-sudoku.html',
+    renderShell({
+      lang,
+      enPath: g1EnPath,
+      esPath: g1EsPath,
+      title: isEn
+        ? 'How to Play Sudoku: 6 Core Techniques | Ruichis Lab'
+        : 'Cómo Jugar Sudoku: 6 Técnicas Clave | Ruichis Lab',
+      description: isEn
+        ? 'Master 9x9 Sudoku without guessing. Learn scanning, naked singles, hidden singles, pencil marks, naked pairs, and box-line reduction step by step.'
+        : 'Aprende cómo jugar Sudoku 9x9 sin adivinar: escaneo, sencillos desnudos y ocultos, notas a lápiz, pares desnudos y reducción caja-línea.',
+      ogType: 'article',
+      ogImage: isEn ? OG_EN : OG_ES,
+      ogImageAlt: isEn ? 'How to Play Sudoku Strategy Guide' : 'Guía: Cómo Jugar Sudoku',
+      activeNav: 'gym',
+      jsonLdGraph: [
+        orgJsonLd(),
+        breadcrumbJsonLd(g1Bc),
+        {
+          '@type': 'HowTo',
+          name: isEn ? 'How to Play Sudoku: 6 Core Solving Techniques' : 'Cómo Jugar Sudoku: 6 Técnicas Esenciales',
+          description: isEn
+            ? 'Step-by-step logical guide to solving 9x9 Sudoku puzzles from Easy to Expert without guessing.'
+            : 'Guía lógica paso a paso para resolver tableros de Sudoku 9x9 de nivel Fácil a Experto sin adivinar.',
+          inLanguage: lang,
+          totalTime: 'PT10M',
+          image: isEn ? OG_EN : OG_ES,
+          step: g1Steps.map((s, i) => ({
+            '@type': 'HowToStep',
+            position: i + 1,
+            name: s.name,
+            text: s.text,
+            url: `${SITE}${g1Path}#step-${i + 1}`
+          }))
+        },
+        {
+          '@type': 'Article',
+          headline: isEn ? 'How to Play Sudoku: 6 Core Solving Techniques' : 'Cómo Jugar Sudoku: 6 Técnicas Esenciales',
+          inLanguage: lang,
+          image: isEn ? OG_EN : OG_ES,
+          datePublished: TODAY,
+          dateModified: TODAY,
+          author: { '@id': `${SITE}/#organization` },
+          publisher: { '@id': `${SITE}/#organization` },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${g1Path}` }
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: g1Faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+        }
+      ],
+      bodyHtml: g1Body,
+      changefreq: 'monthly',
+      priority: '0.88'
+    })
+  );
+
+  // --- Guide 2: Offline Brain Training Games ---
+  const g2EnPath = '/guides/offline-brain-training-games.html';
+  const g2EsPath = '/guias/juegos-mentales-sin-internet.html';
+  const g2Path = isEn ? g2EnPath : g2EsPath;
+  const g2Bc = [
+    { name: isEn ? 'Home' : 'Inicio', url: homeUrl },
+    { name: isEn ? 'Mental Gym' : 'Gimnasio Mental', url: gymUrl },
+    { name: isEn ? 'Offline Brain Games' : 'Juegos Mentales sin Internet', url: g2Path }
+  ];
+
+  const g2Faqs = isEn
+    ? [
+        { q: 'Which brain games work genuinely offline without hidden data calls?', a: 'Ruichis Lab: Mental Games on Android does not even request the INTERNET permission. 3D Chess, 3D Checkers, Sudoku Pro, and Word Search run completely on your device with zero ads.' },
+        { q: 'Why avoid ad-supported puzzle apps?', a: 'Constant pop-up video ads shatter sustained attention—the very mental skill puzzle games are supposed to train—while inflating app size and draining battery.' },
+        { q: 'Can I also play offline in my web browser?', a: 'Yes. Install the Ruichis Lab web app from your browser menu; the service worker caches Sudoku Master 9x9 and Word Search Pro for offline access.' },
+        { q: 'What is the best screen-free brain training option?', a: 'Print puzzle books like The Big Book of Sudoku (320 puzzles) and 100 Grandes Sopas de Letras give your eyes a complete break from screens, especially before sleep.' }
+      ]
+    : [
+        { q: '¿Qué juegos mentales funcionan realmente sin internet?', a: 'Ruichis Lab: Juegos mentales para Android ni siquiera solicita el permiso INTERNET. Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras funcionan por completo en tu equipo sin anuncios.' },
+        { q: '¿Por qué evitar apps de pasatiempos llenas de publicidad?', a: 'Los anuncios emergentes fragmentan la atención sostenida—justo la capacidad que buscas entrenar—además de inflar el peso de la app y consumir batería y datos.' },
+        { q: '¿También puedo jugar sin conexión desde el navegador?', a: 'Sí. Al instalar la app web de Ruichis Lab desde tu navegador, el caché offline guarda Sudoku Maestro 9x9 y Sopas de Letras Pro para abrirlos sin conexión.' },
+        { q: '¿Cuál es la mejor opción para entrenar la mente sin pantallas?', a: 'Los libros impresos como The Big Book of Sudoku (320 retos) y 100 Grandes Sopas de Letras permiten ejercitar la lógica descansando la vista, ideal antes de dormir.' }
+      ];
+
+  const g2Body = `
+    ${renderBreadcrumbHtml(g2Bc)}
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="section-kicker">${isEn ? 'CALM TECHNOLOGY - OFFLINE PLAY' : 'TECNOLOGÍA TRANQUILA - JUEGOS OFFLINE'}</span>
+        <h1>${isEn ? 'Offline Brain Training Games Without Ads' : 'Juegos Mentales sin Internet ni Anuncios'}</h1>
+        <p class="subpage-lead">${isEn
+          ? 'Most mobile puzzle apps weigh over 150 MB and interrupt every round with 30-second video ads. Here is how to build a calm, zero-tracking brain training kit across Android, web, and print.'
+          : 'Muchas apps de pasatiempos superan los 150 MB e interrumpen cada partida con anuncios de 30 segundos. Así puedes armar un kit limpio y sin rastreo en Android, web y papel.'}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.35rem;">
+          <a href="${ED.googlePlayUrl}" target="_blank" rel="noopener noreferrer" class="btn-google-play">${ic('google-play', 'rl-icon-sm')} ${isEn ? 'Get Android App (~6 MB)' : 'Descargar App Android (~6 MB)'}</a>
+          <a href="${gymUrl}" class="btn-editorial outline">${ic('grid-sudoku', 'rl-icon-sm')} ${isEn ? 'Open Web Mental Gym' : 'Abrir Gimnasio Web'}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" style="border-bottom:none;">
+      <div class="container">
+        <article class="seo-guide-prose">
+          <h2>${isEn ? 'Why Offline & Ad-Free Matters for Focus' : 'Por Qué Importa Jugar Offline y sin Anuncios'}</h2>
+          <p>${isEn
+            ? 'Brain games only sharpen concentration when your mind stays inside the problem. Full-screen banners, countdown timers for extra lives, and forced internet connections turn relaxation into another attention trap. Choosing lightweight offline software keeps flights, commutes, and evening breaks quiet, private, and battery-friendly.'
+            : 'Los juegos de lógica solo fortalecen la concentración cuando tu mente permanece inmersa en el problema. Los banners intrusivos, las vidas artificiales y la conexión obligatoria convierten un descanso en otra trampa atencional. Elegir software ligero y offline protege tus vuelos, trayectos y pausas.'}</p>
+
+          <h2>${isEn ? 'Compare Your Three Ruichis Lab Formats' : 'Compara los Tres Formatos de Ruichis Lab'}</h2>
+          <table class="guide-level-table">
+            <thead>
+              <tr>
+                <th>${isEn ? 'Format' : 'Formato'}</th>
+                <th>${isEn ? 'Included Games' : 'Juegos Incluidos'}</th>
+                <th>${isEn ? 'Offline Status' : 'Uso Sin Internet'}</th>
+                <th>${isEn ? 'Best For' : 'Ideal Para'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a href="${appUrl}">${isEn ? 'Android App (~6 MB)' : 'App Android (~6 MB)'}</a></strong></td>
+                <td>${isEn ? '3D Chess, 3D Checkers, Sudoku Pro, Word Search (5 languages)' : 'Ajedrez 3D, Damas 3D, Sudoku Pro, Sopa de Letras (5 idiomas)'}</td>
+                <td>${isEn ? '100% offline (no INTERNET permission)' : '100% offline (sin permiso INTERNET)'}</td>
+                <td>${isEn ? 'Flights, commuting, travel' : 'Vuelos, viajes y transporte'}</td>
+              </tr>
+              <tr>
+                <td><strong><a href="${gymUrl}">${isEn ? 'Browser Mental Gym' : 'Gimnasio Mental Web'}</a></strong></td>
+                <td>${isEn ? 'Sudoku Master 9x9, Word Search Pro, Daily Challenge' : 'Sudoku Maestro 9x9, Sopas de Letras Pro, Reto del Día'}</td>
+                <td>${isEn ? 'Installable PWA with local cache' : 'PWA instalable con caché local'}</td>
+                <td>${isEn ? 'Desktop breaks & printing' : 'Pausas en PC e impresión'}</td>
+              </tr>
+              <tr>
+                <td><strong><a href="${sudokuBookUrl}">${isEn ? 'Print Books (Amazon)' : 'Libros Impresos (Amazon)'}</a></strong></td>
+                <td>${isEn ? '320 Sudokus, 100 General Knowledge & 100 Biology Word Searches' : '320 Sudokus, 100 Sopas Cultura General y 100 Biología'}</td>
+                <td>${isEn ? 'Zero battery, zero screens' : 'Sin batería ni pantallas'}</td>
+                <td>${isEn ? 'Bedtime wind-down & gifts' : 'Antes de dormir y regalos'}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>${isEn ? 'Inside Ruichis Lab: Mental Games (Android)' : 'Dentro de Ruichis Lab: Juegos mentales (Android)'}</h2>
+          <ul>
+            <li><strong>${isEn ? '3D Chess:' : 'Ajedrez 3D:'}</strong> ${isEn ? 'Three.js rendered board, multiple visual themes, smart local AI opponent, undo, and hints.' : 'Tablero renderizado en Three.js, temas visuales, motor de IA local, deshacer y pistas.'}</li>
+            <li><strong>${isEn ? '3D Checkers:' : 'Damas 3D:'}</strong> ${isEn ? 'Full mandatory multi-capture rules on a tactile 3D board with adjustable tactical AI.' : 'Capturas múltiples obligatorias sobre tablero 3D con IA táctica ajustable.'}</li>
+            <li><strong>Sudoku Pro:</strong> ${isEn ? 'Four difficulty tiers, Daily Challenge, pencil notes, error tracking, and local autosave.' : 'Cuatro niveles de dificultad, Reto Diario, notas a lápiz y autoguardado local.'}</li>
+            <li><strong>${isEn ? 'Word Search Pro:' : 'Sopa de Letras Pro:'}</strong> ${isEn ? 'Eight-direction themed grids across English, Spanish, Portuguese, French, and German.' : 'Tableros temáticos en 8 direcciones en español, inglés, portugués, francés y alemán.'}</li>
+          </ul>
+
+          <div class="guide-callout-box">
+            <p>${isEn
+              ? '<strong>Want to sharpen your solving speed first?</strong> Check out our <a href="/guides/how-to-play-sudoku.html">How to Play Sudoku guide</a>, test <a href="/games/free-word-search.html">8-direction Word Search online</a>, or explore our print editions: <a href="/books/sopas-cultura-general.html">General Knowledge Word Search</a> and <a href="/books/sopas-biologia.html">Biology Word Search</a>.'
+              : '<strong>¿Quieres mejorar tu técnica antes de viajar?</strong> Revisa nuestra <a href="/guias/como-jugar-sudoku.html">guía de Cómo Jugar Sudoku</a>, prueba <a href="/juegos/sopas-de-letras-gratis.html">Sopas de Letras en 8 direcciones</a> o explora nuestras ediciones impresas de <a href="/libros/sopas-cultura-general.html">Cultura General</a> y <a href="/libros/sopas-biologia.html">Biología</a>.'}</p>
+          </div>
+
+          <h2>${isEn ? 'Frequently Asked Questions' : 'Preguntas Frecuentes'}</h2>
+          <div class="faq-editorial-list">
+            ${g2Faqs.map((f) => `<details class="faq-editorial-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n            ')}
+          </div>
+        </article>
+
+        ${renderRetentionNext(lang, [
+          { href: appUrl, kicker: isEn ? 'ANDROID APP' : 'APP ANDROID', title: isEn ? 'Ruichis Lab: Mental Games' : 'Ruichis Lab: Juegos mentales', desc: isEn ? 'Inspect screenshots, specs, and download from Google Play (~6 MB).' : 'Mira capturas reales, especificaciones y descarga en Google Play (~6 MB).' },
+          { href: wordSearchUrl, kicker: isEn ? 'FREE WEB PUZZLE' : 'JUEGO WEB GRATIS', title: isEn ? 'Word Search Pro (8 Directions)' : 'Sopas de Letras Pro (8 Dir.)', desc: isEn ? 'Play 12x12 to 16x16 grids with glossary definitions and print support.' : 'Juega tableros de 12x12 a 16x16 con definiciones e impresión limpia.' }
+        ])}
+      </div>
+    </section>`;
+
+  writeFile(
+    isEn ? 'guides/offline-brain-training-games.html' : 'guias/juegos-mentales-sin-internet.html',
+    renderShell({
+      lang,
+      enPath: g2EnPath,
+      esPath: g2EsPath,
+      title: isEn
+        ? 'Offline Brain Games Without Ads | Ruichis Lab'
+        : 'Juegos Mentales sin Internet ni Anuncios | Ruichis Lab',
+      description: isEn
+        ? 'Build an ad-free offline brain training kit: compare 6 MB Android games (3D Chess, Sudoku, Word Search), browser PWAs, and large-print puzzle books.'
+        : 'Arma un kit de juegos mentales sin internet ni anuncios: compara nuestra app Android de 6 MB, juegos web PWA y libros impresos de letra grande.',
+      ogType: 'article',
+      ogImage: OG_APP,
+      ogImageAlt: isEn ? 'Offline Brain Training Games — Ruichis Lab' : 'Juegos Mentales sin Internet — Ruichis Lab',
+      activeNav: 'gym',
+      jsonLdGraph: [
+        orgJsonLd(),
+        breadcrumbJsonLd(g2Bc),
+        {
+          '@type': 'Article',
+          headline: isEn ? 'Offline Brain Training Games Without Ads' : 'Juegos Mentales sin Internet ni Anuncios',
+          inLanguage: lang,
+          image: OG_APP,
+          datePublished: TODAY,
+          dateModified: TODAY,
+          author: { '@id': `${SITE}/#organization` },
+          publisher: { '@id': `${SITE}/#organization` },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${g2Path}` }
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: g2Faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+        }
+      ],
+      bodyHtml: g2Body,
+      changefreq: 'monthly',
+      priority: '0.88'
+    })
+  );
+}
+
+// ============================================================================
+// 8C. BRANDED BILINGUAL 404.HTML (noindex, follow)
+// ============================================================================
+function buildCustom404() {
+  const bodyHtml = `
+    <section class="editorial-section" style="border-bottom:none;">
+      <div class="container">
+        <div class="error-404-shell">
+          <div class="error-404-code" aria-hidden="true">404</div>
+          <span class="section-kicker">PAGE NOT FOUND / PÁGINA NO ENCONTRADA</span>
+          <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:0.75rem;">This path is blank — pick a puzzle or guide instead.</h1>
+          <p style="color:var(--text-secondary);margin:0 auto;max-width:58ch;line-height:1.68;">The URL you requested may have moved during our bilingual site upgrade. Use either directory below to jump straight back to Ruichis Lab.</p>
+          <div class="error-404-split">
+            <div class="error-404-panel">
+              <h2>English Directory</h2>
+              <p>Jump to our English catalog, free puzzles, guides, or AI monographs.</p>
+              <div class="error-404-links">
+                <a href="/">Home (EN)</a>
+                <a href="/books/">Books Catalog (5 Titles)</a>
+                <a href="/games/free-online-sudoku.html">Free Online Sudoku</a>
+                <a href="/guides/how-to-play-sudoku.html">How to Play Sudoku Guide</a>
+                <a href="/games/ruichis-lab-mental-games.html">Android App: Mental Games</a>
+                <a href="/encyclopedia/">AI Encyclopedia (30 Guides)</a>
+              </div>
+            </div>
+            <div class="error-404-panel">
+              <h2>Directorio en Español</h2>
+              <p>Accede al catálogo en español, juegos sin anuncios, guías y monografías.</p>
+              <div class="error-404-links">
+                <a href="/es/">Inicio (ES)</a>
+                <a href="/libros/">Catálogo de Libros (5 Títulos)</a>
+                <a href="/juegos/sudoku-online-gratis.html">Sudoku Online Gratis</a>
+                <a href="/guias/como-jugar-sudoku.html">Guía: Cómo Jugar Sudoku</a>
+                <a href="/juegos/ruichis-lab-juegos-mentales.html">App Android: Juegos mentales</a>
+                <a href="/enciclopedia/">Enciclopedia IA (30 Monografías)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+  writeFile(
+    '404.html',
+    renderShell({
+      lang: 'en',
+      enPath: '/',
+      esPath: '/es/',
+      canonicalPath: '/404.html',
+      title: 'Page Not Found (404) | Ruichis Lab',
+      description: 'The requested page could not be found. Explore Ruichis Lab books, free online Sudoku, offline Android games, strategy guides, and the AI Encyclopedia.',
+      robotsContent: 'noindex, follow',
+      registerSitemap: false,
+      ogImage: OG_EN,
+      jsonLdGraph: [orgJsonLd()],
+      bodyHtml
     })
   );
 }
@@ -2561,7 +3283,110 @@ function buildLegacyRedirects() {
 }
 
 // ============================================================================
-// 10. MULTILINGUAL SITEMAP.XML & LLMS.TXT
+// 10. RSS 2.0 FEEDS (/feed.xml EN & /es/feed.xml ES)
+// ============================================================================
+function buildRssFeeds() {
+  const buildFeed = (lang) => {
+    const isEn = lang === 'en';
+    const feedPath = isEn ? 'feed.xml' : 'es/feed.xml';
+    const selfUrl = `${SITE}/${feedPath}`;
+    const siteLink = isEn ? `${SITE}/` : `${SITE}/es/`;
+    const channelTitle = isEn
+      ? 'Ruichis Lab — Books, Puzzles & AI Guides'
+      : 'Ruichis Lab — Libros, Retos y Guías IA';
+    const channelDesc = isEn
+      ? 'Latest books on Amazon, ad-free Sudoku and Word Search puzzles, offline Android app updates, strategy guides, and 30 bilingual AI monographs.'
+      : 'Últimos libros en Amazon, Sudoku y Sopas de Letras sin anuncios, app Android offline, guías de estrategia y 30 monografías de IA.';
+
+    const items = [
+      {
+        title: isEn ? 'How to Play Sudoku: 6 Core Solving Techniques' : 'Cómo Jugar Sudoku: 6 Técnicas Esenciales',
+        link: `${SITE}${isEn ? '/guides/how-to-play-sudoku.html' : '/guias/como-jugar-sudoku.html'}`,
+        desc: isEn
+          ? 'Step-by-step guide to solving 9x9 Sudoku puzzles without guessing: scanning, naked singles, hidden singles, pencil marks, naked pairs, and box-line reduction.'
+          : 'Guía paso a paso para resolver Sudoku 9x9 sin adivinar: escaneo, sencillos desnudos y ocultos, notas a lápiz, pares desnudos y reducción caja-línea.',
+        category: isEn ? 'Strategy Guide' : 'Guía de Estrategia'
+      },
+      {
+        title: isEn ? 'Offline Brain Training Games Without Ads' : 'Juegos Mentales sin Internet ni Anuncios',
+        link: `${SITE}${isEn ? '/guides/offline-brain-training-games.html' : '/guias/juegos-mentales-sin-internet.html'}`,
+        desc: isEn
+          ? 'Compare lightweight offline Android games, ad-free browser PWAs, and large-print Amazon puzzle books for calm focus.'
+          : 'Compara juegos Android ligeros sin conexión, PWA web sin anuncios y libros impresos de letra grande para entrenar la concentración.',
+        category: isEn ? 'Offline Play' : 'Juegos Offline'
+      },
+      {
+        title: isEn ? 'Ruichis Lab: Mental Games (Android App)' : 'Ruichis Lab: Juegos mentales (App Android)',
+        link: `${SITE}${isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html'}`,
+        desc: isEn
+          ? '3D Chess, 3D Checkers, Sudoku Pro, and Word Search in ~6 MB, 100% offline, zero ads, and 5 languages on Google Play.'
+          : 'Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras en ~6 MB, 100% offline, sin anuncios y en 5 idiomas en Google Play.',
+        category: isEn ? 'Android App' : 'App Android'
+      },
+      {
+        title: isEn ? 'Free Online Sudoku Master (9x9, No Ads)' : 'Sudoku Maestro Online Gratis (9x9, Sin Anuncios)',
+        link: `${SITE}${isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html'}`,
+        desc: isEn
+          ? 'Unique-solution 9x9 Sudoku with Daily Challenge, pencil notes, auto-candidates, 3-lives mode, and logical hints.'
+          : 'Tableros 9x9 de solución única con Reto del Día, notas a lápiz, auto-candidatos, modo 3 vidas y pistas lógicas.',
+        category: isEn ? 'Web Game' : 'Juego Web'
+      },
+      {
+        title: isEn ? 'Free Online Word Search Pro (8 Directions)' : 'Sopas de Letras Pro Online Gratis (8 Direcciones)',
+        link: `${SITE}${isEn ? '/games/free-word-search.html' : '/juegos/sopas-de-letras-gratis.html'}`,
+        desc: isEn
+          ? 'Themed 12x12 to 16x16 word search grids in 8 directions with glossary definitions and clean print sheets.'
+          : 'Sopas temáticas de 12x12 a 16x16 en 8 direcciones con glosario editorial e impresión limpia.',
+        category: isEn ? 'Web Game' : 'Juego Web'
+      },
+      ...LIBROS.map((b) => ({
+        title: b[lang].titulo,
+        link: `${SITE}${isEn ? '/books/' : '/libros/'}${b.id}.html`,
+        desc: b[lang].descripcionCorta,
+        category: isEn ? 'Book' : 'Libro'
+      })),
+      ...IA_ARTS.map((a) => ({
+        title: isEn ? a.tituloEn : a.titulo,
+        link: `${SITE}${isEn ? '/encyclopedia/' + a.enId : '/enciclopedia/' + a.id}.html`,
+        desc: isEn ? a.resumenEn : a.resumen,
+        category: isEn ? a.categoriaLabelEn : a.categoriaLabel
+      }))
+    ];
+
+    const xml = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+      '  <channel>',
+      `    <title>${esc(channelTitle)}</title>`,
+      `    <link>${esc(siteLink)}</link>`,
+      `    <description>${esc(channelDesc)}</description>`,
+      `    <language>${isEn ? 'en-us' : 'es-es'}</language>`,
+      `    <lastBuildDate>${TODAY_RFC822}</lastBuildDate>`,
+      `    <atom:link href="${esc(selfUrl)}" rel="self" type="application/rss+xml"/>`,
+      ...items.map((it) => [
+        '    <item>',
+        `      <title>${esc(it.title)}</title>`,
+        `      <link>${esc(it.link)}</link>`,
+        `      <guid isPermaLink="true">${esc(it.link)}</guid>`,
+        `      <pubDate>${TODAY_RFC822}</pubDate>`,
+        `      <category>${esc(it.category)}</category>`,
+        `      <description>${esc(it.desc)}</description>`,
+        '    </item>'
+      ].join('\n')),
+      '  </channel>',
+      '</rss>',
+      ''
+    ].join('\n');
+
+    writeFile(feedPath, xml);
+  };
+
+  buildFeed('en');
+  buildFeed('es');
+}
+
+// ============================================================================
+// 11. MULTILINGUAL SITEMAP.XML & LLMS.TXT
 // ============================================================================
 function buildSitemapAndLlms() {
   const xmlLines = [
@@ -2591,6 +3416,7 @@ function buildSitemapAndLlms() {
     '',
     `Official site (English default): ${SITE}/`,
     `Spanish mirror: ${SITE}/es/`,
+    `RSS Feeds: ${SITE}/feed.xml (EN) | ${SITE}/es/feed.xml (ES)`,
     `Contact: ${ED.email}`,
     'Location: Bogota, Colombia',
     '',
@@ -2602,6 +3428,10 @@ function buildSitemapAndLlms() {
     `- [Mental Gym (EN)](${SITE}/mental-gym/) | [Gimnasio Mental (ES)](${SITE}/gimnasio-mental/)`,
     `- [Free Online Sudoku (EN)](${SITE}/games/free-online-sudoku.html) | [Sudoku Online Gratis (ES)](${SITE}/juegos/sudoku-online-gratis.html)`,
     `- [Free Word Search (EN)](${SITE}/games/free-word-search.html) | [Sopas de Letras Gratis (ES)](${SITE}/juegos/sopas-de-letras-gratis.html)`,
+    '',
+    '## Strategy & Offline Guides',
+    `- [How to Play Sudoku: 6 Core Techniques (EN)](${SITE}/guides/how-to-play-sudoku.html) | [Como Jugar Sudoku (ES)](${SITE}/guias/como-jugar-sudoku.html)`,
+    `- [Offline Brain Training Games Without Ads (EN)](${SITE}/guides/offline-brain-training-games.html) | [Juegos Mentales sin Internet (ES)](${SITE}/guias/juegos-mentales-sin-internet.html)`,
     '',
     '## Android App (Google Play)',
     `- [Ruichis Lab: Mental Games (EN)](${SITE}/games/ruichis-lab-mental-games.html) | [Juegos mentales (ES)](${SITE}/juegos/ruichis-lab-juegos-mentales.html): 3D Chess, 3D Checkers, Sudoku Pro, Word Search (~6 MB, 100% offline, zero ads, 5 languages).`,
@@ -2628,6 +3458,8 @@ buildBooks('en');
 buildBooks('es');
 buildGames('en');
 buildGames('es');
+buildGuides('en');
+buildGuides('es');
 buildAndroidApp('en');
 buildAndroidApp('es');
 buildSoftware('en');
@@ -2637,7 +3469,9 @@ buildEncyclopedia('es');
 buildAboutAndContact('en');
 buildAboutAndContact('es');
 buildAndroidPrivacy();
+buildCustom404();
 buildLegacyRedirects();
+buildRssFeeds();
 buildSitemapAndLlms();
 
 console.log(`Build complete: ${generatedCount} files written, ${sitemapEntries.length} canonical sitemap URLs.`);

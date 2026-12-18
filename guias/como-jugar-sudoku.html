@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo Jugar Sudoku: 6 Técnicas Clave | Ruichis Lab</title>
+  <meta name="description" content="Aprende cómo jugar Sudoku 9x9 sin adivinar: escaneo, sencillos desnudos y ocultos, notas a lápiz, pares desnudos y reducción caja-línea.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/guias/como-jugar-sudoku.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/guides/how-to-play-sudoku.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/guias/como-jugar-sudoku.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/guides/how-to-play-sudoku.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Guías IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo Jugar Sudoku: 6 Técnicas Clave | Ruichis Lab">
+  <meta property="og:description" content="Aprende cómo jugar Sudoku 9x9 sin adivinar: escaneo, sencillos desnudos y ocultos, notas a lápiz, pares desnudos y reducción caja-línea.">
+  <meta property="og:url" content="https://ruichislab.com/guias/como-jugar-sudoku.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Guía: Cómo Jugar Sudoku">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo Jugar Sudoku: 6 Técnicas Clave | Ruichis Lab">
+  <meta name="twitter:description" content="Aprende cómo jugar Sudoku 9x9 sin adivinar: escaneo, sencillos desnudos y ocultos, notas a lápiz, pares desnudos y reducción caja-línea.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#D4AF37">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gimnasio Mental",
+          "item": "https://ruichislab.com/gimnasio-mental/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cómo Jugar Sudoku",
+          "item": "https://ruichislab.com/guias/como-jugar-sudoku.html"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Cómo Jugar Sudoku: 6 Técnicas Esenciales",
+      "description": "Guía lógica paso a paso para resolver tableros de Sudoku 9x9 de nivel Fácil a Experto sin adivinar.",
+      "inLanguage": "es",
+      "totalTime": "PT10M",
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Escaneo Cruzado (Cross-Hatching)",
+          "text": "Elige un número que ya aparezca varias veces en el tablero. Sigue sus filas y columnas mentalmente sobre los bloques 3x3 vecinos hasta hallar la única casilla libre donde encaja.",
+          "url": "https://ruichislab.com/guias/como-jugar-sudoku.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Sencillos Desnudos (Naked Singles)",
+          "text": "Revisa las filas, columnas o bloques más llenos. Cuando ocho de los nueve dígitos ya inciden sobre una celda vacía, el único número faltante va obligatoriamente allí.",
+          "url": "https://ruichislab.com/guias/como-jugar-sudoku.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Sencillos Ocultos (Hidden Singles)",
+          "text": "Aunque una celda admita varios candidatos, comprueba si uno de ellos solo puede ubicarse en esa única posición dentro de su fila, columna o bloque 3x3.",
+          "url": "https://ruichislab.com/guias/como-jugar-sudoku.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Notas a Lápiz (Candidatos)",
+          "text": "Cuando el escaneo visual directo se detenga, activa el modo Notas y anota los posibles dígitos en pequeño. Mantener candidatos ordenados revela patrones ocultos.",
+          "url": "https://ruichislab.com/guias/como-jugar-sudoku.html#step-4"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Pares Desnudos (Naked Pairs)",
+          "text": "Si dos casillas de la misma fila, columna o bloque comparten exactamente los mismos dos candidatos (por ejemplo 3 y 7), esos dígitos quedan reservados allí y se eliminan del resto de la unidad.",
+          "url": "https://ruichislab.com/guias/como-jugar-sudoku.html#step-5"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Reducción Caja-Línea",
+          "text": "Si un candidato dentro de un bloque 3x3 solo aparece en una misma fila o columna, puedes borrar ese candidato del resto de dicha fila o columna fuera del bloque.",
+          "url": "https://ruichislab.com/guias/como-jugar-sudoku.html#step-6"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Cómo Jugar Sudoku: 6 Técnicas Esenciales",
+      "inLanguage": "es",
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/guias/como-jugar-sudoku.html"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Es necesario adivinar en un Sudoku bien diseñado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Todo Sudoku válido posee una única solución lógica. Si te sientes atascado, usar Notas a Lápiz ordenadas y buscar Sencillos Ocultos o Pares Desnudos suele desbloquear el siguiente paso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hace falta saber matemáticas para resolver Sudokus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En absoluto. Aunque se usan los dígitos del 1 al 9, nunca se suman ni multiplican. Es puramente un ejercicio de reconocimiento de patrones y eliminación lógica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tiempo toma resolver un Sudoku 9x9?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un nivel Fácil suele tomar entre 3 y 6 minutos, un Medio entre 7 y 12 minutos, y los tableros Difícil o Experto pueden ofrecer entre 15 y más de 30 minutos de concentración."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde puedo practicar Sudoku gratis sin anuncios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes jugar ahora mismo en Sudoku Online Gratis de Ruichis Lab, descargar Juegos mentales en Android para jugar 100% offline o disfrutar de 320 retos en papel con The Big Book of Sudoku en Amazon."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/guides/how-to-play-sudoku.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/guias/como-jugar-sudoku.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Papel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games active"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/enciclopedia/" class="nav-link"><span class="nav-text">ENCICLOPEDIA</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+    <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/gimnasio-mental/">Gimnasio Mental</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Cómo Jugar Sudoku</span></nav></div>
+    <section class="subpage-hero">
+      <div class="container">
+        <span class="section-kicker">GUÍA DE ESTRATEGIA - LÓGICA Y FOCO</span>
+        <h1>Cómo Jugar Sudoku: 6 Técnicas Esenciales Paso a Paso</h1>
+        <p class="subpage-lead">Aprende las reglas exactas del Sudoku 9x9 y seis métodos fiables de deducción—desde el escaneo cruzado hasta la reducción caja-línea—para resolver niveles Fácil a Experto sin adivinar.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.35rem;">
+          <a href="/juegos/sudoku-online-gratis.html" class="btn-editorial emerald"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Practicar Sudoku 9x9 Gratis</a>
+          <a href="/libros/the-big-book-of-sudoku.html" class="btn-editorial outline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> The Big Book of Sudoku</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" style="border-bottom:none;">
+      <div class="container">
+        <article class="seo-guide-prose">
+          <h2>La Regla Única Detrás de Cada Tablero</h2>
+          <p>Un tablero clásico de Sudoku tiene 81 casillas organizadas en 9x9 y divididas en nueve bloques de 3x3. Partes de un conjunto fijo de pistas y rellenas las celdas vacías para que <strong>cada fila, cada columna y cada bloque 3x3 contengan los dígitos del 1 al 9 exactamente una vez</strong>.</p>
+
+          <h2>6 Técnicas Clave de Principiante a Experto</h2>
+          <p>La mayoría de jugadores se estancan solo porque escanean sin orden. Aplica estas seis técnicas en secuencia cada vez que un tablero se resista:</p>
+
+          <div class="strategy-steps-grid">
+            
+              <div class="strategy-step-card">
+                <span class="strategy-step-num">TÉCNICA 01</span>
+                <h3>Escaneo Cruzado (Cross-Hatching)</h3>
+                <p>Elige un número que ya aparezca varias veces en el tablero. Sigue sus filas y columnas mentalmente sobre los bloques 3x3 vecinos hasta hallar la única casilla libre donde encaja.</p>
+              </div>
+              <div class="strategy-step-card">
+                <span class="strategy-step-num">TÉCNICA 02</span>
+                <h3>Sencillos Desnudos (Naked Singles)</h3>
+                <p>Revisa las filas, columnas o bloques más llenos. Cuando ocho de los nueve dígitos ya inciden sobre una celda vacía, el único número faltante va obligatoriamente allí.</p>
+              </div>
+              <div class="strategy-step-card">
+                <span class="strategy-step-num">TÉCNICA 03</span>
+                <h3>Sencillos Ocultos (Hidden Singles)</h3>
+                <p>Aunque una celda admita varios candidatos, comprueba si uno de ellos solo puede ubicarse en esa única posición dentro de su fila, columna o bloque 3x3.</p>
+              </div>
+              <div class="strategy-step-card">
+                <span class="strategy-step-num">TÉCNICA 04</span>
+                <h3>Notas a Lápiz (Candidatos)</h3>
+                <p>Cuando el escaneo visual directo se detenga, activa el modo Notas y anota los posibles dígitos en pequeño. Mantener candidatos ordenados revela patrones ocultos.</p>
+              </div>
+              <div class="strategy-step-card">
+                <span class="strategy-step-num">TÉCNICA 05</span>
+                <h3>Pares Desnudos (Naked Pairs)</h3>
+                <p>Si dos casillas de la misma fila, columna o bloque comparten exactamente los mismos dos candidatos (por ejemplo 3 y 7), esos dígitos quedan reservados allí y se eliminan del resto de la unidad.</p>
+              </div>
+              <div class="strategy-step-card">
+                <span class="strategy-step-num">TÉCNICA 06</span>
+                <h3>Reducción Caja-Línea</h3>
+                <p>Si un candidato dentro de un bloque 3x3 solo aparece en una misma fila o columna, puedes borrar ese candidato del resto de dicha fila o columna fuera del bloque.</p>
+              </div>
+          </div>
+
+          <div class="guide-callout-box">
+            <p><strong>¿Listo para practicar en tableros reales?</strong> Abre nuestro <a href="/juegos/sudoku-online-gratis.html">Sudoku online 9x9 sin anuncios</a> con notas a lápiz y pistas lógicas, lleva Sudoku Pro sin conexión en <a href="/juegos/ruichis-lab-juegos-mentales.html">Ruichis Lab: Juegos mentales</a> para Android, o crea un hábito nocturno sin pantallas con <a href="/libros/the-big-book-of-sudoku.html">The Big Book of Sudoku</a> (320 retos progresivos con soluciones completas).</p>
+          </div>
+
+          <h2>Progresión por Nivel de Dificultad</h2>
+          <table class="guide-level-table">
+            <thead>
+              <tr>
+                <th>Dificultad</th>
+                <th>Objetivo</th>
+                <th>Técnicas Necesarias</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Fácil</strong></td><td>Agilidad y ritmo</td><td>Escaneo + Sencillos Desnudos</td></tr>
+              <tr><td><strong>Medio</strong></td><td>Lectura de patrones</td><td>Sencillos Ocultos + notas ligeras</td></tr>
+              <tr><td><strong>Difícil</strong></td><td>Eliminación sistemática</td><td>Notas completas + Pares Desnudos</td></tr>
+              <tr><td><strong>Experto</strong></td><td>Deducción entre unidades</td><td>Reducción Caja-Línea + cadenas</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Preguntas Frecuentes</h2>
+          <div class="faq-editorial-list">
+            <details class="faq-editorial-item"><summary>¿Es necesario adivinar en un Sudoku bien diseñado?</summary><p>No. Todo Sudoku válido posee una única solución lógica. Si te sientes atascado, usar Notas a Lápiz ordenadas y buscar Sencillos Ocultos o Pares Desnudos suele desbloquear el siguiente paso.</p></details>
+            <details class="faq-editorial-item"><summary>¿Hace falta saber matemáticas para resolver Sudokus?</summary><p>En absoluto. Aunque se usan los dígitos del 1 al 9, nunca se suman ni multiplican. Es puramente un ejercicio de reconocimiento de patrones y eliminación lógica.</p></details>
+            <details class="faq-editorial-item"><summary>¿Cuánto tiempo toma resolver un Sudoku 9x9?</summary><p>Un nivel Fácil suele tomar entre 3 y 6 minutos, un Medio entre 7 y 12 minutos, y los tableros Difícil o Experto pueden ofrecer entre 15 y más de 30 minutos de concentración.</p></details>
+            <details class="faq-editorial-item"><summary>¿Dónde puedo practicar Sudoku gratis sin anuncios?</summary><p>Puedes jugar ahora mismo en Sudoku Online Gratis de Ruichis Lab, descargar Juegos mentales en Android para jugar 100% offline o disfrutar de 320 retos en papel con The Big Book of Sudoku en Amazon.</p></details>
+          </div>
+        </article>
+
+        <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">JUGAR AHORA</span>
+        <h3>Sudoku Maestro Online Gratis</h3>
+        <p>Pon a prueba escaneo, notas a lápiz y pistas lógicas sin anuncios.</p>
+      </a>
+      <a href="/libros/the-big-book-of-sudoku.html" class="retention-next-card">
+        <span class="retention-next-kicker">LIBRO EN AMAZON</span>
+        <h3>The Big Book of Sudoku</h3>
+        <p>320 sudokus progresivos (Fácil a Experto) con soluciones completas.</p>
+      </a>
+    </div>
+  </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/enciclopedia/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg> Enciclopedia IA (30 Monografías)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+          <p style="margin-top:0.85rem;font-size:0.8rem;">
+            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
+            &nbsp;&middot;&nbsp;
+            <a href="/es/feed.xml">RSS</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

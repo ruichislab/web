@@ -1,5 +1,5 @@
 // sw.js — Service Worker for Ruichis Lab (Network-first with offline cache)
-const CACHE_NAME = 'ruichis-lab-v11';
+const CACHE_NAME = 'ruichis-lab-v12';
 
 const CORE_ASSETS = [
   '/',
@@ -12,16 +12,16 @@ const CORE_ASSETS = [
   '/juegos/sudoku-online-gratis.html',
   '/games/free-word-search.html',
   '/juegos/sopas-de-letras-gratis.html',
+  '/guides/how-to-play-sudoku.html',
+  '/guias/como-jugar-sudoku.html',
+  '/guides/offline-brain-training-games.html',
+  '/guias/juegos-mentales-sin-internet.html',
   '/games/ruichis-lab-mental-games.html',
   '/juegos/ruichis-lab-juegos-mentales.html',
   '/manifest.webmanifest',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
-  '/src/estilos/variables.css',
-  '/src/estilos/components.css',
-  '/src/estilos/modules.css',
-  '/src/estilos/main.css',
-  '/src/estilos/editorial.css',
+  '/src/estilos/bundle.min.css',
   '/src/js/icons.js',
   '/src/js/catalogo-datos.js',
   '/src/js/enciclopedia-datos.js',
@@ -61,6 +61,6 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/')))
+      .catch(() => caches.match(event.request, { ignoreSearch: true }).then((cached) => cached || caches.match('/')))
   );
 });

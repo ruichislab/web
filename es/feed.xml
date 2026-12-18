@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ruichis Lab — Libros, Retos y Guías IA</title>
+    <link>https://ruichislab.com/es/</link>
+    <description>Últimos libros en Amazon, Sudoku y Sopas de Letras sin anuncios, app Android offline, guías de estrategia y 30 monografías de IA.</description>
+    <language>es-es</language>
+    <lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://ruichislab.com/es/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Cómo Jugar Sudoku: 6 Técnicas Esenciales</title>
+      <link>https://ruichislab.com/guias/como-jugar-sudoku.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/guias/como-jugar-sudoku.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Guía de Estrategia</category>
+      <description>Guía paso a paso para resolver Sudoku 9x9 sin adivinar: escaneo, sencillos desnudos y ocultos, notas a lápiz, pares desnudos y reducción caja-línea.</description>
+    </item>
+    <item>
+      <title>Juegos Mentales sin Internet ni Anuncios</title>
+      <link>https://ruichislab.com/guias/juegos-mentales-sin-internet.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/guias/juegos-mentales-sin-internet.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Juegos Offline</category>
+      <description>Compara juegos Android ligeros sin conexión, PWA web sin anuncios y libros impresos de letra grande para entrenar la concentración.</description>
+    </item>
+    <item>
+      <title>Ruichis Lab: Juegos mentales (App Android)</title>
+      <link>https://ruichislab.com/juegos/ruichis-lab-juegos-mentales.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/juegos/ruichis-lab-juegos-mentales.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>App Android</category>
+      <description>Ajedrez 3D, Damas 3D, Sudoku Pro y Sopa de Letras en ~6 MB, 100% offline, sin anuncios y en 5 idiomas en Google Play.</description>
+    </item>
+    <item>
+      <title>Sudoku Maestro Online Gratis (9x9, Sin Anuncios)</title>
+      <link>https://ruichislab.com/juegos/sudoku-online-gratis.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/juegos/sudoku-online-gratis.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Juego Web</category>
+      <description>Tableros 9x9 de solución única con Reto del Día, notas a lápiz, auto-candidatos, modo 3 vidas y pistas lógicas.</description>
+    </item>
+    <item>
+      <title>Sopas de Letras Pro Online Gratis (8 Direcciones)</title>
+      <link>https://ruichislab.com/juegos/sopas-de-letras-gratis.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/juegos/sopas-de-letras-gratis.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Juego Web</category>
+      <description>Sopas temáticas de 12x12 a 16x16 en 8 direcciones con glosario editorial e impresión limpia.</description>
+    </item>
+    <item>
+      <title>The Big Book of Sudoku</title>
+      <link>https://ruichislab.com/libros/the-big-book-of-sudoku.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/libros/the-big-book-of-sudoku.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Libro</category>
+      <description>320 Sudokus progresivos en 4 niveles de dificultad (Fácil a Experto), 2 por página en formato grande fácil de leer, con soluciones completas y guía de estrategia. Edición en inglés.</description>
+    </item>
+    <item>
+      <title>Asymmetric Productivity</title>
+      <link>https://ruichislab.com/libros/asymmetric-productivity-en.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/libros/asymmetric-productivity-en.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Libro</category>
+      <description>Edición internacional en inglés sobre apalancamiento cognitivo, flujos autónomos y eliminación del residuo atencional para creadores de alto impacto.</description>
+    </item>
+    <item>
+      <title>Productividad Asimétrica</title>
+      <link>https://ruichislab.com/libros/productividad-asimetrica-es.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/libros/productividad-asimetrica-es.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Libro</category>
+      <description>Aislamiento cognitivo profundo, apalancamiento algorítmico y sistemas modulares para multiplicar el impacto en bloques de 120 minutos.</description>
+    </item>
+    <item>
+      <title>100 Grandes Sopas de Letras de Cultura General</title>
+      <link>https://ruichislab.com/libros/sopas-cultura-general.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/libros/sopas-cultura-general.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Libro</category>
+      <description>100 desafíos temáticos únicos con 1.200 palabras seleccionadas en 8 direcciones dinámicas. Formato bolsillo con letra clara y soluciones al final.</description>
+    </item>
+    <item>
+      <title>100 Grandes Sopas de Letras de Biología</title>
+      <link>https://ruichislab.com/libros/sopas-biologia.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/libros/sopas-biologia.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Libro</category>
+      <description>100 desafíos especializados en las ciencias de la vida. 1.200 términos científicos rigurosos en matrices cómodas sin fatiga visual.</description>
+    </item>
+    <item>
+      <title>Fundamentos de la Inteligencia Artificial</title>
+      <link>https://ruichislab.com/enciclopedia/que-es-ia.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/que-es-ia.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Fundamentos &amp; ML</category>
+      <description>Qué es realmente la IA, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre IA actual y ciencia ficción.</description>
+    </item>
+    <item>
+      <title>Machine Learning: Cómo Aprenden las Máquinas</title>
+      <link>https://ruichislab.com/enciclopedia/machine-learning.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/machine-learning.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Fundamentos &amp; ML</category>
+      <description>Aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender.</description>
+    </item>
+    <item>
+      <title>Redes Neuronales y Backpropagation</title>
+      <link>https://ruichislab.com/enciclopedia/redes-neuronales.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/redes-neuronales.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Deep Learning &amp; Transformers</category>
+      <description>Cómo funcionan las neuronas artificiales, por qué se apilan en capas y cómo el algoritmo de retropropagación corrige sus errores paso a paso.</description>
+    </item>
+    <item>
+      <title>Deep Learning y Leyes de Escalamiento</title>
+      <link>https://ruichislab.com/enciclopedia/deep-learning.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/deep-learning.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Deep Learning &amp; Transformers</category>
+      <description>Por qué las redes profundas superaron a los métodos clásicos, qué hacen AdamW y las conexiones residuales, y cómo crece la calidad con más datos.</description>
+    </item>
+    <item>
+      <title>Arquitectura Transformer y Auto-Atención</title>
+      <link>https://ruichislab.com/enciclopedia/transformers-atencion.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/transformers-atencion.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Deep Learning &amp; Transformers</category>
+      <description>El invento de 2017 que revolucionó la IA: cómo la auto-atención conecta palabras lejanas al instante y por qué reemplazó a las redes lentas anteriores.</description>
+    </item>
+    <item>
+      <title>Grandes Modelos de Lenguaje (LLMs)</title>
+      <link>https://ruichislab.com/enciclopedia/llms-modelos-lenguaje.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/llms-modelos-lenguaje.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>LLMs &amp; Modelos Abiertos</category>
+      <description>Cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura.</description>
+    </item>
+    <item>
+      <title>Aprendizaje por Refuerzo, RLHF y DPO</title>
+      <link>https://ruichislab.com/enciclopedia/aprendizaje-por-refuerzo.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/aprendizaje-por-refuerzo.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Fundamentos &amp; ML</category>
+      <description>Aprender por prueba, error y recompensa: desde videojuegos hasta cómo el feedback humano (RLHF y DPO) vuelve útiles y seguros a los asistentes.</description>
+    </item>
+    <item>
+      <title>Visión Computacional: De CNNs a ViT y YOLO</title>
+      <link>https://ruichislab.com/enciclopedia/vision-computacional.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/vision-computacional.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Visión, Voz &amp; Video</category>
+      <description>Cómo las máquinas reconocen objetos, rostros y escenas médicas usando convoluciones, Vision Transformers, detección en vivo (YOLO) y segmentación.</description>
+    </item>
+    <item>
+      <title>Modelos de Difusión y Creación de Imágenes</title>
+      <link>https://ruichislab.com/enciclopedia/modelos-difusion.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/modelos-difusion.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Visión, Voz &amp; Video</category>
+      <description>Cómo se crean imágenes realistas quitando ruido paso a paso: difusión latente, VAEs, ControlNet y Flow Matching explicados sin rodeos.</description>
+    </item>
+    <item>
+      <title>Embeddings y Búsqueda por Significado</title>
+      <link>https://ruichislab.com/enciclopedia/embeddings-espacios-vectoriales.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/embeddings-espacios-vectoriales.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Agentes, RAG &amp; Prompts</category>
+      <description>Cómo la IA convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras.</description>
+    </item>
+    <item>
+      <title>RAG: Conectar la IA a Tus Documentos</title>
+      <link>https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/rag-generacion-aumentada.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Agentes, RAG &amp; Prompts</category>
+      <description>Cómo hacer que un modelo responda usando tus propios PDFs o bases de datos actualizadas en lugar de adivinar o alucinar información.</description>
+    </item>
+    <item>
+      <title>Agentes Autónomos, Herramientas y MCP</title>
+      <link>https://ruichislab.com/enciclopedia/agentes-autonomos.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/agentes-autonomos.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Agentes, RAG &amp; Prompts</category>
+      <description>Cuando la IA deja de solo responder y empieza a actuar: planificar pasos, usar calculadoras o APIs, conectarse por MCP y colaborar entre agentes.</description>
+    </item>
+    <item>
+      <title>Cómo Dar Buenas Instrucciones (Prompting)</title>
+      <link>https://ruichislab.com/enciclopedia/prompt-engineering.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/prompt-engineering.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Agentes, RAG &amp; Prompts</category>
+      <description>Técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (Chain-of-Thought) y formatos estructurados.</description>
+    </item>
+    <item>
+      <title>Fine-Tuning, LoRA y QLoRA</title>
+      <link>https://ruichislab.com/enciclopedia/fine-tuning-lora.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/fine-tuning-lora.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>LLMs &amp; Modelos Abiertos</category>
+      <description>Cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros LoRA y QLoRA.</description>
+    </item>
+    <item>
+      <title>IA Multimodal: Texto, Imagen, Audio y Acción</title>
+      <link>https://ruichislab.com/enciclopedia/ia-multimodal.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/ia-multimodal.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Visión, Voz &amp; Video</category>
+      <description>Modelos que entienden y generan varios formatos a la vez: alineación CLIP, asistentes de voz-visión en vivo y modelos para robots (VLA).</description>
+    </item>
+    <item>
+      <title>Hardware de IA, GPUs y Cuantización</title>
+      <link>https://ruichislab.com/enciclopedia/hardware-gpu-inferencia.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/hardware-gpu-inferencia.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Datos, Hardware &amp; Eval</category>
+      <description>Por qué la IA necesita GPUs y TPUs, qué es la cuantización (FP8, INT4, GGUF) y cómo KV-Cache y PagedAttention aceleran las respuestas.</description>
+    </item>
+    <item>
+      <title>Cómo Se Evalúa la IA y Qué Miden los Tests</title>
+      <link>https://ruichislab.com/enciclopedia/evaluacion-benchmarks.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/evaluacion-benchmarks.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Datos, Hardware &amp; Eval</category>
+      <description>Qué significan MMLU, HumanEval o SWE-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos.</description>
+    </item>
+    <item>
+      <title>Seguridad, Alineamiento e Interpretabilidad</title>
+      <link>https://ruichislab.com/enciclopedia/alineamiento-seguridad.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/alineamiento-seguridad.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Seguridad, Ética &amp; AGI</category>
+      <description>Cómo abrir la caja negra de los modelos con Sparse Autoencoders, hacer pruebas de ataque (Red Teaming) y frenar inyecciones de prompt.</description>
+    </item>
+    <item>
+      <title>Ética, Privacidad y Leyes de IA (EU AI Act)</title>
+      <link>https://ruichislab.com/enciclopedia/etica-privacidad-regulacion.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/etica-privacidad-regulacion.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Seguridad, Ética &amp; AGI</category>
+      <description>Sesgos en algoritmos reales, cómo entrenar sin exponer datos personales (privacidad diferencial y aprendizaje federado) y qué exige el EU AI Act.</description>
+    </item>
+    <item>
+      <title>Historia de la IA y Fronteras hacia la AGI</title>
+      <link>https://ruichislab.com/enciclopedia/historia-fronteras-agi.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/historia-fronteras-agi.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Seguridad, Ética &amp; AGI</category>
+      <description>De Dartmouth 1956 y los inviernos de la IA a AlexNet, Transformers, World Models y los retos reales que aún separan la IA actual de una AGI.</description>
+    </item>
+    <item>
+      <title>IA en Medicina, Diagnóstico y Fármacos</title>
+      <link>https://ruichislab.com/enciclopedia/ia-en-medicina-salud.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/ia-en-medicina-salud.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>IA en la Vida Real</category>
+      <description>Cómo ayuda la IA a médicos e investigadores: lectura de radiografías, predicción de proteínas con AlphaFold y ensayos clínicos más rápidos.</description>
+    </item>
+    <item>
+      <title>IA en Educación y Pensamiento Crítico</title>
+      <link>https://ruichislab.com/enciclopedia/ia-en-educacion-aprendizaje.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/ia-en-educacion-aprendizaje.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>IA en la Vida Real</category>
+      <description>Tutores socráticos que explican a tu ritmo, adaptación a cada estudiante y cómo usar la IA para aprender más sin atrofiar el criterio propio.</description>
+    </item>
+    <item>
+      <title>IA en Empresas, Flujos y Retorno Real</title>
+      <link>https://ruichislab.com/enciclopedia/ia-en-negocios-productividad.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/ia-en-negocios-productividad.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>IA en la Vida Real</category>
+      <description>Dónde genera valor medible la IA hoy en empresas reales, qué tareas conviene automatizar y cómo mantener control humano sin caer en modas vacías.</description>
+    </item>
+    <item>
+      <title>IA para Programación y Software</title>
+      <link>https://ruichislab.com/enciclopedia/ia-en-codigo-desarrollo.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/ia-en-codigo-desarrollo.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>IA en la Vida Real</category>
+      <description>De autocompletar líneas a agentes que editan repositorios, escriben pruebas y buscan fallos: qué aceleran y por qué la revisión humana sigue siendo vital.</description>
+    </item>
+    <item>
+      <title>IA de Voz, Transcripción y Síntesis</title>
+      <link>https://ruichislab.com/enciclopedia/voz-audio-sintesis.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/voz-audio-sintesis.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Visión, Voz &amp; Video</category>
+      <description>Cómo entiende la IA lo que dices (Whisper), cómo habla con entonación natural en milisegundos y qué riesgos trae la clonación de voz.</description>
+    </item>
+    <item>
+      <title>Video Generativo y Simulación Temporal</title>
+      <link>https://ruichislab.com/enciclopedia/video-generativo-simulacion.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/video-generativo-simulacion.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Visión, Voz &amp; Video</category>
+      <description>Por qué generar video es mucho más difícil que crear fotos: coherencia entre cuadros, física visual y el costo energético de renderizar tiempo.</description>
+    </item>
+    <item>
+      <title>Robótica Inteligente e IA Física</title>
+      <link>https://ruichislab.com/enciclopedia/robotica-ia-fisica.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/robotica-ia-fisica.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>IA en la Vida Real</category>
+      <description>Cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides.</description>
+    </item>
+    <item>
+      <title>Datos de Entrenamiento y Datos Sintéticos</title>
+      <link>https://ruichislab.com/enciclopedia/datos-entrenamiento-calidad.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/datos-entrenamiento-calidad.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Datos, Hardware &amp; Eval</category>
+      <description>Por qué la calidad de los datos importa más que la cantidad: limpieza, eliminación de duplicados, datos sintéticos y el riesgo de colapso de modelo.</description>
+    </item>
+    <item>
+      <title>IA Open-Source y Modelos Locales en Tu PC</title>
+      <link>https://ruichislab.com/enciclopedia/ia-open-source-local.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/ia-open-source-local.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>LLMs &amp; Modelos Abiertos</category>
+      <description>Diferencia entre pesos abiertos y código abierto, modelos como Llama, Mistral o Qwen, y cómo correr IA gratis y privada sin internet en tu equipo.</description>
+    </item>
+    <item>
+      <title>Ciberseguridad, Deepfakes y Defensa Digital</title>
+      <link>https://ruichislab.com/enciclopedia/ciberseguridad-deepfakes-ia.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/enciclopedia/ciberseguridad-deepfakes-ia.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Seguridad, Ética &amp; AGI</category>
+      <description>Cómo protegerte de estafas de voz, videos falsos (deepfakes) y phishing automatizado; marcas de autenticidad C2PA y defensa de redes con IA.</description>
+    </item>
+  </channel>
+</rss>
