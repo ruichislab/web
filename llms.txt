@@ -67,3 +67,8 @@ Location: Bogota, Colombia
 - [Training Data Quality & Synthetic Data](https://ruichislab.com/encyclopedia/training-data-quality.html) | [Datos de Entrenamiento y Datos Sintéticos](https://ruichislab.com/enciclopedia/datos-entrenamiento-calidad.html)
 - [Open-Source AI & Local Models on Your PC](https://ruichislab.com/encyclopedia/open-source-local-ai.html) | [IA Open-Source y Modelos Locales en Tu PC](https://ruichislab.com/enciclopedia/ia-open-source-local.html)
 - [Cybersecurity, Deepfakes & Digital Defense](https://ruichislab.com/encyclopedia/cybersecurity-deepfakes-ai.html) | [Ciberseguridad, Deepfakes y Defensa Digital](https://ruichislab.com/enciclopedia/ciberseguridad-deepfakes-ia.html)
+
+## Legal & Compliance
+- [Privacy Policy (EN)](https://ruichislab.com/legal/privacy-policy.html) | [Política de Privacidad (ES)](https://ruichislab.com/legal/politica-de-privacidad.html)
+- [Cookie Policy (EN)](https://ruichislab.com/legal/cookies.html) | [Política de Cookies (ES)](https://ruichislab.com/legal/politica-de-cookies.html)
+- [Terms of Use & Legal Notice (EN)](https://ruichislab.com/legal/terms.html) | [Términos de Uso y Aviso Legal (ES)](https://ruichislab.com/legal/terminos-y-condiciones.html)

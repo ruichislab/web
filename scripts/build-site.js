@@ -87,6 +87,7 @@ function parseMinutesToIso(str) {
 function countWords(md) {
   return String(md || '')
     .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/^:::(?:exercise|solution)?[^\n]*/gim, ' ')
     .replace(/[#>*_`[\]()|—–-]/g, ' ')
     .split(/\s+/)
     .filter((w) => w.length > 0).length;
@@ -137,6 +138,7 @@ const CSS_BUNDLE_VER = buildCssBundle();
 const icons = require(path.join(ROOT, 'src', 'js', 'icons.js'));
 const catalogo = require(path.join(ROOT, 'src', 'js', 'catalogo-datos.js'));
 const encData = require(path.join(ROOT, 'src', 'js', 'enciclopedia-datos.js'));
+const legalData = require(path.join(ROOT, 'src', 'js', 'legal-pages-data.js'));
 
 const ic = (name, cls) => icons.svg(name, cls || 'rl-icon-sm');
 
@@ -147,6 +149,7 @@ const ED = catalogo.editorialInfo;
 const IA_CATS = encData.categorias;
 const IA_ARTS = encData.articulos;
 const IA_BY_ID = Object.fromEntries(IA_ARTS.map((a) => [a.id, a]));
+const LEGAL_PAGES = legalData.pages || [];
 
 const sitemapEntries = [];
 let generatedCount = 0;
@@ -180,13 +183,35 @@ function slugify(str) {
 }
 
 function inlineMd(text) {
-  let out = esc(text);
-  out = out.replace(/`([^`]+)`/g, '<code class="ia-inline-code">$1</code>');
+  const stashed = [];
+  const stash = (val) => {
+    const idx = stashed.length;
+    stashed.push(val);
+    return `@@RLTOK${idx}@@`;
+  };
+
+  let raw = String(text || '');
+  // 1. Protect inline code spans first
+  raw = raw.replace(/`([^`]+)`/g, (_, code) => stash(`<code class="ia-inline-code">${esc(code)}</code>`));
+  // 2. Protect single-line display math if present inline
+  raw = raw.replace(/\$\$([^$\n]+?)\$\$/g, (_, math) => stash(`$$${esc(math)}$$`));
+  // 3. Protect inline LaTeX $...$ spans before emphasis transforms (skip currency/empty)
+  raw = raw.replace(/(?<!\\)(?<!\$)\$(?!\$)([^$\n]+?)(?<!\\)\$(?!\$)/g, (full, math) => {
+    if (!math.trim() || /^\d[\d,.\s]*(?:million|billion|thousand|k|m|b)?\s/i.test(math)) {
+      return full;
+    }
+    return stash(`$${esc(math)}$`);
+  });
+
+  // 4. Escape non-stashed prose
+  let out = esc(raw);
+
+  // 5. Markdown emphasis & links
   out = out.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
   out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   out = out.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
-    let target = href.trim();
+    let target = href.trim().replace(/&amp;/g, '&');
     if (/^[a-z0-9-]+\.md$/i.test(target)) {
       target = target.replace(/\.md$/i, '.html');
     } else if (/^file:\/\/.*\/([a-z0-9-]+)\.md$/i.test(target)) {
@@ -196,21 +221,37 @@ function inlineMd(text) {
     const isExt = /^https?:\/\//i.test(target);
     return `<a href="${esc(target)}"${isExt ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
   });
+
+  // 6. Restore stashed inline code and LaTeX math
+  out = out.replace(/@@RLTOK(\d+)@@/g, (_, i) => stashed[Number(i)]);
   return out;
 }
 
-function parseMarkdown(md, copyLabel) {
-  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+function classifyCallout(kind) {
+  const k = String(kind || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (k.startsWith('defin')) return 'ia-callout-def';
+  if (k.startsWith('theor') || k.startsWith('teor') || k.startsWith('propos') || k.startsWith('lem') || k.startsWith('corol')) {
+    return 'ia-callout-theorem';
+  }
+  if (k.startsWith('key insight') || k.startsWith('idea clave')) return 'ia-callout-insight';
+  if (k.startsWith('failure mode') || k.startsWith('modo de fallo')) return 'ia-callout-warn';
+  return 'ia-callout-insight';
+}
+
+function parseBlocks(lines, opts) {
+  const { copyLabel, lang, toc, usedIds, collectToc } = opts;
+  const isEn = lang !== 'es';
   const html = [];
-  const toc = [];
-  const usedIds = new Map();
   let inCode = false;
   let codeLang = '';
   let codeBuf = [];
+  let inMath = false;
+  let mathBuf = [];
   let inList = false;
   let listTag = 'ul';
   let inTable = false;
   let tableRows = [];
+  let inReferencesSection = false;
 
   const uniqueId = (raw) => {
     const base = slugify(raw);
@@ -228,14 +269,46 @@ function parseMarkdown(md, copyLabel) {
 
   const flushTable = () => {
     if (!inTable || !tableRows.length) return;
-    const parseRow = (r) => r.replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+    const parseRow = (r) => {
+      const s = r.replace(/^\|/, '').replace(/\|$/, '');
+      const cells = [];
+      let cur = '';
+      let inCodeTick = false;
+      let inInlineMath = false;
+      for (let k = 0; k < s.length; k++) {
+        const ch = s[k];
+        if (ch === '\\' && k + 1 < s.length && s[k + 1] === '|') {
+          cur += inInlineMath ? '\\|' : '|';
+          k++;
+          continue;
+        }
+        if (ch === '`' && !inInlineMath) {
+          inCodeTick = !inCodeTick;
+          cur += ch;
+          continue;
+        }
+        if (ch === '$' && !inCodeTick && (k === 0 || s[k - 1] !== '\\')) {
+          inInlineMath = !inInlineMath;
+          cur += ch;
+          continue;
+        }
+        if (ch === '|' && !inCodeTick && !inInlineMath) {
+          cells.push(cur.trim());
+          cur = '';
+          continue;
+        }
+        cur += ch;
+      }
+      cells.push(cur.trim());
+      return cells;
+    };
     const header = parseRow(tableRows[0]);
     const bodyStart = tableRows.length > 1 && /^[\s|:-]+$/.test(tableRows[1]) ? 2 : 1;
     let t = '<div class="ia-table-wrap"><table class="ia-table"><thead><tr>';
     header.forEach((h) => { t += `<th>${inlineMd(h)}</th>`; });
     t += '</tr></thead><tbody>';
-    for (let i = bodyStart; i < tableRows.length; i++) {
-      const cols = parseRow(tableRows[i]);
+    for (let j = bodyStart; j < tableRows.length; j++) {
+      const cols = parseRow(tableRows[j]);
       t += '<tr>';
       cols.forEach((c) => { t += `<td>${inlineMd(c)}</td>`; });
       t += '</tr>';
@@ -248,12 +321,15 @@ function parseMarkdown(md, copyLabel) {
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (line.trim().startsWith('```')) {
+    const trimmed = line.trim();
+
+    // 1. Code fences (highest precedence)
+    if (!inMath && trimmed.startsWith('```')) {
       flushList();
       flushTable();
       if (!inCode) {
         inCode = true;
-        codeLang = line.trim().slice(3).trim() || 'text';
+        codeLang = trimmed.slice(3).trim() || 'text';
         codeBuf = [];
       } else {
         html.push(
@@ -270,7 +346,88 @@ function parseMarkdown(md, copyLabel) {
       continue;
     }
 
-    const trimmed = line.trim();
+    // 2. Display math blocks ($$ ... $$) — no inlineMd transforms inside math!
+    if (inMath) {
+      if (trimmed === '$$') {
+        html.push(`<div class="ia-math-block">$$\n${esc(mathBuf.join('\n'))}\n$$</div>`);
+        inMath = false;
+        mathBuf = [];
+      } else if (trimmed.endsWith('$$')) {
+        mathBuf.push(line.replace(/\$\$\s*$/, ''));
+        html.push(`<div class="ia-math-block">$$\n${esc(mathBuf.join('\n'))}\n$$</div>`);
+        inMath = false;
+        mathBuf = [];
+      } else {
+        mathBuf.push(line);
+      }
+      continue;
+    }
+
+    const singleLineMath = trimmed.match(/^\$\$(.+)\$\$$/);
+    if (singleLineMath) {
+      flushList();
+      flushTable();
+      html.push(`<div class="ia-math-block">$$\n${esc(singleLineMath[1].trim())}\n$$</div>`);
+      continue;
+    }
+    if (trimmed === '$$' || (trimmed.startsWith('$$') && !trimmed.slice(2).includes('$$'))) {
+      flushList();
+      flushTable();
+      inMath = true;
+      mathBuf = [];
+      const after = trimmed.slice(2).trim();
+      if (after) mathBuf.push(after);
+      continue;
+    }
+
+    // 3. Collapsible graduate seminar exercises (:::exercise ... :::solution ... :::)
+    if (/^:::exercise\b/i.test(trimmed)) {
+      flushList();
+      flushTable();
+      const exTitle = trimmed.replace(/^:::exercise\b/i, '').trim()
+        || (isEn ? 'Seminar Self-Check' : 'Autoevaluación de Seminario');
+      const promptLines = [];
+      const solutionLines = [];
+      let inSol = false;
+      let nestedCode = false;
+      i++;
+      while (i < lines.length) {
+        const cur = lines[i];
+        const curT = cur.trim();
+        if (curT.startsWith('```')) nestedCode = !nestedCode;
+        if (!nestedCode && /^:::solution\b/i.test(curT)) {
+          inSol = true;
+          i++;
+          continue;
+        }
+        if (!nestedCode && /^:::\s*$/.test(curT)) {
+          break;
+        }
+        if (inSol) solutionLines.push(cur);
+        else promptLines.push(cur);
+        i++;
+      }
+      const promptHtml = parseBlocks(promptLines, { copyLabel, lang, toc, usedIds, collectToc: false });
+      const solutionHtml = solutionLines.length
+        ? parseBlocks(solutionLines, { copyLabel, lang, toc, usedIds, collectToc: false })
+        : '';
+      html.push(
+        `<div class="ia-exercise">` +
+        `<div class="ia-exercise-header"><span class="ia-exercise-badge">${isEn ? 'EXERCISE' : 'EJERCICIO'}</span><h4 class="ia-exercise-title">${inlineMd(exTitle)}</h4></div>` +
+        `<div class="ia-exercise-body">${promptHtml}</div>` +
+        (solutionHtml
+          ? `<details class="ia-exercise-solution"><summary>${isEn ? 'Show Worked Solution' : 'Ver Solución Desarrollada'}</summary><div class="ia-exercise-solution-body">${solutionHtml}</div></details>`
+          : '') +
+        `</div>`
+      );
+      continue;
+    }
+
+    // Guard against stray fence lines
+    if (/^:::(?:solution|end)?\s*$/i.test(trimmed)) {
+      continue;
+    }
+
     if (!trimmed) {
       flushList();
       flushTable();
@@ -296,13 +453,17 @@ function parseMarkdown(md, copyLabel) {
       flushList();
       const lvl = hMatch[1].length;
       const rawText = hMatch[2].trim();
+      if (lvl === 2) {
+        inReferencesSection = /references|referencias|literatura|bibliography/i.test(rawText);
+      }
       const hid = uniqueId(rawText);
       html.push(`<h${lvl} id="${hid}">${inlineMd(rawText)}</h${lvl}>`);
-      if (lvl === 2 || lvl === 3) {
+      if (collectToc && (lvl === 2 || lvl === 3)) {
         toc.push({ id: hid, text: rawText, level: lvl });
       }
       continue;
     }
+
     if (trimmed.startsWith('>')) {
       flushList();
       const quoteLines = [];
@@ -311,9 +472,36 @@ function parseMarkdown(md, copyLabel) {
         i++;
       }
       i--;
-      html.push(`<blockquote>${quoteLines.map(inlineMd).join('<br>')}</blockquote>`);
+      const firstIdx = quoteLines.findIndex((ql) => ql.trim().length > 0);
+      const firstLine = firstIdx >= 0 ? quoteLines[firstIdx].trim() : '';
+      const calloutMatch = firstLine.match(
+        /^\*\*(Definition|Definici[oó]n|Theorem|Teorema|Proposition|Proposici[oó]n|Lemma|Lema|Corollary|Corolario|Key Insight|Idea clave|Failure Mode|Modo de fallo)(\s*\([^)]*\))?[:.]?\*\*[:.]?\s*(.*)$/i
+      );
+      if (calloutMatch) {
+        const calloutCls = classifyCallout(calloutMatch[1]);
+        const labelText = (calloutMatch[1] + (calloutMatch[2] || '')).trim();
+        const restFirst = (calloutMatch[3] || '').trim();
+        const bodyLines = [];
+        if (restFirst) bodyLines.push(restFirst);
+        for (let q = firstIdx + 1; q < quoteLines.length; q++) {
+          bodyLines.push(quoteLines[q]);
+        }
+        const innerHtml = parseBlocks(bodyLines, { copyLabel, lang, toc, usedIds, collectToc: false });
+        html.push(
+          `<div class="ia-callout ${calloutCls}">` +
+          `<div class="ia-callout-title">${esc(labelText)}</div>` +
+          `<div class="ia-callout-body">${innerHtml}</div>` +
+          `</div>`
+        );
+      } else if (quoteLines.some((ql) => ql.trim().startsWith('$$'))) {
+        const innerHtml = parseBlocks(quoteLines, { copyLabel, lang, toc, usedIds, collectToc: false });
+        html.push(`<blockquote>${innerHtml}</blockquote>`);
+      } else {
+        html.push(`<blockquote>${quoteLines.map(inlineMd).join('<br>')}</blockquote>`);
+      }
       continue;
     }
+
     const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
     const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
     if (ulMatch || olMatch) {
@@ -322,7 +510,8 @@ function parseMarkdown(md, copyLabel) {
         flushList();
         inList = true;
         listTag = nextTag;
-        html.push(`<${listTag}>`);
+        const listCls = inReferencesSection ? ' class="ia-references-list"' : '';
+        html.push(`<${listTag}${listCls}>`);
       }
       html.push(`<li>${inlineMd((ulMatch || olMatch)[1])}</li>`);
       continue;
@@ -331,9 +520,20 @@ function parseMarkdown(md, copyLabel) {
     flushList();
     html.push(`<p>${inlineMd(trimmed)}</p>`);
   }
+  if (inMath && mathBuf.length) {
+    html.push(`<div class="ia-math-block">$$\n${esc(mathBuf.join('\n'))}\n$$</div>`);
+  }
   flushList();
   flushTable();
-  return { html: html.join('\n'), toc };
+  return html.join('\n');
+}
+
+function parseMarkdown(md, copyLabel, lang = 'en') {
+  const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+  const toc = [];
+  const usedIds = new Map();
+  const html = parseBlocks(lines, { copyLabel, lang, toc, usedIds, collectToc: true });
+  return { html, toc };
 }
 
 function orgJsonLd() {
@@ -477,6 +677,8 @@ function renderShell(opts) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="Ruichis Lab">
@@ -504,9 +706,9 @@ function renderShell(opts) {
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${finalOgImage}">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">${preloadTag}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">${preloadTag}
 
   <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=${CSS_BUNDLE_VER}">
 
@@ -532,9 +734,9 @@ ${ld}
           <a href="${enPath}" class="lang-switch-btn${isEn ? ' active' : ''}" data-set-lang="en" hreflang="en"${isEn ? ' aria-current="true"' : ''}>EN</a>
           <a href="${esPath}" class="lang-switch-btn${!isEn ? ' active' : ''}" data-set-lang="es" hreflang="es"${!isEn ? ' aria-current="true"' : ''}>ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="${isEn ? 'Toggle Obsidian Dark and Warm Paper mode' : 'Alternar entre Modo Oscuro Obsidiana y Modo Papel'}">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="${isEn ? 'Switch between Dark and Light mode' : 'Alternar entre Modo Oscuro y Modo Claro'}">
           <span id="theme-toggle-icon">${ic('sun', 'rl-icon-sm')}</span>
-          <span id="theme-toggle-label">${isEn ? 'Paper Mode' : 'Modo Papel'}</span>
+          <span id="theme-toggle-label">${isEn ? 'Light Mode' : 'Modo Claro'}</span>
         </button>
       </div>
     </div>
@@ -600,12 +802,16 @@ ${ld}
             <a href="${ED.googlePlayUrl}" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer">${ic('google-play', 'rl-icon-xs')} Google Play</a>
             <a href="${ED.githubUrl}" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer">${ic('github', 'rl-icon-xs')} GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="${isEn ? '/juegosmentales/privacy.html' : '/juegosmentales/privacidad.html'}">${isEn ? 'Android App Privacy Policy' : 'Privacidad App Juegos mentales'}</a>
-            &nbsp;&middot;&nbsp;
-            <a href="${rssHref}">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="${isEn ? 'Legal and compliance links' : 'Enlaces legales y de privacidad'}">
+        <a href="${isEn ? '/legal/privacy-policy.html' : '/legal/politica-de-privacidad.html'}">${isEn ? 'Privacy Policy' : 'Política de Privacidad'}</a>
+        <a href="${isEn ? '/legal/cookies.html' : '/legal/politica-de-cookies.html'}">${isEn ? 'Cookie Policy' : 'Política de Cookies'}</a>
+        <a href="${isEn ? '/legal/terms.html' : '/legal/terminos-y-condiciones.html'}">${isEn ? 'Terms of Use' : 'Términos de Uso'}</a>
+        <a href="${isEn ? '/juegosmentales/privacy.html' : '/juegosmentales/privacidad.html'}">${isEn ? 'Android App Privacy' : 'Privacidad App Android'}</a>
+        <a href="${rssHref}">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings>${ic('sliders', 'rl-icon-xs')} ${isEn ? 'Cookie Settings' : 'Configurar Cookies'}</button>
       </div>
 
       <div class="footer-bottom">
@@ -618,6 +824,7 @@ ${ld}
 
   <script defer src="/src/js/icons.js"></script>
   ${deferredExtraScripts}
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>
@@ -2336,22 +2543,25 @@ function buildEncyclopedia(lang) {
     const slug = isEn ? art.enId : art.id;
     const title = isEn ? art.tituloEn : art.titulo;
     const catLabel = isEn ? art.categoriaLabelEn : art.categoriaLabel;
+    const trackLabel = isEn ? (art.trackEn || art.track) : (art.trackEs || art.track);
+    const mathDepth = isEn ? (art.mathDepthEn || art.mathDepth) : (art.mathDepthEs || art.mathDepth);
     const level = isEn ? art.nivelEn : art.nivel;
     const time = isEn ? art.tiempoLecturaEn : art.tiempoLectura;
     const summary = isEn ? art.resumenEn : art.resumen;
     const tags = isEn ? art.tagsEn : art.tags;
-    const search = [title, summary, catLabel, ...tags].join(' ').toLowerCase();
+    const search = [art.courseCode || '', trackLabel || '', mathDepth || '', title, summary, catLabel, ...tags].join(' ').toLowerCase();
 
     return `
           <a href="${basePath}${slug}.html" class="ia-article-card" data-article-id="${slug}" data-canonical-id="${art.id}" data-cat="${art.categoria}" data-level="${level}" data-search="${esc(search)}">
             <div class="ia-card-top">
               <span class="ia-card-icon-box">${ic(art.icon, 'rl-icon-md')}</span>
               <div class="ia-card-meta-pills">
+                ${art.courseCode ? `<span class="ia-course-code">${esc(art.courseCode)}</span>` : ''}
                 <span class="ia-level-badge level-${art.nivel.toLowerCase()}">${esc(level)}</span>
                 <span class="ia-time-badge">${ic('clock', 'rl-icon-xs')} ${esc(time)}</span>
               </div>
             </div>
-            <div class="ia-card-cat">${esc(catLabel)}</div>
+            <div class="ia-card-cat">${esc(trackLabel || catLabel)}</div>
             <h3 class="ia-card-title">${esc(title)}</h3>
             <p class="ia-card-desc">${esc(summary)}</p>
             <div class="ia-card-tags">${tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
@@ -2364,16 +2574,16 @@ function buildEncyclopedia(lang) {
     <section class="editorial-section ia-encyclopedia-section" style="padding-top:2rem;border-bottom:none;">
       <div class="container">
         <header class="ia-hero-header">
-          <div class="ia-hero-kicker">${isEn ? 'OPEN TECHNICAL LIBRARY - RUICHIS LAB' : 'BIBLIOTECA TÉCNICA ABIERTA - RUICHIS LAB'}</div>
+          <div class="ia-hero-kicker">${isEn ? 'GRADUATE TECHNICAL LIBRARY - RUICHIS LAB' : 'BIBLIOTECA TÉCNICA DE POSGRADO - RUICHIS LAB'}</div>
           <h1 class="ia-hero-title">${isEn ? 'Universal AI Encyclopedia' : 'Enciclopedia Universal de Inteligencia Artificial'}</h1>
           <p class="ia-hero-subtitle">${isEn
-            ? 'Thirty fact-checked monographs explained in clear language: from Machine Learning and Transformers to RAG, Autonomous Agents, Medicine, Robotics, Local Models, and AI Safety.'
-            : 'Treinta monografías verificadas y explicadas en lenguaje claro: desde Machine Learning y Transformers hasta RAG, Agentes Autónomos, Medicina, Robótica, Modelos Locales y Seguridad.'}</p>
+            ? 'Thirty graduate-caliber monographs with formal LaTeX derivations, production PyTorch implementations, seminar exercises, and peer-reviewed references across ML, Transformers, Systems, Multimodal AI, and Safety.'
+            : 'Treinta monografías de nivel posgrado con derivaciones formales en LaTeX, código PyTorch de producción, ejercicios de seminario y literatura revisada por pares sobre ML, Transformers, Sistemas, IA Multimodal y Seguridad.'}</p>
           <div class="ia-hero-stats">
             <div class="ia-stat-pill"><strong>30</strong> ${isEn ? 'Monographs' : 'Monografías'}</div>
-            <div class="ia-stat-pill"><strong>8</strong> ${isEn ? 'Core Areas' : 'Áreas Clave'}</div>
+            <div class="ia-stat-pill"><strong>5</strong> ${isEn ? 'Academic Tracks' : 'Rutas Académicas'}</div>
+            <div class="ia-stat-pill"><strong>LaTeX</strong> ${isEn ? 'Formal Math' : 'Matemática Formal'}</div>
             <div class="ia-stat-pill"><strong>EN / ES</strong> ${isEn ? 'Bilingual' : 'Bilingüe'}</div>
-            <div class="ia-stat-pill"><strong>${isEn ? 'Free' : 'Gratis'}</strong> ${isEn ? 'No Ads' : 'Sin Anuncios'}</div>
           </div>
         </header>
 
@@ -2387,7 +2597,7 @@ function buildEncyclopedia(lang) {
           <div class="ia-search-row">
             <div class="ia-search-input-wrap">
               <span class="ia-search-icon" aria-hidden="true">${ic('search', 'rl-icon-xs')}</span>
-              <input type="search" id="ia-search" class="ia-search-input" placeholder="${isEn ? 'Search concept (Transformer, LoRA, RAG, MCP)...' : 'Buscar concepto (Transformer, LoRA, RAG, MCP)...'}" autocomplete="off" aria-label="${isEn ? 'Search AI Encyclopedia' : 'Buscar en la Enciclopedia IA'}">
+              <input type="search" id="ia-search" class="ia-search-input" placeholder="${isEn ? 'Search concept or course (RL-224N, Transformer, LoRA, RAG)...' : 'Buscar concepto o curso (RL-224N, Transformer, LoRA, RAG)...'}" autocomplete="off" aria-label="${isEn ? 'Search AI Encyclopedia' : 'Buscar en la Enciclopedia IA'}">
             </div>
             <div class="ia-quick-actions">
               <button type="button" class="btn-puzzle-tool" id="btn-ia-random">${ic('shuffle', 'rl-icon-xs')} ${isEn ? 'Random' : 'Aleatorio'}</button>
@@ -2422,11 +2632,11 @@ function buildEncyclopedia(lang) {
       enPath: '/encyclopedia/',
       esPath: '/enciclopedia/',
       title: isEn
-        ? 'AI Encyclopedia: 30 Free Guides | Ruichis Lab'
+        ? 'AI Encyclopedia: 30 Graduate Monographs | Ruichis Lab'
         : 'Enciclopedia IA: 30 Monografías | Ruichis Lab',
       description: isEn
-        ? 'Learn AI in clear language with 30 fact-checked guides on Machine Learning, Transformers, LLMs, RAG, Autonomous Agents, Robotics, and Safety.'
-        : 'Aprende Inteligencia Artificial con 30 monografías claras sobre Machine Learning, Transformers, LLMs, RAG, Agentes Autónomos, Robótica y Seguridad.',
+        ? 'Study AI at graduate depth with 30 bilingual monographs featuring LaTeX derivations, PyTorch code, seminar exercises, and primary references.'
+        : 'Estudia IA a nivel posgrado con 30 monografías bilingües con derivaciones LaTeX, código PyTorch, ejercicios de seminario y literatura primaria.',
       activeNav: 'encyclopedia',
       jsonLdGraph: [
         orgJsonLd(),
@@ -2445,6 +2655,29 @@ function buildEncyclopedia(lang) {
     })
   );
 
+  const katexHead = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">`;
+  const katexScripts = `<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>`;
+
   // 30 Monograph Pages
   IA_ARTS.forEach((art, idx) => {
     const slug = isEn ? art.enId : art.id;
@@ -2454,15 +2687,32 @@ function buildEncyclopedia(lang) {
       throw new Error(`Missing markdown file: ${mdPath}`);
     }
     const mdRaw = fs.readFileSync(mdPath, 'utf8');
-    const parsed = parseMarkdown(mdRaw, isEn ? 'Copy' : 'Copiar');
+    const parsed = parseMarkdown(mdRaw, isEn ? 'Copy' : 'Copiar', lang);
     const title = isEn ? art.tituloEn : art.titulo;
     const catLabel = isEn ? art.categoriaLabelEn : art.categoriaLabel;
+    const trackLabel = isEn ? (art.trackEn || art.track) : (art.trackEs || art.track);
+    const mathDepthLabel = isEn ? (art.mathDepthEn || art.mathDepth) : (art.mathDepthEs || art.mathDepth);
+    const courseCode = art.courseCode || 'RL-200';
     const level = isEn ? art.nivelEn : art.nivel;
     const time = isEn ? art.tiempoLecturaEn : art.tiempoLectura;
     const summary = isEn ? art.resumenEn : art.resumen;
+    const wordCount = countWords(mdRaw);
+    const timeRequired = parseMinutesToIso(time);
+    const tagsArr = isEn ? art.tagsEn : art.tags;
+    const ogCard = isEn ? OG_EN : OG_ES;
 
     const prevArt = idx > 0 ? IA_ARTS[idx - 1] : null;
     const nextArt = idx < IA_ARTS.length - 1 ? IA_ARTS[idx + 1] : null;
+
+    const prereqChips = (art.prerrequisitos || [])
+      .map((pid) => IA_BY_ID[pid])
+      .filter(Boolean)
+      .map((p) => {
+        const pSlug = isEn ? p.enId : p.id;
+        const pTitle = isEn ? p.tituloEn : p.titulo;
+        return `<a href="${basePath}${pSlug}.html" class="ia-prereq-chip"><span>${esc(p.courseCode || '')}</span> ${esc(pTitle)}</a>`;
+      })
+      .join('\n                ');
 
     const relCards = (art.relacionados || [])
       .map((rid) => IA_BY_ID[rid])
@@ -2471,7 +2721,7 @@ function buildEncyclopedia(lang) {
         const rSlug = isEn ? r.enId : r.id;
         return `<a href="${basePath}${rSlug}.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon">${ic(r.icon, 'rl-icon-md')}</span>
-          <div><strong>${esc(isEn ? r.tituloEn : r.titulo)}</strong><span>${esc(isEn ? r.nivelEn : r.nivel)} - ${esc(isEn ? r.tiempoLecturaEn : r.tiempoLectura)}</span></div>
+          <div><strong>${esc(isEn ? r.tituloEn : r.titulo)}</strong><span>${esc(r.courseCode || '')} - ${esc(isEn ? r.tiempoLecturaEn : r.tiempoLectura)}</span></div>
         </a>`;
       })
       .join('\n                ');
@@ -2481,6 +2731,21 @@ function buildEncyclopedia(lang) {
       .join('\n              ');
 
     const artPath = `${basePath}${slug}.html`;
+    const canonicalArtUrl = `${SITE}${artPath}`;
+    const citeKey = `ruichislab2026_${slug.replace(/[^a-z0-9]+/gi, '_')}`;
+    const bibtexStr = [
+      `@misc{${citeKey},`,
+      `  author       = {{Ruichis Lab}},`,
+      `  title        = {{${title}}},`,
+      `  year         = {2026},`,
+      `  howpublished = {${isEn ? 'Ruichis Lab Universal AI Encyclopedia' : 'Enciclopedia Universal de IA Ruichis Lab'} (${canonicalArtUrl})},`,
+      `  note         = {${isEn ? 'Graduate Monograph' : 'Monografía de Posgrado'} ${courseCode}}`,
+      `}`
+    ].join('\n');
+    const apaStr = isEn
+      ? `Ruichis Lab. (2026). ${title} [Course Monograph ${courseCode}]. Ruichis Lab Universal AI Encyclopedia. ${canonicalArtUrl}`
+      : `Ruichis Lab. (2026). ${title} [Monografía ${courseCode}]. Enciclopedia Universal de IA Ruichis Lab. ${canonicalArtUrl}`;
+
     const bc = [
       { name: isEn ? 'Home' : 'Inicio', url: isEn ? '/' : '/es/' },
       { name: isEn ? 'AI Encyclopedia' : 'Enciclopedia IA', url: basePath },
@@ -2491,7 +2756,7 @@ function buildEncyclopedia(lang) {
       ${renderBreadcrumbHtml(bc)}
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="${basePath}" class="btn-puzzle-tool" style="text-decoration:none;">${ic('arrow-left', 'rl-icon-xs')} ${isEn ? 'All 30 Monographs' : 'Todas las Monografías'}</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-${art.nivel.toLowerCase()}">${esc(level)}</span>
@@ -2503,6 +2768,15 @@ function buildEncyclopedia(lang) {
               <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article">${ic('copy', 'rl-icon-xs')} ${isEn ? 'Copy Link' : 'Copiar Enlace'}</button>
             </div>
           </div>
+
+          <div class="ia-course-meta-bar" aria-label="${isEn ? 'Academic monograph metadata' : 'Metadatos académicos de la monografía'}">
+            <span class="ia-course-code">${esc(courseCode)}</span>
+            <span class="ia-track-pill">${ic('graduation-cap', 'rl-icon-xs')} ${esc(trackLabel)}</span>
+            <span class="ia-math-depth-pill">${isEn ? 'Depth:' : 'Rigor:'} ${esc(mathDepthLabel)}</span>
+            <span class="ia-meta-stat">~${wordCount.toLocaleString('en-US')} ${isEn ? 'words' : 'palabras'}</span>
+            <span class="ia-meta-stat">${ic('clock', 'rl-icon-xs')} ${esc(time)}</span>
+          </div>
+          ${prereqChips ? `<div class="ia-prereq-strip"><span class="ia-prereq-label">${isEn ? 'Prerequisites:' : 'Prerrequisitos:'}</span><div class="ia-prereq-chips">${prereqChips}</div></div>` : ''}
 
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="${isEn ? 'Table of Contents' : 'Tabla de contenidos'}">
@@ -2516,6 +2790,21 @@ function buildEncyclopedia(lang) {
               <div class="ia-markdown-body">
                 ${parsed.html}
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="${isEn ? 'Cite this monograph' : 'Citar esta monografía'}">
+                <div class="ia-cite-header">
+                  <h3>${ic('file-text', 'rl-icon-xs')} ${isEn ? 'Cite This Monograph' : 'Citar esta Monografía'}</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>${esc(bibtexStr)}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>${esc(apaStr)}</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool">${ic('copy', 'rl-icon-xs')} ${isEn ? 'Copy Citation' : 'Copiar Cita'}</button>
+                </div>
+              </section>
 
               ${relCards ? `<div class="ia-related-section"><h3>${isEn ? 'Related Concepts' : 'Conceptos Relacionados'}</h3><div class="ia-related-grid">${relCards}</div></div>` : ''}
 
@@ -2537,12 +2826,8 @@ function buildEncyclopedia(lang) {
       </section>`;
 
     const paddedDesc = summary.length < 120
-      ? `${summary} Free bilingual guide by Ruichis Lab.`
+      ? `${summary} ${isEn ? 'Graduate monograph with LaTeX math and code by Ruichis Lab.' : 'Monografía de posgrado con LaTeX y código por Ruichis Lab.'}`
       : fitDescription(summary, 158);
-    const wordCount = countWords(mdRaw);
-    const timeRequired = parseMinutesToIso(time);
-    const tagsArr = isEn ? art.tagsEn : art.tags;
-    const ogCard = isEn ? OG_EN : OG_ES;
 
     writeFile(
       isEn ? `encyclopedia/${art.enId}.html` : `enciclopedia/${art.id}.html`,
@@ -2556,6 +2841,8 @@ function buildEncyclopedia(lang) {
         ogImage: ogCard,
         ogImageAlt: title,
         activeNav: 'encyclopedia',
+        extraHead: katexHead,
+        extraScripts: katexScripts,
         jsonLdGraph: [
           orgJsonLd(),
           breadcrumbJsonLd(bc),
@@ -2567,6 +2854,9 @@ function buildEncyclopedia(lang) {
             image: ogCard,
             wordCount,
             timeRequired,
+            proficiencyLevel: art.mathDepthEn || 'Graduate',
+            educationalLevel: 'Graduate',
+            learningResourceType: 'Monograph',
             keywords: Array.isArray(tagsArr) ? tagsArr.join(', ') : '',
             datePublished: '2026-10-01',
             dateModified: TODAY,
@@ -3446,9 +3736,71 @@ function buildSitemapAndLlms() {
     '## Universal AI Encyclopedia (30 Bilingual Monographs)',
     `- [AI Encyclopedia Index (EN)](${SITE}/encyclopedia/) | [Indice Enciclopedia IA (ES)](${SITE}/enciclopedia/)`,
     ...IA_ARTS.map((a) => `- [${a.tituloEn}](${SITE}/encyclopedia/${a.enId}.html) | [${a.titulo}](${SITE}/enciclopedia/${a.id}.html)`),
+    '',
+    '## Legal & Compliance',
+    ...LEGAL_PAGES.map((p) => `- [${p.en.h1} (EN)](${SITE}${p.enPath}) | [${p.es.h1} (ES)](${SITE}${p.esPath})`),
     ''
   ];
   writeFile('llms.txt', llms.join('\n'));
+}
+
+// ============================================================================
+// 12. LEGAL & COMPLIANCE PAGES (6 CANONICAL PAGES: 3 EN + 3 ES)
+// ============================================================================
+function buildLegalPages(lang) {
+  const isEn = lang === 'en';
+  const homeUrl = isEn ? '/' : '/es/';
+
+  for (const page of LEGAL_PAGES) {
+    const loc = page[lang];
+    if (!loc) continue;
+    const pagePath = isEn ? page.enPath : page.esPath;
+    const relOut = pagePath.replace(/^\/+/, '');
+    const bc = [
+      { name: isEn ? 'Home' : 'Inicio', url: homeUrl },
+      { name: loc.breadcrumbLabel || loc.h1, url: pagePath }
+    ];
+
+    const bodyHtml = `
+    ${renderBreadcrumbHtml(bc)}
+    <section class="editorial-section" style="border-bottom:none;">
+      <div class="container" style="max-width:920px;">
+        ${loc.bodyHtml}
+      </div>
+    </section>`;
+
+    writeFile(
+      relOut,
+      renderShell({
+        lang,
+        enPath: page.enPath,
+        esPath: page.esPath,
+        canonicalPath: pagePath,
+        title: fitTitle(loc.title, ' | Ruichis Lab', 62),
+        description: fitDescription(loc.description, 158),
+        ogType: 'website',
+        ogImage: isEn ? OG_EN : OG_ES,
+        ogImageAlt: loc.h1,
+        activeNav: '',
+        jsonLdGraph: [
+          orgJsonLd(),
+          breadcrumbJsonLd(bc),
+          {
+            '@type': 'WebPage',
+            name: loc.h1,
+            description: fitDescription(loc.description, 158),
+            url: `${SITE}${pagePath}`,
+            inLanguage: lang,
+            dateModified: page.lastUpdated || TODAY,
+            publisher: { '@id': `${SITE}/#organization` }
+          }
+        ],
+        bodyHtml,
+        changefreq: 'yearly',
+        priority: '0.5'
+      })
+    );
+  }
 }
 
 // Execute full build
@@ -3469,6 +3821,8 @@ buildEncyclopedia('es');
 buildAboutAndContact('en');
 buildAboutAndContact('es');
 buildAndroidPrivacy();
+buildLegalPages('en');
+buildLegalPages('es');
 buildCustom404();
 buildLegacyRedirects();
 buildRssFeeds();

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Redes Neuronales y Backpropagation | Ruichis Lab</title>
   <meta name="description" content="Cómo funcionan las neuronas artificiales, por qué se apilan en capas y cómo el algoritmo de retropropagación corrige sus errores paso a paso.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Redes Neuronales y Backpropagation | Ruichis Lab">
   <meta name="twitter:description" content="Cómo funcionan las neuronas artificiales, por qué se apilan en capas y cómo el algoritmo de retropropagación corrige sus errores paso a paso.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "Cómo funcionan las neuronas artificiales, por qué se apilan en capas y cómo el algoritmo de retropropagación corrige sus errores paso a paso.",
       "inLanguage": "es",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
-      "wordCount": 1965,
-      "timeRequired": "PT7M",
+      "wordCount": 3843,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Perceptrón, Backpropagation, ReLU, Gradiente, Capas",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/neural-networks.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
           <a href="/enciclopedia/redes-neuronales.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Modo Papel</span>
+          <span id="theme-toggle-label">Modo Claro</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/enciclopedia/">Enciclopedia IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Redes Neuronales y Backpropagation</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/enciclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Monografías</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-esencial">Esencial</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg> Deep Learning &amp; Transformers</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,176 +187,379 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Metadatos académicos de la monografía">
+            <span class="ia-course-code">RL-230</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Fundamentos (CS229)</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~3,843 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/enciclopedia/machine-learning.html" class="ia-prereq-chip"><span>RL-229</span> Machine Learning: Cómo Aprenden las Máquinas</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
               <div class="ia-toc-title">CONTENIDO</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</a></li>
-              <li class="toc-sub"><a href="#la-analogia-de-la-orquesta-y-la-mesa-de-mezclas-de-audio">La analogía de la orquesta y la mesa de mezclas de audio</a></li>
-              <li class="toc-main"><a href="#2-como-funciona-por-dentro">2. Cómo funciona por dentro</a></li>
-              <li class="toc-sub"><a href="#transformacion-afin-y-no-linealidad-en-cada-capa">Transformación afín y no linealidad en cada capa</a></li>
-              <li class="toc-sub"><a href="#retropropagacion-y-optimizacion-por-gradiente">Retropropagación y optimización por gradiente</a></li>
-              <li class="toc-sub"><a href="#implementacion-practica-en-python">Implementación práctica en Python</a></li>
-              <li class="toc-main"><a href="#3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</a></li>
-              <li class="toc-main"><a href="#4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</a></li>
-              <li class="toc-sub"><a href="#principales-riesgos-y-desafios-abiertos">Principales riesgos y desafíos abiertos</a></li>
-              <li class="toc-main"><a href="#5-temas-relacionados">5. Temas relacionados</a></li>
+                <li class="toc-main"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-sub"><a href="#formulacion-formal-del-problema">Formulación Formal del Problema</a></li>
+              <li class="toc-main"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub"><a href="#2-1-recursion-hacia-adelante-y-aproximacion-universal">2.1 Recursión hacia Adelante y Aproximación Universal</a></li>
+              <li class="toc-sub"><a href="#2-2-retropropagacion-en-modo-inverso-y-propagacion-de-jacobianos">2.2 Retropropagación en Modo Inverso y Propagación de Jacobianos</a></li>
+              <li class="toc-sub"><a href="#2-3-inicializacion-preservadora-de-varianza-glorot-y-kaiming">2.3 Inicialización Preservadora de Varianza (Glorot y Kaiming)</a></li>
+              <li class="toc-sub"><a href="#complejidad-computacional-y-de-memoria">Complejidad Computacional y de Memoria</a></li>
+              <li class="toc-main"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub"><a href="#compromisos-de-hardware-y-precision-numerica">Compromisos de Hardware y Precisión Numérica</a></li>
+              <li class="toc-main"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main"><a href="#6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="redes-neuronales" data-canonical-id="redes-neuronales" class="ia-reader-article">
               <div class="ia-markdown-body">
                 <h1 id="redes-neuronales-artificiales-el-motor-matematico-del-aprendizaje-automatico">Redes Neuronales Artificiales: El Motor Matemático del Aprendizaje Automático</h1>
-<p>Las redes neuronales artificiales son sistemas de computación inspirados de forma libre en la arquitectura del cerebro biológico. Lejos de intentar clonar una célula viviente, construyen un circuito matemático organizado en capas sucesivas de pequeñas unidades de cálculo llamadas neuronas artificiales. Cada unidad recibe una serie de valores numéricos, pondera la importancia de cada dato multiplicándolo por un factor calibrable llamado peso, suma una compensación inicial conocida como sesgo y hace pasar el total por una compuerta matemática (la función de activación) que regula qué tan fuerte viaja la señal hacia la siguiente capa. Al encadenar decenas, miles o millones de estas unidades y corregir sus desvíos de manera iterativa frente a miles de ejemplos de práctica, la red descubre patrones ocultos y resuelve problemas complejos sin necesidad de que un programador defina reglas a mano.</p>
-<blockquote><strong>En pocas palabras:</strong> Una red neuronal es un circuito de cálculo organizado en capas que aprende a clasificar datos y predecir resultados ajustando perillas numéricas cada vez que comete un error.</blockquote>
+<p>Las Redes Neuronales Artificiales (RNA) son grafos computacionales parametrizados y diferenciables construidos mediante la composición de transformaciones afines lineales y no linealidades elemento a elemento o estructuradas. En lugar de depender de funciones base fijas diseñadas manualmente, las redes neuronales aprenden representaciones jerárquicas de características de manera conjunta con la frontera de decisión mediante diferenciación automática en modo inverso (<strong>retropropagación</strong> o <em>backpropagation</em>) y optimización estocástica de primer orden. A nivel de posgrado, el estudio de las redes neuronales exige dominar su teoría de aproximación funcional, el cálculo matricial exacto de propagación de jacobianos, la dinámica de inicialización preservadora de varianza y las restricciones numéricas y de hardware del entrenamiento no convexo a gran escala.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>El poder de una red neuronal no radica en su fidelidad biológica, sino en componer multiplicaciones matriciales diferenciables con activaciones no lineales para que el <strong>aprendizaje de representaciones y la optimización de la tarea ocurran simultáneamente</strong> mediante gradientes exactos por regla de la cadena en modo inverso.</p></div></div>
 <hr>
-<h2 id="1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</h2>
-<p>El concepto de computar mediante modelos inspirados en neuronas nació en 1943, cuando el neurofisiólogo Warren McCulloch y el lógico Walter Pitts diseñaron un modelo teórico elemental de neurona biológica: una compuerta binaria que sumaba estímulos y se encendía si superaba un umbral fijo.</p>
-<p>En 1958, el psicólogo Frank Rosenblatt dio un paso decisivo en el Laboratorio Aeronáutico de Cornell al presentar el <strong>Perceptrón</strong>. A diferencia del circuito rígido de 1943, el Perceptrón aprendía de la experiencia mediante pesos numéricos que se modificaban según el error cometido. Rosenblatt demostró el <em>Teorema de Convergencia del Perceptrón</em>, garantizando que el modelo hallaba una solución perfecta si los datos eran linealmente separables (es decir, divisibles mediante una línea recta o un plano plano).</p>
-<p>El entusiasmo decayó drásticamente en 1969. Marvin Minsky y Seymour Papert, figuras centrales del Laboratorio de Inteligencia Artificial del MIT, publicaron su célebre libro <em>Perceptrons</em>. En él probaron matemáticamente que una neurona simple era incapaz de resolver tareas no lineales tan básicas como la compuerta lógica XOR (el «o exclusivo», que responde verdadero si solo una opción es cierta, pero falso si ambas coinciden). Como en esa época no se disponía de un método eficaz para coordinar el entrenamiento en múltiples capas superpuestas, la disciplina se congeló durante más de una década en lo que la historia de la informática recuerda como el primer invierno de la inteligencia artificial.</p>
-<p>El renacer definitivo llegó en 1986. David Rumelhart, Geoffrey Hinton y Ronald Williams publicaron en la revista <em>Nature</em> la aplicación sistemática del algoritmo de <strong>retropropagación del error</strong> (<em>backpropagation</em>). Este avance resolvió el reto de Minsky y Papert al calcular matemáticamente cómo ajustar cada peso en las capas intermedias u ocultas. Poco después, George Cybenko (1989) y Kurt Hornik (1991) consolidaron los cimientos formales con el <strong>Teorema de Aproximación Universal</strong>: demostraron que una red con apenas una capa oculta y suficientes neuronas puede aproximar cualquier función matemática continua con el nivel de precisión deseado.</p>
-<h3 id="la-analogia-de-la-orquesta-y-la-mesa-de-mezclas-de-audio">La analogía de la orquesta y la mesa de mezclas de audio</h3>
-<p>Para entender con nitidez cómo opera una red neuronal sin tropezar de entrada con el álgebra matricial, imagine la cabina de sonido de un teatro donde un estudiante de producción musical controla una gran mesa de mezclas:</p>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La abstracción matemática de la neurona nació con Warren McCulloch y Walter Pitts (1943), quienes demostraron que redes de unidades binarias de umbral pueden computar circuitos lógicos booleanos arbitrarios. Frank Rosenblatt (1958) introdujo el <strong>Perceptrón</strong>, dotando a la unidad de umbral de una regla iterativa de actualización de pesos con convergencia demostrada para clases linealmente separables. Sin embargo, el análisis geométrico de Marvin Minsky y Seymour Papert en <em>Perceptrons</em> (1969) demostró que los perceptrones de una sola capa no pueden representar predicados no linealmente separables como la paridad (<code class="ia-inline-code">XOR</code>), precipitando la primera gran contracción en la investigación conexionista.</p>
+<p>El campo superó este obstáculo gracias a dos hitos teóricos y algorítmicos. Primero, Rumelhart, Hinton y Williams (1986) popularizaron la <strong>retropropagación</strong>, aplicando la diferenciación automática en modo inverso (derivada anteriormente por Linnainmaa, 1970, y Werbos, 1974) para entrenar representaciones ocultas en redes multicapa. Segundo, George Cybenko (1989) y Kurt Hornik (1991) demostraron los <strong>Teoremas de Aproximación Universal</strong>, probando que incluso una sola capa oculta suficientemente ancha con activación no polinómica es densa en el espacio de funciones continuas sobre compactos de $\mathbb{R}^d$. No obstante, escalar redes más allá de dos o tres capas siguió siendo frágil hasta que Glorot y Bengio (2010) y He et al. (2015) analizaron la propagación de varianza de activaciones y gradientes, estableciendo esquemas de inicialización rigurosos junto con activaciones no saturantes (ReLU, GELU, SiLU) y optimizadores adaptativos (Kingma y Ba, 2015; Loshchilov y Hutter, 2019).</p>
+<h3 id="formulacion-formal-del-problema">Formulación Formal del Problema</h3>
+<p>Sea $x \in \mathbb{R}^{d_0}$ un vector de entrada y $y \in \mathcal{Y}$ un objetivo. Una red neuronal feedforward de $L$ capas (Perceptrón Multicapa, MLP) define una familia parametrizada de funciones $f_\theta: \mathbb{R}^{d_0} \to \mathbb{R}^{d_L}$, donde $\theta = \{(W^{(\ell)}, b^{(\ell)})\}_{\ell=1}^L$ agrupa todas las matrices de pesos y vectores de sesgo. Dado un conjunto de entrenamiento $\{(x_i, y_i)\}_{i=1}^N$ y una función de pérdida diferenciable $\ell(f_\theta(x), y)$, el entrenamiento resuelve el problema generalmente no convexo de minimización del riesgo empírico:</p>
+<div class="ia-math-block">$$
+\hat{\theta} \in \arg\min_{\theta \in \mathbb{R}^P} \mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \ell\big(f_\theta(x_i), y_i\big) + \frac{\lambda}{2} \sum_{\ell=1}^{L} \|W^{(\ell)}\|_F^2
+$$</div>
+<p>donde $P = \sum_{\ell=1}^L (d_\ell d_{\ell-1} + d_\ell)$ es el número total de parámetros y $\|\cdot\|_F$ denota la norma de Frobenius.</p>
+<hr>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$X$</td><td>$\mathbb{R}^{B \times d_0}$</td><td>Mini-lote de $B$ vectores de entrada de dimensión $d_0$</td></tr><tr><td>$W^{(\ell)}, b^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell \times d_{\ell-1}}, \mathbb{R}^{d_\ell}$</td><td>Matriz de pesos y vector de sesgo de la capa $\ell \in \{1, \dots, L\}$</td></tr><tr><td>$z^{(\ell)}, a^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell}$</td><td>Vectores de pre-activación y post-activación en la capa $\ell$ ($a^{(0)} = x$)</td></tr><tr><td>$Z^{(\ell)}, A^{(\ell)}$</td><td>$\mathbb{R}^{B \times d_\ell}$</td><td>Pre-activaciones y post-activaciones por lote de $B$ muestras</td></tr><tr><td>$\phi(\cdot), \phi'(\cdot)$</td><td>$\mathbb{R} \to \mathbb{R}$</td><td>Función de activación no lineal elemento a elemento y su derivada</td></tr><tr><td>$\delta^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell}$</td><td>Sensibilidad local de error (adjunto) $\nabla_{z^{(\ell)}} \mathcal{L}$</td></tr><tr><td>$J^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell \times d_{\ell-1}}$</td><td>Jacobiano entre capas $\frac{\partial a^{(\ell)}}{\partial a^{(\ell-1)}}$</td></tr><tr><td>$\odot$</td><td>Operador binario</td><td>Producto de Hadamard (elemento a elemento)</td></tr><tr><td>$\mathcal{L}(\theta)$</td><td>$\mathbb{R}$</td><td>Objetivo escalar de mini-lote (pérdida más regularización)</td></tr></tbody></table></div>
+<h3 id="2-1-recursion-hacia-adelante-y-aproximacion-universal">2.1 Recursión hacia Adelante y Aproximación Universal</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Red Neuronal Feedforward de $L$ Capas.</strong> Partiendo de $a^{(0)} = x \in \mathbb{R}^{d_0}$, la red calcula recursivamente para $\ell = 1, \dots, L - 1$:</p>
+<div class="ia-math-block">$$
+z^{(\ell)} = W^{(\ell)} a^{(\ell-1)} + b^{(\ell)}, \qquad a^{(\ell)} = \phi\big(z^{(\ell)}\big)
+$$</div>
+<p>seguido de la lectura afín de salida $f_\theta(x) = z^{(L)} = W^{(L)} a^{(L-1)} + b^{(L)} \in \mathbb{R}^{d_L}$ (aplicando mapas de salida como softmax dentro de la función de pérdida por estabilidad numérica).</p></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Teorema de Aproximación Universal (Cybenko, 1989; Hornik, 1991; Leshno et al., 1993).</strong> Sea $K \subset \mathbb{R}^{d_0}$ un conjunto compacto y $\phi: \mathbb{R} \to \mathbb{R}$ cualquier función de activación continua y no polinómica. Entonces, para toda función continua $g \in C(K)$ y toda tolerancia $\varepsilon &gt; 0$, existe un ancho finito $m \in \mathbb{Z}_{&gt; 0}$ y parámetros $\{w_j \in \mathbb{R}^{d_0}, b_j \in \mathbb{R}, v_j \in \mathbb{R}\}_{j=1}^m$ tales que:</p>
+<div class="ia-math-block">$$
+\sup_{x \in K} \left| g(x) - \sum_{j=1}^{m} v_j\, \phi\big(w_j^\top x + b_j\big) \right| &lt; \varepsilon
+$$</div></div></div>
+<p>De manera crucial, este teorema garantiza la <em>existencia</em> de un aproximador superficial, pero no su <em>eficiencia</em>: alcanzar precisión $\varepsilon$ sobre funciones Lipschitz genéricas en $\mathbb{R}^{d_0}$ con una única capa oculta requiere ancho $m = \Omega(\varepsilon^{-d_0})$, una maldición exponencial de la dimensionalidad que motiva las arquitecturas composicionales profundas.</p>
+<h3 id="2-2-retropropagacion-en-modo-inverso-y-propagacion-de-jacobianos">2.2 Retropropagación en Modo Inverso y Propagación de Jacobianos</h3>
+<p>Estimar $\nabla_\theta \mathcal{L}$ por diferencias finitas exigiría $O(P)$ pasadas hacia adelante, algo intratable cuando $P \ge 10^6$. La diferenciación automática en modo inverso calcula las $P$ derivadas parciales en <strong>una pasada hacia adelante más una pasada hacia atrás</strong>, almacenando activaciones intermedias y propagando los adjuntos $\delta^{(\ell)} = \frac{\partial \mathcal{L}}{\partial z^{(\ell)}} \in \mathbb{R}^{d_\ell}$ desde la salida hacia la entrada.</p>
+<p>En la capa de salida $L$, $\delta^{(L)} = \frac{\partial \mathcal{L}}{\partial z^{(L)}}$ (para entropía cruzada con probabilidades softmax $p = \text{softmax}(z^{(L)})$ y etiqueta <em>one-hot</em> $y$, se simplifica exactamente a $\delta^{(L)} = p - y$). Para cada capa oculta $\ell = L - 1, \dots, 1$, la regla de la cadena multivariante a través de $z^{(\ell)} \to a^{(\ell)} \to z^{(\ell+1)}$ produce:</p>
+<div class="ia-math-block">$$
+\delta^{(\ell)} = \frac{\partial \mathcal{L}}{\partial z^{(\ell)}} = \left(\frac{\partial a^{(\ell)}}{\partial z^{(\ell)}}\right)^\top \left(\frac{\partial z^{(\ell+1)}}{\partial a^{(\ell)}}\right)^\top \frac{\partial \mathcal{L}}{\partial z^{(\ell+1)}} = \Big((W^{(\ell+1)})^\top \delta^{(\ell+1)}\Big) \odot \phi'\big(z^{(\ell)}\big)
+$$</div>
+<p>Una vez obtenido $\delta^{(\ell)}$, los gradientes de parámetros para un ejemplo individual resultan inmediatamente:</p>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial W^{(\ell)}} = \delta^{(\ell)} \big(a^{(\ell-1)}\big)^\top \in \mathbb{R}^{d_\ell \times d_{\ell-1}}, \qquad \frac{\partial \mathcal{L}}{\partial b^{(\ell)}} = \delta^{(\ell)} \in \mathbb{R}^{d_\ell}
+$$</div>
+<p>En notación matricial por lotes con $A^{(\ell-1)} \in \mathbb{R}^{B \times d_{\ell-1}}$ y $\Delta^{(\ell)} \in \mathbb{R}^{B \times d_\ell}$ (donde cada fila ya incluye el factor $1/B$ del promedio sobre el lote):</p>
+<div class="ia-math-block">$$
+\nabla_{W^{(\ell)}} \mathcal{L} = \big(\Delta^{(\ell)}\big)^\top A^{(\ell-1)}, \qquad \nabla_{b^{(\ell)}} \mathcal{L} = \mathbf{1}_B^\top \Delta^{(\ell)}, \qquad \Delta^{(\ell-1)} = \Big(\Delta^{(\ell)} W^{(\ell)}\Big) \odot \phi'\big(Z^{(\ell-1)}\big)
+$$</div>
+<p>Inspeccionar el jacobiano completo entrada-salida revela por qué fallan las redes profundas ingenuas:</p>
+<div class="ia-math-block">$$
+\frac{\partial a^{(L-1)}}{\partial a^{(0)}} = \prod_{\ell = L-1}^{1} J^{(\ell)}, \qquad J^{(\ell)} = \text{diag}\!\Big(\phi'\big(z^{(\ell)}\big)\Big) W^{(\ell)}
+$$</div>
+<p>Si los valores singulares típicos de $J^{(\ell)}$ promedian $\gamma \neq 1$, la norma del gradiente escala exponencialmente con la profundidad como $\gamma^L$, desvaneciéndose a cero si $\gamma &lt; 1$ o explotando hacia <code class="ia-inline-code">Inf</code>/<code class="ia-inline-code">NaN</code> si $\gamma &gt; 1$.</p>
+<h3 id="2-3-inicializacion-preservadora-de-varianza-glorot-y-kaiming">2.3 Inicialización Preservadora de Varianza (Glorot y Kaiming)</h3>
+<p>Para mantener tanto la varianza de la señal hacia adelante como la varianza del gradiente hacia atrás en $O(1)$ al inicio del entrenamiento, asumimos pesos $W_{ij}^{(\ell)}$ i.i.d. con media cero y varianza $\sigma_W^2$, sesgos $b^{(\ell)} = 0$ y entradas $a_j^{(\ell-1)}$ independientes de $W^{(\ell)}$ con igual segundo momento:</p>
+<div class="ia-math-block">$$
+\text{Var}\big(z_i^{(\ell)}\big) = \text{Var}\!\left(\sum_{j=1}^{d_{\ell-1}} W_{ij}^{(\ell)} a_j^{(\ell-1)}\right) = d_{\ell-1}\, \text{Var}\big(W_{ij}^{(\ell)}\big)\, \mathbb{E}\!\left[\big(a_j^{(\ell-1)}\big)^2\right]
+$$</div>
 <ol>
-<li><strong>Las pistas de entrada:</strong> Son los canales individuales que llegan desde los micrófonos de la banda (batería, bajo, guitarra, teclado y voz). En una red, representan los datos crudos, como los valores de color de cada píxel de una imagen o los datos de un formulario médico.</li>
-<li><strong>Los potenciómetros (pesos):</strong> Cada canal posee una perilla de volumen que atenúa o amplifica ese instrumento. Si el sonido de la guitarra ensucia la mezcla, el operador baja la perilla a cero; si la voz transmite el mensaje principal, eleva su volumen. En la red, los pesos determinan qué variables influyen con mayor fuerza en la predicción final.</li>
-<li><strong>El ajuste maestro de base (sesgo):</strong> Es un control de ganancia general independiente del sonido que entra. Permite asegurar que el sistema emita señal incluso si los micrófonos captan un volumen casi imperceptible.</li>
-<li><strong>El pedal de efectos (función de activación):</strong> La combinación ponderada de todos los canales pasa por un procesador de efectos. Este dispositivo decide si el sonido rompe en distorsión cuando supera cierta potencia, si se silencia el ruido de fondo o si pasa con una curva suave.</li>
-<li><strong>El ensayo guiado (retropropagación):</strong> El aprendiz produce una mezcla de prueba y el director de la orquesta la escucha frente a la partitura original. El director calcula la diferencia entre lo que sonó y lo que debía sonar (el error) y le indica al estudiante con exactitud qué perillas girar y cuánto para que en la siguiente pasada la armonía sea mucho más fiel.</li>
+<li><strong>Activaciones Lineales / Simétricas (Glorot / Xavier, 2010):</strong> Cerca de cero, $\tanh(z) \approx z$, por lo que $\mathbb{E}[(a_j^{(\ell-1)})^2] \approx \text{Var}(z_j^{(\ell-1)})$. Exigir $\text{Var}(z^{(\ell)}) = \text{Var}(z^{(\ell-1)})$ impone $\sigma_W^2 = \frac{1}{d_{\ell-1}}$ hacia adelante y $\sigma_W^2 = \frac{1}{d_\ell}$ hacia atrás; Glorot adopta la media armónica:</li>
 </ol>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Entradas          Ponderación          Suma y Sesgo          Activación        Salida
- [ x₁ ] ──w₁───┐
- [ x₂ ] ──w₂───┼──&gt; ( ∑ wᵢ × xᵢ ) + b ───────────────&gt; [ σ(z) ] ───&gt; ŷ (Predicción)
- [ x₃ ] ──w₃───┘</code></pre></div>
-<hr>
-<h2 id="2-como-funciona-por-dentro">2. Cómo funciona por dentro</h2>
-<p>El funcionamiento de una red neuronal se divide en dos fases continuas que se retroalimentan: el pase hacia adelante (<em>forward pass</em>), en el cual el sistema genera una predicción a partir de los datos, y el pase hacia atrás (<em>backward pass</em> o retropropagación), donde compara el resultado con la realidad y ajusta sus parámetros.</p>
-<h3 id="transformacion-afin-y-no-linealidad-en-cada-capa">Transformación afín y no linealidad en cada capa</h3>
-<p>Si agrupamos las entradas en un vector numérico <code class="ia-inline-code">x</code>, cada capa de la red aplica una transformación geométrica compuesta:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">z = W × x + b
-a = σ(z)</code></pre></div>
-<p>En esta relación:</p>
-<ul>
-<li><code class="ia-inline-code">W</code> es la matriz de pesos que conecta las neuronas de la capa previa con la actual.</li>
-<li><code class="ia-inline-code">b</code> es el vector de sesgo que traslada la frontera de corte.</li>
-<li><code class="ia-inline-code">z</code> representa la combinación lineal resultante.</li>
-<li><code class="ia-inline-code">σ</code> es la función de activación no lineal, y <code class="ia-inline-code">a</code> es la salida activada que viaja como entrada hacia la capa posterior.</li>
-</ul>
-<p>La inclusión de <code class="ia-inline-code">σ</code> es el pilar de toda la arquitectura. Si una red omitiera las funciones de activación y limitara sus operaciones a sumas y multiplicaciones lineales, diez o cien capas consecutivas colapsarían matemáticamente en una sola matriz equivalente, dejando al sistema incapacitado para resolver problemas complejos o trazar fronteras de decisión curvas.</p>
-<p>Las funciones de activación más utilizadas en la práctica son:</p>
+<div class="ia-math-block">$$
+\text{Var}\big(W_{ij}^{(\ell)}\big) = \frac{2}{d_{\ell-1} + d_\ell}
+$$</div>
 <ol>
-<li><strong>Sigmoide:</strong> Mapea cualquier número a un intervalo suave entre 0 y 1 mediante la regla <code class="ia-inline-code">σ(z) = 1 ÷ (1 + e⁻ᶻ)</code>. Aunque históricamente sirvió para representar probabilidades, hoy se evita en capas intermedias porque su derivada máxima es muy pequeña (<code class="ia-inline-code">σ'(0) = 0.25</code>) y se satura en los extremos, lo que anula el flujo de aprendizaje en redes profundas (problema del desvanecimiento del gradiente).</li>
-<li><strong>ReLU (Unidad Lineal Rectificada):</strong> Popularizada en 2010 por Vinod Nair y Geoffrey Hinton, sustituyó a la sigmoide en la mayoría de tareas de visión y clasificación. Aplica una regla sumamente veloz: <code class="ia-inline-code">ReLU(z) = max(0, z)</code>. Si el número es positivo, lo deja pasar idéntico; si es negativo, lo transforma en cero. Su derivada constante de 1 para valores positivos permite entrenar modelos muy profundos a gran velocidad, aunque corre el riesgo de inactivar neuronas de forma permanente si todas sus entradas se vuelven negativas (<em>dying ReLU</em>).</li>
-<li><strong>GELU (Unidad Lineal de Error Gaussiano):</strong> Propuesta en 2016 por Dan Hendrycks y Kevin Gimpel, pondera la entrada multiplicándola por la probabilidad acumulada de una distribución normal: <code class="ia-inline-code">GELU(z) = z × P(X ≤ z)</code>. Al mantener una curvatura suave y permitir el paso controlado de valores negativos leves, se convirtió en el estándar de arquitecturas de procesamiento de lenguaje natural como BERT y la serie GPT.</li>
-<li><strong>Softmax:</strong> Diseñada para la capa final de modelos de clasificación multiclase. Transforma un conjunto de números reales arbitrarios en una distribución normalizada de probabilidades cuya suma equivale exactamente a 1:</li>
+<li><strong>Unidades Lineales Rectificadas (He / Kaiming, 2015):</strong> Para $a = \text{ReLU}(z) = \max(0, z)$ con $z$ simétrico de media cero, exactamente la mitad de la distribución se anula, dando $\mathbb{E}[(a_j^{(\ell-1)})^2] = \frac{1}{2}\text{Var}(z_j^{(\ell-1)})$. Preservar la varianza exige por tanto:</li>
 </ol>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Softmax(z)[i] = e^(z[i]) ÷ ∑ e^(z[j])</code></pre></div>
-<h3 id="retropropagacion-y-optimizacion-por-gradiente">Retropropagación y optimización por gradiente</h3>
-<p>Para medir el rendimiento de la red se define una <strong>función de costo o pérdida</strong>, como el error cuadrático medio en regresiones numéricas o la entropía cruzada en problemas de clasificación.</p>
-<p>La retropropagación calcula la derivada de ese error respecto a cada peso y sesgo mediante la regla de la cadena del análisis diferencial, viajando desde la última capa hacia la primera:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Capa de salida:    δ_salida = ŷ - y
-Capas ocultas:     δ_oculta = (W_siguienteᵀ × δ_siguiente) ⊙ σ'(z)
-Gradiente de peso: ∂L/∂W = δ × a_anteriorᵀ
-Gradiente de sesgo:∂L/∂b = δ</code></pre></div>
-<p>Una vez obtenidos los gradientes, un algoritmo de optimización (como el Descenso de Gradiente Estocástico o variantes avanzadas como Adam) actualiza los parámetros restando una fracción del gradiente proporcional a un valor denominado tasa de aprendizaje (<code class="ia-inline-code">η</code>):</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">W_nuevo = W_actual - η × (∂L/∂W)
-b_nuevo = b_actual - η × (∂L/∂b)</code></pre></div>
-<h3 id="implementacion-practica-en-python">Implementación práctica en Python</h3>
-<p>El siguiente bloque de código ilustra cómo opera un perceptrón multicapa completo (dos capas, activación interna ReLU y salida sigmoide) para aprender la compuerta XOR utilizando exclusivamente la biblioteca NumPy:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import numpy as np
-
-class PerceptronMulticapa:
-    def __init__(self, n_entradas: int, n_ocultas: int, lr: float = 0.2):
-        self.lr = lr
-        # Inicialización de He para conservar la varianza con ReLU
-        self.W1 = np.random.randn(n_ocultas, n_entradas) * np.sqrt(2.0 / n_entradas)
-        self.b1 = np.zeros((n_ocultas, 1))
-        self.W2 = np.random.randn(1, n_ocultas) * np.sqrt(2.0 / n_ocultas)
-        self.b2 = np.zeros((1, 1))
-
-    def adelante(self, X: np.ndarray) -&gt; np.ndarray:
-        self.X = X
-        self.z1 = np.dot(self.W1, X) + self.b1
-        self.a1 = np.maximum(0.0, self.z1)  # Activación ReLU
-        self.z2 = np.dot(self.W2, self.a1) + self.b2
-        # Sigmoide con corte numérico para evitar desbordamientos
-        self.a2 = 1.0 / (1.0 + np.exp(-np.clip(self.z2, -250, 250)))
-        return self.a2
-
-    def retropropagar(self, Y: np.ndarray) -&gt; float:
-        n = Y.shape[1]
-        # Pérdida de entropía cruzada binaria
-        perdida = -np.mean(Y * np.log(self.a2 + 1e-12) + (1 - Y) * np.log(1 - self.a2 + 1e-12))
-
-        # Cálculo de gradientes con la regla de la cadena
-        delta2 = self.a2 - Y
-        dW2 = np.dot(delta2, self.a1.T) / n
-        db2 = np.sum(delta2, axis=1, keepdims=True) / n
-
-        delta1 = np.dot(self.W2.T, delta2) * (self.z1 &gt; 0)  # Derivada de ReLU
-        dW1 = np.dot(delta1, self.X.T) / n
-        db1 = np.sum(delta1, axis=1, keepdims=True) / n
-
-        # Actualización de pesos y sesgos
-        self.W2 -= self.lr * dW2
-        self.b2 -= self.lr * db2
-        self.W1 -= self.lr * dW1
-        self.b1 -= self.lr * db1
-        return float(perdida)
-
-# Entrenamiento de la función XOR (no separable con una sola línea)
-X = np.array([[0, 0, 1, 1],
-              [0, 1, 0, 1]])
-Y = np.array([[0, 1, 1, 0]])
-
-red = PerceptronMulticapa(n_entradas=2, n_ocultas=4, lr=0.5)
-for ciclo in range(2500):
-    red.adelante(X)
-    red.retropropagar(Y)
-
-predicciones = red.adelante(X)
-print(&quot;Salida final aprendida (esperado: [0, 1, 1, 0]):&quot;)
-print(np.round(predicciones, 3))</code></pre></div>
+<div class="ia-math-block">$$
+\frac{1}{2}\, d_{\ell-1}\, \text{Var}\big(W_{ij}^{(\ell)}\big) = 1 \implies \text{Var}\big(W_{ij}^{(\ell)}\big) = \frac{2}{d_{\ell-1}}
+$$</div>
+<h3 id="complejidad-computacional-y-de-memoria">Complejidad Computacional y de Memoria</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Operación / Estado</th><th>Complejidad Asintótica</th><th>Contabilidad Práctica (MLP denso, $P$ parámetros, lote $B$)</th></tr></thead><tbody><tr><td>Pasada hacia adelante (GEMMs)</td><td>$O\!\left(B \sum_{\ell=1}^L d_{\ell-1} d_\ell\right)$</td><td>$\approx 2 B P$ FLOPs ($1$ producto + $1$ suma por peso)</td></tr><tr><td>Pasada hacia atrás (grad. datos + pesos)</td><td>$O\!\left(B \sum_{\ell=1}^L d_{\ell-1} d_\ell\right)$</td><td>$\approx 4 B P$ FLOPs ($2\times$ adelante: $\Delta W$ y $\Delta^\top A$)</td></tr><tr><td>Paso completo de entrenamiento</td><td>$O(B P)$</td><td>$\approx 6 B P$ FLOPs por paso de optimización</td></tr><tr><td>Caché de activaciones (backprop)</td><td>$O\!\left(B \sum_{\ell=1}^{L-1} d_\ell\right)$</td><td>Escala linealmente con profundidad $L$ y tamaño de lote $B$</td></tr><tr><td>Estados de AdamW en precisión mixta</td><td>$O(P)$</td><td>$16P$ bytes ($2P$ pesos bf16 + $2P$ grads + $4P$ maestro fp32 + $8P$ $m,v$)</td></tr></tbody></table></div>
 <hr>
-<h2 id="3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</h2>
-<p>Las redes neuronales constituyen el motor informático invisible de la economía digital y la ciencia experimental contemporánea:</p>
-<ul>
-<li><strong>Prevención de fraudes y calificación crediticia:</strong> Los sistemas bancarios evalúan historiales de transacciones, geolocalizaciones y patrones de gasto mediante redes densas para rechazar operaciones sospechosas en fracciones de segundo.</li>
-<li><strong>Componentes de subred en Modelos de Lenguaje (LLMs):</strong> Aunque los modelos como GPT-4, Llama o Claude se articulan mediante atención, cada bloque de su estructura contiene capas neuronales densas (<em>feedforward networks</em>) que sintetizan el contexto semántico recuperado.</li>
-<li><strong>Diagnóstico por imagen médica:</strong> Redes convolucionales analizan resonancias magnéticas, tomografías axiales y radiografías de tórax, detectando nódulos tumorales tempranos con tasas de sensibilidad que complementan el criterio del especialista clínico.</li>
-<li><strong>Biología computacional y plegamiento de proteínas:</strong> Herramientas como AlphaFold emplean arquitecturas neuronales para predecir la estructura tridimensional de proteínas a partir de su código genético, reduciendo investigaciones de años a minutos en laboratorios farmacéuticos.</li>
-<li><strong>Redes Neuronales Informadas por la Física (PINNs):</strong> En aerodinámica, energía nuclear y meteorología, resuelven ecuaciones diferenciales incorporando principios de conservación de masa y energía en su cálculo de error para modelar fenómenos físicos con alta fidelidad.</li>
-</ul>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Las bibliotecas modernas (PyTorch, JAX, Triton) ejecutan las multiplicaciones matriciales en <em>tensor cores</em> de GPU en <code class="ia-inline-code">bfloat16</code>/<code class="ia-inline-code">fp16</code> mientras mantienen copias maestras de pesos y momentos del optimizador en <code class="ia-inline-code">float32</code> para evitar que actualizaciones pequeñas se redondeen a cero. Estructuralmente, los MLP actuales estabilizan el flujo de gradientes con <strong>Pre-RMSNorm</strong>, <strong>activaciones suaves GELU o compuertas SwiGLU</strong>, <strong>recorte global por norma de gradiente</strong> (<em>gradient clipping</em>) y <strong>decaimiento de pesos desacoplado (AdamW)</strong>.</p>
+<p>La siguiente implementación de referencia en NumPy expone de forma transparente el cálculo matricial analítico completo (adelante y atrás) de un MLP de 2 capas con Pre-RMSNorm, GELU, inicialización de He/Glorot, entropía cruzada estabilizada por <em>log-sum-exp</em>, recorte global de gradiente y AdamW.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+
+from typing import Dict, Tuple
+import numpy as np
+
+
+def gelu_forward_backward(z: np.ndarray) -&gt; Tuple[np.ndarray, np.ndarray]:
+    &quot;&quot;&quot;
+    Aproximacion tanh de GELU y su derivada analitica exacta.
+    Args:
+        z: [B, D] tensor de pre-activacion.
+    Returns:
+        (out [B, D], d_out_dz [B, D])
+    &quot;&quot;&quot;
+    c = np.sqrt(2.0 / np.pi)
+    inner = c * (z + 0.044715 * (z ** 3))                        # [B, D]
+    t = np.tanh(inner)                                           # [B, D]
+    out = 0.5 * z * (1.0 + t)                                    # [B, D]
+    sech2 = 1.0 - t * t                                          # [B, D]
+    d_inner = c * (1.0 + 3.0 * 0.044715 * (z ** 2))              # [B, D]
+    d_out_dz = 0.5 * (1.0 + t) + 0.5 * z * sech2 * d_inner       # [B, D]
+    return out, d_out_dz
+
+
+class RMSNorm:
+    &quot;&quot;&quot;Normalizacion Root Mean Square con jacobiano inverso exacto.&quot;&quot;&quot;
+
+    def __init__(self, dim: int, eps: float = 1e-6) -&gt; None:
+        self.gamma = np.ones((1, dim), dtype=np.float64)         # [1, D]
+        self.eps = eps
+        self._cache: Tuple[np.ndarray, np.ndarray] = (np.empty(0), np.empty(0))
+
+    def forward(self, x: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;Normaliza sobre el ultimo eje: [B, D] -&gt; [B, D].&quot;&quot;&quot;
+        inv_rms = 1.0 / np.sqrt(np.mean(x * x, axis=-1, keepdims=True) + self.eps)  # [B, 1]
+        self._cache = (x, inv_rms)
+        return (x * inv_rms) * self.gamma                        # [B, D]
+
+    def backward(self, dout: np.ndarray) -&gt; Tuple[np.ndarray, np.ndarray]:
+        &quot;&quot;&quot;Calcula (dx [B, D], dgamma [1, D]) desde el gradiente entrante dout [B, D].&quot;&quot;&quot;
+        x, inv_rms = self._cache
+        D = x.shape[-1]
+        x_hat = x * inv_rms                                      # [B, D]
+        dgamma = np.sum(dout * x_hat, axis=0, keepdims=True)     # [1, D]
+        dy = dout * self.gamma                                   # [B, D]
+        proj = np.sum(dy * x_hat, axis=-1, keepdims=True) / D    # [B, 1]
+        dx = inv_rms * (dy - x_hat * proj)                       # [B, D]
+        return dx, dgamma
+
+
+class AnalyticalMLP:
+    &quot;&quot;&quot;
+    MLP de 2 capas con Pre-RMSNorm, retropropagacion analitica,
+    AdamW desacoplado y recorte global de norma L2 del gradiente.
+    &quot;&quot;&quot;
+
+    def __init__(self, d_in: int, d_hidden: int, d_out: int, seed: int = 42) -&gt; None:
+        rng = np.random.default_rng(seed)
+        self.norm = RMSNorm(d_in)
+        # Inicializacion He para capa oculta GELU/ReLU; Glorot para salida
+        self.W1 = rng.normal(0.0, np.sqrt(2.0 / d_in), size=(d_hidden, d_in))       # [H, D]
+        self.b1 = np.zeros((1, d_hidden), dtype=np.float64)                         # [1, H]
+        self.W2 = rng.normal(0.0, np.sqrt(1.0 / d_hidden), size=(d_out, d_hidden))  # [C, H]
+        self.b2 = np.zeros((1, d_out), dtype=np.float64)                            # [1, C]
+
+        self.step_count = 0
+        self.m: Dict[str, np.ndarray] = {}
+        self.v: Dict[str, np.ndarray] = {}
+        for name, param in self.named_params().items():
+            self.m[name] = np.zeros_like(param)
+            self.v[name] = np.zeros_like(param)
+
+    def named_params(self) -&gt; Dict[str, np.ndarray]:
+        return {
+            &quot;gamma&quot;: self.norm.gamma,
+            &quot;W1&quot;: self.W1,
+            &quot;b1&quot;: self.b1,
+            &quot;W2&quot;: self.W2,
+            &quot;b2&quot;: self.b2,
+        }
+
+    def forward_backward(
+        self, X: np.ndarray, y: np.ndarray
+    ) -&gt; Tuple[float, Dict[str, np.ndarray]]:
+        &quot;&quot;&quot;
+        Args:
+            X: [B, D] caracteristicas de entrada.
+            y: [B] etiquetas enteras en [0, C-1].
+        Returns:
+            (perdida_entropia_cruzada, gradientes_por_parametro)
+        &quot;&quot;&quot;
+        B = X.shape[0]
+        # --- Pasada hacia adelante ---
+        x_norm = self.norm.forward(X)                            # [B, D]
+        z1 = x_norm @ self.W1.T + self.b1                        # [B, H]
+        a1, dgelu = gelu_forward_backward(z1)                    # [B, H], [B, H]
+        logits = a1 @ self.W2.T + self.b2                        # [B, C]
+
+        # Log-softmax numericamente estable y perdida NLL
+        shifted = logits - np.max(logits, axis=1, keepdims=True) # [B, C]
+        log_z = np.log(np.sum(np.exp(shifted), axis=1, keepdims=True))
+        log_probs = shifted - log_z                              # [B, C]
+        probs = np.exp(log_probs)                                # [B, C]
+        loss = -float(np.mean(log_probs[np.arange(B), y]))
+
+        # --- Retropropagacion analitica ---
+        dlogits = probs.copy()                                   # [B, C]
+        dlogits[np.arange(B), y] -= 1.0
+        dlogits /= float(B)                                      # [B, C]
+
+        dW2 = dlogits.T @ a1                                     # [C, H]
+        db2 = np.sum(dlogits, axis=0, keepdims=True)             # [1, C]
+        da1 = dlogits @ self.W2                                  # [B, H]
+
+        dz1 = da1 * dgelu                                        # [B, H]
+        dW1 = dz1.T @ x_norm                                     # [H, D]
+        db1 = np.sum(dz1, axis=0, keepdims=True)                 # [1, H]
+        dx_norm = dz1 @ self.W1                                  # [B, D]
+        _, dgamma = self.norm.backward(dx_norm)                  # [1, D]
+
+        grads = {&quot;gamma&quot;: dgamma, &quot;W1&quot;: dW1, &quot;b1&quot;: db1, &quot;W2&quot;: dW2, &quot;b2&quot;: db2}
+        return loss, grads
+
+    def adamw_step(
+        self,
+        grads: Dict[str, np.ndarray],
+        lr: float = 3e-4,
+        weight_decay: float = 0.01,
+        max_grad_norm: float = 1.0,
+        beta1: float = 0.9,
+        beta2: float = 0.999,
+        eps: float = 1e-8,
+    ) -&gt; float:
+        &quot;&quot;&quot;Aplica recorte global de norma L2 del gradiente y paso AdamW desacoplado.&quot;&quot;&quot;
+        self.step_count += 1
+        total_norm_sq = sum(float(np.sum(g * g)) for g in grads.values())
+        grad_norm = float(np.sqrt(total_norm_sq))
+        clip_coef = min(1.0, max_grad_norm / (grad_norm + 1e-12))
+
+        params = self.named_params()
+        for name, p in params.items():
+            g = grads[name] * clip_coef
+            # Aplicar weight decay solo a matrices 2D (excluir sesgos y escalas de norma)
+            if p.ndim == 2 and name.startswith(&quot;W&quot;):
+                p -= lr * weight_decay * p
+            self.m[name] = beta1 * self.m[name] + (1.0 - beta1) * g
+            self.v[name] = beta2 * self.v[name] + (1.0 - beta2) * (g * g)
+            m_hat = self.m[name] / (1.0 - beta1 ** self.step_count)
+            v_hat = self.v[name] / (1.0 - beta2 ** self.step_count)
+            p -= lr * m_hat / (np.sqrt(v_hat) + eps)
+        return grad_norm</code></pre></div>
+<h3 id="compromisos-de-hardware-y-precision-numerica">Compromisos de Hardware y Precisión Numérica</h3>
+<ol>
+<li><strong>Precisión Mixta <code class="ia-inline-code">bfloat16</code> frente a <code class="ia-inline-code">float16</code>:</strong> En GPUs, <code class="ia-inline-code">fp16</code> (5 bits de exponente, máximo $65{,}504$) sufre desbordamientos y subdesbordamientos frecuentes durante la retropropagación, exigiendo escalado dinámico de pérdida (<em>loss scaling</em>). Los aceleradores modernos (NVIDIA Ampere/Hopper, Google TPU) prefieren <code class="ia-inline-code">bfloat16</code> (8 bits de exponente, mismo rango dinámico que <code class="ia-inline-code">fp32</code> hasta $\approx 3.4 \times 10^{38}$ con 7 bits de mantisa), eliminando inestabilidades de escalado mientras ahorran $2\times$ de ancho de banda de memoria.</li>
+<li><strong>Decaimiento de Pesos Desacoplado (AdamW):</strong> En Adam estándar con penalización $\ell_2$ sumada a la pérdida, el término de regularización queda dividido por $\sqrt{\hat{v}_t}$, debilitando el encogimiento en parámetros con gradientes históricos grandes. Loshchilov y Hutter (2019) demostraron que desacoplar el decaimiento ($W \leftarrow (1 - \eta \lambda) W - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}$) restaura la regularización isotrópica y mejora consistentemente la generalización.</li>
+<li><strong>Regularización Selectiva:</strong> Las escalas de normalización (<code class="ia-inline-code">RMSNorm</code>/<code class="ia-inline-code">LayerNorm</code> $\gamma$) y los sesgos se excluyen del <em>weight decay</em> para que las capas de normalización puedan calibrar libremente la amplitud de salida sin competir contra la penalización.</li>
+</ol>
 <hr>
-<h2 id="4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Dimensión</th><th>Fortalezas prácticas</th><th>Límites y puntos vulnerables</th></tr></thead><tbody><tr><td><strong>Capacidad de modelado</strong></td><td>Aprende relaciones matemáticas no lineales complejas sin intervención humana en el diseño de rasgos.</td><td>Necesita grandes volúmenes de datos limpios; con pocas muestras cae en sobreajuste (<em>overfitting</em>).</td></tr><tr><td><strong>Eficiencia de ejecución</strong></td><td>Las operaciones matriciales se aceleran de forma masiva en hardware especializado (GPU y TPU).</td><td>El entrenamiento de redes gigantescas exige una inversión energética y computacional considerable.</td></tr><tr><td><strong>Interpretabilidad</strong></td><td>Extrae representaciones conceptuales jerárquicas y abstractas de gran riqueza.</td><td>Comportamiento opaco («caja negra»); resulta muy complejo auditar el motivo exacto de una decisión puntual.</td></tr><tr><td><strong>Optimización</strong></td><td>La retropropagación proporciona derivadas analíticas rigurosas en tiempo lineal.</td><td>El terreno de optimización es no convexo; el aprendizaje puede quedar atrapado en mesetas o mínimos locales.</td></tr></tbody></table></div>
-<h3 id="principales-riesgos-y-desafios-abiertos">Principales riesgos y desafíos abiertos</h3>
-<ul>
-<li><strong>Sobreajuste memorístico:</strong> Si la capacidad de la red supera ampliamente la variedad de los datos de entrenamiento, memorizará casos aislados en lugar de aprender el principio subyacente, fallando ante situaciones nuevas.</li>
-<li><strong>Vulnerabilidad ante ataques adversarios:</strong> Pequeñas alteraciones numéricas imperceptibles añadidas a una imagen pueden provocar que una red clasifique un semáforo en rojo como una señal verde con una confianza matemática superior al 95%.</li>
-<li><strong>Sesgos históricos incorporados:</strong> Si los datos de entrenamiento reflejan desigualdades históricas en contratación, justicia o concesión de préstamos, la red automatizará y amplificará esas asimetrías presentándolas bajo una apariencia de neutralidad técnica.</li>
-</ul>
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<p>La geometría de la función de activación gobierna directamente el flujo de gradientes, la suavidad representacional y el rendimiento de cómputo en hardware.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Función de Activación</th><th>Fórmula $\phi(z)$</th><th>Rango de $\phi'(z)$</th><th>Centrada en Cero</th><th>Riesgo de Neuronas Muertas</th><th>Rol Moderno Principal</th></tr></thead><tbody><tr><td>Sigmoid</td><td>$\frac{1}{1 + e^{-z}}$</td><td>$(0, 0.25]$</td><td>No</td><td>Saturación severa</td><td>Probabilidades binarias / compuertas</td></tr><tr><td>Tanh</td><td>$\frac{e^z - e^{-z}}{e^z + e^{-z}}$</td><td>$(0, 1]$</td><td>Sí</td><td>Saturación para $\lvert z \rvert &gt; 3$</td><td>Compuertas recurrentes, control acotado</td></tr><tr><td>ReLU</td><td>$\max(0, z)$</td><td>$\{0, 1\}$</td><td>No</td><td>Moderado–Alto (<em>dying ReLU</em>)</td><td>CNN clásicas, inferencia ultrarrápida</td></tr><tr><td>LeakyReLU ($\alpha$)</td><td>$\max(\alpha z, z)$</td><td>$\{\alpha, 1\}$</td><td>Casi centrada</td><td>Eliminado</td><td>Discriminadores GAN, MLPs tabulares</td></tr><tr><td>GELU</td><td>$z \cdot \Phi(z)$</td><td>$[-0.17, 1.17]$</td><td>Casi centrada</td><td>Eliminado</td><td>MLPs de BERT, ViT, GPT-2/GPT-3</td></tr><tr><td>SwiGLU</td><td>$\text{SiLU}(x W_1) \odot (x W_2)$</td><td>Suave, positiva no acotada</td><td>Casi centrada</td><td>Eliminado</td><td>LLMs de frontera (PaLM, Llama, Qwen)</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Desvanecimiento/Explosión de Gradientes y Síndrome de ReLU Muerta.</strong> Al apilar activaciones saturantes (como Sigmoid, donde $\max_z \sigma'(z) = 0.25$) sin normalización ni conexiones residuales, los gradientes retropropagados decaen al menos como $4^{-L}$, anulándose por debajo de la precisión <code class="ia-inline-code">fp32</code> en menos de 15 capas. Por el contrario, con ReLU y una tasa de aprendizaje excesiva, un único paso grande puede desplazar el sesgo de una neurona a valores negativos tales que $z_i &lt; 0$ para todo el conjunto de datos; como $\phi'(z) = 0$ para $z &lt; 0$, la unidad recibe gradiente cero de forma irreversible.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Colapso de Rango (<em>Rank Collapse</em>) y Cuellos de Botella Representacionales.** En MLPs profundos mal inicializados o sin rutas residuales, las similitudes coseno entre representaciones de entradas distintas convergen hacia $1$ cuando $L \to \infty$ (todas las entradas colapsan a un subespacio de rango 1). Aunque la pérdida de entrenamiento descienda inicialmente, el colapso de rango destruye la diversidad direccional del gradiente e impide la generalización.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Parametrización de Actualización Máxima ($\mu$P) frente al Régimen NTK:</strong> En el límite de ancho infinito del <em>Neural Tangent Kernel</em> (NTK) bajo parametrización estándar, los pesos apenas se mueven y la red degenera en una máquina de kernel fija sin aprendizaje de características. La teoría $\mu$P (Yang et al., 2021) deriva escalados exactos de inicialización y tasas de aprendizaje que preservan el aprendizaje real de representaciones y permiten transferir hiperparámetros de modelos pequeños a modelos masivos sin reajuste.</li>
+<li><strong>Superposición e Interpretabilidad Mecanística:</strong> Las redes neuronales suelen codificar más conceptos independientes que neuronas disponibles ($M \gg d$) disponiendo vectores de características en politopos casi ortogonales (superposición), lo que explica la polisemia neuronal y motiva el uso de autoencoders dispersos para aislar circuitos internos.</li>
+<li><strong>Conectividad Lineal de Modos:</strong> Empíricamente, dos redes entrenadas desde semillas aleatorias distintas suelen residir en la misma cuenca de baja pérdida módulo permutaciones de neuronas, desafiando la intuición clásica de mínimos locales aislados en optimización no convexa de alta dimensión.</li>
+</ol>
 <hr>
-<h2 id="5-temas-relacionados">5. Temas relacionados</h2>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Inicialización Preservadora de Varianza para LeakyReLU</h4></div><div class="ia-exercise-body"><p>Considere una capa $z^{(\ell)} = W^{(\ell)} a^{(\ell-1)}$ con $a^{(\ell-1)} = \text{LeakyReLU}_\alpha(z^{(\ell-1)})$, donde $\text{LeakyReLU}_\alpha(z) = z$ si $z &gt; 0$ y $\alpha z$ si $z \le 0$ ($\alpha \in [0, 1]$). Suponga que $z^{(\ell-1)}$ posee una distribución simétrica de media cero con varianza $v$, y que los pesos $W_{ij}^{(\ell)}$ son i.i.d. con media $0$ y varianza $\sigma_W^2$, independientes de $a^{(\ell-1)}$.</p>
+<ol>
+<li>Calcule $\mathbb{E}\big[(a_j^{(\ell-1)})^2\big]$ en función de $v$ y $\alpha$.</li>
+<li>Derive la varianza exacta $\sigma_W^2$ que preserva $\text{Var}(z_i^{(\ell)}) = v$, y verifique que recupera la inicialización de He en $\alpha = 0$ y la lineal en $\alpha = 1$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Por simetría de la distribución de $z = z_j^{(\ell-1)}$ centrada en cero, $\mathbb{P}(z &gt; 0) = \mathbb{P}(z \le 0) = \frac{1}{2}$ y $\mathbb{E}[z^2 \mid z &gt; 0] = \mathbb{E}[z^2 \mid z \le 0] = v$. Por la ley de la esperanza total:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathbb{E}[a^2] = \frac{1}{2}\mathbb{E}[z^2 \mid z &gt; 0] + \frac{1}{2}\mathbb{E}[\alpha^2 z^2 \mid z \le 0] = \frac{1 + \alpha^2}{2}\, v
+$$</div>
+<ol>
+<li>Como $W_{ij}^{(\ell)}$ tiene media $0$ y es independiente de $a_j^{(\ell-1)}$, resulta $\mathbb{E}[z_i^{(\ell)}] = 0$ y:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Var}(z_i^{(\ell)}) = d_{\ell-1}\, \sigma_W^2\, \mathbb{E}[(a_j^{(\ell-1)})^2] = d_{\ell-1}\, \sigma_W^2\, \frac{1 + \alpha^2}{2}\, v
+$$</div>
+<p>Imponiendo $\text{Var}(z_i^{(\ell)}) = v$ se obtiene la inicialización exacta de Kaiming para LeakyReLU:</p>
+<div class="ia-math-block">$$
+\sigma_W^2 = \frac{2}{(1 + \alpha^2)\, d_{\ell-1}}
+$$</div>
+<p>En los casos límite: para $\alpha = 0$ (ReLU) se obtiene $\sigma_W^2 = \frac{2}{d_{\ell-1}}$; para $\alpha = 1$ (identidad lineal) se obtiene $\sigma_W^2 = \frac{1}{d_{\ell-1}}$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Contabilidad Exacta de FLOPs en Pasada Adelante y Atrás</h4></div><div class="ia-exercise-body"><p>Considere una capa lineal por lotes $Y = X W^\top + \mathbf{1}_B b^\top$ con $X \in \mathbb{R}^{B \times d_{\text{in}}}$, $W \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$ y $b \in \mathbb{R}^{d_{\text{out}}}$.</p>
+<ol>
+<li>Escriba las multiplicaciones matriciales exactas de retropropagación para $\nabla_X \mathcal{L}$ y $\nabla_W \mathcal{L}$ dado el gradiente entrante $G = \nabla_Y \mathcal{L} \in \mathbb{R}^{B \times d_{\text{out}}}$.</li>
+<li>Cuente exactamente las operaciones de punto flotante (multiplicación-suma = 2 FLOPs) de la pasada hacia adelante y de ambas GEMMs hacia atrás, demostrando por qué un paso completo de entrenamiento cuesta aproximadamente $6 B d_{\text{in}} d_{\text{out}}$ FLOPs.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Dado $G = \frac{\partial \mathcal{L}}{\partial Y} \in \mathbb{R}^{B \times d_{\text{out}}}$:</li>
+</ol>
 <ul>
-<li><strong>Aprendizaje Profundo (Deep Learning):</strong> Evolución hacia redes con decenas o cientos de capas que procesan texto, audio y vídeo sin ingeniería previa.</li>
-<li><strong>Descenso de Gradiente y Optimizadores Modernos:</strong> Algoritmos como Adam y AdamW que adaptan la velocidad de aprendizaje para sortear valles y mesetas complejas.</li>
-<li><strong>Técnicas de Regularización (Dropout, Normalización y Weight Decay):</strong> Mecanismos matemáticos destinados a frenar la memorización y garantizar que el modelo generalice ante datos no vistos.</li>
-<li><strong>Redes Convolucionales (CNN) y Arquitecturas Transformer:</strong> Variantes arquitectónicas diseñadas para capturar invarianzas espaciales en imágenes y dependencias temporales en secuencias lingüísticas.</li>
+<li>Gradiente respecto a la entrada (propagado a la capa previa): $\nabla_X \mathcal{L} = G W \in \mathbb{R}^{B \times d_{\text{in}}}$.</li>
+<li>Gradiente respecto a los pesos (para el optimizador): $\nabla_W \mathcal{L} = G^\top X \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$.</li>
 </ul>
+<ol>
+<li>Multiplicar una matriz $(m \times k)$ por una $(k \times n)$ requiere $m n k$ productos y $m n (k - 1) \approx m n k$ sumas, es decir, $2 m n k$ FLOPs:</li>
+</ol>
+<ul>
+<li>Adelante $X W^\top$: $(B \times d_{\text{in}}) \cdot (d_{\text{in}} \times d_{\text{out}}) \implies 2 B d_{\text{in}} d_{\text{out}}$ FLOPs.</li>
+<li>Atrás gradiente de entrada $G W$: $(B \times d_{\text{out}}) \cdot (d_{\text{out}} \times d_{\text{in}}) \implies 2 B d_{\text{in}} d_{\text{out}}$ FLOPs.</li>
+<li>Atrás gradiente de pesos $G^\top X$: $(d_{\text{out}} \times B) \cdot (B \times d_{\text{in}}) \implies 2 B d_{\text{in}} d_{\text{out}}$ FLOPs.</li>
+</ul>
+<p>Sumando las tres multiplicaciones obtenemos $2 + 2 + 2 = 6 B d_{\text{in}} d_{\text{out}}$ FLOPs, es decir, $6 B$ FLOPs por parámetro de peso.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Cuantificación del Desvanecimiento Exponencial en Redes Sigmoid Profundas</h4></div><div class="ia-exercise-body"><p>Suponga una red escalar en cadena de $L = 20$ capas que calcula $a^{(\ell)} = \sigma(w_\ell a^{(\ell-1)})$ con la sigmoide estándar $\sigma(z) = (1 + e^{-z})^{-1}$ y pesos acotados $|w_\ell| \le 1$ para todo $\ell = 1, \dots, 20$.</p>
+<ol>
+<li>Demuestre que $\sup_{z \in \mathbb{R}} \sigma'(z) = \frac{1}{4}$.</li>
+<li>Obtenga una cota superior para $\left|\frac{\partial a^{(20)}}{\partial a^{(0)}}\right|$ e interprete qué sucede con el gradiente en precisión simple IEEE-754 (<code class="ia-inline-code">fp32</code>, épsilon de máquina $\approx 1.19 \times 10^{-7}$).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Derivando $\sigma(z) = (1 + e^{-z})^{-1}$ obtenemos $\sigma'(z) = \sigma(z)(1 - \sigma(z))$. Sea $p = \sigma(z) \in (0, 1)$; la expresión cuadrática $p(1 - p) = \frac{1}{4} - \left(p - \frac{1}{2}\right)^2$ alcanza su máximo global estricto de $\frac{1}{4}$ en $p = \frac{1}{2}$ (es decir, en $z = 0$).</li>
+<li>Aplicando la regla de la cadena a través de las $L = 20$ capas:</li>
+</ol>
+<div class="ia-math-block">$$
+\left|\frac{\partial a^{(20)}}{\partial a^{(0)}}\right| = \prod_{\ell=1}^{20} \left|w_\ell\, \sigma'(z^{(\ell)})\right| \le \prod_{\ell=1}^{20} \left(1 \cdot \frac{1}{4}\right) = 4^{-20} = 2^{-40} \approx 9.09 \times 10^{-13}
+$$</div>
+<p>Incluso en el punto de operación más favorable ($z^{(\ell)} = 0$ en cada capa), los gradientes de la primera capa se atenúan en más de 12 órdenes de magnitud respecto a la salida. En <code class="ia-inline-code">fp32</code>, sumar una actualización de orden $10^{-13}$ a un parámetro de orden $O(1)$ cae cinco órdenes de magnitud por debajo del épsilon de máquina ($1.19 \times 10^{-7}$), redondeándose a <strong>cero exacto</strong> e impidiendo cualquier aprendizaje en las capas iniciales.</p></div></details></div>
+<hr>
+<h2 id="6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</h2>
+<ol class="ia-references-list">
+<li><strong>McCulloch, W. S., &amp; Pitts, W. (1943).</strong> <em>A Logical Calculus of the Ideas Immanent in Nervous Activity.</em> Bulletin of Mathematical Biophysics, 5(4), 115–133.</li>
+<li><strong>Rosenblatt, F. (1958).</strong> <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.</em> Psychological Review, 65(6), 386–408.</li>
+<li><strong>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986).</strong> <em>Learning Representations by Back-Propagating Errors.</em> Nature, 323(6088), 533–536.</li>
+<li><strong>Cybenko, G. (1989).</strong> <em>Approximation by Superpositions of a Sigmoidal Function.</em> Mathematics of Control, Signals and Systems, 2(4), 303–314.</li>
+<li><strong>Hornik, K. (1991).</strong> <em>Approximation Capabilities of Multilayer Feedforward Networks.</em> Neural Networks, 4(2), 251–257.</li>
+<li><strong>Glorot, X., &amp; Bengio, Y. (2010).</strong> <em>Understanding the Difficulty of Training Deep Feedforward Neural Networks.</em> Proceedings of AISTATS, PMLR 9, 249–256.</li>
+<li><strong>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2015).</strong> <em>Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.</em> Proceedings of the IEEE International Conference on Computer Vision (ICCV), 1026–1034.</li>
+<li><strong>Kingma, D. P., &amp; Ba, J. (2015).</strong> <em>Adam: A Method for Stochastic Optimization.</em> International Conference on Learning Representations (ICLR 2015), <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener noreferrer">arXiv:1412.6980</a>.</li>
+<li><strong>Loshchilov, I., &amp; Hutter, F. (2019).</strong> <em>Decoupled Weight Decay Regularization.</em> International Conference on Learning Representations (ICLR 2019).</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta monografía">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Monografía</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_redes_neuronales,
+  author       = {{Ruichis Lab}},
+  title        = {{Redes Neuronales y Backpropagation}},
+  year         = {2026},
+  howpublished = {Enciclopedia Universal de IA Ruichis Lab (https://ruichislab.com/enciclopedia/redes-neuronales.html)},
+  note         = {Monografía de Posgrado RL-230}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Redes Neuronales y Backpropagation [Monografía RL-230]. Enciclopedia Universal de IA Ruichis Lab. https://ruichislab.com/enciclopedia/redes-neuronales.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Conceptos Relacionados</h3><div class="ia-related-grid"><a href="/enciclopedia/deep-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3L3 7.8l9 4.7 9-4.7L12 3Z"/><path d="M3 12.2l9 4.7 9-4.7"/><path d="M3 16.6l9 4.7 9-4.7"/></svg></span>
-          <div><strong>Deep Learning y Leyes de Escalamiento</strong><span>Intermedio - 7 min</span></div>
+          <div><strong>Deep Learning y Leyes de Escalamiento</strong><span>RL-336A - 15–18 min</span></div>
         </a>
                 <a href="/enciclopedia/machine-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="11" rx="0.5"/><rect x="15" y="10" width="3" height="8" rx="0.5"/></svg></span>
-          <div><strong>Machine Learning: Cómo Aprenden las Máquinas</strong><span>Esencial - 7 min</span></div>
+          <div><strong>Machine Learning: Cómo Aprenden las Máquinas</strong><span>RL-229 - 14–17 min</span></div>
         </a>
                 <a href="/enciclopedia/transformers-atencion.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg></span>
-          <div><strong>Arquitectura Transformer y Auto-Atención</strong><span>Avanzado - 8 min</span></div>
+          <div><strong>Arquitectura Transformer y Auto-Atención</strong><span>RL-224N - 15–19 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -409,12 +617,16 @@ print(np.round(predicciones, 3))</code></pre></div>
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/es/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
       </div>
 
       <div class="footer-bottom">
@@ -426,7 +638,28 @@ print(np.round(predicciones, 3))</code></pre></div>
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

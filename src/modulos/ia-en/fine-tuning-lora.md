@@ -1,139 +1,416 @@
-# Fine-Tuning and LoRA: Adapting AI Models Without Spending a Fortune
+# Parameter-Efficient Fine-Tuning, LoRA, QLoRA, and Low-Rank Adaptation
 
-Training an artificial intelligence model from scratch costs millions of dollars and weeks of supercomputing. In practice, teams rely on *fine-tuning*: starting from a base model that already masters language or imagery and teaching it a specific task. Yet once models grew to tens of billions of parameters, updating every weight simultaneously hit a wall—it consumed colossal amounts of graphics memory (VRAM) that only tech giants could afford.
+Adapting foundation models with tens or hundreds of billions of parameters to specialized domains presents a fundamental systems and optimization bottleneck: full-parameter supervised fine-tuning (SFT) requires storing optimizer states and gradients proportional to the entire parameter count $P$, often exceeding hundreds of gigabytes of high-bandwidth memory (HBM) while risking catastrophic forgetting of pretrained capabilities. **Parameter-Efficient Fine-Tuning (PEFT)**—anchored by **Low-Rank Adaptation (LoRA)**, **Quantized LoRA (QLoRA)**, and **Weight-Decomposed Low-Rank Adaptation (DoRA)**—constrains weight updates to structured low-dimensional manifolds, cutting trainable parameters by two to three orders of magnitude while enabling zero-latency weight merging at deployment.
 
-To democratize adaptation, researchers developed *Parameter-Efficient Fine-Tuning* (PEFT). Leading this approach are **LoRA** (*Low-Rank Adaptation*) and its compressed variant **QLoRA**, techniques that adapt frontier models by modifying less than 1% of their parameters without sacrificing quality.
-
-> **In short:** LoRA works like placing sticky notes with specialized instructions onto an already printed encyclopedia, letting the model learn new tasks without rewriting or reprinting its billions of original pages.
+> **Key Insight:** Pretrained foundation models possess a remarkably low *intrinsic dimensionality* for downstream task adaptation. Because task-specific weight updates $\Delta W$ concentrate energy in a low-rank subspace, parameterizing $\Delta W = \frac{\alpha}{r} B A$ eliminates optimizer state overhead for frozen base weights and preserves the pretrained representation geometry.
 
 ---
 
-## 1. Origins and Intuitive Explanation
+## 1. Historical Context & Formal Problem Statement
 
-Imagine hiring a translator with twenty years of experience. If you need them to draft contracts under a specific country's laws, you do not teach them language from childhood—you hand them a concise guide to local legal terminology.
+Classical transfer learning in NLP (Howard & Ruder, 2018; Devlin et al., 2019) updated every weight $\theta \in \mathbb{R}^P$ of a pretrained encoder or decoder using AdamW. As model scale grew from BERT-Large ($340\text{M}$) to GPT-3 ($175\text{B}$) and Llama-3 ($70\text{B}\text{--}405\text{B}$), full fine-tuning encountered three structural barriers: (1) static memory scaling of $16P$ bytes in mixed-precision AdamW, (2) catastrophic forgetting of general reasoning and instruction-following skills under narrow downstream distributions, and (3) multi-tenant deployment cost, where serving $N$ customized customers required storing $N$ distinct $P$-parameter checkpoints.
 
-The classical approach, *Full Fine-Tuning* (FFT), attempted to re-educate the entire model. When updating every parameter during *Supervised Fine-Tuning* (SFT) with the AdamW optimizer in standard 16-bit precision (FP16 or BF16, 2 bytes per number), memory per parameter balloons:
-- **Original model weights:** 2 bytes.
-- **Error gradients:** 2 bytes.
-- **AdamW optimizer moments (32-bit):** 8 bytes.
-- **32-bit master copy:** 4 bytes.
+Early PEFT approaches inserted bottleneck feed-forward modules between Transformer sublayers (**Adapters**, Houlsby et al., 2019) or prepended continuous learnable virtual tokens (**Prefix-Tuning**, Li & Liang, 2021). Both reduced trainable parameters, yet Adapters increased sequential inference depth (adding latency) while Prefix-Tuning consumed usable sequence length. Building on the empirical discovery by Aghajanyan et al. (2021) that pretrained language models exhibit low intrinsic task dimensionality, Hu et al. (2022) introduced **LoRA**, injecting parallel low-rank matrices into existing linear projections that can be algebraically absorbed back into $W_0$ after training. Dettmers et al. (2023) subsequently combined LoRA with information-theoretically optimal 4-bit NormalFloat quantization (**QLoRA**), fitting 65B-parameter fine-tuning onto a single 48 GB GPU. Liu et al. (2024) refined the geometry further with **DoRA**, decomposing pretrained weights into magnitude and directional components to close the remaining performance gap with full fine-tuning.
 
-The total reaches **16 bytes per parameter**. For a 70-billion-parameter model (70B), full fine-tuning exceeds 1,100 gigabytes (GB) of VRAM just to hold weights and optimizer state, requiring clusters of Nvidia A100 or H100 GPUs out of reach for independent teams.
+Formally, given a pretrained parameter set $\theta_0 = \{W_0^{(\ell)}\}_{\ell=1}^{M}$, a downstream dataset $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{N}$, and a loss function $\mathcal{L}(\theta; \mathcal{D})$, low-rank adaptation solves the constrained optimization problem:
 
-### The Hypothesis That Opened the Door
-In December 2020, Armen Aghajanyan and his team at Meta formulated the **intrinsic dimension hypothesis**. They showed that the updates required by a pretrained model do not need to alter its full parameter volume: useful solutions concentrate inside a tiny geometric subspace.
+$$
+\min_{\{\Delta W^{(\ell)}\}_{\ell=1}^{M}} \; \mathcal{L}\!\left(\{W_0^{(\ell)} + \Delta W^{(\ell)}\}; \mathcal{D}\right) \quad \text{subject to} \quad \operatorname{rank}\!\left(\Delta W^{(\ell)}\right) \le r \quad \forall \ell \in \{1, \dots, M\},
+$$
 
-Building on that theoretical foundation, Edward Hu and his team at Microsoft Research introduced **LoRA** in June 2021: freeze the base model intact and capture new learning through two very narrow auxiliary matrices. In May 2023, Tim Dettmers and collaborators at the University of Washington published **QLoRA**, compressing the base model to 4 bits so a 70B model could be fine-tuned on a single workstation with 48 GB of VRAM.
+with $r \ll \min(d_{\text{out}}^{(\ell)}, d_{\text{in}}^{(\ell)})$, while holding base weights $W_0^{(\ell)}$ frozen (and optionally quantized to $b \in \{4, 8\}$ bits).
 
 ---
 
-## 2. How It Works Under the Hood
+## 2. Mathematical Foundations & Formalism
 
-### The Low-Rank Trick
-Neural networks process information by multiplying inputs against weight matrices. If an original linear matrix W₀ has dimensions 4,096 × 4,096, it holds 16.7 million parameters.
+### Notation
 
-Instead of computing a full update matrix ΔW (delta W) of 16.7 million numbers, LoRA decomposes the change into the product of two slender matrices, B and A, governed by a small **rank** (r, commonly 8, 16, or 32):
+| Symbol | Space / Shape | Interpretation |
+| :--- | :--- | :--- |
+| $W_0$ | $\mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$ | Frozen pretrained linear projection matrix |
+| $\Delta W$ | $\mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$ | Additive task adaptation weight update |
+| $A, B$ | $\mathbb{R}^{r \times d_{\text{in}}}, \mathbb{R}^{d_{\text{out}} \times r}$ | Low-rank down-projection and up-projection adapter matrices |
+| $r$ | $\mathbb{N}$ | Adaptation rank ($r \ll \min(d_{\text{out}}, d_{\text{in}})$) |
+| $\alpha$ | $\mathbb{R}_{>0}$ | LoRA scaling constant |
+| $x, h$ | $\mathbb{R}^{d_{\text{in}}}, \mathbb{R}^{d_{\text{out}}}$ | Layer input and output activation vectors |
+| $P, P_{\text{train}}$ | $\mathbb{N}^2$ | Total model parameters and trainable adapter parameters |
+| $Q_X(\cdot)$ | $(0, 1) \to \mathbb{R}$ | Quantile function (inverse CDF) of standard normal $\mathcal{N}(0, 1)$ |
+| $c_1, c_2$ | $\mathbb{R}_{>0}$ | First-level and second-level blockwise quantization constants |
+| $m$ | $\mathbb{R}^{d_{\text{out}}}$ | Learnable row-wise magnitude vector in DoRA |
+| $\|V\|_{\text{row}}$ | $\mathbb{R}^{d_{\text{out}}}$ | Row-wise Euclidean ($L_2$) norm vector of matrix $V$ |
 
-```text
-ΔW = B × A
-```
+### 2.1 Memory Anatomy of Full Fine-Tuning vs. PEFT
 
-If we choose r = 16:
-- Matrix **A** has dimensions 16 × 4,096 (65,536 numbers).
-- Matrix **B** has dimensions 4,096 × 16 (65,536 numbers).
+Under standard mixed-precision training (BF16 compute with FP32 master weights and AdamW moments $m_t, v_t$), static GPU memory per trainable parameter consists of:
+- BF16 model weights: $2$ bytes
+- BF16 gradients: $2$ bytes
+- FP32 master copy of weights: $4$ bytes
+- FP32 AdamW first and second moments ($m_t, v_t$): $4 + 4 = 8$ bytes
 
-Multiplied together, B × A reconstructs the original 4,096 × 4,096 shape, yet training computes gradients for only 131,072 parameters instead of 16.7 million—a savings of more than 99% on that layer.
+Total static memory for full SFT is therefore $16P$ bytes (excluding activations). For a $70\text{B}$ model, static memory alone reaches $16 \times 70 \times 10^9 = 1.12\text{ TB}$, demanding at least sixteen 80 GB GPUs before accounting for activations or batch size. Freezing $W_0$ eliminates gradients, FP32 master copies, and optimizer moments for the base weights:
 
-### The Forward-Pass Formula
-When inputs (x) enter the layer, the model adds the frozen base output to the low-rank correction:
+$$
+\text{Mem}_{\text{static}}^{\text{PEFT}} = b_{\text{base}} P + 16 P_{\text{train}},
+$$
 
-```text
-output = x × W₀ + (α ÷ r) × (x × Aᵀ × Bᵀ)
-```
+where $b_{\text{base}} = 2$ bytes for BF16 LoRA and $b_{\text{base}} \approx 0.516$ bytes for 4-bit QLoRA with double quantization.
 
-Where:
-- **x:** input data vector.
-- **W₀:** frozen pretrained weights.
-- **Aᵀ and Bᵀ:** transposed adapter matrices that learn the task.
-- **Scaling factor (α ÷ r):** the constant alpha (α) stabilizes training if the rank r is changed.
+### 2.2 Low-Rank Adaptation (LoRA) Forward, Backward, and Merging Dynamics
 
-To avoid distorting the model at the start, A is initialized with small random numbers and B is filled with **zeros**. Initially, B × A equals zero, so the model begins behaving identically to the original.
+> **Definition:** **Low-Rank Adaptation (LoRA, Hu et al., 2022).** For a frozen linear map $W_0 \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$, LoRA parameterizes the adapted weight matrix as:
+> $$
+> W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} B A, \qquad B \in \mathbb{R}^{d_{\text{out}} \times r}, \; A \in \mathbb{R}^{r \times d_{\text{in}}}.
+> $$
+> At initialization ($t = 0$), entries of $A$ are drawn from a Kaiming uniform or Gaussian distribution $\mathcal{N}(0, \sigma^2)$ and $B = \mathbf{0}$, ensuring $\Delta W|_{t=0} = \mathbf{0}$ so the adapted model begins identically at the pretrained distribution.
 
-### Zero-Overhead Weight Merging
-Once training finishes, the adapter weights are added directly into the base matrix:
+Given an input vector $x \in \mathbb{R}^{d_{\text{in}}}$, the adapted forward pass is computed without explicitly materializing the dense $d_{\text{out}} \times d_{\text{in}}$ matrix $BA$:
 
-```text
-W_final = W₀ + (α ÷ r) × (B × A)
-```
+$$
+h = W_0 x + \frac{\alpha}{r} B (A x).
+$$
 
-This *weight merging* produces a standard model file. In production, it runs at the exact same speed as the original model with zero added latency.
+Let $g = \frac{\partial \mathcal{L}}{\partial h} \in \mathbb{R}^{d_{\text{out}}}$ denote the upstream gradient. By the matrix chain rule, the backward pass propagates gradients with respect to $B$, $A$, and input $x$ as:
 
-### What QLoRA Adds
-QLoRA drives memory usage even lower through three innovations:
-1. **NormalFloat4 (NF4) data type:** compresses base weights to 4 bits tailored to their bell-shaped normal distribution, losing far less precision than uniform quantization.
-2. **Double quantization:** compresses the first-pass scaling constants, saving 0.37 bits per parameter.
-3. **Paged optimizers:** offloads optimizer memory spikes to system RAM over CUDA to prevent *Out of Memory* crashes.
+$$
+\frac{\partial \mathcal{L}}{\partial B} = \frac{\alpha}{r} g (A x)^\top \in \mathbb{R}^{d_{\text{out}} \times r}, \qquad \frac{\partial \mathcal{L}}{\partial A} = \frac{\alpha}{r} (B^\top g) x^\top \in \mathbb{R}^{r \times d_{\text{in}}},
+$$
+
+$$
+\frac{\partial \mathcal{L}}{\partial x} = W_0^\top g + \frac{\alpha}{r} A^\top (B^\top g) \in \mathbb{R}^{d_{\text{in}}}.
+$$
+
+Critically, although $\frac{\partial \mathcal{L}}{\partial W_0}$ is never computed, computing $\frac{\partial \mathcal{L}}{\partial x}$ still requires multiplying by $W_0^\top$ to backpropagate errors to earlier layers. At deployment, linearity permits exact algebraic folding into $W_{\text{merged}} = W_0 + \frac{\alpha}{r} B A$, incurring **zero additional inference FLOPs or latency**.
+
+> **Proposition:** **Rank-Stabilized Scaling (rsLoRA, Kalajdzievski, 2023) & Asymmetric Learning Rates (LoRA+, Hayou et al., 2024).** Under standard LoRA scaling $\gamma_r = \frac{\alpha}{r}$, as rank $r \to \infty$, the variance of the product $\gamma_r B A x$ decays as $\Theta(1/r)$, causing gradients with respect to $A$ and $B$ to vanish and preventing high-rank adapters from improving over low-rank ones. Replacing the scaling factor with $\gamma_r = \frac{\alpha}{\sqrt{r}}$ preserves $\Theta(1)$ forward activation variance and gradient norms across ranks. Furthermore, under infinite-width ($\mu\text{P}$) scaling, optimal feature learning requires asymmetric learning rates $\eta_B = \lambda \eta_A$ (typically $\lambda \in [8, 16]$), because $A$ maps high-dimensional inputs ($d_{\text{in}}$) into a narrow $r$-dimensional bottleneck while $B$ projects back into $d_{\text{out}}$.
+
+### 2.3 QLoRA: NormalFloat 4-Bit (NF4) and Double Quantization
+
+QLoRA (Dettmers et al., 2023) stores frozen base weights $W_0$ in a 4-bit data type tailored to pretrained neural network weights, which empirically follow zero-centered normal distributions $w \sim \mathcal{N}(0, \sigma^2)$ within each contiguous block of size $B_1 = 64$.
+
+> **Definition:** **Information-Theoretically Optimal Quantile Quantization (NF4).** A $k$-bit quantile quantizer assigns an equal expected number of weights from $X \sim \mathcal{N}(0, 1)$ to each quantization bin. To ensure an exact representation of zero, NF4 constructs $2^{k-1} = 8$ positive quantiles and $2^{k-1} - 1 = 7$ negative quantiles (plus exact $0.0$) using the inverse standard normal CDF $Q_X$:
+> $$
+> q_i = \frac{1}{2}\!\left( Q_X\!\left(\frac{i}{2^k + 1}\right) + Q_X\!\left(\frac{i+1}{2^k + 1}\right) \right),
+> $$
+> normalized into $[-1, 1]$ by dividing by $\max_j |q_j|$.
+
+For a block of weights $W_{\text{blk}} \in \mathbb{R}^{B_1}$, the blockwise quantization constant is the absmax scale $c_1 = \max |W_{\text{blk}}|$, stored in FP32. Because $c_1$ uses 32 bits per $B_1 = 64$ weights, naive blockwise quantization adds $32 / 64 = 0.5$ bits per parameter. **Double Quantization (DQ)** quantizes groups of $B_2 = 256$ first-level constants $c_1^{\text{FP32}}$ into 8-bit floats ($c_1^{\text{FP8}}$) using a second-level FP32 constant $c_2^{\text{FP32}}$, reducing the metadata overhead per weight to:
+
+$$
+\text{Overhead}_{\text{DQ}} = \frac{8}{B_1} + \frac{32}{B_1 B_2} = \frac{8}{64} + \frac{32}{64 \times 256} = 0.125 + 0.00195 \approx 0.127 \text{ bits/param.}
+$$
+
+Thus QLoRA stores $W_0$ at an effective $4.127$ bits/param ($\approx 0.516$ bytes/param). During forward and backward passes, each weight matrix is dequantized on-the-fly into BF16 inside fast GPU registers/SRAM:
+
+$$
+h = \operatorname{dequant}\!\left(c_2^{\text{FP32}}, c_1^{\text{FP8}}, W_0^{\text{NF4}}\right) x + \frac{\alpha}{r} B^{\text{BF16}} \left(A^{\text{BF16}} x\right).
+$$
+
+### 2.4 DoRA: Weight-Decomposed Low-Rank Adaptation
+
+Empirical analysis by Liu et al. (2024) revealed that full fine-tuning frequently adjusts weight magnitude and direction with slight negative correlation, whereas standard LoRA couples magnitude and direction updates positively. **DoRA** decouples the linear transformation $W \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$ into a learnable row-wise magnitude vector $m \in \mathbb{R}^{d_{\text{out}}}$ (one scalar per output neuron) and a directional matrix $V = W_0 + \Delta V$:
+
+$$
+W' = \operatorname{diag}(m) \cdot \frac{W_0 + \frac{\alpha}{r} B A}{\|W_0 + \frac{\alpha}{r} B A\|_{\text{row}}},
+$$
+
+where $\|V\|_{\text{row}, i} = \|V_{i, :}\|_2$ denotes the Euclidean norm of the $i$-th output row, initialized as $m_0 = \|W_0\|_{\text{row}}$ so that $W'|_{t=0} = W_0$. During backpropagation, treating the denominator norm $D = \|W_0 + \frac{\alpha}{r} B A\|_{\text{row}}$ as a detached constant ($\operatorname{sg}(D)$) avoids extra activation graphs while preserving the exact directional gradient projection:
+
+$$
+\frac{\partial \mathcal{L}}{\partial m_i} = \left\langle \frac{\partial \mathcal{L}}{\partial W'_{i,:}}, \, \frac{V_{i,:}}{\|V_{i,:}\|_2} \right\rangle, \qquad \frac{\partial \mathcal{L}}{\partial V_{i,:}} \approx \frac{m_i}{\|V_{i,:}\|_2} \frac{\partial \mathcal{L}}{\partial W'_{i,:}}.
+$$
+
+Just like LoRA, $W'$ merges algebraically into a single dense matrix before serving.
+
+### 2.5 Exact Asymptotic Complexity
+
+For a linear layer of shape $d_{\text{out}} \times d_{\text{in}}$ processing batch $B$ and sequence length $S$:
+- **Trainable Parameter Complexity:** $O(r(d_{\text{in}} + d_{\text{out}}))$ for LoRA and $O(r(d_{\text{in}} + d_{\text{out}}) + d_{\text{out}})$ for DoRA, versus $O(d_{\text{in}} d_{\text{out}})$ for full SFT—a compression ratio of $\frac{d_{\text{in}} d_{\text{out}}}{r(d_{\text{in}} + d_{\text{out}})} \approx \frac{d}{2r}$ (for $d = 8{,}192, r = 16$, a $256\times$ reduction).
+- **Training FLOPs per Step:** Forward pass adds $2BSr(d_{\text{in}} + d_{\text{out}})$ FLOPs ($\ll 2BS d_{\text{in}} d_{\text{out}}$). Backward pass saves computing $\nabla_{W_0} \mathcal{L}$ ($2BS d_{\text{in}} d_{\text{out}}$ FLOPs), cutting total training FLOPs by roughly $30\%$ relative to full SFT (though QLoRA incurs extra dequantization memory traffic).
+- **Inference FLOPs (Merged):** Identical to the base model: $2BS d_{\text{in}} d_{\text{out}}$ FLOPs, $O(0)$ overhead.
+
+---
+
+## 3. Systems Architecture & Production Implementation
+
+Production PEFT stacks split into two distinct regimes: **training pipelines** (combining FSDP/ZeRO with QLoRA NF4 dequantization kernels, activation checkpointing, and paged AdamW optimizers) and **multi-tenant serving engines** (such as S-LoRA and Punica), which keep a single base checkpoint $W_0$ in HBM while dynamically batching requests targeting hundreds of distinct customer LoRA adapters via custom Segmented Gather Matrix-Vector (SGMV) CUDA kernels.
+
+The PyTorch reference implementation below provides clean, production-structured `LoRALinear` and `DoRALinear` modules with weight merging, plus a reference blockwise NF4 quantizer/dequantizer.
 
 ```python
+from __future__ import annotations
+import math
+from typing import Tuple
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
-class LoRALayer(nn.Module):
-    """Linear layer with Low-Rank Adaptation (LoRA)."""
-    def __init__(self, in_features: int, out_features: int, r: int = 16, alpha: float = 32.0):
+
+class LoRALinear(nn.Module):
+    """
+    Low-Rank Adaptation wrapper over a frozen nn.Linear layer.
+    Supports rank-stabilized scaling (rsLoRA) and zero-overhead inference merging.
+    """
+
+    def __init__(
+        self,
+        base_layer: nn.Linear,
+        rank: int = 16,
+        alpha: float = 32.0,
+        dropout: float = 0.05,
+        use_rslora: bool = True,
+    ) -> None:
         super().__init__()
-        self.scale = alpha / r
-        self.linear = nn.Linear(in_features, out_features, bias=False)
-        self.linear.weight.requires_grad = False  # Freeze base layer
+        self.base_layer = base_layer
+        self.base_layer.weight.requires_grad_(False)
+        if self.base_layer.bias is not None:
+            self.base_layer.bias.requires_grad_(False)
 
-        self.lora_A = nn.Parameter(torch.randn(r, in_features) * 0.01)
-        self.lora_B = nn.Parameter(torch.zeros(out_features, r))
+        self.d_out, self.d_in = base_layer.weight.shape
+        self.rank = rank
+        self.scaling = alpha / math.sqrt(rank) if use_rslora else alpha / float(rank)
         self.merged = False
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        if self.merged:
-            return self.linear(x)
-        return self.linear(x) + ((x @ self.lora_A.t()) @ self.lora_B.t()) * self.scale
+        # Low-rank factors: A ~ Kaiming uniform, B = 0 => Delta W = 0 at init
+        self.lora_A = nn.Parameter(torch.empty(rank, self.d_in))          # (r, d_in)
+        self.lora_B = nn.Parameter(torch.zeros(self.d_out, rank))         # (d_out, r)
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+        self.dropout = nn.Dropout(p=dropout)
 
-    def merge(self):
-        """Adds the adapter into the base weights for fast inference."""
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        x: Shape (B, S, d_in) -> returns (B, S, d_out)
+        """
+        if self.merged:
+            return self.base_layer(x)
+
+        base_out = self.base_layer(x)                                     # (B, S, d_out)
+        low_rank = F.linear(self.dropout(x), self.lora_A)                 # (B, S, r)
+        delta_out = F.linear(low_rank, self.lora_B) * self.scaling        # (B, S, d_out)
+        return base_out + delta_out
+
+    @torch.no_grad()
+    def merge_weights(self) -> None:
         if not self.merged:
-            self.linear.weight.data += (self.lora_B @ self.lora_A) * self.scale
+            delta_w = (self.lora_B @ self.lora_A) * self.scaling          # (d_out, d_in)
+            self.base_layer.weight.add_(delta_w.to(self.base_layer.weight.dtype))
             self.merged = True
+
+    @torch.no_grad()
+    def unmerge_weights(self) -> None:
+        if self.merged:
+            delta_w = (self.lora_B @ self.lora_A) * self.scaling          # (d_out, d_in)
+            self.base_layer.weight.sub_(delta_w.to(self.base_layer.weight.dtype))
+            self.merged = False
+
+
+class DoRALinear(nn.Module):
+    """
+    Weight-Decomposed Low-Rank Adaptation (Liu et al., 2024).
+    Decouples row-wise magnitude m in R^{d_out} from low-rank directional update.
+    """
+
+    def __init__(
+        self,
+        base_layer: nn.Linear,
+        rank: int = 16,
+        alpha: float = 32.0,
+    ) -> None:
+        super().__init__()
+        self.base_layer = base_layer
+        self.base_layer.weight.requires_grad_(False)
+        self.d_out, self.d_in = base_layer.weight.shape
+        self.scaling = alpha / float(rank)
+
+        self.lora_A = nn.Parameter(torch.empty(rank, self.d_in))          # (r, d_in)
+        self.lora_B = nn.Parameter(torch.zeros(self.d_out, rank))         # (d_out, r)
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+
+        # Initialize magnitude m to row-wise L2 norms of W_0
+        init_mag = self.base_layer.weight.detach().norm(p=2, dim=1)       # (d_out,)
+        self.magnitude = nn.Parameter(init_mag.clone())                   # (d_out,)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        x: Shape (B, S, d_in) -> returns (B, S, d_out)
+        """
+        # Materialize directional weight V = W_0 + (alpha/r) B A
+        delta_w = (self.lora_B @ self.lora_A) * self.scaling              # (d_out, d_in)
+        V = self.base_layer.weight + delta_w                              # (d_out, d_in)
+
+        # Detach denominator norm per Liu et al. (2024) for memory-efficient gradient flow
+        row_norm = V.norm(p=2, dim=1, keepdim=True).detach().clamp(min=1e-8)  # (d_out, 1)
+        scale = self.magnitude.unsqueeze(1) / row_norm                    # (d_out, 1)
+        adapted_weight = scale * V                                        # (d_out, d_in)
+        return F.linear(x, adapted_weight, self.base_layer.bias)          # (B, S, d_out)
+
+
+# Exact 16-level NF4 codebook (Dettmers et al., 2023) normalized to [-1, 1]
+NF4_CODEBOOK = torch.tensor(
+    [
+        -1.0, -0.6961928009986877, -0.5250730514526367, -0.39491748809814453,
+        -0.28444138169288635, -0.18477343022823334, -0.09105003625154495, 0.0,
+        0.07958029955625534, 0.16093020141124725, 0.24611230194568634,
+        0.33791524171829224, 0.44070982933044434, 0.5626170039176941,
+        0.7229568362236023, 1.0,
+    ],
+    dtype=torch.float32,
+)
+
+
+def quantize_nf4_blockwise(
+    weight: torch.Tensor,          # Shape: (d_out, d_in)
+    block_size: int = 64,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Blockwise absmax NF4 quantization.
+    Returns:
+        q_indices: uint8 tensor of shape (num_blocks, block_size) with values in [0, 15]
+        absmax:    fp32 tensor of shape (num_blocks, 1)
+    """
+    flat = weight.detach().float().reshape(-1)
+    assert flat.numel() % block_size == 0, "Element count must be divisible by block_size."
+    blocks = flat.view(-1, block_size)                                    # (N_blk, B_1)
+
+    absmax = blocks.abs().amax(dim=-1, keepdim=True).clamp(min=1e-8)      # (N_blk, 1)
+    normed = blocks / absmax                                              # (N_blk, B_1)
+
+    codebook = NF4_CODEBOOK.to(weight.device)                             # (16,)
+    # Nearest-centroid lookup via broadcast distance: (N_blk, B_1, 16)
+    dists = (normed.unsqueeze(-1) - codebook.view(1, 1, -1)).abs()
+    q_indices = dists.argmin(dim=-1).to(torch.uint8)                      # (N_blk, B_1)
+    return q_indices, absmax
 ```
 
----
+### Production Engineering Best Practices
 
-## 3. Real-World Applications Today
-
-- **Chat and instruction models:** turns open base models like LLaMA, Mistral, or Qwen into specialized assistants using question-and-answer datasets.
-- **Vertical technical specialization:** trains models for medicine (diagnostic reports) or law (contract analysis) without erasing general linguistic fluency.
-- **Efficient multi-tenant serving:** tools such as vLLM and LoRAX keep a single large base model in VRAM and swap lightweight adapters (50 to 100 MB) per user, cutting operating costs by over 80%.
-- **Image generation and artistic styles:** on generators like Stable Diffusion or Flux, creators share compact LoRA adapters that capture specific characters or visual styles.
+- **Target Module Selection:** Early LoRA papers adapted only $W_q$ and $W_v$ attention projections. Subsequent ablation studies (Dettmers et al., 2023; Biderman et al., 2024) established that adapting **all linear layers**—attention ($W_q, W_k, W_v, W_o$) plus SwiGLU MLP projections ($W_{\text{gate}}, W_{\text{up}}, W_{\text{down}}$)—is far more impactful than increasing rank $r$ on attention projections alone.
+- **Multi-LoRA Batched Serving:** When serving $K$ enterprise tenants on a single GPU, merging weights per tenant is infeasible. Systems like Punica and S-LoRA store base weights $W_0$ once and execute $y_i = W_0 x_i + \frac{\alpha_i}{r_i} B_{c(i)} (A_{c(i)} x_i)$ using fused segmented matrix-vector kernels, hosting over 1,000 concurrent LoRA adapters on a single 80 GB A100 with $< 15\%$ throughput loss.
+- **LoRA+ Optimizer Configuration:** Assign separate parameter groups in AdamW so `lora_B` uses learning rate $\eta_B = 16\,\eta_A$ (e.g., $\eta_A = 5 \times 10^{-5}$, $\eta_B = 8 \times 10^{-4}$), accelerating convergence by $1.5\times\text{--}2\times$ on reasoning and coding datasets.
 
 ---
 
-## 4. Strengths, Limitations, and Risks
+## 4. Empirical Benchmarks, Trade-offs & Failure Modes
 
-| Criterion | Full Fine-Tuning (FFT) | LoRA | QLoRA |
-| :--- | :--- | :--- | :--- |
-| **Trained parameters** | 100% | 0.05% to 1% | 0.05% to 1% |
-| **Base model precision** | 16-bit (FP16/BF16) | 16-bit (FP16/BF16) | 4-bit (NF4) |
-| **Required VRAM (70B model)** | > 1,100 GB | 160 to 200 GB | 48 to 55 GB |
-| **Inference speed** | Native | Native (once merged) | Native (once merged) |
-| **Catastrophic forgetting risk** | High | Minimal (fixed base) | Minimal (fixed base) |
-| **Resulting file size** | ~140 GB | 50 to 200 MB | 50 to 200 MB |
+### Comparison of Fine-Tuning & PEFT Paradigms (70B-Class Decoder Transformer)
 
-### Practical limitations and risks
-- **Learning skills vs. memorizing facts:** LoRA excels at tuning style, format, and reasoning. When a model must memorize thousands of new documents absent from pretraining, it is better paired with Retrieval-Augmented Generation (RAG).
-- **QLoRA training overhead:** dequantizing weights from 4 bits to 16 bits on every iteration makes QLoRA training roughly 20% to 35% slower than standard 16-bit LoRA.
-- **Adapter merging interference:** combining multiple LoRA adapters via weighted averages can create conflicts if they modified the same neural circuits for incompatible tasks.
+| Method | Trainable Params (%) | Static Memory (70B, AdamW) | Inference Overhead (Merged) | Catastrophic Forgetting | Best Use Case |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Full SFT (BF16 + FP32 states) | $100\%$ | $\approx 1{,}120\text{ GB}$ | $0\%$ | High (large spectral drift) | Massive domain shift, continual pretraining |
+| LoRA (Attention $Q, V$ only) | $\approx 0.08\%$ | $\approx 141\text{ GB}$ | $0\%$ | Very Low | Simple formatting, classification |
+| LoRA (All Linear, $r=32\text{--}64$) | $\approx 0.8\%\text{--}1.6\%$ | $\approx 150\text{--}158\text{ GB}$ | $0\%$ | Low | Instruction tuning, coding, reasoning |
+| QLoRA (NF4 + DQ, All Linear) | $\approx 0.8\%\text{--}1.6\%$ | $\approx 45\text{--}54\text{ GB}$ | $0\%$ (if merged to BF16) | Low | Single-GPU / low-budget 70B adaptation |
+| DoRA (All Linear, $r=16\text{--}32$) | $\approx 0.85\%$ | $\approx 151\text{ GB}$ | $0\%$ | Low | Closing final accuracy gap vs. full SFT |
+| Bottleneck Adapters | $\approx 1\%\text{--}3\%$ | $\approx 160\text{ GB}$ | $+5\%\text{--}15\%$ latency | Low | Legacy modular encoder architectures |
+| Prefix-Tuning | $\approx 0.1\%$ | $\approx 142\text{ GB}$ | Reduced context window | Very Low | Lightweight multi-task steering |
+
+> **Failure Mode:** **Rank Starvation and Capacity Ceiling ("LoRA Learns Less and Forgets Less").** Biderman et al. (2024) demonstrated across math and programming benchmarks that while LoRA closely matches full fine-tuning on stylistic alignment and instruction following, it systematically underperforms full SFT when injecting vast quantities of novel factual knowledge or training on $> 10^9$ domain tokens. The low-rank bottleneck acts as an implicit regularizer: it protects base capabilities against forgetting, but imposes an information-theoretic ceiling when the required update matrix $\Delta W^*$ has high stable rank.
+
+> **Failure Mode:** **Quantization-Merging Mismatch in QLoRA.** Merging a BF16 LoRA adapter back into a 4-bit quantized base checkpoint and re-quantizing to 4-bit introduces double quantization noise, frequently degrading benchmark accuracy by 2–5 points. Production deployments must either merge $\Delta W$ into the full-precision BF16 base checkpoint before applying post-training quantization (AWQ/FP8), or use quantization-aware adapter methods (QA-LoRA).
+
+> **Failure Mode:** **Training Instability from Unscaled $\alpha / r$ and Learning Rate Mismatch.** Setting $\alpha$ arbitrarily while sweeping rank $r$ shifts the effective gradient magnitude; pairing a large learning rate ($> 5 \times 10^{-4}$) with unregularized adapters causes norm explosion in $BA$, producing degenerate repetitive text.
+
+### Open Research Frontiers
+
+1. **Memory-Efficient Full-Rank Training (GaLore):** Projecting gradients onto dynamically refreshed low-rank subspaces during optimization (Zhao et al., 2024) achieves full-rank weight trajectories while maintaining LoRA-level optimizer memory.
+2. **Representation Fine-Tuning (ReFT):** Intervening directly on hidden activations $h + R^\top (W h + b - R h)$ in linear subspaces (Wu et al., 2024) achieves strong adaptation with $10\times\text{--}50\times$ fewer parameters than LoRA.
+3. **Sparse & Composable Adapter Routing:** Dynamically combining task-specific LoRA experts per token via Mixture-of-LoRAs (MoLoRA) routing networks without re-training the frozen backbone.
 
 ---
 
-## 5. Related Topics
+## 5. Graduate Seminar Self-Check
 
-- **Large Language Models (LLMs) and Transformers:** the modular architecture onto which LoRA adapters are attached.
-- **Retrieval-Augmented Generation (RAG):** a complementary method that injects updated external data without modifying model parameters.
-- **Inference Quantization (AWQ, GPTQ, GGUF):** techniques for compressing finished models so they run on consumer hardware.
-- **Human Preference Alignment (DPO and RLHF):** response-optimization methods commonly trained via LoRA adapters.
+:::exercise Static GPU Memory Budget: Full SFT vs. QLoRA for a 70B Model
+Consider a $P = 70 \times 10^9$ parameter Transformer. Compare the exact static training memory (in GB, using $10^9$ bytes/GB, excluding activations) for:
+1. Full mixed-precision BF16 supervised fine-tuning with AdamW (2 bytes BF16 weights, 2 bytes BF16 gradients, 4 bytes FP32 master copy, 8 bytes FP32 AdamW first and second moments).
+2. QLoRA using 4-bit NF4 base weights with Double Quantization ($B_1 = 64$, $B_2 = 256$) and BF16 LoRA adapters covering $1\%$ of total parameters ($P_{\text{train}} = 0.01 P$), trained with AdamW.
+3. Determine the memory compression ratio and verify whether the static state fits on a single 80 GB H100 GPU.
+:::solution
+1. **Full SFT static memory:**
+Each of the $P = 70 \times 10^9$ parameters requires $2 + 2 + 4 + 8 = 16$ bytes:
+$$
+\text{Mem}_{\text{Full}} = 16 \times 70 \times 10^9 \text{ bytes} = 1{,}120 \text{ GB}.
+$$
+2. **QLoRA static memory:**
+- **Frozen NF4 base weights with Double Quantization:** Each weight uses $4$ bits plus metadata overhead $\frac{8}{64} + \frac{32}{64 \times 256} = 0.12695$ bits, totaling $4.12695$ bits/param ($0.51587$ bytes/param):
+$$
+\text{Mem}_{\text{base}} = 0.51587 \times 70 \times 10^9 \text{ bytes} \approx 36.11 \text{ GB}.
+$$
+- **Trainable BF16 LoRA adapters ($P_{\text{train}} = 0.7 \times 10^9$):** Each trainable parameter requires $16$ bytes (weights, gradients, FP32 master, AdamW moments):
+$$
+\text{Mem}_{\text{adapters}} = 16 \times 0.7 \times 10^9 \text{ bytes} = 11.20 \text{ GB}.
+$$
+- **Total QLoRA static memory:**
+$$
+\text{Mem}_{\text{QLoRA}} = 36.11 + 11.20 = 47.31 \text{ GB}.
+$$
+3. **Compression ratio and hardware fit:**
+$$
+\text{Ratio} = \frac{1{,}120}{47.31} \approx 23.67\times.
+$$
+Because $47.31\text{ GB} < 80\text{ GB}$, the entire static training state leaves $\approx 32.7\text{ GB}$ of headroom on a single 80 GB H100 GPU for batch activations (especially when paired with gradient checkpointing).
+:::
+
+:::exercise Variance Analysis of Standard LoRA vs. Rank-Stabilized LoRA (rsLoRA)
+Suppose $A \in \mathbb{R}^{r \times d}$ has i.i.d. entries with mean $0$ and variance $\sigma_A^2 = \frac{1}{d}$, $B \in \mathbb{R}^{d \times r}$ has i.i.d. entries (after initial training steps) with mean $0$ and variance $\sigma_B^2 = \sigma^2$, independent of $A$, and an input vector $x \in \mathbb{R}^d$ satisfies $\|x\|_2^2 = d$.
+1. Compute the variance of a single output coordinate $\Delta h_i = \gamma_r (B A x)_i$ as a function of the scaling factor $\gamma_r$ and rank $r$.
+2. Compare $\operatorname{Var}(\Delta h_i)$ as $r$ grows under standard LoRA ($\gamma_r = \alpha / r$) versus rsLoRA ($\gamma_r = \alpha / \sqrt{r}$).
+:::solution
+1. Write $u = A x \in \mathbb{R}^r$. Each coordinate $u_k = \sum_{j=1}^{d} A_{kj} x_j$ has mean $0$ and variance:
+$$
+\operatorname{Var}(u_k) = \sum_{j=1}^{d} \operatorname{Var}(A_{kj}) x_j^2 = \frac{1}{d} \|x\|_2^2 = 1.
+$$
+Moreover, for $k \neq k'$, $u_k$ and $u_{k'}$ are uncorrelated because rows of $A$ are independent. Now consider the $i$-th output coordinate $\Delta h_i = \gamma_r \sum_{k=1}^{r} B_{ik} u_k$. By independence of $B$ and $A$ with zero means:
+$$
+\operatorname{Var}(\Delta h_i) = \gamma_r^2 \sum_{k=1}^{r} \operatorname{Var}(B_{ik}) \operatorname{Var}(u_k) = \gamma_r^2 \sum_{k=1}^{r} \sigma^2 \cdot 1 = \gamma_r^2 \, r \, \sigma^2.
+$$
+2. Substituting the two scaling rules:
+- **Standard LoRA ($\gamma_r = \alpha / r$):**
+$$
+\operatorname{Var}(\Delta h_i) = \frac{\alpha^2}{r^2} \cdot r \sigma^2 = \frac{\alpha^2 \sigma^2}{r} = \Theta\!\left(\frac{1}{r}\right).
+$$
+As $r$ increases, the adapter contribution shrinks proportionally to $1/\sqrt{r}$ in standard deviation, suppressing learning at high ranks unless learning rates are rescaled.
+- **rsLoRA ($\gamma_r = \alpha / \sqrt{r}$):**
+$$
+\operatorname{Var}(\Delta h_i) = \frac{\alpha^2}{r} \cdot r \sigma^2 = \alpha^2 \sigma^2 = \Theta(1).
+$$
+The output variance becomes completely invariant to $r$, allowing practitioners to scale adapter rank smoothly for higher-capacity tasks.
+:::
+
+:::exercise Exact Directional Gradient in DoRA Without Norm Detachment
+Consider the $i$-th output row of a DoRA layer: $w_i = m_i \frac{v_i}{\|v_i\|_2}$, where $m_i \in \mathbb{R}_{>0}$ and $v_i \in \mathbb{R}^{d_{\text{in}}} \setminus \{\mathbf{0}\}$. Let $g_i = \frac{\partial \mathcal{L}}{\partial w_i} \in \mathbb{R}^{d_{\text{in}}}$.
+1. Derive the exact gradients $\frac{\partial \mathcal{L}}{\partial m_i}$ and $\frac{\partial \mathcal{L}}{\partial v_i}$ (including differentiation through $\|v_i\|_2$).
+2. Prove geometrically that $\frac{\partial \mathcal{L}}{\partial v_i}$ is strictly orthogonal to $v_i$, and explain why this stabilizes directional learning.
+:::solution
+1. Let $\hat{v}_i = \frac{v_i}{\|v_i\|_2}$ denote the unit direction vector so that $w_i = m_i \hat{v}_i$. Differentiating with respect to the scalar $m_i$ directly gives:
+$$
+\frac{\partial \mathcal{L}}{\partial m_i} = g_i^\top \frac{\partial w_i}{\partial m_i} = g_i^\top \hat{v}_i = \frac{g_i^\top v_i}{\|v_i\|_2}.
+$$
+For $v_i$, compute the Jacobian of the normalization map $\hat{v}_i = v_i (v_i^\top v_i)^{-1/2}$:
+$$
+\frac{\partial \hat{v}_i}{\partial v_i} = \frac{1}{\|v_i\|_2} I - \frac{v_i v_i^\top}{\|v_i\|_2^3} = \frac{1}{\|v_i\|_2}\!\left(I - \hat{v}_i \hat{v}_i^\top\right).
+$$
+By the chain rule, $\frac{\partial \mathcal{L}}{\partial v_i} = m_i \left(\frac{\partial \hat{v}_i}{\partial v_i}\right)^\top g_i$:
+$$
+\frac{\partial \mathcal{L}}{\partial v_i} = \frac{m_i}{\|v_i\|_2}\!\left(I - \hat{v}_i \hat{v}_i^\top\right) g_i = \frac{m_i}{\|v_i\|_2}\!\left(g_i - (g_i^\top \hat{v}_i)\hat{v}_i\right).
+$$
+2. Taking the inner product with $v_i = \|v_i\|_2 \hat{v}_i$:
+$$
+v_i^\top \frac{\partial \mathcal{L}}{\partial v_i} = m_i \left( \hat{v}_i^\top g_i - (g_i^\top \hat{v}_i)(\hat{v}_i^\top \hat{v}_i) \right) = m_i \left(\hat{v}_i^\top g_i - \hat{v}_i^\top g_i\right) = 0.
+$$
+Thus $\frac{\partial \mathcal{L}}{\partial v_i}$ lies purely in the tangent hyperplane orthogonal to $v_i$. Geometrically, any radial component of the gradient is absorbed exclusively by the scalar magnitude parameter $m_i$, while the low-rank factors $B, A$ expend 100% of their rank capacity on pure angular rotation of the weight rows.
+:::
+
+---
+
+## 6. Primary Literature & Peer-Reviewed References
+
+1. Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2022). LoRA: Low-Rank Adaptation of Large Language Models. *International Conference on Learning Representations (ICLR)*. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
+2. Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. (2023). QLoRA: Efficient Finetuning of Quantized LLMs. *Advances in Neural Information Processing Systems (NeurIPS)*, 36. [arXiv:2305.14314](https://arxiv.org/abs/2305.14314)
+3. Liu, S.-Y., Wang, C.-Y., Yin, H., Molchanov, P., Wang, Y.-C. F., Cheng, K.-T., & Chen, M.-H. (2024). DoRA: Weight-Decomposed Low-Rank Adaptation. *International Conference on Machine Learning (ICML)*.
+4. Aghajanyan, A., Gupta, S., & Zettlemoyer, L. (2021). Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning. *Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics (ACL)*, 7319–7328.
+5. Biderman, D., Portes, J., Ortiz, J. J. G., Paul, M., Greengard, P., Jennings, C., King, D., Havens, S., Chiley, V., Frankle, J., Blakeney, C., & Cunningham, J. P. (2024). LoRA Learns Less and Forgets Less. *Transactions on Machine Learning Research (TMLR)*.
+6. Hayou, S., Ghosh, N., & Yu, B. (2024). LoRA+: Efficient Low Rank Adaptation of Large Models. *International Conference on Machine Learning (ICML)*.
+7. Kalajdzievski, D. (2023). A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA. *Preprint*.
+8. Houlsby, N., Giurgiu, A., Jastrzebski, S., Morrone, B., De Laroussilhe, Q., Gesmundo, A., Attariyan, M., & Gelly, S. (2019). Parameter-Efficient Transfer Learning for NLP. *International Conference on Machine Learning (ICML)*, 2790–2799.
+9. Li, X. L., & Liang, P. (2021). Prefix-Tuning: Optimizing Continuous Prompts for Generation. *Proceedings of ACL-IJCNLP*, 4582–4597.

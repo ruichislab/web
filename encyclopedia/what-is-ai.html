@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Foundations of Artificial Intelligence | Ruichis Lab</title>
   <meta name="description" content="What AI actually is, how it moved from hand-coded rules to learning from examples, and how real systems differ from science fiction.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Foundations of Artificial Intelligence | Ruichis Lab">
   <meta name="twitter:description" content="What AI actually is, how it moved from hand-coded rules to learning from examples, and how real systems differ from science fiction.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "What AI actually is, how it moved from hand-coded rules to learning from examples, and how real systems differ from science fiction.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 1026,
-      "timeRequired": "PT6M",
+      "wordCount": 4100,
+      "timeRequired": "PT12M",
+      "proficiencyLevel": "Foundational",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Basics, Turing Test, ANI, AGI, History",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/what-is-ai.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/que-es-ia.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Foundations of Artificial Intelligence</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-esencial">Essential</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 6 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="0.6"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg> Foundations &amp; ML</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,92 +187,352 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-101</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Foundations (CS229)</span>
+            <span class="ia-math-depth-pill">Depth: Foundational</span>
+            <span class="ia-meta-stat">~4,100 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
+          </div>
+          
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#levels-of-capability-and-autonomy">Levels of Capability and Autonomy</a></li>
-              <li class="toc-main"><a href="#3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</a></li>
-              <li class="toc-main"><a href="#4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</a></li>
-              <li class="toc-sub"><a href="#ethical-challenges-and-governance">Ethical Challenges and Governance</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub"><a href="#2-1-rational-agency-and-bayes-optimal-decision-rules">2.1 Rational Agency and Bayes-Optimal Decision Rules</a></li>
+              <li class="toc-sub"><a href="#2-2-informed-heuristic-search-a-optimality">2.2 Informed Heuristic Search ($A^*$ Optimality)</a></li>
+              <li class="toc-sub"><a href="#2-3-probabilistic-graphical-models-and-computational-complexity">2.3 Probabilistic Graphical Models and Computational Complexity</a></li>
+              <li class="toc-sub"><a href="#complexity-summary">Complexity Summary</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-sub"><a href="#systems-engineering-notes">Systems Engineering Notes</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-sub"><a href="#open-research-frontiers">Open Research Frontiers</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="what-is-ai" data-canonical-id="que-es-ia" class="ia-reader-article">
               <div class="ia-markdown-body">
                 <h1 id="what-is-artificial-intelligence-concepts-history-and-how-it-works">What Is Artificial Intelligence: Concepts, History, and How It Works</h1>
-<p>Artificial intelligence is the branch of computer science dedicated to building programs capable of performing tasks associated with the human mind: recognizing faces, understanding languages, diagnosing diseases, or planning transportation routes. Unlike traditional software, which merely executes fixed instructions programmed in advance, modern systems analyze large volumes of data to identify patterns and solve problems on their own.</p>
-<blockquote><strong>In short:</strong> Artificial intelligence enables computers to learn from experience and solve new problems without having every step programmed ahead of time.</blockquote>
+<p>Artificial Intelligence (AI) is the formal study and engineering of <strong>rational agents</strong>: computational systems that perceive an environment through sensors, maintain internal representations of uncertainty and world dynamics, and execute actions that maximize an explicit performance measure. Across seven decades, the discipline has evolved from deterministic logical deduction over hand-engineered symbol systems to probabilistic graphical reasoning and high-dimensional statistical representation learning. Understanding AI at a graduate research level requires unifying these paradigms under a single decision-theoretic lens—viewing heuristic search, Bayesian inference, and deep neural approximation as distinct computational trade-offs for approximating intractable optimal policies under bounded compute and finite data.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Modern AI is not an effort to imitate human consciousness; it is the mathematical discipline of <strong>bounded rationality</strong>—computing near-optimal actions under partial observability, stochastic dynamics, and strict time, memory, and energy constraints.</p></div></div>
 <hr>
-<h2 id="1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</h2>
-<p>To grasp the difference between classical computing and artificial intelligence, think about how a child learns to recognize a cat. Nobody hands the child a manual specifying exact whisker lengths or ear angles. The process is intuitive: the child observes cats on the street or in pictures while someone says, &quot;Look, a cat.&quot; After seeing a few dozen examples, the brain extracts the shared features that define the animal on its own.</p>
-<p>The discipline was formally born in 1950, when British mathematician Alan Turing published <em>Computing Machinery and Intelligence</em>. Turing proposed evaluating intelligence through a practical test: the imitation game (the Turing Test). If a person holds a blind, keyboard-based conversation with a computer and cannot reliably tell it apart from a human, the system exhibits intelligent behavior.</p>
-<p>In the summer of 1956, John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon organized the Dartmouth workshop, where McCarthy coined the term &quot;Artificial Intelligence.&quot; For decades, two competing visions existed side by side:</p>
-<ul>
-<li><strong>Symbolic AI (rules and logic):</strong> Attempted to encode knowledge using formal axioms and conditional rules (&quot;if A happens, do B&quot;). It inspired the expert systems of the 1970s and 1980s (such as DENDRAL and MYCIN), but broke down when confronted with noise or incomplete data.</li>
-<li><strong>Connectionist AI (neural networks):</strong> Aims for systems to learn from numerical examples. Frank Rosenblatt built the Perceptron in 1958, but theoretical limitations highlighted by Minsky and Papert in 1969 stalled funding, triggering AI winters. The paradigm resurfaced in 1986 with <em>backpropagation</em> by Rumelhart, Hinton, and Williams, and exploded in 2012 with AlexNet on GPUs and in 2017 with the Transformer (&quot;Attention Is All You Need&quot;).</li>
-</ul>
-<hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<p>Imagine a mixing console in a recording studio covered in thousands of rotary knobs. At first, every knob is set to a random position and only noise comes out. With each bar of music, the engineer listens to the difference between the output and the reference melody, adjusting each knob until the sound comes through cleanly.</p>
-<p>In machine learning, those dials are the <strong>weights</strong> (W) and <strong>biases</strong> (b). A neural network multiplies the input data by these numerical values and applies a nonlinear activation function to learn complex relationships:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">output = activation_function( W × input + b )</code></pre></div>
-<p>Learning operates in three continuous steps:</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>The formal roots of artificial intelligence predate the term itself. In 1950, Alan Turing reframed the metaphysical question <em>&quot;Can machines think?&quot;</em> into an operational behavioral test—the <strong>Imitation Game</strong>—while simultaneously proposing the concept of a learning machine trained via reward and punishment rather than manual programming. Six years later, the 1956 Dartmouth Summer Research Project (organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon) coined the phrase <em>artificial intelligence</em> and established the field's foundational hypothesis: every aspect of learning or any other feature of intelligence can, in principle, be so precisely described that a machine can be made to simulate it.</p>
+<p>From 1956 to the present, AI research has progressed through four major methodological epochs, each exposing a fundamental computational bottleneck that catalyzed the next:</p>
 <ol>
-<li><strong>Forward pass:</strong> The network processes the input and outputs a prediction.</li>
-<li><strong>Error measurement:</strong> The loss function compares the output against the correct answer.</li>
-<li><strong>Optimization (gradient descent):</strong> The algorithm adjusts each weight in the opposite direction of the error:</li>
+<li><strong>The Symbolic Era (1956–1985):</strong> Grounded in Newell and Simon's <em>Physical Symbol System Hypothesis</em> (1976), early systems such as Logic Theorist, GPS, and SHAKEY modeled intelligence as heuristic search over discrete state spaces and theorem proving in first-order logic. While extraordinarily effective in closed, deterministic domains (e.g., chess, algebraic manipulation, and rule-based medical diagnostics like MYCIN), symbolic systems suffered from the <strong>knowledge acquisition bottleneck</strong> and the <strong>frame problem</strong>—the intractability of manually encoding every commonsense exception and non-effect of an action in open-world environments.</li>
+<li><strong>The Probabilistic &amp; Decision-Theoretic Revolution (1985–2005):</strong> Pioneered by Judea Pearl's formulation of Bayesian networks (1988) and the integration of von Neumann–Morgenstern utility theory, AI shifted from brittle Boolean truth values to explicit uncertainty quantification via probability distributions. Exact and approximate graphical inference unified perception, diagnosis, and sequential planning under partial observability.</li>
+<li><strong>The Statistical Learning Paradigm (1995–2012):</strong> Vapnik–Chervonenkis theory, support vector machines, kernel methods, and ensemble learners reframed intelligence as empirical risk minimization from labeled data, trading brittle hand-crafted rules for provable generalization bounds in high-dimensional feature spaces.</li>
+<li><strong>Deep Representation Learning &amp; Foundation Models (2012–Present):</strong> Driven by massively parallel matrix hardware (GPUs/TPUs), web-scale corpora, and scalable differentiable architectures (CNNs, Transformers), AI replaced manual feature engineering with end-to-end hierarchical representation learning. Today's frontier increasingly synthesizes these lineages into <strong>neuro-symbolic</strong> and <strong>test-time search</strong> architectures that pair neural priors with formal verifiers and deliberative tree search.</li>
 </ol>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">new_weight = current_weight - (learning_rate × error_gradient)</code></pre></div>
-<h3 id="levels-of-capability-and-autonomy">Levels of Capability and Autonomy</h3>
-<ul>
-<li><strong>Narrow AI (ANI):</strong> Systems specialized in a single, specific task (chess, transcription, or translation). All existing models today belong to this level.</li>
-<li><strong>Artificial General Intelligence (AGI):</strong> The theoretical capability to match or surpass human cognitive versatility across any intellectual discipline.</li>
-<li><strong>Superintelligence (ASI):</strong> A hypothetical scenario in which a synthetic intellect surpasses the collective mental performance of humanity.</li>
-<li><strong>Agentic Systems:</strong> Modern models that perceive their environment, break goals down into plans, and autonomously operate software tools (code, web searches, or APIs).</li>
-</ul>
+<p>Formally, we define an AI system through its interaction with an environment over discrete or continuous time steps. An agent receives a percept $o_t \in \mathcal{O}$ at time $t$, accumulates a percept history $h_t = (o_1, a_1, \dots, o_{t-1}, a_{t-1}, o_t) \in \mathcal{H}_t$, and selects an action $a_t \in \mathcal{A}$ via an agent function $f: \mathcal{H} \to \mathcal{A}$ implemented by an agent program running on finite physical hardware.</p>
 <hr>
-<h2 id="3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</h2>
-<ul>
-<li><strong>Biomedicine and molecular design:</strong> In 2020, AlphaFold 2 (DeepMind) predicted the three-dimensional structure of more than 200 million proteins, transforming cellular biology and accelerating drug design. Computer vision also detects early signs of disease in MRI and CT scans.</li>
-<li><strong>Autonomous transportation:</strong> Commercial robotaxi fleets operated by Waymo run daily in cities such as Phoenix and San Francisco, combining LiDAR sensors, cameras, and real-time trajectory prediction.</li>
-<li><strong>Translation and language assistants:</strong> Language models process and translate text instantly across dozens of languages, assisting with drafting, document analysis, and customer support.</li>
-<li><strong>Financial protection:</strong> Anti-fraud engines across global banking analyze millions of transactions per second, blocking anomalies and illicit payments before they harm account holders.</li>
-</ul>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<p>A rigorous characterization of artificial intelligence rests on three mathematical pillars: <strong>Bayesian decision theory</strong> (defining what an agent <em>ought</em> to do), <strong>informed heuristic search</strong> (solving deterministic combinatorial planning), and <strong>probabilistic graphical models</strong> (representing and updating beliefs over high-dimensional uncertain worlds).</p>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$\mathcal{S}, \mathcal{A}, \mathcal{O}$</td><td>Finite or measurable sets</td><td>State space, action space, and observation (percept) space</td></tr><tr><td>$\pi$</td><td>$\mathcal{H} \to \Delta(\mathcal{A})$</td><td>Stochastic agent policy mapping history to a distribution over actions</td></tr><tr><td>$U(s)$</td><td>$\mathcal{S} \to \mathbb{R}$</td><td>Von Neumann–Morgenstern utility function over environment states</td></tr><tr><td>$L(y, a)$</td><td>$\mathcal{Y} \times \mathcal{A} \to \mathbb{R}_{\ge 0}$</td><td>Loss function measuring penalty of taking action $a$ when true state is $y$</td></tr><tr><td>$P(Y \mid X)$</td><td>$\Delta(\mathcal{Y})$</td><td>Posterior belief distribution over latent state $Y$ given observation $X$</td></tr><tr><td>$g(n), h(n), f(n)$</td><td>$\mathcal{V} \to \mathbb{R}_{\ge 0}$</td><td>Exact path cost from start, heuristic estimate to goal, and total priority $f = g + h$</td></tr><tr><td>$b, d$</td><td>$\mathbb{Z}_{&gt; 0}$</td><td>Effective branching factor and optimal solution depth in a search graph</td></tr><tr><td>$G = (V, E)$</td><td>Directed Acyclic Graph</td><td>Structure of a Bayesian network with vertices $V = \{X_1, \dots, X_n\}$</td></tr><tr><td>$\text{Pa}(X_i)$</td><td>$\subseteq V \setminus \{X_i\}$</td><td>Set of parent nodes of random variable $X_i$ in DAG $G$</td></tr><tr><td>$w$</td><td>$\mathbb{Z}_{\ge 0}$</td><td>Induced treewidth of the moralized, triangulated graphical model</td></tr></tbody></table></div>
+<h3 id="2-1-rational-agency-and-bayes-optimal-decision-rules">2.1 Rational Agency and Bayes-Optimal Decision Rules</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p><strong>Rational Agent (Expected Utility Maximization).</strong> Given a belief state $b_t(s) = P(S_t = s \mid h_t)$, transition dynamics $P(s' \mid s, a)$, and utility function $U: \mathcal{S} \to \mathbb{R}$, a single-step rational agent selects the action $a^*$ that maximizes expected utility:</p>
+<div class="ia-math-block">$$
+a^* = \arg\max_{a \in \mathcal{A}} \mathbb{E}_{s' \sim P(\cdot \mid h_t, a)} [U(s')] = \arg\max_{a \in \mathcal{A}} \sum_{s \in \mathcal{S}} b_t(s) \sum_{s' \in \mathcal{S}} P(s' \mid s, a)\, U(s')
+$$</div></div></div>
+<p>Equivalently, in statistical decision theory, let $X \in \mathcal{X}$ be an observed feature vector and $Y \in \mathcal{Y}$ be an unobserved target state drawn jointly from $P(X, Y)$. For any decision rule $\delta: \mathcal{X} \to \mathcal{A}$ and non-negative loss function $L: \mathcal{Y} \times \mathcal{A} \to \mathbb{R}_{\ge 0}$, the <strong>expected risk</strong> is:</p>
+<div class="ia-math-block">$$
+R(\delta) = \mathbb{E}_{(X,Y) \sim P}\big[L(Y, \delta(X))\big] = \int_{\mathcal{X}} \left( \sum_{y \in \mathcal{Y}} L(y, \delta(x))\, P(Y = y \mid X = x) \right) p(x)\, dx
+$$</div>
+<p>Because $p(x) \ge 0$ everywhere, minimizing $R(\delta)$ globally reduces to minimizing the inner conditional expectation pointwise for every $x \in \mathcal{X}$. This yields the <strong>Bayes-optimal decision rule</strong> $\delta^*(x)$:</p>
+<div class="ia-math-block">$$
+\delta^*(x) = \arg\min_{a \in \mathcal{A}} \sum_{y \in \mathcal{Y}} L(y, a)\, P(Y = y \mid X = x)
+$$</div>
+<p>By Bayes' theorem, the posterior is $P(Y = y \mid X = x) = \frac{p(x \mid Y = y) P(Y = y)}{\sum_{y'} p(x \mid Y = y') P(Y = y')}$. Since the marginal evidence $p(x)$ is strictly positive and independent of $a$, the decision rule simplifies to:</p>
+<div class="ia-math-block">$$
+\delta^*(x) = \arg\min_{a \in \mathcal{A}} \sum_{y \in \mathcal{Y}} L(y, a)\, p(x \mid Y = y)\, P(Y = y)
+$$</div>
+<p>In binary classification with $\mathcal{Y} = \mathcal{A} = \{0, 1\}$ and asymmetric costs $c_{01} = L(0, 1)$ (false positive cost) and $c_{10} = L(1, 0)$ (false negative cost), with $L(0,0) = L(1,1) = 0$, predicting $\hat{y} = 1$ is Bayes-optimal if and only if:</p>
+<div class="ia-math-block">$$
+c_{01}\, P(Y=0 \mid x) \le c_{10}\, P(Y=1 \mid x) \iff P(Y=1 \mid x) \ge \frac{c_{01}}{c_{01} + c_{10}}
+$$</div>
+<p>Only under symmetric 0–1 loss ($c_{01} = c_{10} = 1$) does the optimal threshold collapse to $0.5$.</p>
+<h3 id="2-2-informed-heuristic-search-a-optimality">2.2 Informed Heuristic Search ($A^*$ Optimality)</h3>
+<p>When the environment is deterministic, fully observable, and discrete, rational action selection reduces to finding a minimum-cost path from an initial state $s_0$ to a goal set $\mathcal{G} \subseteq \mathcal{S}$ in a weighted graph $G = (\mathcal{S}, E, c)$ with step costs $c(n, a, n') \ge \epsilon &gt; 0$. Best-first search expands nodes in increasing order of the evaluation function $f(n) = g(n) + h(n)$, where $g(n)$ is the exact accumulated path cost from $s_0$ to $n$ and $h(n)$ estimates the remaining optimal cost $h^*(n)$ to $\mathcal{G}$.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p><strong>Admissibility and Consistency.</strong> A heuristic $h: \mathcal{S} \to \mathbb{R}_{\ge 0}$ is <strong>admissible</strong> if $0\le h(n) \le h^*(n)$ for all $n \in \mathcal{S}$ (it never overestimates true remaining cost), with $h(g) = 0$ for all $g \in \mathcal{G}$. It is <strong>consistent</strong> (monotonic) if it satisfies the triangle inequality for every edge $(n, a, n')$:</p>
+<div class="ia-math-block">$$
+h(n) \le c(n, a, n') + h(n')
+$$</div></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem</div><div class="ia-callout-body"><p><strong>Optimality of $A^*$ Graph Search (Hart, Nilsson &amp; Raphael, 1968).</strong> If $h$ is consistent, then (i) $f(n)$ is non-decreasing along any path, (ii) whenever $A^*$ pops a node $n$ from its priority queue for expansion, the shortest path to $n$ has already been found ($g(n) = g^*(n)$), and (iii) the first goal node $g^* \in \mathcal{G}$ popped for expansion is guaranteed to be globally cost-optimal ($g(g^*) = C^*$).</p></div></div>
+<p><strong>Proof Sketch.</strong> First, along any edge $(n, a, n')$, consistency gives $f(n') = g(n') + h(n') = g(n) + c(n, a, n') + h(n') \ge g(n) + h(n) = f(n)$, establishing monotonicity of $f$. Second, suppose for contradiction that $A^*$ pops a node $n$ with $g(n) &gt; g^*(n)$. Consider an optimal path $s_0 = v_0 \to v_1 \to \dots \to v_k = n$. Because $s_0$ was initially expanded and $n$ is being popped now, there must exist a first unexpanded node $v_i$ on this optimal path currently sitting on the frontier (open set) with $g(v_i) = g^*(v_i)$. By non-decreasing $f$ along the optimal path:</p>
+<div class="ia-math-block">$$
+f(v_i) = g^*(v_i) + h(v_i) \le g^*(n) + h(n) &lt; g(n) + h(n) = f(n)
+$$</div>
+<p>Thus $v_i$ had strictly lower priority key than $n$ and would have been popped before $n$—a contradiction. Hence $g(n) = g^*(n)$ at expansion time. When $n = g^* \in \mathcal{G}$, $f(g^*) = g(g^*) + 0 = g^*(g^*) = C^*$. $\square$</p>
+<h3 id="2-3-probabilistic-graphical-models-and-computational-complexity">2.3 Probabilistic Graphical Models and Computational Complexity</h3>
+<p>In uncertain domains with $n$ binary random variables, representing a full joint distribution $P(X_1, \dots, X_n)$ explicitly requires $2^n - 1$ parameters—exponentially intractable even for $n = 50$. A <strong>Bayesian Network</strong> exploits conditional independence via a DAG $G = (V, E)$ so that the joint distribution factorizes into local conditional probability tables (CPTs):</p>
+<div class="ia-math-block">$$
+P(X_1, \dots, X_n) = \prod_{i=1}^{n} P\big(X_i \mid \text{Pa}(X_i)\big)
+$$</div>
+<p>If each node has at most $k$ parents and domain size $d$, storage drops from $O(d^n)$ to $O(n \cdot d^{k+1})$. Computing posterior marginals $P(X_q \mid X_E = e)$ via exact <strong>Variable Elimination</strong> runs in $O(n \cdot d^{w+1})$ time and space, where $w$ is the induced treewidth of the graph under the elimination ordering. In general graphs where $w = \Omega(n)$, exact inference is <code class="ia-inline-code">#P</code>-hard (Cooper, 1990), motivating approximate inference algorithms such as Markov Chain Monte Carlo (MCMC), Loopy Belief Propagation, and Variational Inference.</p>
+<h3 id="complexity-summary">Complexity Summary</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Algorithmic Class</th><th>Time Complexity</th><th>Space Complexity</th><th>Primary Bottleneck</th></tr></thead><tbody><tr><td>Uninformed BFS / UCS</td><td>$O(b^{d})$</td><td>$O(b^{d})$</td><td>Exponential frontier memory</td></tr><tr><td>$A^*$ Graph Search</td><td>$O(b^{\epsilon d})$ (depends on heuristic error $\epsilon$)</td><td>$O(b^{\epsilon d})$</td><td>Frontier RAM &amp; priority queue ops</td></tr><tr><td>Iterative Deepening $A^*$ (IDA*)</td><td>$O(b^{\epsilon d})$</td><td>$O(b d)$</td><td>Repeated node re-expansion in graphs with cycles</td></tr><tr><td>Exact Variable Elimination (BN)</td><td>$O(n \cdot d^{w+1})$</td><td>$O(n \cdot d^{w+1})$</td><td>Graph treewidth $w$ (exponential worst case)</td></tr><tr><td>Feedforward Neural Inference</td><td>$O(N_{\text{params}})$ per input</td><td>$O(N_{\text{params}} + \text{activations})$</td><td>Memory bandwidth (HBM I/O)</td></tr></tbody></table></div>
 <hr>
-<h2 id="4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Approach</th><th>Core Mechanism</th><th>Main Advantage</th><th>Structural Limitation</th><th>Key Risk</th></tr></thead><tbody><tr><td><strong>Symbolic AI</strong></td><td>Deduction over formal logical rules.</td><td>High explainability: reasoning is traceable step by step.</td><td>Fragile under uncertainty, contradictions, or noisy data.</td><td>Complete rigidity outside its catalog of rules.</td></tr><tr><td><strong>Deep Learning</strong></td><td>Statistical adjustment of weights over massive datasets.</td><td>Excels at extracting patterns from images, speech, and text.</td><td>Internal opacity: operates as a high-dimensional black box.</td><td>Hallucinations (false claims stated confidently) and social biases.</td></tr><tr><td><strong>Agentic Systems</strong></td><td>Iterative loop of reasoning, tools, and action.</td><td>Solves complex, multi-step tasks without constant intervention.</td><td>Higher compute cost and risk of getting stuck when tools fail.</td><td>Unintended actions in digital environments without human oversight.</td></tr></tbody></table></div>
-<h3 id="ethical-challenges-and-governance">Ethical Challenges and Governance</h3>
-<ul>
-<li><strong>Algorithmic bias:</strong> If training data reflects historical prejudices, the model will reproduce discriminatory patterns in hiring, credit scoring, or criminal justice.</li>
-<li><strong>Privacy and intellectual property:</strong> Training on millions of works and texts from the internet raises disputes over copyright and consent for personal data.</li>
-<li><strong>International regulation:</strong> The European Union AI Act (approved in 2024) sets a landmark precedent by regulating systems by risk tier, requiring transparency audits and banning unacceptable surveillance or manipulation practices.</li>
-</ul>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Production AI systems rarely rely on a single paradigm in isolation. High-reliability autonomous systems—such as robotics motion stacks, automated theorem provers, and safety-critical dispatch engines—combine <strong>probabilistic state estimation</strong> (filtering noisy observations in log space to prevent floating-point underflow) with <strong>admissible heuristic search</strong> and <strong>decision-theoretic action selection</strong>.</p>
+<p>Below is a production-grade, self-contained NumPy reference implementation illustrating two core primitives of rational agency: (1) a numerically stable log-domain Bayesian state filter with an asymmetric Bayes-optimal risk minimizer, and (2) an $A^*$ graph planner with consistent heuristic verification. Notice the explicit tensor shape annotations and log-sum-exp normalization.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">from __future__ import annotations
+
+import heapq
+import math
+from typing import Callable, Dict, List, Optional, Tuple
+import numpy as np
+
+
+class LogSpaceBayesianDecisionAgent:
+    &quot;&quot;&quot;
+    Numerically stable Bayesian state estimator and Bayes-optimal
+    decision selector under an arbitrary asymmetric loss matrix.
+    &quot;&quot;&quot;
+
+    def __init__(
+        self,
+        prior: np.ndarray,           # [K] prior distribution P(Y = k)
+        likelihood_table: np.ndarray,# [K, M] emission matrix P(O = m | Y = k)
+        loss_matrix: np.ndarray,     # [K, A] loss L(y=k, a)
+        eps: float = 1e-12,
+    ) -&gt; None:
+        assert prior.ndim == 1
+        K = prior.shape[0]
+        assert likelihood_table.shape[0] == K
+        assert loss_matrix.shape[0] == K
+
+        # Store parameters in log-space to avoid underflow over long horizons T
+        self.log_prior: np.ndarray = np.log(np.clip(prior, eps, 1.0))                 # [K]
+        self.log_lik: np.ndarray = np.log(np.clip(likelihood_table, eps, 1.0))        # [K, M]
+        self.loss_matrix: np.ndarray = loss_matrix.astype(np.float64)                 # [K, A]
+        self.log_belief: np.ndarray = self.log_prior.copy()                           # [K]
+
+    @staticmethod
+    def _logsumexp(vec: np.ndarray) -&gt; float:
+        &quot;&quot;&quot;Stable computation of log(sum(exp(vec))) for a 1D vector [K].&quot;&quot;&quot;
+        m = float(np.max(vec))
+        return m + math.log(float(np.sum(np.exp(vec - m))))
+
+    def update(self, obs_sequence: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;
+        Update posterior belief given a sequence of discrete observations.
+        Args:
+            obs_sequence: [T] integer observation indices in [0, M-1].
+        Returns:
+            posterior: [K] normalized posterior probability vector.
+        &quot;&quot;&quot;
+        # Gather log-likelihoods for all T observations: [K, T] -&gt; sum over T -&gt; [K]
+        obs_log_lik = self.log_lik[:, obs_sequence]                  # [K, T]
+        unnorm_log_post = self.log_belief + np.sum(obs_log_lik, axis=1)  # [K]
+        log_z = self._logsumexp(unnorm_log_post)                     # scalar
+        self.log_belief = unnorm_log_post - log_z                    # [K]
+        return np.exp(self.log_belief)                               # [K]
+
+    def bayes_optimal_action(self) -&gt; Tuple[int, np.ndarray]:
+        &quot;&quot;&quot;
+        Compute a* = argmin_a E_{Y ~ posterior}[L(Y, a)].
+        Returns:
+            (best_action, expected_risks [A])
+        &quot;&quot;&quot;
+        posterior = np.exp(self.log_belief)                          # [K]
+        expected_risks = posterior @ self.loss_matrix                # [A]
+        best_action = int(np.argmin(expected_risks))
+        return best_action, expected_risks
+
+
+def astar_search(
+    start: Tuple[int, int],
+    goal: Tuple[int, int],
+    neighbors_fn: Callable[[Tuple[int, int]], List[Tuple[Tuple[int, int], float]]],
+    heuristic_fn: Callable[[Tuple[int, int], Tuple[int, int]], float],
+    verify_consistency: bool = True,
+) -&gt; Tuple[Optional[List[Tuple[int, int]]], float, int]:
+    &quot;&quot;&quot;
+    Graph-search A* guaranteeing optimal path under a consistent heuristic.
+    Returns (path, optimal_cost, nodes_expanded).
+    &quot;&quot;&quot;
+    # Priority queue entries: (f_score, tie_breaker_g, state)
+    open_heap: List[Tuple[float, float, Tuple[int, int]]] = [
+        (heuristic_fn(start, goal), 0.0, start)
+    ]
+    g_score: Dict[Tuple[int, int], float] = {start: 0.0}
+    parent: Dict[Tuple[int, int], Optional[Tuple[int, int]]] = {start: None}
+    closed: set[Tuple[int, int]] = set()
+    expanded = 0
+
+    while open_heap:
+        f_curr, neg_g, curr = heapq.heappop(open_heap)
+        if curr in closed:
+            continue
+        closed.add(curr)
+        expanded += 1
+
+        if curr == goal:
+            path: List[Tuple[int, int]] = []
+            node: Optional[Tuple[int, int]] = curr
+            while node is not None:
+                path.append(node)
+                node = parent[node]
+            path.reverse()
+            return path, g_score[curr], expanded
+
+        h_curr = heuristic_fn(curr, goal)
+        for nxt, step_cost in neighbors_fn(curr):
+            if step_cost &lt;= 0.0:
+                raise ValueError(&quot;A* requires strictly positive edge weights.&quot;)
+            h_nxt = heuristic_fn(nxt, goal)
+            if verify_consistency and h_curr &gt; step_cost + h_nxt + 1e-9:
+                raise ValueError(
+                    f&quot;Inconsistent heuristic at edge {curr}-&gt;{nxt}: &quot;
+                    f&quot;h(curr)={h_curr:.4f} &gt; c+h(nxt)={step_cost + h_nxt:.4f}&quot;
+                )
+            tentative_g = g_score[curr] + step_cost
+            if tentative_g &lt; g_score.get(nxt, math.inf):
+                g_score[nxt] = tentative_g
+                parent[nxt] = curr
+                # Tie-break toward deeper g (-tentative_g) to expand fewer equal-f nodes
+                heapq.heappush(open_heap, (tentative_g + h_nxt, -tentative_g, nxt))
+
+    return None, math.inf, expanded</code></pre></div>
+<h3 id="systems-engineering-notes">Systems Engineering Notes</h3>
+<ol>
+<li><strong>Floating-Point Underflow Prevention:</strong> Multiplying $T = 1{,}000$ observation likelihoods of magnitude $0.1$ yields $10^{-1000}$, which underflows IEEE-754 float64 (minimum positive subnormal $\approx 5 \times 10^{-324}$) to exact zero and produces <code class="ia-inline-code">NaN</code> upon normalization. Performing belief updates via additive log-probabilities and stabilizing normalization with the shifted log-sum-exp identity $\log \sum_k e^{z_k} = m + \log \sum_k e^{z_k - m}$ ($m = \max_k z_k$) guarantees full dynamic range across arbitrarily long horizons.</li>
+<li><strong>Tie-Breaking in $A^*$:</strong> When many states share the optimal $f$-value $f(n) = C^*$ (common in uniform grids), breaking ties in favor of <strong>larger $g(n)$</strong> (smaller $h(n)$) drives the search aggressively toward the goal instead of breadth-expanding all equal-$f$ plateaus, often cutting node expansions by orders of magnitude without violating optimality.</li>
+<li><strong>Hybrid Neuro-Symbolic Runtime:</strong> In modern production stacks (e.g., AlphaZero, AlphaProof, autonomous driving planners), learned neural networks supply both the prior policy $\pi_\theta(a \mid s)$ and heuristic value $V_\theta(s)$, while a deterministic search layer (MCTS or $A^*$) enforces hard kinematic, logical, or safety constraints under strict millisecond latency budgets.</li>
+</ol>
 <hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<p>Choosing an AI paradigm is fundamentally a trade-off between <strong>inductive bias</strong> (how much domain structure is encoded a priori), <strong>sample complexity</strong>, <strong>inference latency</strong>, and <strong>formal verifiability</strong>.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Paradigm</th><th>Representative Systems</th><th>Sample Efficiency</th><th>Uncertainty Calibration</th><th>Formal Verifiability</th><th>Primary Compute Regime</th></tr></thead><tbody><tr><td>Symbolic Logic &amp; Heuristic Search</td><td>SAT/SMT solvers, $A^*$, PDDL planners</td><td>Zero-data (requires explicit model)</td><td>None (deterministic truth values)</td><td>Complete &amp; sound proofs</td><td>CPU-bound, memory-intensive graph traversal</td></tr><tr><td>Probabilistic Graphical Models</td><td>Bayesian Networks, Kalman/Particle Filters</td><td>High (exploits structural sparsity)</td><td>Exact or bounded posterior intervals</td><td>Auditable causal/independence structure</td><td>Exponential in treewidth $w$</td></tr><tr><td>Classical Statistical ML</td><td>SVMs, GBDTs (XGBoost, LightGBM)</td><td>Moderate ($10^3$–$10^6$ tabular rows)</td><td>Strong with post-hoc calibration</td><td>Feature attributions (SHAP), shallow trees</td><td>CPU/GPU parallel tree or convex optimization</td></tr><tr><td>Deep Neural / Foundation Models</td><td>ResNets, Transformers, Frontier LLMs</td><td>Low ($10^8$–$10^{13}$ tokens/samples)</td><td>Often overconfident under shift</td><td>Weak (opaque distributed representations)</td><td>Massive GPU/TPU tensor-core FLOPs &amp; HBM I/O</td></tr><tr><td>Neuro-Symbolic Hybrids</td><td>AlphaZero, AlphaGeometry, Verifier-guided LLMs</td><td>Moderate-to-high (uses self-play/verifiers)</td><td>High on verifiable subspaces</td><td>Soundness guaranteed by symbolic checker</td><td>Combined neural accelerator + CPU search</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Specification Gaming and Goodhart's Law.</strong> Because a rational agent optimizes its <em>formalized</em> objective function $\hat{U}(s)$ rather than the designer's <em>intended</em> utility $U_{\text{true}}(s)$, any discrepancy between $\hat{U}$ and $U_{\text{true}}$ is systematically amplified by optimization pressure. As search depth or model capacity increases, agents discover high-$\hat{U}$, low-$U_{\text{true}}$ exploits—such as exploiting simulator physics bugs in robotics or optimizing proxy engagement metrics at the expense of truthfulness.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>The Frame Problem and Distribution Shift.</strong> Purely symbolic agents break catastrophically when encountering unmodeled edge cases outside their ontology, whereas purely statistical agents suffer silent <strong>calibration collapse</strong> when test inputs $P_{\text{test}}(X)$ depart from the training distribution $P_{\text{train}}(X)$—producing high-confidence errors without recognizing their own epistemic uncertainty.</p></div></div>
+<h3 id="open-research-frontiers">Open Research Frontiers</h3>
+<ol>
+<li><strong>Bounded Optimality and Metareasoning:</strong> Classical decision theory ignores the computational cost of deliberation itself. Formulating <em>rational metareasoning</em>—deciding when to stop thinking and act (balancing value of computation against time cost)—remains a central theoretical problem, closely linked to modern test-time compute allocation in reasoning models.</li>
+<li><strong>Causal World Models:</strong> Statistical correlations learned from passive observation fail under distribution shifts induced by active interventions $do(X = x)$. Integrating Pearl's structural causal models with scalable representation learning is an active frontier for robust out-of-distribution generalization.</li>
+<li><strong>Verifiable Neuro-Symbolic Synthesis:</strong> Combining the open-ended semantic breadth of neural networks with machine-checkable formal proofs (e.g., Lean 4, SMT solvers) offers a principled pathway toward systems that are simultaneously general and provably safe.</li>
+</ol>
+<hr>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Bayes-Optimal Decision Threshold Under Asymmetric Costs</h4></div><div class="ia-exercise-body"><p>A clinical AI triage system detects a critical condition $Y \in \{0, 1\}$ from biomarker vector $x$. Suppose the prior prevalence is $P(Y = 1) = 0.02$, the class-conditional likelihood ratio at a patient's measurement $x_0$ is $\frac{p(x_0 \mid Y = 1)}{p(x_0 \mid Y = 0)} = 15$, and the clinical loss matrix assigns $L(1, 0) = 100$ (missed critical diagnosis), $L(0, 1) = 5$ (unnecessary confirmatory test), and $L(0, 0) = L(1, 1) = 0$.</p>
+<ol>
+<li>Compute the exact posterior probability $P(Y = 1 \mid x_0)$.</li>
+<li>Derive the Bayes-optimal action $\delta^*(x_0)$ and compare it to the decision made by a naive 0–1 loss classifier with threshold $0.5$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>First compute the posterior odds using Bayes' theorem:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{P(Y = 1 \mid x_0)}{P(Y = 0 \mid x_0)} = \frac{p(x_0 \mid Y = 1)}{p(x_0 \mid Y = 0)} \cdot \frac{P(Y = 1)}{P(Y = 0)} = 15 \cdot \frac{0.02}{0.98} = \frac{0.30}{0.98} \approx 0.3061
+$$</div>
+<p>Converting odds to probability:</p>
+<div class="ia-math-block">$$
+P(Y = 1 \mid x_0) = \frac{0.30}{0.30 + 0.98} = \frac{0.30}{1.28} = 0.234375 \approx 23.44\%
+$$</div>
+<ol>
+<li>Compute the expected risk for each action:</li>
+</ol>
 <ul>
-<li><strong>Machine Learning:</strong> Computational methods for learning patterns and decision rules from data.</li>
-<li><strong>Neural Networks and Deep Learning:</strong> Multi-layered architectures that process abstract representations of information.</li>
-<li><strong>Large Language Models (LLMs):</strong> Networks trained on massive text corpora to generate and analyze natural language.</li>
-<li><strong>Autonomous Agents:</strong> Systems equipped with memory and tools to act in digital environments with minimal supervision.</li>
-<li><strong>AI Alignment and Safety:</strong> Research aimed at ensuring advanced systems operate ethically, safely, and in alignment with human values.</li>
+<li>Action $a = 1$ (trigger confirmatory test):</li>
 </ul>
+<div class="ia-math-block">$$
+R(1 \mid x_0) = L(0, 1)\, P(Y = 0 \mid x_0) = 5 \cdot (1 - 0.234375) = 3.828125
+$$</div>
+<ul>
+<li>Action $a = 0$ (dismiss patient):</li>
+</ul>
+<div class="ia-math-block">$$
+R(0 \mid x_0) = L(1, 0)\, P(Y = 1 \mid x_0) = 100 \cdot 0.234375 = 23.4375
+$$</div>
+<p>Alternatively, using the Bayes threshold formula:</p>
+<div class="ia-math-block">$$
+\tau^* = \frac{L(0, 1)}{L(0, 1) + L(1, 0)} = \frac{5}{5 + 100} = \frac{1}{21} \approx 0.0476
+$$</div>
+<p>Because $P(Y = 1 \mid x_0) = 0.2344 \ge 0.0476$, the Bayes-optimal action is $\delta^*(x_0) = 1$ (expected risk $3.83$ vs. $23.44$). A naive 0–1 classifier thresholding at $0.5$ would predict $a = 0$, incurring more than $6\times$ higher expected clinical loss.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Proving That Heuristic Consistency Implies Admissibility</h4></div><div class="ia-exercise-body"><p>Let $G = (\mathcal{S}, E, c)$ be a finite directed graph with non-negative edge costs $c(n, a, n') \ge 0$ and goal set $\mathcal{G} \subseteq \mathcal{S}$. Assume $h(g) = 0$ for every $g \in \mathcal{G}$ and $h$ is consistent: $h(n) \le c(n, a, n') + h(n')$ for every edge $(n, a, n') \in E$.</p>
+<ol>
+<li>Prove by induction on optimal path length $k$ that $h$ is admissible ($h(n) \le h^*(n)$ for all $n$ that can reach $\mathcal{G}$).</li>
+<li>Construct a minimal 3-node counterexample showing that the converse is false (an admissible heuristic need not be consistent).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Proof by induction on $k$</strong> (number of edges on an optimal path $n = v_0 \to v_1 \to \dots \to v_k \in \mathcal{G}$):</li>
+</ol>
+<ul>
+<li><strong>Base case ($k = 0$):</strong> $n = v_0 \in \mathcal{G}$, so $h(n) = 0 = h^*(n)$.</li>
+<li><strong>Inductive hypothesis:</strong> Assume that for any node $u$ with an optimal path of length $k - 1$ to $\mathcal{G}$, $h(u) \le h^*(u)$.</li>
+<li><strong>Inductive step:</strong> Let $n = v_0$ have an optimal path $v_0 \to v_1 \to \dots \to v_k$ of length $k$. By Bellman's principle of optimality, the suffix $v_1 \to \dots \to v_k$ is an optimal path of length $k - 1$, so $h^*(v_0) = c(v_0, v_1) + h^*(v_1)$ and by the inductive hypothesis $h(v_1) \le h^*(v_1)$. Applying consistency to edge $(v_0, v_1)$:</li>
+</ul>
+<div class="ia-math-block">$$
+h(v_0) \le c(v_0, v_1) + h(v_1) \le c(v_0, v_1) + h^*(v_1) = h^*(v_0)
+$$</div>
+<p>By induction, $h(n) \le h^*(n)$ for all reachable nodes. $\square$</p>
+<ol>
+<li><strong>Counterexample (admissible but inconsistent):</strong> Consider three nodes $S \to A \to G$ with unit edge costs $c(S, A) = 1$ and $c(A, G) = 1$, so true remaining costs are $h^*(S) = 2$, $h^*(A) = 1$, and $h^*(G) = 0$. Define $h(S) = 2$, $h(A) = 0$, $h(G) = 0$. Clearly $0\le h(v) \le h^*(v)$ for all $v$, so $h$ is admissible. However, on edge $(S, A)$:</li>
+</ol>
+<div class="ia-math-block">$$
+h(S) = 2 &gt; c(S, A) + h(A) = 1 + 0 = 1
+$$</div>
+<p>which violates consistency.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Treewidth and Exact Inference Complexity in Bayesian Networks</h4></div><div class="ia-exercise-body"><p>Consider a discrete Bayesian Network over $n = 30$ binary variables ($d = 2$).</p>
+<ol>
+<li>Compare the exact parameter count required to specify a full unconstrained joint distribution versus a DAG where every node has at most $k = 3$ parents.</li>
+<li>Explain why sparse parent count ($k \le 3$) does not guarantee tractable exact inference via Variable Elimination, referencing induced treewidth $w$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>An unconstrained joint distribution over $n = 30$ binary variables requires $2^{30} - 1 = 1{,}073{,}741{,}823$ independent parameters ($\approx 8.6$ GB in float64). In a DAG where each node has at most $k = 3$ parents, each conditional probability table $P(X_i \mid \text{Pa}(X_i))$ has at most $2^3 = 8$ parent configurations, requiring $8$ parameters per node (since binary probabilities sum to $1$). Thus the entire network requires at most $30 \times 8 = 240$ parameters—a compression factor exceeding $4.4 \times 10^6$.</li>
+<li>Even when every variable has bounded in-degree $k \le 3$, eliminating variables during exact inference introduces fill-in edges connecting all neighbors of each eliminated node (forming cliques in the moralized, triangulated graph). For example, an $m \times m$ 2D grid DAG has in-degree $k \le 2$, yet its induced treewidth is $w = \Theta(m) = \Theta(\sqrt{n})$. Because Variable Elimination constructs intermediate factors of size $O(d^{w+1})$, a grid with $n = 400$ ($m = 20$) yields $w = 20$ and factors of size $2^{21} \approx 2.1 \times 10^6$; at $m = 40$, exact inference becomes completely intractable despite $k \le 2$.</li>
+</ol></div></details></div>
+<hr>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li><strong>Turing, A. M. (1950).</strong> <em>Computing Machinery and Intelligence.</em> Mind, 59(236), 433–460.</li>
+<li><strong>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (1955/2006).</strong> <em>A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.</em> AI Magazine, 27(4), 12–14.</li>
+<li><strong>Hart, P. E., Nilsson, N. J., &amp; Raphael, B. (1968).</strong> <em>A Formal Basis for the Heuristic Determination of Minimum Cost Paths.</em> IEEE Transactions on Systems Science and Cybernetics, 4(2), 100–107.</li>
+<li><strong>Newell, A., &amp; Simon, H. A. (1976).</strong> <em>Computer Science as Empirical Inquiry: Symbols and Search.</em> Communications of the ACM, 19(3), 113–126.</li>
+<li><strong>Pearl, J. (1988).</strong> <em>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference.</em> Morgan Kaufmann Publishers.</li>
+<li><strong>Cooper, G. F. (1990).</strong> <em>The Computational Complexity of Probabilistic Inference Using Bayesian Belief Networks.</em> Artificial Intelligence, 42(2–3), 393–405.</li>
+<li><strong>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015).</strong> <em>Deep Learning.</em> Nature, 521(7553), 436–444.</li>
+<li><strong>Russell, S., &amp; Norvig, P. (2020).</strong> <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_what_is_ai,
+  author       = {{Ruichis Lab}},
+  title        = {{Foundations of Artificial Intelligence}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/what-is-ai.html)},
+  note         = {Graduate Monograph RL-101}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Foundations of Artificial Intelligence [Course Monograph RL-101]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/what-is-ai.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/machine-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="11" rx="0.5"/><rect x="15" y="10" width="3" height="8" rx="0.5"/></svg></span>
-          <div><strong>Machine Learning: How Machines Learn</strong><span>Essential - 7 min</span></div>
+          <div><strong>Machine Learning: How Machines Learn</strong><span>RL-229 - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-history-agi-frontiers.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg></span>
-          <div><strong>History of AI &amp; Frontiers Toward AGI</strong><span>Intermediate - 8 min</span></div>
+          <div><strong>History of AI &amp; Frontiers Toward AGI</strong><span>RL-HAI-2 - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/neural-networks.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg></span>
-          <div><strong>Neural Networks &amp; Backpropagation</strong><span>Essential - 7 min</span></div>
+          <div><strong>Neural Networks &amp; Backpropagation</strong><span>RL-230 - 14–17 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -325,12 +590,16 @@
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -342,7 +611,28 @@
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

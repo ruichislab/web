@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Fine-Tuning, LoRA &amp; QLoRA | Ruichis Lab</title>
   <meta name="description" content="How to adapt an existing model to a focused domain without massive compute budgets: full fine-tuning versus LoRA and QLoRA adapters.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Fine-Tuning, LoRA &amp; QLoRA | Ruichis Lab">
   <meta name="twitter:description" content="How to adapt an existing model to a focused domain without massive compute budgets: full fine-tuning versus LoRA and QLoRA adapters.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "How to adapt an existing model to a focused domain without massive compute budgets: full fine-tuning versus LoRA and QLoRA adapters.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 1117,
-      "timeRequired": "PT7M",
+      "wordCount": 4028,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Research",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Fine-Tuning, LoRA, QLoRA, PEFT, Adaptation",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/fine-tuning-lora.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/fine-tuning-lora.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Fine-Tuning, LoRA &amp; QLoRA</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-avanzado">Advanced</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M10.9 11.1L19.5 2.5"/><path d="M16.5 5.5l2.5 2.5"/><path d="M14 8l2 2"/></svg> LLMs &amp; Open Models</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,141 +187,430 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-336F</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Systems &amp; Scale (CS336)</span>
+            <span class="ia-math-depth-pill">Depth: Research</span>
+            <span class="ia-meta-stat">~4,028 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/encyclopedia/transformers-attention.html" class="ia-prereq-chip"><span>RL-224N</span> Transformer Architecture &amp; Self-Attention</a>
+                <a href="/encyclopedia/llms-language-models.html" class="ia-prereq-chip"><span>RL-224L</span> Large Language Models (LLMs)</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</a></li>
-              <li class="toc-sub"><a href="#the-hypothesis-that-opened-the-door">The Hypothesis That Opened the Door</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#the-low-rank-trick">The Low-Rank Trick</a></li>
-              <li class="toc-sub"><a href="#the-forward-pass-formula">The Forward-Pass Formula</a></li>
-              <li class="toc-sub"><a href="#zero-overhead-weight-merging">Zero-Overhead Weight Merging</a></li>
-              <li class="toc-sub"><a href="#what-qlora-adds">What QLoRA Adds</a></li>
-              <li class="toc-main"><a href="#3-real-world-applications-today">3. Real-World Applications Today</a></li>
-              <li class="toc-main"><a href="#4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</a></li>
-              <li class="toc-sub"><a href="#practical-limitations-and-risks">Practical limitations and risks</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation">Notation</a></li>
+              <li class="toc-sub"><a href="#2-1-memory-anatomy-of-full-fine-tuning-vs-peft">2.1 Memory Anatomy of Full Fine-Tuning vs. PEFT</a></li>
+              <li class="toc-sub"><a href="#2-2-low-rank-adaptation-lora-forward-backward-and-merging-dynamics">2.2 Low-Rank Adaptation (LoRA) Forward, Backward, and Merging Dynamics</a></li>
+              <li class="toc-sub"><a href="#2-3-qlora-normalfloat-4-bit-nf4-and-double-quantization">2.3 QLoRA: NormalFloat 4-Bit (NF4) and Double Quantization</a></li>
+              <li class="toc-sub"><a href="#2-4-dora-weight-decomposed-low-rank-adaptation">2.4 DoRA: Weight-Decomposed Low-Rank Adaptation</a></li>
+              <li class="toc-sub"><a href="#2-5-exact-asymptotic-complexity">2.5 Exact Asymptotic Complexity</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-sub"><a href="#production-engineering-best-practices">Production Engineering Best Practices</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-sub"><a href="#comparison-of-fine-tuning-peft-paradigms-70b-class-decoder-transformer">Comparison of Fine-Tuning &amp; PEFT Paradigms (70B-Class Decoder Transformer)</a></li>
+              <li class="toc-sub"><a href="#open-research-frontiers">Open Research Frontiers</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="fine-tuning-lora" data-canonical-id="fine-tuning-lora" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="fine-tuning-and-lora-adapting-ai-models-without-spending-a-fortune">Fine-Tuning and LoRA: Adapting AI Models Without Spending a Fortune</h1>
-<p>Training an artificial intelligence model from scratch costs millions of dollars and weeks of supercomputing. In practice, teams rely on <em>fine-tuning</em>: starting from a base model that already masters language or imagery and teaching it a specific task. Yet once models grew to tens of billions of parameters, updating every weight simultaneously hit a wall—it consumed colossal amounts of graphics memory (VRAM) that only tech giants could afford.</p>
-<p>To democratize adaptation, researchers developed <em>Parameter-Efficient Fine-Tuning</em> (PEFT). Leading this approach are <strong>LoRA</strong> (<em>Low-Rank Adaptation</em>) and its compressed variant <strong>QLoRA</strong>, techniques that adapt frontier models by modifying less than 1% of their parameters without sacrificing quality.</p>
-<blockquote><strong>In short:</strong> LoRA works like placing sticky notes with specialized instructions onto an already printed encyclopedia, letting the model learn new tasks without rewriting or reprinting its billions of original pages.</blockquote>
+                <h1 id="parameter-efficient-fine-tuning-lora-qlora-and-low-rank-adaptation">Parameter-Efficient Fine-Tuning, LoRA, QLoRA, and Low-Rank Adaptation</h1>
+<p>Adapting foundation models with tens or hundreds of billions of parameters to specialized domains presents a fundamental systems and optimization bottleneck: full-parameter supervised fine-tuning (SFT) requires storing optimizer states and gradients proportional to the entire parameter count $P$, often exceeding hundreds of gigabytes of high-bandwidth memory (HBM) while risking catastrophic forgetting of pretrained capabilities. <strong>Parameter-Efficient Fine-Tuning (PEFT)</strong>—anchored by <strong>Low-Rank Adaptation (LoRA)</strong>, <strong>Quantized LoRA (QLoRA)</strong>, and <strong>Weight-Decomposed Low-Rank Adaptation (DoRA)</strong>—constrains weight updates to structured low-dimensional manifolds, cutting trainable parameters by two to three orders of magnitude while enabling zero-latency weight merging at deployment.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Pretrained foundation models possess a remarkably low <em>intrinsic dimensionality</em> for downstream task adaptation. Because task-specific weight updates $\Delta W$ concentrate energy in a low-rank subspace, parameterizing $\Delta W = \frac{\alpha}{r} B A$ eliminates optimizer state overhead for frozen base weights and preserves the pretrained representation geometry.</p></div></div>
 <hr>
-<h2 id="1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</h2>
-<p>Imagine hiring a translator with twenty years of experience. If you need them to draft contracts under a specific country's laws, you do not teach them language from childhood—you hand them a concise guide to local legal terminology.</p>
-<p>The classical approach, <em>Full Fine-Tuning</em> (FFT), attempted to re-educate the entire model. When updating every parameter during <em>Supervised Fine-Tuning</em> (SFT) with the AdamW optimizer in standard 16-bit precision (FP16 or BF16, 2 bytes per number), memory per parameter balloons:</p>
-<ul>
-<li><strong>Original model weights:</strong> 2 bytes.</li>
-<li><strong>Error gradients:</strong> 2 bytes.</li>
-<li><strong>AdamW optimizer moments (32-bit):</strong> 8 bytes.</li>
-<li><strong>32-bit master copy:</strong> 4 bytes.</li>
-</ul>
-<p>The total reaches <strong>16 bytes per parameter</strong>. For a 70-billion-parameter model (70B), full fine-tuning exceeds 1,100 gigabytes (GB) of VRAM just to hold weights and optimizer state, requiring clusters of Nvidia A100 or H100 GPUs out of reach for independent teams.</p>
-<h3 id="the-hypothesis-that-opened-the-door">The Hypothesis That Opened the Door</h3>
-<p>In December 2020, Armen Aghajanyan and his team at Meta formulated the <strong>intrinsic dimension hypothesis</strong>. They showed that the updates required by a pretrained model do not need to alter its full parameter volume: useful solutions concentrate inside a tiny geometric subspace.</p>
-<p>Building on that theoretical foundation, Edward Hu and his team at Microsoft Research introduced <strong>LoRA</strong> in June 2021: freeze the base model intact and capture new learning through two very narrow auxiliary matrices. In May 2023, Tim Dettmers and collaborators at the University of Washington published <strong>QLoRA</strong>, compressing the base model to 4 bits so a 70B model could be fine-tuned on a single workstation with 48 GB of VRAM.</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Classical transfer learning in NLP (Howard &amp; Ruder, 2018; Devlin et al., 2019) updated every weight $\theta \in \mathbb{R}^P$ of a pretrained encoder or decoder using AdamW. As model scale grew from BERT-Large ($340\text{M}$) to GPT-3 ($175\text{B}$) and Llama-3 ($70\text{B}\text{--}405\text{B}$), full fine-tuning encountered three structural barriers: (1) static memory scaling of $16P$ bytes in mixed-precision AdamW, (2) catastrophic forgetting of general reasoning and instruction-following skills under narrow downstream distributions, and (3) multi-tenant deployment cost, where serving $N$ customized customers required storing $N$ distinct $P$-parameter checkpoints.</p>
+<p>Early PEFT approaches inserted bottleneck feed-forward modules between Transformer sublayers (<strong>Adapters</strong>, Houlsby et al., 2019) or prepended continuous learnable virtual tokens (<strong>Prefix-Tuning</strong>, Li &amp; Liang, 2021). Both reduced trainable parameters, yet Adapters increased sequential inference depth (adding latency) while Prefix-Tuning consumed usable sequence length. Building on the empirical discovery by Aghajanyan et al. (2021) that pretrained language models exhibit low intrinsic task dimensionality, Hu et al. (2022) introduced <strong>LoRA</strong>, injecting parallel low-rank matrices into existing linear projections that can be algebraically absorbed back into $W_0$ after training. Dettmers et al. (2023) subsequently combined LoRA with information-theoretically optimal 4-bit NormalFloat quantization (<strong>QLoRA</strong>), fitting 65B-parameter fine-tuning onto a single 48 GB GPU. Liu et al. (2024) refined the geometry further with <strong>DoRA</strong>, decomposing pretrained weights into magnitude and directional components to close the remaining performance gap with full fine-tuning.</p>
+<p>Formally, given a pretrained parameter set $\theta_0 = \{W_0^{(\ell)}\}_{\ell=1}^{M}$, a downstream dataset $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^{N}$, and a loss function $\mathcal{L}(\theta; \mathcal{D})$, low-rank adaptation solves the constrained optimization problem:</p>
+<div class="ia-math-block">$$
+\min_{\{\Delta W^{(\ell)}\}_{\ell=1}^{M}} \; \mathcal{L}\!\left(\{W_0^{(\ell)} + \Delta W^{(\ell)}\}; \mathcal{D}\right) \quad \text{subject to} \quad \operatorname{rank}\!\left(\Delta W^{(\ell)}\right) \le r \quad \forall \ell \in \{1, \dots, M\},
+$$</div>
+<p>with $r \ll \min(d_{\text{out}}^{(\ell)}, d_{\text{in}}^{(\ell)})$, while holding base weights $W_0^{(\ell)}$ frozen (and optionally quantized to $b \in \{4, 8\}$ bits).</p>
 <hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<h3 id="the-low-rank-trick">The Low-Rank Trick</h3>
-<p>Neural networks process information by multiplying inputs against weight matrices. If an original linear matrix W₀ has dimensions 4,096 × 4,096, it holds 16.7 million parameters.</p>
-<p>Instead of computing a full update matrix ΔW (delta W) of 16.7 million numbers, LoRA decomposes the change into the product of two slender matrices, B and A, governed by a small <strong>rank</strong> (r, commonly 8, 16, or 32):</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">ΔW = B × A</code></pre></div>
-<p>If we choose r = 16:</p>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation">Notation</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$W_0$</td><td>$\mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$</td><td>Frozen pretrained linear projection matrix</td></tr><tr><td>$\Delta W$</td><td>$\mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$</td><td>Additive task adaptation weight update</td></tr><tr><td>$A, B$</td><td>$\mathbb{R}^{r \times d_{\text{in}}}, \mathbb{R}^{d_{\text{out}} \times r}$</td><td>Low-rank down-projection and up-projection adapter matrices</td></tr><tr><td>$r$</td><td>$\mathbb{N}$</td><td>Adaptation rank ($r \ll \min(d_{\text{out}}, d_{\text{in}})$)</td></tr><tr><td>$\alpha$</td><td>$\mathbb{R}_{&gt;0}$</td><td>LoRA scaling constant</td></tr><tr><td>$x, h$</td><td>$\mathbb{R}^{d_{\text{in}}}, \mathbb{R}^{d_{\text{out}}}$</td><td>Layer input and output activation vectors</td></tr><tr><td>$P, P_{\text{train}}$</td><td>$\mathbb{N}^2$</td><td>Total model parameters and trainable adapter parameters</td></tr><tr><td>$Q_X(\cdot)$</td><td>$(0, 1) \to \mathbb{R}$</td><td>Quantile function (inverse CDF) of standard normal $\mathcal{N}(0, 1)$</td></tr><tr><td>$c_1, c_2$</td><td>$\mathbb{R}_{&gt;0}$</td><td>First-level and second-level blockwise quantization constants</td></tr><tr><td>$m$</td><td>$\mathbb{R}^{d_{\text{out}}}$</td><td>Learnable row-wise magnitude vector in DoRA</td></tr><tr><td>$\|V\|_{\text{row}}$</td><td>$\mathbb{R}^{d_{\text{out}}}$</td><td>Row-wise Euclidean ($L_2$) norm vector of matrix $V$</td></tr></tbody></table></div>
+<h3 id="2-1-memory-anatomy-of-full-fine-tuning-vs-peft">2.1 Memory Anatomy of Full Fine-Tuning vs. PEFT</h3>
+<p>Under standard mixed-precision training (BF16 compute with FP32 master weights and AdamW moments $m_t, v_t$), static GPU memory per trainable parameter consists of:</p>
 <ul>
-<li>Matrix <strong>A</strong> has dimensions 16 × 4,096 (65,536 numbers).</li>
-<li>Matrix <strong>B</strong> has dimensions 4,096 × 16 (65,536 numbers).</li>
+<li>BF16 model weights: $2$ bytes</li>
+<li>BF16 gradients: $2$ bytes</li>
+<li>FP32 master copy of weights: $4$ bytes</li>
+<li>FP32 AdamW first and second moments ($m_t, v_t$): $4 + 4 = 8$ bytes</li>
 </ul>
-<p>Multiplied together, B × A reconstructs the original 4,096 × 4,096 shape, yet training computes gradients for only 131,072 parameters instead of 16.7 million—a savings of more than 99% on that layer.</p>
-<h3 id="the-forward-pass-formula">The Forward-Pass Formula</h3>
-<p>When inputs (x) enter the layer, the model adds the frozen base output to the low-rank correction:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">output = x × W₀ + (α ÷ r) × (x × Aᵀ × Bᵀ)</code></pre></div>
-<p>Where:</p>
+<p>Total static memory for full SFT is therefore $16P$ bytes (excluding activations). For a $70\text{B}$ model, static memory alone reaches $16 \times 70 \times 10^9 = 1.12\text{ TB}$, demanding at least sixteen 80 GB GPUs before accounting for activations or batch size. Freezing $W_0$ eliminates gradients, FP32 master copies, and optimizer moments for the base weights:</p>
+<div class="ia-math-block">$$
+\text{Mem}_{\text{static}}^{\text{PEFT}} = b_{\text{base}} P + 16 P_{\text{train}},
+$$</div>
+<p>where $b_{\text{base}} = 2$ bytes for BF16 LoRA and $b_{\text{base}} \approx 0.516$ bytes for 4-bit QLoRA with double quantization.</p>
+<h3 id="2-2-low-rank-adaptation-lora-forward-backward-and-merging-dynamics">2.2 Low-Rank Adaptation (LoRA) Forward, Backward, and Merging Dynamics</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p><strong>Low-Rank Adaptation (LoRA, Hu et al., 2022).</strong> For a frozen linear map $W_0 \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$, LoRA parameterizes the adapted weight matrix as:</p>
+<div class="ia-math-block">$$
+W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} B A, \qquad B \in \mathbb{R}^{d_{\text{out}} \times r}, \; A \in \mathbb{R}^{r \times d_{\text{in}}}.
+$$</div>
+<p>At initialization ($t = 0$), entries of $A$ are drawn from a Kaiming uniform or Gaussian distribution $\mathcal{N}(0, \sigma^2)$ and $B = \mathbf{0}$, ensuring $\Delta W|_{t=0} = \mathbf{0}$ so the adapted model begins identically at the pretrained distribution.</p></div></div>
+<p>Given an input vector $x \in \mathbb{R}^{d_{\text{in}}}$, the adapted forward pass is computed without explicitly materializing the dense $d_{\text{out}} \times d_{\text{in}}$ matrix $BA$:</p>
+<div class="ia-math-block">$$
+h = W_0 x + \frac{\alpha}{r} B (A x).
+$$</div>
+<p>Let $g = \frac{\partial \mathcal{L}}{\partial h} \in \mathbb{R}^{d_{\text{out}}}$ denote the upstream gradient. By the matrix chain rule, the backward pass propagates gradients with respect to $B$, $A$, and input $x$ as:</p>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial B} = \frac{\alpha}{r} g (A x)^\top \in \mathbb{R}^{d_{\text{out}} \times r}, \qquad \frac{\partial \mathcal{L}}{\partial A} = \frac{\alpha}{r} (B^\top g) x^\top \in \mathbb{R}^{r \times d_{\text{in}}},
+$$</div>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial x} = W_0^\top g + \frac{\alpha}{r} A^\top (B^\top g) \in \mathbb{R}^{d_{\text{in}}}.
+$$</div>
+<p>Critically, although $\frac{\partial \mathcal{L}}{\partial W_0}$ is never computed, computing $\frac{\partial \mathcal{L}}{\partial x}$ still requires multiplying by $W_0^\top$ to backpropagate errors to earlier layers. At deployment, linearity permits exact algebraic folding into $W_{\text{merged}} = W_0 + \frac{\alpha}{r} B A$, incurring <strong>zero additional inference FLOPs or latency</strong>.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposition</div><div class="ia-callout-body"><p><strong>Rank-Stabilized Scaling (rsLoRA, Kalajdzievski, 2023) &amp; Asymmetric Learning Rates (LoRA+, Hayou et al., 2024).</strong> Under standard LoRA scaling $\gamma_r = \frac{\alpha}{r}$, as rank $r \to \infty$, the variance of the product $\gamma_r B A x$ decays as $\Theta(1/r)$, causing gradients with respect to $A$ and $B$ to vanish and preventing high-rank adapters from improving over low-rank ones. Replacing the scaling factor with $\gamma_r = \frac{\alpha}{\sqrt{r}}$ preserves $\Theta(1)$ forward activation variance and gradient norms across ranks. Furthermore, under infinite-width ($\mu\text{P}$) scaling, optimal feature learning requires asymmetric learning rates $\eta_B = \lambda \eta_A$ (typically $\lambda \in [8, 16]$), because $A$ maps high-dimensional inputs ($d_{\text{in}}$) into a narrow $r$-dimensional bottleneck while $B$ projects back into $d_{\text{out}}$.</p></div></div>
+<h3 id="2-3-qlora-normalfloat-4-bit-nf4-and-double-quantization">2.3 QLoRA: NormalFloat 4-Bit (NF4) and Double Quantization</h3>
+<p>QLoRA (Dettmers et al., 2023) stores frozen base weights $W_0$ in a 4-bit data type tailored to pretrained neural network weights, which empirically follow zero-centered normal distributions $w \sim \mathcal{N}(0, \sigma^2)$ within each contiguous block of size $B_1 = 64$.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p><strong>Information-Theoretically Optimal Quantile Quantization (NF4).</strong> A $k$-bit quantile quantizer assigns an equal expected number of weights from $X \sim \mathcal{N}(0, 1)$ to each quantization bin. To ensure an exact representation of zero, NF4 constructs $2^{k-1} = 8$ positive quantiles and $2^{k-1} - 1 = 7$ negative quantiles (plus exact $0.0$) using the inverse standard normal CDF $Q_X$:</p>
+<div class="ia-math-block">$$
+q_i = \frac{1}{2}\!\left( Q_X\!\left(\frac{i}{2^k + 1}\right) + Q_X\!\left(\frac{i+1}{2^k + 1}\right) \right),
+$$</div>
+<p>normalized into $[-1, 1]$ by dividing by $\max_j |q_j|$.</p></div></div>
+<p>For a block of weights $W_{\text{blk}} \in \mathbb{R}^{B_1}$, the blockwise quantization constant is the absmax scale $c_1 = \max |W_{\text{blk}}|$, stored in FP32. Because $c_1$ uses 32 bits per $B_1 = 64$ weights, naive blockwise quantization adds $32 / 64 = 0.5$ bits per parameter. <strong>Double Quantization (DQ)</strong> quantizes groups of $B_2 = 256$ first-level constants $c_1^{\text{FP32}}$ into 8-bit floats ($c_1^{\text{FP8}}$) using a second-level FP32 constant $c_2^{\text{FP32}}$, reducing the metadata overhead per weight to:</p>
+<div class="ia-math-block">$$
+\text{Overhead}_{\text{DQ}} = \frac{8}{B_1} + \frac{32}{B_1 B_2} = \frac{8}{64} + \frac{32}{64 \times 256} = 0.125 + 0.00195 \approx 0.127 \text{ bits/param.}
+$$</div>
+<p>Thus QLoRA stores $W_0$ at an effective $4.127$ bits/param ($\approx 0.516$ bytes/param). During forward and backward passes, each weight matrix is dequantized on-the-fly into BF16 inside fast GPU registers/SRAM:</p>
+<div class="ia-math-block">$$
+h = \operatorname{dequant}\!\left(c_2^{\text{FP32}}, c_1^{\text{FP8}}, W_0^{\text{NF4}}\right) x + \frac{\alpha}{r} B^{\text{BF16}} \left(A^{\text{BF16}} x\right).
+$$</div>
+<h3 id="2-4-dora-weight-decomposed-low-rank-adaptation">2.4 DoRA: Weight-Decomposed Low-Rank Adaptation</h3>
+<p>Empirical analysis by Liu et al. (2024) revealed that full fine-tuning frequently adjusts weight magnitude and direction with slight negative correlation, whereas standard LoRA couples magnitude and direction updates positively. <strong>DoRA</strong> decouples the linear transformation $W \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$ into a learnable row-wise magnitude vector $m \in \mathbb{R}^{d_{\text{out}}}$ (one scalar per output neuron) and a directional matrix $V = W_0 + \Delta V$:</p>
+<div class="ia-math-block">$$
+W' = \operatorname{diag}(m) \cdot \frac{W_0 + \frac{\alpha}{r} B A}{\|W_0 + \frac{\alpha}{r} B A\|_{\text{row}}},
+$$</div>
+<p>where $\|V\|_{\text{row}, i} = \|V_{i, :}\|_2$ denotes the Euclidean norm of the $i$-th output row, initialized as $m_0 = \|W_0\|_{\text{row}}$ so that $W'|_{t=0} = W_0$. During backpropagation, treating the denominator norm $D = \|W_0 + \frac{\alpha}{r} B A\|_{\text{row}}$ as a detached constant ($\operatorname{sg}(D)$) avoids extra activation graphs while preserving the exact directional gradient projection:</p>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial m_i} = \left\langle \frac{\partial \mathcal{L}}{\partial W'_{i,:}}, \, \frac{V_{i,:}}{\|V_{i,:}\|_2} \right\rangle, \qquad \frac{\partial \mathcal{L}}{\partial V_{i,:}} \approx \frac{m_i}{\|V_{i,:}\|_2} \frac{\partial \mathcal{L}}{\partial W'_{i,:}}.
+$$</div>
+<p>Just like LoRA, $W'$ merges algebraically into a single dense matrix before serving.</p>
+<h3 id="2-5-exact-asymptotic-complexity">2.5 Exact Asymptotic Complexity</h3>
+<p>For a linear layer of shape $d_{\text{out}} \times d_{\text{in}}$ processing batch $B$ and sequence length $S$:</p>
 <ul>
-<li><strong>x:</strong> input data vector.</li>
-<li><strong>W₀:</strong> frozen pretrained weights.</li>
-<li><strong>Aᵀ and Bᵀ:</strong> transposed adapter matrices that learn the task.</li>
-<li><strong>Scaling factor (α ÷ r):</strong> the constant alpha (α) stabilizes training if the rank r is changed.</li>
+<li><strong>Trainable Parameter Complexity:</strong> $O(r(d_{\text{in}} + d_{\text{out}}))$ for LoRA and $O(r(d_{\text{in}} + d_{\text{out}}) + d_{\text{out}})$ for DoRA, versus $O(d_{\text{in}} d_{\text{out}})$ for full SFT—a compression ratio of $\frac{d_{\text{in}} d_{\text{out}}}{r(d_{\text{in}} + d_{\text{out}})} \approx \frac{d}{2r}$ (for $d = 8{,}192, r = 16$, a $256\times$ reduction).</li>
+<li><strong>Training FLOPs per Step:</strong> Forward pass adds $2BSr(d_{\text{in}} + d_{\text{out}})$ FLOPs ($\ll 2BS d_{\text{in}} d_{\text{out}}$). Backward pass saves computing $\nabla_{W_0} \mathcal{L}$ ($2BS d_{\text{in}} d_{\text{out}}$ FLOPs), cutting total training FLOPs by roughly $30\%$ relative to full SFT (though QLoRA incurs extra dequantization memory traffic).</li>
+<li><strong>Inference FLOPs (Merged):</strong> Identical to the base model: $2BS d_{\text{in}} d_{\text{out}}$ FLOPs, $O(0)$ overhead.</li>
 </ul>
-<p>To avoid distorting the model at the start, A is initialized with small random numbers and B is filled with <strong>zeros</strong>. Initially, B × A equals zero, so the model begins behaving identically to the original.</p>
-<h3 id="zero-overhead-weight-merging">Zero-Overhead Weight Merging</h3>
-<p>Once training finishes, the adapter weights are added directly into the base matrix:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">W_final = W₀ + (α ÷ r) × (B × A)</code></pre></div>
-<p>This <em>weight merging</em> produces a standard model file. In production, it runs at the exact same speed as the original model with zero added latency.</p>
-<h3 id="what-qlora-adds">What QLoRA Adds</h3>
-<p>QLoRA drives memory usage even lower through three innovations:</p>
-<ol>
-<li><strong>NormalFloat4 (NF4) data type:</strong> compresses base weights to 4 bits tailored to their bell-shaped normal distribution, losing far less precision than uniform quantization.</li>
-<li><strong>Double quantization:</strong> compresses the first-pass scaling constants, saving 0.37 bits per parameter.</li>
-<li><strong>Paged optimizers:</strong> offloads optimizer memory spikes to system RAM over CUDA to prevent <em>Out of Memory</em> crashes.</li>
-</ol>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import torch
+<hr>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Production PEFT stacks split into two distinct regimes: <strong>training pipelines</strong> (combining FSDP/ZeRO with QLoRA NF4 dequantization kernels, activation checkpointing, and paged AdamW optimizers) and <strong>multi-tenant serving engines</strong> (such as S-LoRA and Punica), which keep a single base checkpoint $W_0$ in HBM while dynamically batching requests targeting hundreds of distinct customer LoRA adapters via custom Segmented Gather Matrix-Vector (SGMV) CUDA kernels.</p>
+<p>The PyTorch reference implementation below provides clean, production-structured <code class="ia-inline-code">LoRALinear</code> and <code class="ia-inline-code">DoRALinear</code> modules with weight merging, plus a reference blockwise NF4 quantizer/dequantizer.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">from __future__ import annotations
+import math
+from typing import Tuple
+import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
-class LoRALayer(nn.Module):
-    &quot;&quot;&quot;Linear layer with Low-Rank Adaptation (LoRA).&quot;&quot;&quot;
-    def __init__(self, in_features: int, out_features: int, r: int = 16, alpha: float = 32.0):
+
+class LoRALinear(nn.Module):
+    &quot;&quot;&quot;
+    Low-Rank Adaptation wrapper over a frozen nn.Linear layer.
+    Supports rank-stabilized scaling (rsLoRA) and zero-overhead inference merging.
+    &quot;&quot;&quot;
+
+    def __init__(
+        self,
+        base_layer: nn.Linear,
+        rank: int = 16,
+        alpha: float = 32.0,
+        dropout: float = 0.05,
+        use_rslora: bool = True,
+    ) -&gt; None:
         super().__init__()
-        self.scale = alpha / r
-        self.linear = nn.Linear(in_features, out_features, bias=False)
-        self.linear.weight.requires_grad = False  # Freeze base layer
+        self.base_layer = base_layer
+        self.base_layer.weight.requires_grad_(False)
+        if self.base_layer.bias is not None:
+            self.base_layer.bias.requires_grad_(False)
 
-        self.lora_A = nn.Parameter(torch.randn(r, in_features) * 0.01)
-        self.lora_B = nn.Parameter(torch.zeros(out_features, r))
+        self.d_out, self.d_in = base_layer.weight.shape
+        self.rank = rank
+        self.scaling = alpha / math.sqrt(rank) if use_rslora else alpha / float(rank)
         self.merged = False
 
-    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
-        if self.merged:
-            return self.linear(x)
-        return self.linear(x) + ((x @ self.lora_A.t()) @ self.lora_B.t()) * self.scale
+        # Low-rank factors: A ~ Kaiming uniform, B = 0 =&gt; Delta W = 0 at init
+        self.lora_A = nn.Parameter(torch.empty(rank, self.d_in))          # (r, d_in)
+        self.lora_B = nn.Parameter(torch.zeros(self.d_out, rank))         # (d_out, r)
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+        self.dropout = nn.Dropout(p=dropout)
 
-    def merge(self):
-        &quot;&quot;&quot;Adds the adapter into the base weights for fast inference.&quot;&quot;&quot;
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        &quot;&quot;&quot;
+        x: Shape (B, S, d_in) -&gt; returns (B, S, d_out)
+        &quot;&quot;&quot;
+        if self.merged:
+            return self.base_layer(x)
+
+        base_out = self.base_layer(x)                                     # (B, S, d_out)
+        low_rank = F.linear(self.dropout(x), self.lora_A)                 # (B, S, r)
+        delta_out = F.linear(low_rank, self.lora_B) * self.scaling        # (B, S, d_out)
+        return base_out + delta_out
+
+    @torch.no_grad()
+    def merge_weights(self) -&gt; None:
         if not self.merged:
-            self.linear.weight.data += (self.lora_B @ self.lora_A) * self.scale
-            self.merged = True</code></pre></div>
-<hr>
-<h2 id="3-real-world-applications-today">3. Real-World Applications Today</h2>
+            delta_w = (self.lora_B @ self.lora_A) * self.scaling          # (d_out, d_in)
+            self.base_layer.weight.add_(delta_w.to(self.base_layer.weight.dtype))
+            self.merged = True
+
+    @torch.no_grad()
+    def unmerge_weights(self) -&gt; None:
+        if self.merged:
+            delta_w = (self.lora_B @ self.lora_A) * self.scaling          # (d_out, d_in)
+            self.base_layer.weight.sub_(delta_w.to(self.base_layer.weight.dtype))
+            self.merged = False
+
+
+class DoRALinear(nn.Module):
+    &quot;&quot;&quot;
+    Weight-Decomposed Low-Rank Adaptation (Liu et al., 2024).
+    Decouples row-wise magnitude m in R^{d_out} from low-rank directional update.
+    &quot;&quot;&quot;
+
+    def __init__(
+        self,
+        base_layer: nn.Linear,
+        rank: int = 16,
+        alpha: float = 32.0,
+    ) -&gt; None:
+        super().__init__()
+        self.base_layer = base_layer
+        self.base_layer.weight.requires_grad_(False)
+        self.d_out, self.d_in = base_layer.weight.shape
+        self.scaling = alpha / float(rank)
+
+        self.lora_A = nn.Parameter(torch.empty(rank, self.d_in))          # (r, d_in)
+        self.lora_B = nn.Parameter(torch.zeros(self.d_out, rank))         # (d_out, r)
+        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
+
+        # Initialize magnitude m to row-wise L2 norms of W_0
+        init_mag = self.base_layer.weight.detach().norm(p=2, dim=1)       # (d_out,)
+        self.magnitude = nn.Parameter(init_mag.clone())                   # (d_out,)
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        &quot;&quot;&quot;
+        x: Shape (B, S, d_in) -&gt; returns (B, S, d_out)
+        &quot;&quot;&quot;
+        # Materialize directional weight V = W_0 + (alpha/r) B A
+        delta_w = (self.lora_B @ self.lora_A) * self.scaling              # (d_out, d_in)
+        V = self.base_layer.weight + delta_w                              # (d_out, d_in)
+
+        # Detach denominator norm per Liu et al. (2024) for memory-efficient gradient flow
+        row_norm = V.norm(p=2, dim=1, keepdim=True).detach().clamp(min=1e-8)  # (d_out, 1)
+        scale = self.magnitude.unsqueeze(1) / row_norm                    # (d_out, 1)
+        adapted_weight = scale * V                                        # (d_out, d_in)
+        return F.linear(x, adapted_weight, self.base_layer.bias)          # (B, S, d_out)
+
+
+# Exact 16-level NF4 codebook (Dettmers et al., 2023) normalized to [-1, 1]
+NF4_CODEBOOK = torch.tensor(
+    [
+        -1.0, -0.6961928009986877, -0.5250730514526367, -0.39491748809814453,
+        -0.28444138169288635, -0.18477343022823334, -0.09105003625154495, 0.0,
+        0.07958029955625534, 0.16093020141124725, 0.24611230194568634,
+        0.33791524171829224, 0.44070982933044434, 0.5626170039176941,
+        0.7229568362236023, 1.0,
+    ],
+    dtype=torch.float32,
+)
+
+
+def quantize_nf4_blockwise(
+    weight: torch.Tensor,          # Shape: (d_out, d_in)
+    block_size: int = 64,
+) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+    &quot;&quot;&quot;
+    Blockwise absmax NF4 quantization.
+    Returns:
+        q_indices: uint8 tensor of shape (num_blocks, block_size) with values in [0, 15]
+        absmax:    fp32 tensor of shape (num_blocks, 1)
+    &quot;&quot;&quot;
+    flat = weight.detach().float().reshape(-1)
+    assert flat.numel() % block_size == 0, &quot;Element count must be divisible by block_size.&quot;
+    blocks = flat.view(-1, block_size)                                    # (N_blk, B_1)
+
+    absmax = blocks.abs().amax(dim=-1, keepdim=True).clamp(min=1e-8)      # (N_blk, 1)
+    normed = blocks / absmax                                              # (N_blk, B_1)
+
+    codebook = NF4_CODEBOOK.to(weight.device)                             # (16,)
+    # Nearest-centroid lookup via broadcast distance: (N_blk, B_1, 16)
+    dists = (normed.unsqueeze(-1) - codebook.view(1, 1, -1)).abs()
+    q_indices = dists.argmin(dim=-1).to(torch.uint8)                      # (N_blk, B_1)
+    return q_indices, absmax</code></pre></div>
+<h3 id="production-engineering-best-practices">Production Engineering Best Practices</h3>
 <ul>
-<li><strong>Chat and instruction models:</strong> turns open base models like LLaMA, Mistral, or Qwen into specialized assistants using question-and-answer datasets.</li>
-<li><strong>Vertical technical specialization:</strong> trains models for medicine (diagnostic reports) or law (contract analysis) without erasing general linguistic fluency.</li>
-<li><strong>Efficient multi-tenant serving:</strong> tools such as vLLM and LoRAX keep a single large base model in VRAM and swap lightweight adapters (50 to 100 MB) per user, cutting operating costs by over 80%.</li>
-<li><strong>Image generation and artistic styles:</strong> on generators like Stable Diffusion or Flux, creators share compact LoRA adapters that capture specific characters or visual styles.</li>
+<li><strong>Target Module Selection:</strong> Early LoRA papers adapted only $W_q$ and $W_v$ attention projections. Subsequent ablation studies (Dettmers et al., 2023; Biderman et al., 2024) established that adapting <strong>all linear layers</strong>—attention ($W_q, W_k, W_v, W_o$) plus SwiGLU MLP projections ($W_{\text{gate}}, W_{\text{up}}, W_{\text{down}}$)—is far more impactful than increasing rank $r$ on attention projections alone.</li>
+<li><strong>Multi-LoRA Batched Serving:</strong> When serving $K$ enterprise tenants on a single GPU, merging weights per tenant is infeasible. Systems like Punica and S-LoRA store base weights $W_0$ once and execute $y_i = W_0 x_i + \frac{\alpha_i}{r_i} B_{c(i)} (A_{c(i)} x_i)$ using fused segmented matrix-vector kernels, hosting over 1,000 concurrent LoRA adapters on a single 80 GB A100 with $&lt; 15\%$ throughput loss.</li>
+<li><strong>LoRA+ Optimizer Configuration:</strong> Assign separate parameter groups in AdamW so <code class="ia-inline-code">lora_B</code> uses learning rate $\eta_B = 16\,\eta_A$ (e.g., $\eta_A = 5 \times 10^{-5}$, $\eta_B = 8 \times 10^{-4}$), accelerating convergence by $1.5\times\text{--}2\times$ on reasoning and coding datasets.</li>
 </ul>
 <hr>
-<h2 id="4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Criterion</th><th>Full Fine-Tuning (FFT)</th><th>LoRA</th><th>QLoRA</th></tr></thead><tbody><tr><td><strong>Trained parameters</strong></td><td>100%</td><td>0.05% to 1%</td><td>0.05% to 1%</td></tr><tr><td><strong>Base model precision</strong></td><td>16-bit (FP16/BF16)</td><td>16-bit (FP16/BF16)</td><td>4-bit (NF4)</td></tr><tr><td><strong>Required VRAM (70B model)</strong></td><td>&gt; 1,100 GB</td><td>160 to 200 GB</td><td>48 to 55 GB</td></tr><tr><td><strong>Inference speed</strong></td><td>Native</td><td>Native (once merged)</td><td>Native (once merged)</td></tr><tr><td><strong>Catastrophic forgetting risk</strong></td><td>High</td><td>Minimal (fixed base)</td><td>Minimal (fixed base)</td></tr><tr><td><strong>Resulting file size</strong></td><td>~140 GB</td><td>50 to 200 MB</td><td>50 to 200 MB</td></tr></tbody></table></div>
-<h3 id="practical-limitations-and-risks">Practical limitations and risks</h3>
-<ul>
-<li><strong>Learning skills vs. memorizing facts:</strong> LoRA excels at tuning style, format, and reasoning. When a model must memorize thousands of new documents absent from pretraining, it is better paired with Retrieval-Augmented Generation (RAG).</li>
-<li><strong>QLoRA training overhead:</strong> dequantizing weights from 4 bits to 16 bits on every iteration makes QLoRA training roughly 20% to 35% slower than standard 16-bit LoRA.</li>
-<li><strong>Adapter merging interference:</strong> combining multiple LoRA adapters via weighted averages can create conflicts if they modified the same neural circuits for incompatible tasks.</li>
-</ul>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<h3 id="comparison-of-fine-tuning-peft-paradigms-70b-class-decoder-transformer">Comparison of Fine-Tuning &amp; PEFT Paradigms (70B-Class Decoder Transformer)</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Method</th><th>Trainable Params (%)</th><th>Static Memory (70B, AdamW)</th><th>Inference Overhead (Merged)</th><th>Catastrophic Forgetting</th><th>Best Use Case</th></tr></thead><tbody><tr><td>Full SFT (BF16 + FP32 states)</td><td>$100\%$</td><td>$\approx 1{,}120\text{ GB}$</td><td>$0\%$</td><td>High (large spectral drift)</td><td>Massive domain shift, continual pretraining</td></tr><tr><td>LoRA (Attention $Q, V$ only)</td><td>$\approx 0.08\%$</td><td>$\approx 141\text{ GB}$</td><td>$0\%$</td><td>Very Low</td><td>Simple formatting, classification</td></tr><tr><td>LoRA (All Linear, $r=32\text{--}64$)</td><td>$\approx 0.8\%\text{--}1.6\%$</td><td>$\approx 150\text{--}158\text{ GB}$</td><td>$0\%$</td><td>Low</td><td>Instruction tuning, coding, reasoning</td></tr><tr><td>QLoRA (NF4 + DQ, All Linear)</td><td>$\approx 0.8\%\text{--}1.6\%$</td><td>$\approx 45\text{--}54\text{ GB}$</td><td>$0\%$ (if merged to BF16)</td><td>Low</td><td>Single-GPU / low-budget 70B adaptation</td></tr><tr><td>DoRA (All Linear, $r=16\text{--}32$)</td><td>$\approx 0.85\%$</td><td>$\approx 151\text{ GB}$</td><td>$0\%$</td><td>Low</td><td>Closing final accuracy gap vs. full SFT</td></tr><tr><td>Bottleneck Adapters</td><td>$\approx 1\%\text{--}3\%$</td><td>$\approx 160\text{ GB}$</td><td>$+5\%\text{--}15\%$ latency</td><td>Low</td><td>Legacy modular encoder architectures</td></tr><tr><td>Prefix-Tuning</td><td>$\approx 0.1\%$</td><td>$\approx 142\text{ GB}$</td><td>Reduced context window</td><td>Very Low</td><td>Lightweight multi-task steering</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Rank Starvation and Capacity Ceiling (&quot;LoRA Learns Less and Forgets Less&quot;).</strong> Biderman et al. (2024) demonstrated across math and programming benchmarks that while LoRA closely matches full fine-tuning on stylistic alignment and instruction following, it systematically underperforms full SFT when injecting vast quantities of novel factual knowledge or training on $&gt; 10^9$ domain tokens. The low-rank bottleneck acts as an implicit regularizer: it protects base capabilities against forgetting, but imposes an information-theoretic ceiling when the required update matrix $\Delta W^*$ has high stable rank.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Quantization-Merging Mismatch in QLoRA.</strong> Merging a BF16 LoRA adapter back into a 4-bit quantized base checkpoint and re-quantizing to 4-bit introduces double quantization noise, frequently degrading benchmark accuracy by 2–5 points. Production deployments must either merge $\Delta W$ into the full-precision BF16 base checkpoint before applying post-training quantization (AWQ/FP8), or use quantization-aware adapter methods (QA-LoRA).</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Training Instability from Unscaled $\alpha / r$ and Learning Rate Mismatch.</strong> Setting $\alpha$ arbitrarily while sweeping rank $r$ shifts the effective gradient magnitude; pairing a large learning rate ($&gt; 5 \times 10^{-4}$) with unregularized adapters causes norm explosion in $BA$, producing degenerate repetitive text.</p></div></div>
+<h3 id="open-research-frontiers">Open Research Frontiers</h3>
+<ol>
+<li><strong>Memory-Efficient Full-Rank Training (GaLore):</strong> Projecting gradients onto dynamically refreshed low-rank subspaces during optimization (Zhao et al., 2024) achieves full-rank weight trajectories while maintaining LoRA-level optimizer memory.</li>
+<li><strong>Representation Fine-Tuning (ReFT):</strong> Intervening directly on hidden activations $h + R^\top (W h + b - R h)$ in linear subspaces (Wu et al., 2024) achieves strong adaptation with $10\times\text{--}50\times$ fewer parameters than LoRA.</li>
+<li><strong>Sparse &amp; Composable Adapter Routing:</strong> Dynamically combining task-specific LoRA experts per token via Mixture-of-LoRAs (MoLoRA) routing networks without re-training the frozen backbone.</li>
+</ol>
 <hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Static GPU Memory Budget: Full SFT vs. QLoRA for a 70B Model</h4></div><div class="ia-exercise-body"><p>Consider a $P = 70 \times 10^9$ parameter Transformer. Compare the exact static training memory (in GB, using $10^9$ bytes/GB, excluding activations) for:</p>
+<ol>
+<li>Full mixed-precision BF16 supervised fine-tuning with AdamW (2 bytes BF16 weights, 2 bytes BF16 gradients, 4 bytes FP32 master copy, 8 bytes FP32 AdamW first and second moments).</li>
+<li>QLoRA using 4-bit NF4 base weights with Double Quantization ($B_1 = 64$, $B_2 = 256$) and BF16 LoRA adapters covering $1\%$ of total parameters ($P_{\text{train}} = 0.01 P$), trained with AdamW.</li>
+<li>Determine the memory compression ratio and verify whether the static state fits on a single 80 GB H100 GPU.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Full SFT static memory:</strong></li>
+</ol>
+<p>Each of the $P = 70 \times 10^9$ parameters requires $2 + 2 + 4 + 8 = 16$ bytes:</p>
+<div class="ia-math-block">$$
+\text{Mem}_{\text{Full}} = 16 \times 70 \times 10^9 \text{ bytes} = 1{,}120 \text{ GB}.
+$$</div>
+<ol>
+<li><strong>QLoRA static memory:</strong></li>
+</ol>
 <ul>
-<li><strong>Large Language Models (LLMs) and Transformers:</strong> the modular architecture onto which LoRA adapters are attached.</li>
-<li><strong>Retrieval-Augmented Generation (RAG):</strong> a complementary method that injects updated external data without modifying model parameters.</li>
-<li><strong>Inference Quantization (AWQ, GPTQ, GGUF):</strong> techniques for compressing finished models so they run on consumer hardware.</li>
-<li><strong>Human Preference Alignment (DPO and RLHF):</strong> response-optimization methods commonly trained via LoRA adapters.</li>
+<li><strong>Frozen NF4 base weights with Double Quantization:</strong> Each weight uses $4$ bits plus metadata overhead $\frac{8}{64} + \frac{32}{64 \times 256} = 0.12695$ bits, totaling $4.12695$ bits/param ($0.51587$ bytes/param):</li>
 </ul>
+<div class="ia-math-block">$$
+\text{Mem}_{\text{base}} = 0.51587 \times 70 \times 10^9 \text{ bytes} \approx 36.11 \text{ GB}.
+$$</div>
+<ul>
+<li><strong>Trainable BF16 LoRA adapters ($P_{\text{train}} = 0.7 \times 10^9$):</strong> Each trainable parameter requires $16$ bytes (weights, gradients, FP32 master, AdamW moments):</li>
+</ul>
+<div class="ia-math-block">$$
+\text{Mem}_{\text{adapters}} = 16 \times 0.7 \times 10^9 \text{ bytes} = 11.20 \text{ GB}.
+$$</div>
+<ul>
+<li><strong>Total QLoRA static memory:</strong></li>
+</ul>
+<div class="ia-math-block">$$
+\text{Mem}_{\text{QLoRA}} = 36.11 + 11.20 = 47.31 \text{ GB}.
+$$</div>
+<ol>
+<li><strong>Compression ratio and hardware fit:</strong></li>
+</ol>
+<div class="ia-math-block">$$
+\text{Ratio} = \frac{1{,}120}{47.31} \approx 23.67\times.
+$$</div>
+<p>Because $47.31\text{ GB} &lt; 80\text{ GB}$, the entire static training state leaves $\approx 32.7\text{ GB}$ of headroom on a single 80 GB H100 GPU for batch activations (especially when paired with gradient checkpointing).</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Variance Analysis of Standard LoRA vs. Rank-Stabilized LoRA (rsLoRA)</h4></div><div class="ia-exercise-body"><p>Suppose $A \in \mathbb{R}^{r \times d}$ has i.i.d. entries with mean $0$ and variance $\sigma_A^2 = \frac{1}{d}$, $B \in \mathbb{R}^{d \times r}$ has i.i.d. entries (after initial training steps) with mean $0$ and variance $\sigma_B^2 = \sigma^2$, independent of $A$, and an input vector $x \in \mathbb{R}^d$ satisfies $\|x\|_2^2 = d$.</p>
+<ol>
+<li>Compute the variance of a single output coordinate $\Delta h_i = \gamma_r (B A x)_i$ as a function of the scaling factor $\gamma_r$ and rank $r$.</li>
+<li>Compare $\operatorname{Var}(\Delta h_i)$ as $r$ grows under standard LoRA ($\gamma_r = \alpha / r$) versus rsLoRA ($\gamma_r = \alpha / \sqrt{r}$).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Write $u = A x \in \mathbb{R}^r$. Each coordinate $u_k = \sum_{j=1}^{d} A_{kj} x_j$ has mean $0$ and variance:</li>
+</ol>
+<div class="ia-math-block">$$
+\operatorname{Var}(u_k) = \sum_{j=1}^{d} \operatorname{Var}(A_{kj}) x_j^2 = \frac{1}{d} \|x\|_2^2 = 1.
+$$</div>
+<p>Moreover, for $k \neq k'$, $u_k$ and $u_{k'}$ are uncorrelated because rows of $A$ are independent. Now consider the $i$-th output coordinate $\Delta h_i = \gamma_r \sum_{k=1}^{r} B_{ik} u_k$. By independence of $B$ and $A$ with zero means:</p>
+<div class="ia-math-block">$$
+\operatorname{Var}(\Delta h_i) = \gamma_r^2 \sum_{k=1}^{r} \operatorname{Var}(B_{ik}) \operatorname{Var}(u_k) = \gamma_r^2 \sum_{k=1}^{r} \sigma^2 \cdot 1 = \gamma_r^2 \, r \, \sigma^2.
+$$</div>
+<ol>
+<li>Substituting the two scaling rules:</li>
+</ol>
+<ul>
+<li><strong>Standard LoRA ($\gamma_r = \alpha / r$):</strong></li>
+</ul>
+<div class="ia-math-block">$$
+\operatorname{Var}(\Delta h_i) = \frac{\alpha^2}{r^2} \cdot r \sigma^2 = \frac{\alpha^2 \sigma^2}{r} = \Theta\!\left(\frac{1}{r}\right).
+$$</div>
+<p>As $r$ increases, the adapter contribution shrinks proportionally to $1/\sqrt{r}$ in standard deviation, suppressing learning at high ranks unless learning rates are rescaled.</p>
+<ul>
+<li><strong>rsLoRA ($\gamma_r = \alpha / \sqrt{r}$):</strong></li>
+</ul>
+<div class="ia-math-block">$$
+\operatorname{Var}(\Delta h_i) = \frac{\alpha^2}{r} \cdot r \sigma^2 = \alpha^2 \sigma^2 = \Theta(1).
+$$</div>
+<p>The output variance becomes completely invariant to $r$, allowing practitioners to scale adapter rank smoothly for higher-capacity tasks.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Exact Directional Gradient in DoRA Without Norm Detachment</h4></div><div class="ia-exercise-body"><p>Consider the $i$-th output row of a DoRA layer: $w_i = m_i \frac{v_i}{\|v_i\|_2}$, where $m_i \in \mathbb{R}_{&gt;0}$ and $v_i \in \mathbb{R}^{d_{\text{in}}} \setminus \{\mathbf{0}\}$. Let $g_i = \frac{\partial \mathcal{L}}{\partial w_i} \in \mathbb{R}^{d_{\text{in}}}$.</p>
+<ol>
+<li>Derive the exact gradients $\frac{\partial \mathcal{L}}{\partial m_i}$ and $\frac{\partial \mathcal{L}}{\partial v_i}$ (including differentiation through $\|v_i\|_2$).</li>
+<li>Prove geometrically that $\frac{\partial \mathcal{L}}{\partial v_i}$ is strictly orthogonal to $v_i$, and explain why this stabilizes directional learning.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Let $\hat{v}_i = \frac{v_i}{\|v_i\|_2}$ denote the unit direction vector so that $w_i = m_i \hat{v}_i$. Differentiating with respect to the scalar $m_i$ directly gives:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial m_i} = g_i^\top \frac{\partial w_i}{\partial m_i} = g_i^\top \hat{v}_i = \frac{g_i^\top v_i}{\|v_i\|_2}.
+$$</div>
+<p>For $v_i$, compute the Jacobian of the normalization map $\hat{v}_i = v_i (v_i^\top v_i)^{-1/2}$:</p>
+<div class="ia-math-block">$$
+\frac{\partial \hat{v}_i}{\partial v_i} = \frac{1}{\|v_i\|_2} I - \frac{v_i v_i^\top}{\|v_i\|_2^3} = \frac{1}{\|v_i\|_2}\!\left(I - \hat{v}_i \hat{v}_i^\top\right).
+$$</div>
+<p>By the chain rule, $\frac{\partial \mathcal{L}}{\partial v_i} = m_i \left(\frac{\partial \hat{v}_i}{\partial v_i}\right)^\top g_i$:</p>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial v_i} = \frac{m_i}{\|v_i\|_2}\!\left(I - \hat{v}_i \hat{v}_i^\top\right) g_i = \frac{m_i}{\|v_i\|_2}\!\left(g_i - (g_i^\top \hat{v}_i)\hat{v}_i\right).
+$$</div>
+<ol>
+<li>Taking the inner product with $v_i = \|v_i\|_2 \hat{v}_i$:</li>
+</ol>
+<div class="ia-math-block">$$
+v_i^\top \frac{\partial \mathcal{L}}{\partial v_i} = m_i \left( \hat{v}_i^\top g_i - (g_i^\top \hat{v}_i)(\hat{v}_i^\top \hat{v}_i) \right) = m_i \left(\hat{v}_i^\top g_i - \hat{v}_i^\top g_i\right) = 0.
+$$</div>
+<p>Thus $\frac{\partial \mathcal{L}}{\partial v_i}$ lies purely in the tangent hyperplane orthogonal to $v_i$. Geometrically, any radial component of the gradient is absorbed exclusively by the scalar magnitude parameter $m_i$, while the low-rank factors $B, A$ expend 100% of their rank capacity on pure angular rotation of the weight rows.</p></div></details></div>
+<hr>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li>Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., &amp; Chen, W. (2022). LoRA: Low-Rank Adaptation of Large Language Models. <em>International Conference on Learning Representations (ICLR)</em>. <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener noreferrer">arXiv:2106.09685</a></li>
+<li>Dettmers, T., Pagnoni, A., Holtzman, A., &amp; Zettlemoyer, L. (2023). QLoRA: Efficient Finetuning of Quantized LLMs. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36. <a href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener noreferrer">arXiv:2305.14314</a></li>
+<li>Liu, S.-Y., Wang, C.-Y., Yin, H., Molchanov, P., Wang, Y.-C. F., Cheng, K.-T., &amp; Chen, M.-H. (2024). DoRA: Weight-Decomposed Low-Rank Adaptation. <em>International Conference on Machine Learning (ICML)</em>.</li>
+<li>Aghajanyan, A., Gupta, S., &amp; Zettlemoyer, L. (2021). Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning. <em>Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics (ACL)</em>, 7319–7328.</li>
+<li>Biderman, D., Portes, J., Ortiz, J. J. G., Paul, M., Greengard, P., Jennings, C., King, D., Havens, S., Chiley, V., Frankle, J., Blakeney, C., &amp; Cunningham, J. P. (2024). LoRA Learns Less and Forgets Less. <em>Transactions on Machine Learning Research (TMLR)</em>.</li>
+<li>Hayou, S., Ghosh, N., &amp; Yu, B. (2024). LoRA+: Efficient Low Rank Adaptation of Large Models. <em>International Conference on Machine Learning (ICML)</em>.</li>
+<li>Kalajdzievski, D. (2023). A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA. <em>Preprint</em>.</li>
+<li>Houlsby, N., Giurgiu, A., Jastrzebski, S., Morrone, B., De Laroussilhe, Q., Gesmundo, A., Attariyan, M., &amp; Gelly, S. (2019). Parameter-Efficient Transfer Learning for NLP. <em>International Conference on Machine Learning (ICML)</em>, 2790–2799.</li>
+<li>Li, X. L., &amp; Liang, P. (2021). Prefix-Tuning: Optimizing Continuous Prompts for Generation. <em>Proceedings of ACL-IJCNLP</em>, 4582–4597.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_fine_tuning_lora,
+  author       = {{Ruichis Lab}},
+  title        = {{Fine-Tuning, LoRA &amp; QLoRA}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/fine-tuning-lora.html)},
+  note         = {Graduate Monograph RL-336F}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Fine-Tuning, LoRA &amp; QLoRA [Course Monograph RL-336F]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/fine-tuning-lora.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/llms-language-models.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg></span>
-          <div><strong>Large Language Models (LLMs)</strong><span>Intermediate - 8 min</span></div>
+          <div><strong>Large Language Models (LLMs)</strong><span>RL-224L - 14–18 min</span></div>
         </a>
                 <a href="/encyclopedia/open-source-local-ai.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></span>
-          <div><strong>Open-Source AI &amp; Local Models on Your PC</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>Open-Source AI &amp; Local Models on Your PC</strong><span>RL-336O - 13–16 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-hardware-gpu-inference.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.2h.01"/><path d="M8 16.8h.01"/></svg></span>
-          <div><strong>AI Hardware, GPUs &amp; Quantization</strong><span>Advanced - 8 min</span></div>
+          <div><strong>AI Hardware, GPUs &amp; Quantization</strong><span>RL-336H - 15–19 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -374,12 +668,16 @@ class LoRALayer(nn.Module):
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -391,7 +689,28 @@ class LoRALayer(nn.Module):
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

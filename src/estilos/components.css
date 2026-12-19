@@ -1,4 +1,4 @@
-/* Componentes Profesionales y Modernos - Tema Oscuro */
+/* Componentes Profesionales — Laboratorio Tecnológico Oscuro */
 
 /* --- BOTONES --- */
 .btn-cyber {
@@ -7,44 +7,46 @@
   justify-content: center;
   gap: var(--spacing-sm);
   padding: 0.75rem 1.5rem;
-  background-color: var(--primary-color);
-  border: var(--border-width) solid var(--primary-color);
-  color: var(--background-primary);
-  font-family: var(--font-heading);
+  background-color: #2563EB;
+  border: var(--border-width) solid #2563EB;
+  color: #FFFFFF;
+  font-family: var(--font-primary);
   font-size: var(--text-sm);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.04em;
   text-decoration: none;
   border-radius: var(--border-radius-md);
   cursor: pointer;
   transition: all var(--transition-base);
-  box-shadow: 0 0 15px rgba(0, 168, 255, 0.3);
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.24);
 }
 
 .btn-cyber:hover {
-  background-color: var(--accent-color);
-  border-color: var(--accent-color);
-  color: var(--background-primary);
-  box-shadow: 0 0 25px rgba(0, 255, 209, 0.5);
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.34);
   transform: translateY(-2px);
 }
 
 .btn-cyber.secondary {
   background-color: transparent;
   color: var(--primary-color);
-  border-color: var(--primary-color);
+  border-color: var(--border-color);
+  box-shadow: none;
 }
 
 .btn-cyber.secondary:hover {
-  background-color: var(--primary-color);
-  color: var(--background-primary);
+  background-color: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
 }
 
 /* --- TARJETAS (CARDS) --- */
 .card-cyber {
-  background-color: var(--background-secondary);
-  border: var(--border-width) solid var(--border-color);
+  background-color: var(--surface-card);
+  border: var(--border-width) solid var(--border-subtle);
   border-radius: var(--border-radius-lg);
   padding: var(--spacing-xl);
   box-shadow: var(--shadow-md);
@@ -54,18 +56,18 @@
 .card-cyber:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
-  border-color: var(--primary-color);
+  border-color: var(--border-color);
 }
 
 .card-header {
   padding-bottom: var(--spacing-md);
   margin-bottom: var(--spacing-lg);
-  border-bottom: var(--border-width) solid var(--border-color);
+  border-bottom: var(--border-width) solid var(--border-subtle);
 }
 
 .card-title {
   font-size: var(--text-xl);
-  color: var(--primary-color);
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -78,7 +80,7 @@
 
 .input-cyber {
   background-color: var(--background-primary);
-  border: var(--border-width) solid var(--border-color);
+  border: var(--border-width) solid var(--border-subtle);
   border-radius: var(--border-radius-md);
   padding: 0.75rem 1rem;
   font-family: var(--font-primary);
@@ -89,35 +91,35 @@
 .input-cyber:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 10px rgba(0, 168, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
 }
 
 .input-cyber::placeholder {
-  color: var(--text-secondary);
-  opacity: 0.8;
+  color: var(--text-muted);
+  opacity: 0.9;
 }
 
 /* --- BADGES --- */
 .badge-cyber {
-  background-color: var(--primary-color);
-  color: var(--background-primary);
+  background-color: #2563EB;
+  color: #FFFFFF;
 }
 
 /* --- SCROLLBAR ESTILIZADO --- */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background-secondary);
+  background: var(--background-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary-color);
-  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.32);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-color);
+  background: var(--primary-color);
 }

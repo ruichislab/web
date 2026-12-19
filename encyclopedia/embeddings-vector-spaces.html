@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Embeddings &amp; Vector Search | Ruichis Lab</title>
   <meta name="description" content="How AI maps words, sentences, and images into numerical coordinates to retrieve related meaning even without exact keyword matches.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Embeddings &amp; Vector Search | Ruichis Lab">
   <meta name="twitter:description" content="How AI maps words, sentences, and images into numerical coordinates to retrieve related meaning even without exact keyword matches.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "How AI maps words, sentences, and images into numerical coordinates to retrieve related meaning even without exact keyword matches.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 964,
-      "timeRequired": "PT6M",
+      "wordCount": 3594,
+      "timeRequired": "PT13M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Embeddings, Vectors, Cosine Similarity, HNSW, Search",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/embeddings-vector-spaces.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/embeddings-espacios-vectoriales.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Embeddings &amp; Vector Search</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermediate</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 6 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg> Agents, RAG &amp; Prompts</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,113 +187,312 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-224V</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> LLMs &amp; Transformers (CS224N)</span>
+            <span class="ia-math-depth-pill">Depth: Graduate</span>
+            <span class="ia-meta-stat">~3,594 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/encyclopedia/machine-learning.html" class="ia-prereq-chip"><span>RL-229</span> Machine Learning: How Machines Learn</a>
+                <a href="/encyclopedia/transformers-attention.html" class="ia-prereq-chip"><span>RL-224N</span> Transformer Architecture &amp; Self-Attention</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#cosine-similarity">Cosine Similarity</a></li>
-              <li class="toc-sub"><a href="#contrastive-training">Contrastive Training</a></li>
-              <li class="toc-sub"><a href="#fast-search-with-hnsw">Fast Search with HNSW</a></li>
-              <li class="toc-main"><a href="#3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</a></li>
-              <li class="toc-main"><a href="#4-what-it-does-well-where-it-fails-and-what-risks-it-poses">4. What It Does Well, Where It Fails, and What Risks It Poses</a></li>
-              <li class="toc-sub"><a href="#main-limitations-and-risks">Main Limitations and Risks</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub"><a href="#hyperspherical-metric-equivalence-cosine-inner-product-and-ell-2">Hyperspherical Metric Equivalence: Cosine, Inner Product, and $\ell_2$</a></li>
+              <li class="toc-sub"><a href="#infonce-contrastive-loss-mutual-information-and-alignment-uniformity">InfoNCE Contrastive Loss, Mutual Information, and Alignment-Uniformity</a></li>
+              <li class="toc-sub"><a href="#matryoshka-representations-and-late-interaction-colbert">Matryoshka Representations and Late Interaction (ColBERT)</a></li>
+              <li class="toc-sub"><a href="#sublinear-ann-theory-hnsw-and-product-quantization-pq">Sublinear ANN Theory: HNSW and Product Quantization (PQ)</a></li>
+              <li class="toc-sub"><a href="#asymptotic-complexity">Asymptotic Complexity</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="embeddings-vector-spaces" data-canonical-id="embeddings-espacios-vectoriales" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="embeddings-and-vector-spaces-the-mathematical-map-of-meaning">Embeddings and Vector Spaces: The Mathematical Map of Meaning</h1>
-<p>Computers do not understand the meaning of words or images; to a processor, everything boils down to strings of zeros and ones. If we want a machine to recognize that &quot;physician&quot; and &quot;doctor&quot; express the same idea, or that searching for &quot;fix a faucet&quot; relates to &quot;plumbing,&quot; we must translate those concepts into comparable numerical coordinates. That representation is called an <em>embedding</em>.</p>
-<blockquote><strong>In short:</strong> An embedding is a list of numbers that summarizes the meaning of a piece of data, placing it on a mathematical map where similar concepts sit close together and unrelated ones stay far apart.</blockquote>
+                <h1 id="embeddings-contrastive-vector-spaces-and-approximate-nearest-neighbor-search">Embeddings, Contrastive Vector Spaces, and Approximate Nearest Neighbor Search</h1>
+<p>Dense vector embeddings map discrete, unstructured objects—natural language passages, source code, images, audio clips, and molecular graphs—into continuous low-dimensional manifolds where geometric proximity directly encodes semantic similarity. Rather than relying on brittle lexical overlap, neural bi-encoders learn metric spaces via contrastive mutual-information maximization, placing semantically equivalent inputs near each other on the unit hypersphere $\mathbb{S}^{d-1}$ while dispersing unrelated items uniformly. At production scale—tens of millions to billions of vectors—turning these continuous representations into millisecond-latency retrieval engines requires specialized Approximate Nearest Neighbor (ANN) data structures combining navigable proximity graphs (HNSW, Vamana) with subspace compression (Product and Binary Quantization).</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Modern semantic retrieval decouples representation learning from search geometry into two coupled optimization problems: <strong>contrastive metric learning</strong> shapes an isotropic hyperspherical manifold maximizing alignment and uniformity, while <strong>sublinear ANN indexing</strong> trades bounded recall loss for orders-of-magnitude gains in memory bandwidth and query latency.</p></div></div>
 <hr>
-<h2 id="1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</h2>
-<p>Before modern embeddings, computing treated words as isolated labels using <em>one-hot</em> encoding. In a 50,000-word vocabulary, each term was stored as a list of 50,000 slots filled with zeros and a single &quot;1&quot; at that word's position. With that approach, the mathematical distance between &quot;dog&quot; and &quot;cat&quot; was identical to the distance between &quot;dog&quot; and &quot;submarine&quot;: zero computable overlap.</p>
-<p>To overcome this limit, researchers turned to the principle stated by British linguist John Rupert Firth in 1957: <em>&quot;You shall know a word by the company it keeps.&quot;</em> In any body of text, terms like &quot;dog,&quot; &quot;puppy,&quot; and &quot;pet&quot; appear alongside similar words (&quot;bark,&quot; &quot;walk,&quot; &quot;vet&quot;). Shared context defines meaning.</p>
-<p>A simple analogy is a book club. Instead of listing members by name, suppose you score each person from 1 to 10 on three themes—science fiction, cooking, and history. Every member now occupies a physical spot in a three-dimensional room. Two fans of cooking and history will stand talking close together, while someone who reads only science fiction sits at the far side of the room.</p>
-<p>Artificial intelligence does the same thing, except instead of 3 axes, the space typically spans between 256 and 1,536 abstract dimensions.</p>
-<p>In 2013, Tomáš Mikolov and his team at Google published Word2Vec, showing that these vectors could solve analogies through basic algebra:</p>
-<p>vector(&quot;king&quot;) - vector(&quot;man&quot;) + vector(&quot;woman&quot;) ≈ vector(&quot;queen&quot;)</p>
-<p>With the arrival of the Transformer architecture in 2017 and models like BERT in 2018, embeddings shifted from static to contextual: the word &quot;bank&quot; receives different coordinates when paired with &quot;money&quot; than when paired with &quot;river.&quot;</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Vector-space semantics originated with the distributional hypothesis (Harris, 1954; Firth, 1957)—words occurring in similar contexts carry similar meanings—operationalized via Latent Semantic Analysis (Deerwester et al., 1990) through truncated Singular Value Decomposition of term-document matrices. Mikolov et al. (2013) and Pennington et al. (2014) replaced global sparse factorizations with dense neural word embeddings (Word2Vec Skip-gram with Negative Sampling and GloVe), revealing linear analogical structure in $\mathbb{R}^d$.</p>
+<p>Static word vectors collapsed polysemous words into a single point. Contextual Transformer encoders (BERT, RoBERTa) resolved ambiguity, and Reimers &amp; Gurevych (2019) together with Karpukhin et al. (2020, DPR) showed that pooling Transformer representations under contrastive dual-encoder training outperforms BM25 on open-domain semantic retrieval. Subsequent advances unified text and vision in shared hyperspherical spaces (CLIP, Radford et al., 2021), introduced token-level late interaction (ColBERT, Khattab &amp; Zaharia, 2020), and enabled elastic dimensionality truncation via Matryoshka Representation Learning (Kusupati et al., 2022). Simultaneously, vector indexing evolved beyond tree-based partitioning (which degrades to linear scans in high dimensions) through Product Quantization (Jégou et al., 2011), Hierarchical Navigable Small World graphs (Malkov &amp; Yashunin, 2020), and SSD-native Vamana graphs (DiskANN).</p>
+<p>Formally, given an input space $\mathcal{X}$ and a corpus $\mathcal{C} = \{x_1, \dots, x_N\} \subset \mathcal{X}$, the representation and retrieval problem consists of:</p>
+<ol>
+<li>Learning an encoder $f_\theta: \mathcal{X} \to \mathbb{S}^{d-1}$ (or dual encoders $f_{\theta_q}, f_{\theta_d}$) such that relevant pairs $(q, d^+)$ maximize similarity $s(f_{\theta_q}(q), f_{\theta_d}(d^+))$ relative to non-relevant pairs $(q, d^-)$.</li>
+<li>Constructing an index $\mathcal{I}(\mathcal{C})$ that, for any query embedding $\mathbf{q} \in \mathbb{R}^d$, approximates the exact top-$k$ set $\mathcal{R}_k^*(\mathbf{q}) = \operatorname{arg\,top\text{-}}k_{i \in \{1,\dots,N\}} s(\mathbf{q}, \mathbf{v}_i)$ in sublinear time $o(N d)$ while maximizing $\text{Recall@}k = \frac{|\hat{\mathcal{R}}_k(\mathbf{q}) \cap \mathcal{R}_k^*(\mathbf{q})|}{k}$.</li>
+</ol>
 <hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<p>The system ties together three components: measuring closeness, shaping the map, and accelerating search.</p>
-<h3 id="cosine-similarity">Cosine Similarity</h3>
-<p>Measuring straight-line distance often fails for text, because a longer document accumulates larger values solely due to its length. Instead, systems use <strong>cosine similarity</strong>, which measures the angle between two vectors starting from the origin:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">                  A · B                ∑ (A[i] × B[i])
-similarity = --------------- = -----------------------------
-             ||A||₂ × ||B||₂   √(∑ (A[i])²) × √(∑ (B[i])²)</code></pre></div>
-<p>If two arrows point in the exact same direction, the angle is 0° and the cosine is 1 (complete affinity). If they are perpendicular, the result is 0. Once vectors are normalized to unit length, cosine similarity equals the dot product directly.</p>
-<h3 id="contrastive-training">Contrastive Training</h3>
-<p>Models are trained by pitting positive examples against negative ones with loss functions such as InfoNCE (Aaron van den Oord, 2018). Given a query, the algorithm updates its parameters to pull the correct answer closer and push unrelated passages apart, structuring the semantic space.</p>
-<h3 id="fast-search-with-hnsw">Fast Search with HNSW</h3>
-<p>Comparing a query against millions of vectors one by one would overwhelm a service. Instead, systems rely on <strong>HNSW</strong> (<em>Hierarchical Navigable Small World</em>, Malkov and Yashunin, 2016), a multi-layer graph inspired by transportation networks:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Layer 2 (Express highways):    [A] ------------------------&gt; [B]
-                                │                             │
-Layer 1 (Regional roads):      [A] ---------&gt; [C] ---------&gt; [B]
-                                │              │              │
-Layer 0 (Local streets):       [A]──[D]──[E]──[C]──[F]───────[B]──[G]</code></pre></div>
-<p>Search begins on the top layer with long hops and descends through denser layers until it finds the nearest neighbors in milliseconds.</p>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$f_\theta(x)$</td><td>$\mathbb{R}^d$ or $\mathbb{S}^{d-1}$</td><td>Neural embedding function mapping input $x$ to a $d$-dimensional vector</td></tr><tr><td>$\mathbf{q}, \mathbf{k}^+, \mathbf{k}_j^-$</td><td>$\mathbb{S}^{d-1}$</td><td>Unit-normalized query, positive key, and $j$-th negative key vectors</td></tr><tr><td>$\tau$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Contrastive softmax temperature hyperparameter</td></tr><tr><td>$B$</td><td>$\mathbb{Z}_{&gt;1}$</td><td>Contrastive batch size ($1$ positive and $B-1$ negatives)</td></tr><tr><td>$N, d$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Corpus cardinality and embedding dimensionality</td></tr><tr><td>$M, ef_{\text{search}}$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>HNSW maximum edges per node and dynamic candidate beam width</td></tr><tr><td>$M_{\text{pq}}, K^*$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Number of PQ subspaces and codebook centroids per subspace ($2^b$)</td></tr><tr><td>$\mathbf{c}_{m, k}$</td><td>$\mathbb{R}^{d / M_{\text{pq}}}$</td><td>$k$-th centroid in the $m$-th Product Quantization subspace</td></tr><tr><td>$S_{\text{MaxSim}}(Q, D)$</td><td>$\mathbb{R}$</td><td>Multi-vector late-interaction relevance score (ColBERT)</td></tr></tbody></table></div>
+<h3 id="hyperspherical-metric-equivalence-cosine-inner-product-and-ell-2">Hyperspherical Metric Equivalence: Cosine, Inner Product, and $\ell_2$</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p>For non-zero vectors $\mathbf{u}, \mathbf{v} \in \mathbb{R}^d$, the <strong>cosine similarity</strong> is $\cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u}^\top \mathbf{v}}{\|\mathbf{u}\|_2 \|\mathbf{v}\|_2}$. Projecting all embeddings onto the unit hypersphere $\mathbb{S}^{d-1} = \{\mathbf{z} \in \mathbb{R}^d : \|\mathbf{z}\|_2 = 1\}$ via $\hat{\mathbf{u}} = \mathbf{u}/\|\mathbf{u}\|_2$ induces exact monotonic equivalence among Cosine Similarity, Inner Product, and Squared Euclidean Distance:</p>
+<div class="ia-math-block">$$
+\|\hat{\mathbf{u}} - \hat{\mathbf{v}}\|_2^2 = \|\hat{\mathbf{u}}\|_2^2 + \|\hat{\mathbf{v}}\|_2^2 - 2\hat{\mathbf{u}}^\top \hat{\mathbf{v}} = 2\big(1 - \cos(\mathbf{u}, \mathbf{v})\big)
+$$</div></div></div>
+<p>When vectors are <strong>not</strong> unit-normalized, Maximum Inner Product Search (MIPS, $\arg\max_i \mathbf{q}^\top \mathbf{v}_i$) differs fundamentally from nearest-neighbor Euclidean search: inner product is not a metric (violating the triangle inequality and self-maximality, since $\|\mathbf{v}\|_2 &gt; \|\mathbf{q}\|_2$ can make $\mathbf{q}^\top \mathbf{v} &gt; \mathbf{q}^\top \mathbf{q}$). In recommendation systems, vector norms deliberately encode item popularity priors; in semantic text retrieval, normalizing onto $\mathbb{S}^{d-1}$ removes spurious length bias and reduces Cosine Search to fast SIMD dot products.</p>
+<h3 id="infonce-contrastive-loss-mutual-information-and-alignment-uniformity">InfoNCE Contrastive Loss, Mutual Information, and Alignment-Uniformity</h3>
+<p>Modern embedding models (E5, BGE, OpenAI text-embedding, CLIP) train via the <strong>InfoNCE</strong> (Noise-Contrastive Estimation) loss over a batch of $B$ positive pairs $\{(\mathbf{q}_i, \mathbf{k}_i^+)\}_{i=1}^B$ augmented with in-batch and mined hard negatives:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{InfoNCE}} = -\frac{1}{B} \sum_{i=1}^{B} \log \frac{\exp\!\big(\mathbf{q}_i^\top \mathbf{k}_i^+ / \tau\big)}{\exp\!\big(\mathbf{q}_i^\top \mathbf{k}_i^+ / \tau\big) + \sum_{j \ne i} \exp\!\big(\mathbf{q}_i^\top \mathbf{k}_j^+ / \tau\big)}
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem (InfoNCE Mutual Information Bound and Hyperspherical Decomposition)</div><div class="ia-callout-body"><p>Let $(Q, K)$ be jointly distributed random variables with $B - 1$ independent negatives drawn from the marginal $p(K)$. Then InfoNCE lower-bounds the mutual information $I(Q; K)$:</p>
+<div class="ia-math-block">$$
+I(Q; K) \ge \log(B) - \mathcal{L}_{\text{InfoNCE}}
+$$</div>
+<p>Furthermore, Wang and Isola (2020) proved that in the large-batch limit $B \to \infty$, $\mathcal{L}_{\text{InfoNCE}} - \log B$ decomposes into two geometric properties on $\mathbb{S}^{d-1}$:</p>
+<div class="ia-math-block">$$
+\lim_{B \to \infty} \big(\mathcal{L}_{\text{InfoNCE}} - \log B\big) = \underbrace{-\frac{1}{\tau}\,\mathbb{E}_{(q, k^+)} \big[\mathbf{q}^\top \mathbf{k}^+\big]}_{\text{Alignment}} + \underbrace{\mathbb{E}_{q}\left[\log \mathbb{E}_{k^-} \!\left[\exp\!\left(\frac{\mathbf{q}^\top \mathbf{k}^-}{\tau}\right)\right]\right]}_{\text{Uniformity}}
+$$</div></div></div>
+<p><em>Significance.</em> Alignment pulls positive pairs together so representations are invariant to paraphrase or modality; uniformity pushes all embeddings toward a uniform distribution on $\mathbb{S}^{d-1}$ (maximizing differential entropy) to prevent dimensional collapse. The temperature $\tau$ acts as a hardness penalty: small $\tau$ (typically $0.02$–$0.07$) concentrates gradients almost exclusively on the hardest false positives near the decision boundary.</p>
+<h3 id="matryoshka-representations-and-late-interaction-colbert">Matryoshka Representations and Late Interaction (ColBERT)</h3>
+<p>Standard dense embeddings lock deployment to a fixed dimension $d$. <strong>Matryoshka Representation Learning (MRL)</strong> optimizes a nested sum of contrastive losses over prefix slices $m \in \mathcal{M} = \{64, 128, 256, 512, 1024\}$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{MRL}}(\theta) = \sum_{m \in \mathcal{M}} c_m \, \mathcal{L}_{\text{InfoNCE}}\!\left(\frac{f_\theta(\cdot)_{1:m}}{\|f_\theta(\cdot)_{1:m}\|_2}\right)
+$$</div>
+<p>This packs coarse semantic information into the earliest coordinates, allowing downstream indices to truncate vectors by $4\times$–$8\times$ post-hoc with minimal recall loss. Conversely, when a single $d$-dimensional vector cannot capture multi-aspect documents, <strong>ColBERT</strong> retains one normalized embedding per token ($\mathbf{Q} \in \mathbb{R}^{|Q| \times d_{\text{tok}}}$, $\mathbf{D} \in \mathbb{R}^{|D| \times d_{\text{tok}}}$) and scores relevance via <strong>MaxSim late interaction</strong>:</p>
+<div class="ia-math-block">$$
+S_{\text{MaxSim}}(Q, D) = \sum_{i=1}^{|Q|} \max_{j=1}^{|D|} \; \mathbf{q}_i^\top \mathbf{d}_j
+$$</div>
+<h3 id="sublinear-ann-theory-hnsw-and-product-quantization-pq">Sublinear ANN Theory: HNSW and Product Quantization (PQ)</h3>
+<p><strong>1. Hierarchical Navigable Small World (HNSW) Graphs:</strong> HNSW constructs a multi-layer hierarchy of proximity graphs generalizing 1D probabilistic skip lists. Upon inserting vector $\mathbf{v}$, its top layer $\ell$ is sampled from an exponentially decaying geometric distribution:</p>
+<div class="ia-math-block">$$
+\ell = \left\lfloor -\ln\big(\operatorname{unif}(0, 1)\big) \cdot m_L \right\rfloor, \qquad m_L = \frac{1}{\ln(M)}
+$$</div>
+<p>Sparse upper layers contain long-range &quot;highway&quot; links (few nodes, rapid coarse routing); layer $0$ holds all $N$ vectors with up to $2M$ short-range neighbors selected via a diversity heuristic (preferring neighbors closer to the target than to already-selected neighbors to cover all angular directions). Search descends greedily from the top layer to layer $1$ with beam width $1$, then runs best-first beam search on layer $0$ tracking $ef_{\text{search}}$ candidates.</p>
+<p><strong>2. Product Quantization (PQ) and Asymmetric Distance Computation (ADC):</strong> PQ partitions $\mathbf{x} \in \mathbb{R}^d$ into $M_{\text{pq}}$ disjoint subvectors $\mathbf{x}^{(m)} \in \mathbb{R}^{d/M_{\text{pq}}}$, training an independent $k$-means codebook $\mathcal{C}_m = \{\mathbf{c}_{m, 1}, \dots, \mathbf{c}_{m, K^*}\}$ per subspace (typically $K^* = 256 = 2^8$, encoded in 1 byte). Each database vector compresses to a tuple of $M_{\text{pq}}$ byte indices $(i_1, \dots, i_{M_{\text{pq}}})$, shrinking FP32 storage by $\frac{4d}{M_{\text{pq}}}$. Given an <em>unquantized</em> query $\mathbf{q}$, <strong>ADC</strong> precomputes a small lookup table $T[m, k] = \|\mathbf{q}^{(m)} - \mathbf{c}_{m, k}\|_2^2$ (or inner products) in $O(K^* d)$, then approximates squared distance to any database vector $\tilde{\mathbf{x}}$ in just $M_{\text{pq}}$ table additions:</p>
+<div class="ia-math-block">$$
+\|\mathbf{q} - \tilde{\mathbf{x}}\|_2^2 \approx \sum_{m=1}^{M_{\text{pq}}} T\big[m,\, i_m(\mathbf{x})\big]
+$$</div>
+<h3 id="asymptotic-complexity">Asymptotic Complexity</h3>
+<ul>
+<li><strong>Exact Flat Scan:</strong> Query time $O(N d)$, memory $4 N d$ bytes (FP32).</li>
+<li><strong>IVF-Flat ($n_{\text{list}} \approx \sqrt{N}$ Voronoi clusters, probing $n_{\text{probe}}$):</strong> Query time $O(n_{\text{list}} d + \frac{n_{\text{probe}}}{n_{\text{list}}} N d)$, memory $4 N d$ bytes.</li>
+<li><strong>IVF-PQ ($M_{\text{pq}}$ subcodebooks of size $K^*$):</strong> Query time $O(n_{\text{list}} d + K^* d + \frac{n_{\text{probe}}}{n_{\text{list}}} N M_{\text{pq}})$, memory $N M_{\text{pq}}$ bytes (typically $32\times$–$64\times$ compression).</li>
+<li><strong>HNSW:</strong> Expected search complexity $O(ef_{\text{search}} \cdot M \cdot d \cdot \log N)$ under navigable small-world conditions; memory $O(N(b_{\text{vec}} d + 8 M))$ bytes including graph adjacency lists (layer 0 holds up to $2M$ uint32 neighbor IDs).</li>
+</ul>
+<hr>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Production vector search engines (FAISS, Qdrant, Milvus, Vespa, pgvectorscale) are fundamentally <strong>memory-bandwidth-bound</strong> rather than compute-bound: reading 10 million FP32 1024-d vectors requires 40 GB of RAM traffic per scan. Modern pipelines therefore deploy a <strong>two-stage funnel</strong>: (1) traverse an in-RAM HNSW or DiskANN graph using heavily compressed vectors (Scalar Quantized INT8, Product Quantized, or 1-bit Binary Quantized evaluated via hardware SIMD <code class="ia-inline-code">VPOPCNTDQ</code> Hamming instructions) to fetch $R \cdot k$ candidates (oversampling ratio $R \in [4, 20]$), then (2) rescore those $R \cdot k$ candidates using full-precision FP16/FP32 vectors streamed from NVMe SSD or memory-mapped files.</p>
+<p>Below is a clean PyTorch + NumPy reference implementation of Matryoshka InfoNCE training and an Asymmetric Distance Computation (ADC) Product Quantizer with exact rescoring.</p>
 <div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import numpy as np
+import torch
+import torch.nn.functional as F
+from typing import Sequence, Tuple
 
-def search(query, documents, top_k=2):
-    q = query / np.linalg.norm(query)
-    docs = documents / np.linalg.norm(documents, axis=1, keepdims=True)
-    scores = np.dot(docs, q)
-    top_indices = np.argsort(scores)[::-1][:top_k]
-    return [(idx, scores[idx]) for idx in top_indices]
 
-corpus = np.array([
-    [0.85, 0.12, 0.44, 0.20],  # Doc 0: Neural networks
-    [0.80, 0.15, 0.50, 0.18],  # Doc 1: Machine learning
-    [0.05, 0.95, 0.10, 0.88],  # Doc 2: Cooking recipes
-])
-query = np.array([0.88, 0.11, 0.45, 0.19])  # &quot;Artificial intelligence&quot;
+def matryoshka_infonce_loss(
+    queries: torch.Tensor,          # [B, D] unnormalized query embeddings
+    positives: torch.Tensor,        # [B, D] unnormalized positive key embeddings
+    dims: Sequence[int] = (64, 128, 256, 512),
+    tau: float = 0.05,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Symmetric Matryoshka InfoNCE loss across nested prefix dimensions.&quot;&quot;&quot;
+    B, D = queries.shape
+    labels = torch.arange(B, device=queries.device)  # [B] diagonal matches
+    total_loss = queries.new_tensor(0.0)
 
-for doc_id, score in search(query, corpus):
-    print(f&quot;Doc {doc_id} -&gt; Similarity: {score:.4f}&quot;)</code></pre></div>
-<hr>
-<h2 id="3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</h2>
+    for m in dims:
+        assert m &lt;= D, f&quot;Matryoshka dim {m} exceeds embedding dim {D}&quot;
+        q_m = F.normalize(queries[:, :m].float(), p=2, dim=-1)    # [B, m] on S^{m-1}
+        k_m = F.normalize(positives[:, :m].float(), p=2, dim=-1)  # [B, m] on S^{m-1}
+
+        logits = (q_m @ k_m.T) / tau                              # [B, B]
+        loss_q2k = F.cross_entropy(logits, labels)
+        loss_k2q = F.cross_entropy(logits.T, labels)
+        total_loss = total_loss + 0.5 * (loss_q2k + loss_k2q)
+
+    return total_loss / len(dims)
+
+
+class ProductQuantizerADC:
+    &quot;&quot;&quot;Product Quantization with Asymmetric Distance Computation (ADC) lookup tables.&quot;&quot;&quot;
+
+    def __init__(self, centroids: np.ndarray):
+        # centroids: [M_pq, K, d_sub] float32 learned via subspace k-means
+        self.centroids = centroids.astype(np.float32)
+        self.M_pq, self.K, self.d_sub = centroids.shape
+        self.d = self.M_pq * self.d_sub
+
+    def encode(self, vectors: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;Compress [N, d] float32 vectors to [N, M_pq] uint8 PQ codes.&quot;&quot;&quot;
+        N = vectors.shape[0]
+        sub = vectors.reshape(N, self.M_pq, self.d_sub)           # [N, M_pq, d_sub]
+        codes = np.empty((N, self.M_pq), dtype=np.uint8)
+        for m in range(self.M_pq):
+            # Squared L2 distances between [N, d_sub] and [K, d_sub]
+            x = sub[:, m, :]                                      # [N, d_sub]
+            c = self.centroids[m]                                 # [K, d_sub]
+            dists = (
+                np.sum(x * x, axis=1, keepdims=True)
+                + np.sum(c * c, axis=1, keepdims=True).T
+                - 2.0 * (x @ c.T)
+            )                                                     # [N, K]
+            codes[:, m] = np.argmin(dists, axis=1).astype(np.uint8)
+        return codes                                              # [N, M_pq]
+
+    def search_adc(
+        self,
+        query: np.ndarray,          # [d] float32 unnormalized/unit query
+        codes: np.ndarray,          # [N, M_pq] uint8 database codes
+        top_k: int = 10,
+    ) -&gt; Tuple[np.ndarray, np.ndarray]:
+        &quot;&quot;&quot;Score all N compressed vectors via O(M_pq) table lookups per vector.&quot;&quot;&quot;
+        q_sub = query.reshape(self.M_pq, self.d_sub)              # [M_pq, d_sub]
+        # Precompute lookup table [M_pq, K] of subspace squared Euclidean distances
+        diff = self.centroids - q_sub[:, None, :]                 # [M_pq, K, d_sub]
+        lut = np.sum(diff * diff, axis=-1)                        # [M_pq, K]
+
+        # Gather and sum M_pq distances for all N items without decompressing vectors
+        subspace_idx = np.arange(self.M_pq)[None, :]              # [1, M_pq]
+        approx_dists = lut[subspace_idx, codes].sum(axis=1)       # [N]
+
+        idx = np.argpartition(approx_dists, top_k)[:top_k]        # O(N) partial select
+        order = idx[np.argsort(approx_dists[idx])]
+        return order, approx_dists[order]</code></pre></div>
+<p><strong>Production Systems Notes:</strong></p>
 <ul>
-<li><strong>Retrieval-Augmented Generation (RAG):</strong> Enterprise assistants convert manuals and policies into embeddings to fetch the most relevant excerpt before answering, curbing hallucinations.</li>
-<li><strong>E-commerce:</strong> Searching for &quot;waterproof sneakers&quot; surfaces hiking shoes even if the product listing never uses those exact words.</li>
-<li><strong>Recommendation systems:</strong> Spotify and Netflix place users and content on the same map to suggest songs or films by vector proximity.</li>
-<li><strong>Multimodal search:</strong> With models like CLIP (OpenAI, 2021), photos and text share a single space, allowing images to be searched using natural language.</li>
-<li><strong>Fraud prevention:</strong> Unusual card transactions produce vectors far from a customer's normal pattern, triggering preventive alerts.</li>
+<li><strong>FP32 Normalization and Logits:</strong> Always compute <code class="ia-inline-code">F.normalize</code> and the InfoNCE similarity matrix <code class="ia-inline-code">q @ k.T / tau</code> in FP32. With $\tau = 0.02$, logits span $[-50, 50]$, causing severe overflow or quantization jitter in FP16.</li>
+<li><strong>Cross-GPU Negative Gathering:</strong> Because InfoNCE's mutual-information bound scales as $\log B$, distributed embedding training uses <code class="ia-inline-code">all_gather</code> with gradient preservation (<code class="ia-inline-code">GradCache</code> or <code class="ia-inline-code">torch.distributed.nn.all_gather</code>) to expand effective in-batch negatives from $B$ to $W \cdot B$ across $W$ GPUs.</li>
+<li><strong>Binary Quantization + Rescore:</strong> Replacing FP32 with $\operatorname{sign}(\mathbf{v}) \in \{0, 1\}^d$ compresses 1024-d vectors from 4,096 bytes to 128 bytes ($32\times$). When combined with $10\times$ oversampling and FP16 exact rescoring, Recall@10 routinely exceeds 95% on high-dimensional ($d \ge 1024$) isotropic models.</li>
 </ul>
 <hr>
-<h2 id="4-what-it-does-well-where-it-fails-and-what-risks-it-poses">4. What It Does Well, Where It Fails, and What Risks It Poses</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Method</th><th>Operating principle</th><th>Speed</th><th>Accuracy (<em>Recall</em>)</th><th>RAM usage</th><th>Recommended scale</th></tr></thead><tbody><tr><td><strong>Exact (Flat)</strong></td><td>Compares the query against every vector</td><td>Slow</td><td>100%</td><td>Minimal</td><td>Under 100,000</td></tr><tr><td><strong>IVF</strong></td><td>Groups into cells and searches only the nearest ones</td><td>Fast</td><td>Medium-High (85%-95%)</td><td>Low</td><td>100,000 to 10 million</td></tr><tr><td><strong>HNSW</strong></td><td>Hierarchical graphs of long- and short-range links</td><td>Ultra-fast</td><td>Very high (95%-99%)</td><td>High (graph in RAM)</td><td>1 to 50 million</td></tr><tr><td><strong>PQ</strong></td><td>Compresses vectors by splitting them into subvectors</td><td>Ultra-fast</td><td>Moderate (75%-90%)</td><td>Very low (90% savings)</td><td>Hundreds of millions</td></tr></tbody></table></div>
-<h3 id="main-limitations-and-risks">Main Limitations and Risks</h3>
-<ul>
-<li><strong>Cone effect (anisotropy):</strong> In several models, vectors cluster inside a narrow cone, yielding high similarity scores even between unrelated sentences.</li>
-<li><strong>Curse of dimensionality:</strong> In spaces with hundreds of dimensions, distances between points tend to converge, requiring careful calibration.</li>
-<li><strong>Infrastructure costs:</strong> Keeping HNSW graphs in RAM makes servers expensive as a catalog grows into the tens of millions.</li>
-<li><strong>Bias propagation:</strong> Trained on web text, embeddings can inherit and amplify social and occupational biases.</li>
-</ul>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Index Architecture</th><th>RAM for 10M × 1024-d Vectors</th><th>Query Complexity</th><th>Typical Recall@10</th><th>Dynamic Inserts / Deletes</th><th>Ideal Production Regime</th></tr></thead><tbody><tr><td><strong>Flat (Exact FP32)</strong></td><td>~41.0 GB</td><td>$O(N d)$</td><td>100.0%</td><td>Instant</td><td>Small corpora ($N &lt; 10^5$) or ground-truth evaluation</td></tr><tr><td><strong>IVF-Flat (FP16)</strong></td><td>~20.5 GB</td><td>$O(n_{\text{list}} d + \frac{n_{\text{probe}}}{n_{\text{list}}} N d)$</td><td>95–99%</td><td>Easy (cluster append)</td><td>Medium scale with strict memory predictability</td></tr><tr><td><strong>IVF-PQ ($M_{\text{pq}}=128$, 8-bit)</strong></td><td>~1.3 GB</td><td>$O(n_{\text{list}} d + K^* d + \frac{n_{\text{probe}}}{n_{\text{list}}} N M_{\text{pq}})$</td><td>80–92% (96%+ w/ rescore)</td><td>Requires periodic re-clustering</td><td>Billion-scale RAM-constrained search</td></tr><tr><td><strong>HNSW (FP16 / SQ8)</strong></td><td>~23 GB (FP16) / ~13 GB (SQ8)</td><td>$O(ef \cdot M \cdot d \cdot \log N)$</td><td>96–99.5%</td><td>Fast insert; soft-delete tombstones</td><td>Low-latency (&lt;5 ms p99) high-recall production RAG</td></tr><tr><td><strong>DiskANN (Vamana + PQ)</strong></td><td>~1.5 GB RAM + ~22 GB NVMe</td><td>$O(L_{\text{beam}} \cdot R \cdot \text{SSD I/O})$</td><td>95–98%</td><td>Supported (FreshDiskANN)</td><td>Cost-efficient 100M–1B vector corpora on NVMe SSDs</td></tr><tr><td><strong>Binary Quantized HNSW + Rescore</strong></td><td>~3.0 GB RAM (+ SSD FP16)</td><td>$O(ef \cdot M \cdot \frac{d}{64} \log N)$</td><td>94–97% (with $10\times$ rescore)</td><td>Same as HNSW</td><td>High-dimensional ($d \ge 1024$) cloud SaaS multi-tenancy</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Anisotropy and the Representation Cone Effect.</strong> Ethayarajh (2019) showed that raw hidden states from autoregressive or masked language models do not fill $\mathbb{S}^{d-1}$ isotropically; instead, they collapse into a narrow geometric cone where random unrelated sentences exhibit cosine similarity $&gt; 0.8$. Directly indexing unadapted LLM embeddings severely degrades ANN recall. Contrastive InfoNCE training (with uniformity pressure) or post-hoc whitening transformations restore isotropy.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>The Hubness Phenomenon in High Dimensions.</strong> As embedding dimension $d$ grows, the distribution of $k$-occurrence counts (how often a vector appears in other points' top-$k$ lists) becomes heavily right-skewed (Radovanović et al., 2010). A tiny fraction of &quot;hub&quot; vectors—often generic, high-frequency passages sitting near the centroid of the data manifold—pollute top-$k$ results across unrelated queries. Cross-Domain Similarity Local Scaling (CSLS) penalizes hub scores by subtracting each vector's mean similarity to its own $K$-nearest neighborhood: $\operatorname{CSLS}(\mathbf{q}, \mathbf{v}) = 2\cos(\mathbf{q}, \mathbf{v}) - r_T(\mathbf{q}) - r_S(\mathbf{v})$.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Metadata-Filtered HNSW Graph Disconnection.</strong> Production queries frequently combine vector search with structured predicates (e.g., <code class="ia-inline-code">tenant_id = 42 AND date &gt;= '2026-01-01'</code>). Post-filtering fails catastrophically when filter selectivity is low (e.g., 0.5% matching rows yield zero results in the top-100 unfiltered candidates). Conversely, naive inline pre-filtering during HNSW traversal breaks graph connectivity when eligible nodes are sparse, trapping greedy search in dead ends. Production engines solve this via <strong>cardinality-aware query planners</strong>: falling back to filtered inverted-index scans below a selectivity threshold (e.g., &lt;1–2%), maintaining per-tenant partition subgraphs, or running ACORN-style two-hop predicate-aware graph traversal.</p></div></div>
+<p><strong>Open Research Frontiers:</strong> Active research investigates <strong>theoretical expressivity bounds of single-vector embeddings</strong> (showing that fixed-$d$ inner-product geometry cannot represent arbitrary combinations of multi-document set intersections beyond rank $d$), <strong>multi-vector visual document retrieval</strong> (ColPali / ColQwen applying ColBERT MaxSim directly to PDF page-image patches without brittle OCR), and <strong>unified sparse-dense neural retrieval</strong> combining learned lexical expansion (SPLADE) with Matryoshka dense vectors.</p>
 <hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Hard-Negative Gradient Weighting of InfoNCE Temperature</h4></div><div class="ia-exercise-body"><p>Consider a single query $\mathbf{q} \in \mathbb{S}^{d-1}$ with positive key $\mathbf{k}^+$ and $B - 1$ negative keys $\{\mathbf{k}_j^-\}_{j=1}^{B-1}$, all on $\mathbb{S}^{d-1}$. Let $s^+ = \mathbf{q}^\top \mathbf{k}^+$, $s_j^- = \mathbf{q}^\top \mathbf{k}_j^-$, and define the softmax probabilities:</p>
+<div class="ia-math-block">$$
+p^+ = \frac{\exp(s^+ / \tau)}{Z}, \qquad p_j^- = \frac{\exp(s_j^- / \tau)}{Z}, \qquad Z = \exp(s^+ / \tau) + \sum_{j=1}^{B-1} \exp(s_j^- / \tau)
+$$</div>
+<p>Compute the exact gradient $\nabla_{\mathbf{q}} \mathcal{L}_{\text{InfoNCE}}$ (before tangent-space projection onto $\mathbb{S}^{d-1}$) and explain quantitatively how decreasing $\tau \to 0^+$ concentrates optimization on hard negatives.</p></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><p>Write the single-query loss as $\mathcal{L} = -\frac{s^+}{\tau} + \log Z$. Differentiating with respect to $\mathbf{q}$ via the chain rule ($\nabla_{\mathbf{q}} s^+ = \mathbf{k}^+$ and $\nabla_{\mathbf{q}} s_j^- = \mathbf{k}_j^-$):</p>
+<div class="ia-math-block">$$
+\begin{aligned}
+\nabla_{\mathbf{q}} \mathcal{L} &amp;= -\frac{1}{\tau}\,\mathbf{k}^+ + \frac{1}{Z} \left( \frac{1}{\tau}\exp(s^+/\tau)\,\mathbf{k}^+ + \sum_{j=1}^{B-1} \frac{1}{\tau}\exp(s_j^-/\tau)\,\mathbf{k}_j^- \right) \\
+&amp;= -\frac{1}{\tau}(1 - p^+)\,\mathbf{k}^+ + \frac{1}{\tau}\sum_{j=1}^{B-1} p_j^- \,\mathbf{k}_j^-
+\end{aligned}
+$$</div>
+<p>Notice that $\sum_{j=1}^{B-1} p_j^- = 1 - p^+$. Thus, the repulsive gradient pushes $\mathbf{q}$ away from a convex combination of negative keys weighted by their relative softmax weights $w_j = \frac{p_j^-}{\sum_r p_r^-} = \frac{\exp(s_j^- / \tau)}{\sum_r \exp(s_r^- / \tau)}$. As $\tau \to 0^+$, $w_j$ approaches a Dirac delta concentrated on $j^* = \arg\max_j s_j^-$ (the hardest negative). While this sharpens fine-grained separation, setting $\tau$ too small destabilizes training if any false negatives exist in the batch, because a single mislabeled hard negative dominates the entire repulsive gradient.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Memory Engineering for 100 Million 1536-d Embeddings</h4></div><div class="ia-exercise-body"><p>A production search engine must index $N = 10^8$ unit-normalized embeddings of dimension $d = 1536$. Calculate the exact raw memory footprint (in GB, using $1\text{ GB} = 10^9\text{ bytes}$) for:</p>
+<ol>
+<li>Exact Flat FP32 storage.</li>
+<li>In-memory HNSW with FP16 vectors and $M = 16$ (assuming layer 0 stores $2M = 32$ 4-byte uint32 neighbor IDs per node, and upper layers add a negligible $\approx 1/(M-1)$ overhead).</li>
+<li>Product Quantization with $M_{\text{pq}} = 96$ subspaces and $K^* = 256$ centroids per subspace (8-bit codes), plus the size of the codebook itself.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Exact Flat FP32 (4 bytes/float):</strong></li>
+</ol>
+<div class="ia-math-block">$$
+   \text{RAM}_{\text{Flat}} = 10^8 \times 1536 \times 4\text{ bytes} = 6.144 \times 10^{11}\text{ bytes} = 614.4\text{ GB}
+$$</div>
+<ol>
+<li><strong>HNSW (FP16 vectors + adjacency lists, $M = 16$):</strong></li>
+</ol>
 <ul>
-<li><strong>Retrieval-Augmented Generation (RAG):</strong> Pairing vector databases with language models to ground responses in verified facts.</li>
-<li><strong>Large Language Models (LLMs) and Attention:</strong> Deep networks that produce dynamic embeddings shaped by context.</li>
-<li><strong>Dimensionality Reduction (t-SNE, UMAP, PCA):</strong> Mathematical techniques for projecting vectors onto 2D or 3D planes for visualization.</li>
-<li><strong>Vector Databases:</strong> Specialized engines (Milvus, Qdrant, Chroma, pgvector) for indexing and querying embeddings at scale.</li>
+<li>FP16 vectors (2 bytes/float): $10^8 \times 1536 \times 2 = 307.2\text{ GB}$.</li>
+<li>Layer 0 graph links ($2M = 32$ uint32 IDs $\times 4\text{ bytes} = 128\text{ bytes/node}$): $10^8 \times 128 = 12.8\text{ GB}$.</li>
+<li>Upper layers overhead ($\approx \frac{M \times 4}{M - 1} \approx 4.27\text{ bytes/node}$): $\approx 0.43\text{ GB}$.</li>
+<li><strong>Total HNSW-FP16:</strong> $\approx 320.4\text{ GB}$ (still requiring a multi-node RAM cluster).</li>
 </ul>
+<ol>
+<li><strong>Product Quantization ($M_{\text{pq}} = 96$, $K^* = 256$, $d_{\text{sub}} = 1536 / 96 = 16$):</strong></li>
+</ol>
+<ul>
+<li>Compressed codes ($1\text{ byte/subspace} \implies 96\text{ bytes/vector}$):</li>
+</ul>
+<div class="ia-math-block">$$
+     10^8 \times 96\text{ bytes} = 9.6\text{ GB}
+$$</div>
+<ul>
+<li>Codebook storage ($M_{\text{pq}} \times K^* \times d_{\text{sub}}$ FP32 floats):</li>
+</ul>
+<div class="ia-math-block">$$
+     96 \times 256 \times 16 \times 4\text{ bytes} = 1{,}572{,}864\text{ bytes} \approx 1.57\text{ MB}
+$$</div>
+<ul>
+<li><strong>Total PQ:</strong> $\approx 9.60\text{ GB}$ — a <strong>$64\times$ compression</strong> relative to Flat FP32, fitting comfortably on a single commodity server alongside NVMe-backed FP16 rescoring.</li>
+</ul></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">High-Dimensional Concentration of Inner Products on the Unit Hypersphere</h4></div><div class="ia-exercise-body"><p>Suppose two vectors $\mathbf{u}, \mathbf{v}$ are drawn independently and uniformly from the unit hypersphere $\mathbb{S}^{d-1}$.</p>
+<ol>
+<li>Compute $\mathbb{E}[\mathbf{u}^\top \mathbf{v}]$ and $\operatorname{Var}(\mathbf{u}^\top \mathbf{v})$ exactly.</li>
+<li>Using this result, compare the standard deviation of random cosine similarity in $d = 64$ versus $d = 1536$, and explain why fixed hard-coded cosine similarity thresholds (e.g., &quot;accept if $\cos &gt; 0.75$&quot;) do not transfer across embedding dimensionalities or models.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Mean and Variance:</strong></li>
+</ol>
+<p>By rotational invariance of the uniform measure on $\mathbb{S}^{d-1}$, fix $\mathbf{u} = \mathbf{e}_1 = (1, 0, \dots, 0)^\top$ without loss of generality. Then $\mathbf{u}^\top \mathbf{v} = v_1$.</p>
+<ul>
+<li>By symmetry ($v_1 \stackrel{d}{=} -v_1$), $\mathbb{E}[v_1] = 0$.</li>
+<li>Since $\|\mathbf{v}\|_2^2 = \sum_{i=1}^d v_i^2 = 1$ identically and all coordinates $v_1, \dots, v_d$ are identically distributed by permutation symmetry:</li>
+</ul>
+<div class="ia-math-block">$$
+     1 = \mathbb{E}\!\left[\sum_{i=1}^d v_i^2\right] = d\,\mathbb{E}[v_1^2] \implies \operatorname{Var}(\mathbf{u}^\top \mathbf{v}) = \mathbb{E}[v_1^2] = \frac{1}{d}
+$$</div>
+<ol>
+<li><strong>Comparison and practical implication:</strong></li>
+</ol>
+<ul>
+<li>At $d = 64$: $\sigma = 1/\sqrt{64} = 0.125$.</li>
+<li>At $d = 1536$: $\sigma = 1/\sqrt{1536} \approx 0.0255$.</li>
+</ul>
+<p>In high dimensions, random pairs concentrate tightly near orthogonality ($0 \pm 2/\sqrt{d}$), shrinking the background noise floor by nearly $5\times$ from $d=64$ to $d=1536$. Moreover, different embedding models exhibit distinct degrees of anisotropy and temperature calibration, shifting their baseline cosine mean away from $0$. Therefore, production retrieval thresholds must be calibrated empirically per model via held-out precision-recall curves (or score $z$-normalization), never hard-coded as universal constants.</p></div></details></div>
+<hr>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li><strong>Jégou, H., Douze, M., &amp; Schmid, C.</strong> (2011). Product quantization for nearest neighbor search. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 33(1), 117–128.</li>
+<li><strong>Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., &amp; Dean, J.</strong> (2013). Distributed representations of words and phrases and their compositionality. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 26, 3111–3119.</li>
+<li><strong>Oord, A. v. d., Li, Y., &amp; Vinyals, O.</strong> (2018). Representation learning with contrastive predictive coding. <a href="https://arxiv.org/abs/1807.03748" target="_blank" rel="noopener noreferrer">arXiv:1807.03748</a>.</li>
+<li><strong>Malkov, Y. A., &amp; Yashunin, D. A.</strong> (2020). Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 42(4), 824–836.</li>
+<li><strong>Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., &amp; Yih, W.-t.</strong> (2020). Dense passage retrieval for open-domain question answering. <em>Empirical Methods in Natural Language Processing (EMNLP)</em>, 6769–6781. <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener noreferrer">arXiv:2004.04906</a>.</li>
+<li><strong>Wang, T., &amp; Isola, P.</strong> (2020). Understanding contrastive representation learning through alignment and uniformity on the hypersphere. <em>International Conference on Machine Learning (ICML)</em>, PMLR 119, 9929–9939.</li>
+<li><strong>Khattab, O., &amp; Zaharia, M.</strong> (2020). ColBERT: Efficient and effective passage search via contextualized late interaction over BERT. <em>Proceedings of the 43rd International ACM SIGIR Conference</em>, 39–48.</li>
+<li><strong>Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., ... &amp; Farhadi, A.</strong> (2022). Matryoshka representation learning. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 30233–30249.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_embeddings_vector_spaces,
+  author       = {{Ruichis Lab}},
+  title        = {{Embeddings &amp; Vector Search}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/embeddings-vector-spaces.html)},
+  note         = {Graduate Monograph RL-224V}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Embeddings &amp; Vector Search [Course Monograph RL-224V]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/embeddings-vector-spaces.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/rag-retrieval-augmented-generation.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg></span>
-          <div><strong>RAG: Connecting AI to Your Documents</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>RAG: Connecting AI to Your Documents</strong><span>RL-224R - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/llms-language-models.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg></span>
-          <div><strong>Large Language Models (LLMs)</strong><span>Intermediate - 8 min</span></div>
+          <div><strong>Large Language Models (LLMs)</strong><span>RL-224L - 14–18 min</span></div>
         </a>
                 <a href="/encyclopedia/multimodal-ai.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
-          <div><strong>Multimodal AI: Text, Image, Audio &amp; Action</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>Multimodal AI: Text, Image, Audio &amp; Action</strong><span>RL-231M - 14–17 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -346,12 +550,16 @@ for doc_id, score in search(query, corpus):
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -363,7 +571,28 @@ for doc_id, score in search(query, corpus):
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

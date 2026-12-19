@@ -13,7 +13,7 @@
 
   const T = IS_EN
     ? {
-        paperLabel: 'Paper Mode',
+        lightLabel: 'Light Mode',
         darkLabel: 'Dark Mode',
         showAltCover: 'View Alternate Cover',
         showWrapCover: 'View Full KDP Wrap Cover',
@@ -22,13 +22,14 @@
         saveBookmark: 'Save',
         copied: 'Link Copied',
         codeCopied: 'Copied',
+        citeCopied: 'Citation Copied',
         showingArticles: (a, b) => `Showing ${a} of ${b} monographs`,
         showingBooks: (a, b) => `Showing ${a} of ${b} books`,
         sending: 'Preparing message...',
         fallbackEmail: 'Please contact us directly at contacto@ruichislab.com.'
       }
     : {
-        paperLabel: 'Modo Papel',
+        lightLabel: 'Modo Claro',
         darkLabel: 'Modo Oscuro',
         showAltCover: 'Ver Portada Alternativa',
         showWrapCover: 'Ver Cubierta Completa KDP',
@@ -37,38 +38,70 @@
         saveBookmark: 'Guardar',
         copied: 'Enlace Copiado',
         codeCopied: 'Copiado',
+        citeCopied: 'Cita Copiada',
         showingArticles: (a, b) => `Mostrando ${a} de ${b} monografías`,
         showingBooks: (a, b) => `Mostrando ${a} de ${b} libros`,
         sending: 'Preparando mensaje...',
         fallbackEmail: 'Por favor escribe directamente a contacto@ruichislab.com.'
       };
 
-  // --- 1. Theme Switcher (Obsidian Dark / Warm Paper) ---
+  // --- 1. Theme Switcher (Automatic System Polarity + Manual Override) ---
   function initThemeToggle() {
+    const THEME_KEY = 'ruichis_theme_pref';
     const btn = document.getElementById('theme-reader-toggle');
     const iconEl = document.getElementById('theme-toggle-icon');
     const labelEl = document.getElementById('theme-toggle-label');
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    const mediaQuery =
+      typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: light)') : null;
 
-    const applyTheme = (isPaper) => {
-      document.body.classList.toggle('theme-paper', isPaper);
-      if (iconEl) iconEl.innerHTML = icon(isPaper ? 'moon' : 'sun', 'rl-icon-sm');
-      if (labelEl) labelEl.textContent = isPaper ? T.darkLabel : T.paperLabel;
+    const readSavedPref = () => {
+      try {
+        const val = localStorage.getItem(THEME_KEY);
+        return val === 'light' || val === 'dark' ? val : null;
+      } catch (e) {
+        return null;
+      }
     };
 
-    try {
-      applyTheme(localStorage.getItem('ruichis_editorial_theme') === 'paper');
-    } catch (e) {
-      applyTheme(false);
-    }
+    const applyTheme = (isLight) => {
+      document.documentElement.classList.toggle('theme-light', isLight);
+      document.body.classList.toggle('theme-light', isLight);
+      document.documentElement.classList.remove('theme-paper');
+      document.body.classList.remove('theme-paper');
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', isLight ? '#FAFAFB' : '#09090B');
+      }
+      if (iconEl) iconEl.innerHTML = icon(isLight ? 'moon' : 'sun', 'rl-icon-sm');
+      if (labelEl) labelEl.textContent = isLight ? T.darkLabel : T.lightLabel;
+      if (btn) btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+    };
+
+    const saved = readSavedPref();
+    const initialLight = saved ? saved === 'light' : Boolean(mediaQuery && mediaQuery.matches);
+    applyTheme(initialLight);
 
     if (btn) {
       btn.addEventListener('click', () => {
-        const nextPaper = !document.body.classList.contains('theme-paper');
-        applyTheme(nextPaper);
+        const nextLight = !document.documentElement.classList.contains('theme-light');
+        applyTheme(nextLight);
         try {
-          localStorage.setItem('ruichis_editorial_theme', nextPaper ? 'paper' : 'dark');
+          localStorage.setItem(THEME_KEY, nextLight ? 'light' : 'dark');
         } catch (e) {}
       });
+    }
+
+    if (mediaQuery) {
+      const onSystemThemeChange = (e) => {
+        if (readSavedPref() === null) {
+          applyTheme(Boolean(e.matches));
+        }
+      };
+      if (typeof mediaQuery.addEventListener === 'function') {
+        mediaQuery.addEventListener('change', onSystemThemeChange);
+      } else if (typeof mediaQuery.addListener === 'function') {
+        mediaQuery.addListener(onSystemThemeChange);
+      }
     }
   }
 
@@ -491,19 +524,48 @@
       });
     }
 
+    const fallbackTextareaCopy = (text) =>
+      new Promise((resolve, reject) => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) resolve();
+          else reject(new Error('copy failed'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+
+    const copyTextWithFallback = (text) => {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).catch(() => fallbackTextareaCopy(text));
+      }
+      return fallbackTextareaCopy(text);
+    };
+
     if (shareBtn) {
       shareBtn.addEventListener('click', () => {
         const canonical = document.querySelector('link[rel="canonical"]');
         const url = canonical ? canonical.getAttribute('href') : window.location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(() => {
+        copyTextWithFallback(url)
+          .then(() => {
             const orig = shareBtn.innerHTML;
             shareBtn.innerHTML = `${icon('check', 'rl-icon-sm')} ${T.copied}`;
             setTimeout(() => {
               shareBtn.innerHTML = orig;
             }, 2000);
-          }).catch(() => {});
-        }
+          })
+          .catch(() => {});
       });
     }
 
@@ -511,14 +573,16 @@
     article.querySelectorAll('.btn-ia-copy-code').forEach((btn) => {
       btn.addEventListener('click', () => {
         const codeEl = btn.closest('.ia-code-block')?.querySelector('code');
-        if (!codeEl || !navigator.clipboard) return;
-        navigator.clipboard.writeText(codeEl.textContent || '').then(() => {
-          const orig = btn.innerHTML;
-          btn.innerHTML = `${icon('check', 'rl-icon-xs')} ${T.codeCopied}`;
-          setTimeout(() => {
-            btn.innerHTML = orig;
-          }, 1800);
-        }).catch(() => {});
+        if (!codeEl) return;
+        copyTextWithFallback(codeEl.textContent || '')
+          .then(() => {
+            const orig = btn.innerHTML;
+            btn.innerHTML = `${icon('check', 'rl-icon-xs')} ${T.codeCopied}`;
+            setTimeout(() => {
+              btn.innerHTML = orig;
+            }, 1800);
+          })
+          .catch(() => {});
       });
     });
 
@@ -541,6 +605,77 @@
         { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
       );
       headings.forEach((h) => obs.observe(h));
+    }
+
+    // Cite This Monograph widget (#ia-cite-box: BibTeX / APA tabs + copy button)
+    const citeBox = document.getElementById('ia-cite-box');
+    if (citeBox) {
+      const citeTabs = Array.from(citeBox.querySelectorAll('[data-cite-tab]'));
+      const citePanels = Array.from(citeBox.querySelectorAll('[data-cite-panel]'));
+      const singleOutput = citeBox.querySelector('[data-cite-output], pre code, pre');
+      const copyCiteBtn = document.getElementById('btn-copy-citation') || citeBox.querySelector('[data-copy-citation]');
+
+      const activateCiteTab = (format) => {
+        if (!format) return;
+        citeTabs.forEach((tab) => {
+          const isMatch = tab.getAttribute('data-cite-tab') === format;
+          tab.classList.toggle('active', isMatch);
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        if (citePanels.length) {
+          citePanels.forEach((panel) => {
+            const isMatch = panel.getAttribute('data-cite-panel') === format;
+            panel.hidden = !isMatch;
+            panel.classList.toggle('active', isMatch);
+          });
+        } else if (singleOutput) {
+          const activeTab = citeTabs.find((t) => t.getAttribute('data-cite-tab') === format);
+          const nextText =
+            (activeTab && activeTab.getAttribute('data-cite-text')) ||
+            citeBox.getAttribute(`data-cite-${format}`) ||
+            citeBox.getAttribute(`data-${format}`) ||
+            '';
+          if (nextText) singleOutput.textContent = nextText;
+        }
+      };
+
+      citeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activateCiteTab(tab.getAttribute('data-cite-tab'));
+        });
+      });
+
+      const getCurrentCitationText = () => {
+        if (citePanels.length) {
+          const visiblePanel =
+            citePanels.find((p) => !p.hidden) ||
+            citePanels.find((p) => p.classList.contains('active')) ||
+            citePanels[0];
+          const codeNode = visiblePanel ? visiblePanel.querySelector('code, pre') || visiblePanel : null;
+          return codeNode ? (codeNode.textContent || '').trim() : '';
+        }
+        return singleOutput ? (singleOutput.textContent || '').trim() : '';
+      };
+
+      if (copyCiteBtn) {
+        let citeCopyTimer = null;
+        const origCiteHtml = copyCiteBtn.innerHTML;
+        copyCiteBtn.addEventListener('click', () => {
+          const text = getCurrentCitationText();
+          if (!text) return;
+          copyTextWithFallback(text)
+            .then(() => {
+              if (citeCopyTimer) clearTimeout(citeCopyTimer);
+              copyCiteBtn.classList.add('copied');
+              copyCiteBtn.innerHTML = `${icon('check', 'rl-icon-xs')} ${T.citeCopied}`;
+              citeCopyTimer = setTimeout(() => {
+                copyCiteBtn.classList.remove('copied');
+                copyCiteBtn.innerHTML = origCiteHtml;
+              }, 1800);
+            })
+            .catch(() => {});
+        });
+      }
     }
   }
 

@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>IA Multimodal: Texto, Imagen, Audio y Acción | Ruichis Lab</title>
   <meta name="description" content="Modelos que entienden y generan varios formatos a la vez: alineación CLIP, asistentes de voz-visión en vivo y modelos para robots (VLA).">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="IA Multimodal: Texto, Imagen, Audio y Acción | Ruichis Lab">
   <meta name="twitter:description" content="Modelos que entienden y generan varios formatos a la vez: alineación CLIP, asistentes de voz-visión en vivo y modelos para robots (VLA).">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "Modelos que entienden y generan varios formatos a la vez: alineación CLIP, asistentes de voz-visión en vivo y modelos para robots (VLA).",
       "inLanguage": "es",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
-      "wordCount": 1072,
-      "timeRequired": "PT7M",
+      "wordCount": 4114,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Multimodal, CLIP, Any-to-Any, VLA, Visión-Lenguaje",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/multimodal-ai.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
           <a href="/enciclopedia/ia-multimodal.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Modo Papel</span>
+          <span id="theme-toggle-label">Modo Claro</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/enciclopedia/">Enciclopedia IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">IA Multimodal: Texto, Imagen, Audio y Acción</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/enciclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Monografías</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermedio</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg> Visión, Voz &amp; Video</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,119 +187,339 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Metadatos académicos de la monografía">
+            <span class="ia-course-code">RL-231M</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Multimodal y Corpórea (CS231N)</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~4,114 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/enciclopedia/transformers-atencion.html" class="ia-prereq-chip"><span>RL-224N</span> Arquitectura Transformer y Auto-Atención</a>
+                <a href="/enciclopedia/vision-computacional.html" class="ia-prereq-chip"><span>RL-231N</span> Visión Computacional: De CNNs a ViT y YOLO</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
               <div class="ia-toc-title">CONTENIDO</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</a></li>
-              <li class="toc-main"><a href="#2-como-funciona-por-dentro">2. Cómo funciona por dentro</a></li>
-              <li class="toc-sub"><a href="#el-pegamento-matematico-perdida-contrastiva-simetrica">El pegamento matemático: Pérdida contrastiva simétrica</a></li>
-              <li class="toc-main"><a href="#3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</a></li>
-              <li class="toc-main"><a href="#4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</a></li>
-              <li class="toc-sub"><a href="#comparativa-de-paradigmas">Comparativa de paradigmas</a></li>
-              <li class="toc-sub"><a href="#limitaciones-tecnicas-y-riesgos">Limitaciones técnicas y riesgos</a></li>
-              <li class="toc-main"><a href="#5-temas-relacionados">5. Temas relacionados</a></li>
+                <li class="toc-main"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub"><a href="#notacion">Notación</a></li>
+              <li class="toc-sub"><a href="#2-1-alineamiento-contrastivo-infonce-simetrico-clip-y-siglip">2.1 Alineamiento Contrastivo InfoNCE Simétrico (CLIP) y SigLIP</a></li>
+              <li class="toc-sub"><a href="#2-2-fusion-transmodal-conectores-tardios-frente-a-tokenizacion-discreta-temprana">2.2 Fusión Transmodal: Conectores Tardíos frente a Tokenización Discreta Temprana</a></li>
+              <li class="toc-sub"><a href="#2-3-el-fenomeno-de-la-brecha-de-modalidad-modality-gap">2.3 El Fenómeno de la Brecha de Modalidad (*Modality Gap*)</a></li>
+              <li class="toc-sub"><a href="#2-4-complejidad-asintotica-exacta">2.4 Complejidad Asintótica Exacta</a></li>
+              <li class="toc-main"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub"><a href="#consideraciones-de-ingenieria-en-produccion">Consideraciones de Ingeniería en Producción</a></li>
+              <li class="toc-main"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub"><a href="#comparacion-arquitectonica-de-paradigmas-multimodales">Comparación Arquitectónica de Paradigmas Multimodales</a></li>
+              <li class="toc-sub"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main"><a href="#6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="ia-multimodal" data-canonical-id="ia-multimodal" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="inteligencia-artificial-multimodal-nativa-vision-lenguaje-y-accion-en-un-solo-cerebro-digital">Inteligencia artificial multimodal nativa: visión, lenguaje y acción en un solo cerebro digital</h1>
-<p>La inteligencia artificial tradicional funcionaba como varios programas independientes conectados en fila: un módulo transcribía la voz a texto, otro analizaba las palabras y un tercero generaba una respuesta sintética. En cambio, la <strong>IA multimodal nativa</strong> procesa texto, imágenes, audio, vídeo y órdenes de movimiento físico dentro de una misma red neuronal y bajo un espacio de representación compartido. Al procesar todos los sentidos a la vez desde el inicio, el sistema no pierde matices al traducir información a texto y responde con mayor rapidez y coherencia.</p>
-<blockquote><strong>En pocas palabras:</strong> En lugar de pegar programas separados para ver, escuchar y hablar, la IA multimodal nativa procesa la vista, el oído y el movimiento dentro de un único cerebro digital, captando la entonación y los detalles visuales en tiempo real.</blockquote>
+                <h1 id="inteligencia-artificial-multimodal-alineamiento-contrastivo-fusion-transmodal-y-tokenizacion-nativa">Inteligencia Artificial Multimodal: Alineamiento Contrastivo, Fusión Transmodal y Tokenización Nativa</h1>
+<p>La inteligencia artificial moderna está transitando desde motores textuales unimodales hacia <strong>modelos fundacionales multimodales</strong> unificados capaces de percibir, razonar y generar conjuntamente texto, imágenes de alta resolución, audio en tiempo real, video y acciones robóticas físicas. La evolución arquitectónica de este campo refleja el colapso progresivo de los silos sensoriales: desde el alineamiento contrastivo con codificadores duales (<strong>CLIP</strong>, <strong>SigLIP</strong>), pasando por modelos visión-lenguaje conectados por adaptadores (<strong>Flamingo</strong>, <strong>BLIP-2</strong>, <strong>LLaVA</strong>), hasta <strong>arquitecturas nativas de fusión temprana</strong> que proyectan cada flujo sensorial en una única secuencia compartida de tokens y una misma red Transformer. Comprender estos sistemas exige dominar los fundamentos de teoría de la información del aprendizaje contrastivo, la geometría de los espacios representacionales transmodales y los cuellos de botella de complejidad inducidos por señales visuales y temporales densas.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>Los modelos multimodales de fusión temprana eliminan el cuello de botella de transcripción con pérdida de las tuberías en cascada al proyectar modalidades heterogéneas en un espacio representacional compartido antes de la autoatención, habilitando interacciones transmodales a nivel de token desde la Capa 1 —a costa de una fuerte inflación de tokens visuales e inestabilidad de optimización transmodal.</p></div></div>
 <hr>
-<h2 id="1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</h2>
-<p>Piense en una conversación cara a cara. Si usted solo pudiera leer un resumen escrito de lo que dice su interlocutor, se perdería el temblor de su voz, su mirada y los gestos con las manos. En la informática clásica ocurría exactamente eso: para que un modelo comprendiera una imagen o un audio, primero debía convertirlos en etiquetas de texto. En ese proceso se evaporaban la entonación, el ritmo y el contexto espacial.</p>
-<p>Este vacío conceptual se conoce en ciencia cognitiva como el <strong>problema del anclaje del símbolo</strong> (<em>Symbol Grounding Problem</em>), formulado por Stevan Harnad en 1990: un sistema que solo manipula palabras abstractas no comprende a qué corresponden en el mundo físico si no tiene contacto directo con la percepción sensorial.</p>
-<p>La superación de esta barrera avanzó en tres etapas:</p>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>Los sistemas multimodales de primera generación operaban como <strong>pipelines en cascada</strong> frágiles: una red de Reconocimiento Automático del Habla (ASR) transcribía audio a texto, un detector de objetos extraía etiquetas de cajas delimitadoras, un modelo de lenguaje razonaba únicamente sobre texto y un sintetizador de voz (TTS) generaba la respuesta. El encadenamiento descarta prosodia, geometría espacial y microdetalles visuales en cada interfaz, multiplicando latencia y errores a lo largo de la cadena.</p>
+<p>El paradigma moderno emergió en tres oleadas diferenciadas:</p>
 <ol>
-<li><strong>Alineación contrastiva (2021):</strong> OpenAI presentó CLIP (<em>Contrastive Language-Image Pretraining</em>, Radford et al., 2021). Demostraron que una red podía aprender a proyectar imágenes y frases de internet en un mismo espacio vectorial. En ese mapa matemático, la foto de un perro y la frase &quot;un cachorro en el pasto&quot; quedan ubicadas prácticamente juntas, permitiendo clasificar imágenes sin entrenamiento previo específico (<em>zero-shot</em>).</li>
-<li><strong>Fusión tardía con adaptadores (2022-2023):</strong> Modelos como Flamingo (DeepMind, 2022) o LLaVA (2023) tomaron modelos de lenguaje existentes y les añadieron &quot;ojos&quot; conectando un procesador visual externo mediante adaptadores lineales. Aunque servían para describir fotografías, el núcleo lingüístico seguía siendo ciego y sordo en su origen.</li>
-<li><strong>Multimodalidad nativa y robótica (2023-presente):</strong> Sistemas como Gemini (Google, 2023), GPT-4o (OpenAI, 2024) y Chameleon (Meta, 2024) se entrenaron desde el primer día con secuencias mixtas de texto, audio y píxeles. Paralelamente, proyectos como RT-2 (Google DeepMind, 2023) y OpenVLA (2024) incorporaron el control de robots: las órdenes para mover un brazo mecánico se expresan con los mismos bloques numéricos que el lenguaje.</li>
+<li><strong>Alineamiento Contrastivo de Codificadores Duales (2021–2023):</strong> Radford et al. (2021) presentaron <strong>CLIP</strong>, alineando un Vision Transformer (ViT) y un Transformer textual mediante pérdida InfoNCE simétrica sobre 400 millones de pares imagen-texto. Esto estableció el reconocimiento visual <em>zero-shot</em> y proveyó columnas visuales reutilizables, perfeccionadas luego por <strong>SigLIP</strong> (Zhai et al., 2023) al eliminar la dependencia de la normalización global por lote.</li>
+<li><strong>Conectores Modulares de Fusión Tardía (2022–2023):</strong> Para dotar a LLMs congelados de razonamiento visual, <strong>Flamingo</strong> (Alayrac et al., 2022) insertó capas de atención cruzada con compuerta condicionadas en un <em>Perceiver Resampler</em>; <strong>BLIP-2</strong> (Li et al., 2023) tendió un puente ligero mediante un <em>Querying Transformer</em> (Q-Former); y <strong>LLaVA</strong> (Liu et al., 2023) probó que un simple MLP de dos capas proyectando parches ViT directamente al espacio de tokens del LLM logra seguimiento de instrucciones visuales competitivo.</li>
+<li><strong>Fusión Temprana Nativa y Modelos Omnidireccionales (2024–presente):</strong> Sistemas como <strong>Chameleon</strong> (Team et al., 2024), Gemini, GPT-4o y los modelos <strong>Visión-Lenguaje-Acción (VLA)</strong> (Brohan et al., 2023) unifican tokenizadores discretos o continuos de texto, imagen, audio y control motor dentro de una sola red autorregresiva (o híbrida autorregresiva-difusión) entrenada de extremo a extremo sobre secuencias intercaladas.</li>
 </ol>
+<p>Formalmente, sea $\mathcal{M} = \{\text{text}, \text{img}, \text{aud}, \text{vid}, \text{act}\}$ un conjunto de modalidades sensoriales y motoras, cada una con un codificador/tokenizador $\mathcal{E}_m : \mathcal{X}_m \to \mathcal{S}_m$ que produce $N_m$ tokens discretos o embeddings continuos en $\mathbb{R}^d$. Dada una secuencia multimodal intercalada $X = (x^{(1)}, x^{(2)}, \dots, x^{(K)})$ con $x^{(k)} \in \mathcal{X}_{m_k}$, el modelado multimodal unificado optimiza parámetros $\theta$ maximizando ya sea la información mutua transmodal $I(\mathcal{E}_{m_1}(x^{(1)}); \mathcal{E}_{m_2}(x^{(2)}))$ (alineamiento) o la verosimilitud autorregresiva conjunta:</p>
+<div class="ia-math-block">$$
+\max_{\theta} \; \mathbb{E}_{X \sim \mathcal{D}_{\text{multi}}} \left[ \sum_{t=1}^{S} \log P_\theta\!\left(w_t \mid w_{&lt;t}\right) \right], \qquad w_t \in \bigcup_{m \in \mathcal{M}} \mathcal{V}_m.
+$$</div>
 <hr>
-<h2 id="2-como-funciona-por-dentro">2. Cómo funciona por dentro</h2>
-<p>Para que una sola arquitectura Transformer entienda estímulos tan dispares como una foto, un silbido o el giro de un motor, utiliza la <strong>tokenización universal</strong>: cualquier señal continua se fragmenta en pequeños paquetes numéricos discretos llamados tokens.</p>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="notacion">Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$(I_i, T_i)$</td><td>$\mathbb{R}^{C \times H \times W} \times \mathcal{V}_{\text{txt}}^{S_t}$</td><td>Par imagen-descripción dentro de un minilote de tamaño $N$</td></tr><tr><td>$f_I, f_T$</td><td>$\mathcal{X}_I \to \mathbb{R}^d, \; \mathcal{X}_T \to \mathbb{R}^d$</td><td>Redes codificadoras y proyectoras de imagen y texto</td></tr><tr><td>$u_i, v_i$</td><td>$\mathbb{S}^{d-1} \subset \mathbb{R}^d$</td><td>Embeddings de imagen y texto normalizados en $L_2$ ($\|u_i\|_2 = \|v_i\|_2 = 1$)</td></tr><tr><td>$\tau$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Temperatura entrenable de la softmax contrastiva</td></tr><tr><td>$s_{ij}$</td><td>$\mathbb{R}$</td><td>Similitud coseno escalada por temperatura $u_i^\top v_j / \tau$</td></tr><tr><td>$H, W, P$</td><td>$\mathbb{N}^3$</td><td>Alto, ancho de imagen y lado del parche ViT</td></tr><tr><td>$N_p$</td><td>$\mathbb{N}$</td><td>Número de parches espaciales $N_p = (H/P)(W/P)$</td></tr><tr><td>$\mathcal{E} = \{e_k\}_{k=1}^K$</td><td>$\mathbb{R}^{K \times d_z}$</td><td>Libro de códigos discreto VQ-VAE / RVQ de tamaño $K$</td></tr><tr><td>$z_e(x), z_q(x)$</td><td>$\mathbb{R}^{d_z}$</td><td>Latente continuo del codificador y vector más cercano del libro</td></tr><tr><td>$S_{\text{vis}}, S_{\text{txt}}$</td><td>$\mathbb{N}^2$</td><td>Longitudes de secuencia de tokens visuales y textuales</td></tr><tr><td>$L, d$</td><td>$\mathbb{N}^2$</td><td>Profundidad del Transformer y dimensión oculta</td></tr></tbody></table></div>
+<h3 id="2-1-alineamiento-contrastivo-infonce-simetrico-clip-y-siglip">2.1 Alineamiento Contrastivo InfoNCE Simétrico (CLIP) y SigLIP</h3>
+<p>Dado un lote de $N$ pares imagen-texto emparejados $\{(I_i, T_i)\}_{i=1}^{N}$, los codificadores duales producen vectores unitarios $u_i = f_I(I_i) / \|f_I(I_i)\|_2$ y $v_j = f_T(T_j) / \|f_T(T_j)\|_2$, conformando la matriz de similitudes escaladas $S \in \mathbb{R}^{N \times N}$ con entradas $s_{ij} = (u_i^\top v_j) / \tau$.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Pérdida InfoNCE Simétrica (CLIP, Radford et al., 2021).</strong> El objetivo de CLIP promedia las entropías cruzadas imagen-a-texto y texto-a-imagen sobre los $N$ pares positivos en la diagonal frente a los $N - 1$ negativos del lote:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{CLIP}} = -\frac{1}{2N} \sum_{i=1}^{N} \left[ \log \frac{\exp(s_{ii})}{\sum_{j=1}^{N} \exp(s_{ij})} + \log \frac{\exp(s_{ii})}{\sum_{j=1}^{N} \exp(s_{ji})} \right].
+$$</div></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Cota Inferior de Información Mutua de InfoNCE (van den Oord et al., 2018; Poole et al., 2019).</strong> Sea $(I, T) \sim p(I, T)$ un par positivo y $\{T_j\}_{j=2}^{N}$ sean $N - 1$ negativos independientes muestreados de la marginal $p(T)$. Para cualquier función crítica $g(I, T)$ que define $\mathcal{L}_{\text{InfoNCE}}^{(N)}(g) = -\mathbb{E}\!\left[\log \frac{e^{g(I, T)}}{\sum_{j=1}^N e^{g(I, T_j)}}\right]$, la información mutua satisface:</p>
+<div class="ia-math-block">$$
+I(I; T) \ge \log N - \mathcal{L}_{\text{InfoNCE}}^{(N)}(g),
+$$</div>
+<p>alcanzándose asintóticamente la igualdad cuando $N \to \infty$ y la crítica óptima recupera la razón logarítmica de densidades $g^*(I, T) = \log \frac{p(T \mid I)}{p(T)} + c(I)$.</p></div></div>
+<p>Debido a que $\log N$ acota superiormente la información mutua estimable, CLIP demanda tamaños de lote globales masivos ($N = 32{,}768$ a $65{,}536$), obligando a costosas sincronizaciones AllGather entre aceleradores. <strong>SigLIP</strong> (Zhai et al., 2023) sustituye la softmax acoplada al lote por pérdidas logísticas binarias independientes por pares usando etiquetas $z_{ij} = +1$ si $i = j$ y $z_{ij} = -1$ si $i \neq j$, junto a una escala entrenable $a &gt; 0$ y sesgo negativo $b \in \mathbb{R}$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{SigLIP}} = -\frac{1}{N} \sum_{i=1}^{N} \sum_{j=1}^{N} \log \frac{1}{1 + \exp\!\left(-z_{ij}\!\left(a \, u_i^\top v_j + b\right)\right)}.
+$$</div>
+<p>Al eliminar el denominador global $\sum_j \exp(s_{ij})$, SigLIP habilita evaluación distribuida por bloques con bajo consumo de memoria y rendimiento superior tanto en lotes pequeños como masivos.</p>
+<h3 id="2-2-fusion-transmodal-conectores-tardios-frente-a-tokenizacion-discreta-temprana">2.2 Fusión Transmodal: Conectores Tardíos frente a Tokenización Discreta Temprana</h3>
+<p>Una imagen $I \in \mathbb{R}^{C \times H \times W}$ dividida en parches no solapados de $P \times P$ genera $N_p = \frac{H W}{P^2}$ vectores $X_p \in \mathbb{R}^{N_p \times (P^2 C)}$. Dos paradigmas arquitectónicos principales integran estas señales en decodificadores lingüísticos:</p>
+<ol>
+<li><strong>Proyección Continua de Fusión Tardía (LLaVA / Resampler):</strong> Un ViT preentrenado transforma los parches en estados visuales $H_v = \operatorname{ViT}(I) \in \mathbb{R}^{N_p \times d_v}$. Para comprimir la secuencia, un <strong>Fusor Espacial Pixel-Shuffle $2\times 2$</strong> concatena vecindarios $2\times 2$ en forma $\frac{N_p}{4} \times 4 d_v$ y los proyecta mediante un MLP $W_2 \sigma(W_1 \cdot)$ hacia la dimensión $d$ del LLM:</li>
+</ol>
+<div class="ia-math-block">$$
+   E_{\text{vis}} = W_2 \, \operatorname{GELU}\!\left(W_1 \, \operatorname{Merge}_{2\times 2}(H_v)\right) \in \mathbb{R}^{(N_p/4) \times d}.
+$$</div>
+<p>Alternativamente, <strong>Q-Former / Perceiver Resampler</strong> comprime $N_p$ estados visuales en un conjunto fijo de $N_q \ll N_p$ consultas aprendidas $Q \in \mathbb{R}^{N_q \times d}$ vía atención cruzada $\operatorname{softmax}\!\left(\frac{Q K_v^\top}{\sqrt{d_k}}\right) V_v$. Aunque preserva el lenguaje preentrenado, la fusión tardía no genera imágenes ni audio nativamente sin decodificadores externos.</p>
+<ol>
+<li><strong>Tokenización Discreta de Fusión Temprana Nativa (VQ-VAE / RVQ):</strong> Para generar cualquier modalidad autorregresivamente, los latentes continuos $z_e(x) \in \mathbb{R}^{d_z}$ se cuantizan sobre un libro de códigos $\mathcal{E} = \{e_1, \dots, e_K\}$ por vecino más cercano:</li>
+</ol>
+<div class="ia-math-block">$$
+   q(x) = \arg\min_{k \in \{1, \dots, K\}} \|z_e(x) - e_k\|_2^2, \qquad z_q(x) = e_{q(x)}.
+$$</div>
+<p>Dado que $\arg\min$ posee gradiente nulo casi en todas partes, el entrenamiento aplica el **Estimador Directo (<em>Straight-Through Estimator</em>)** $\hat{z}_q = z_e + \operatorname{sg}(z_q - z_e)$ minimizando el objetivo VQ-VAE:</p>
+<div class="ia-math-block">$$
+   \mathcal{L}_{\text{VQ}} = \|x - \mathcal{D}(\hat{z}_q)\|_2^2 + \|\operatorname{sg}(z_e) - e_{q(x)}\|_2^2 + \beta \|z_e - \operatorname{sg}(e_{q(x)})\|_2^2.
+$$</div>
+<p>En audio de alta fidelidad (EnCodec, SoundStream, Moshi), la <strong>Cuantización Vectorial Residual (RVQ)</strong> encadena $Q$ libros de códigos ($Q \in [8, 32]$), donde el libro $c$ cuantiza el residuo $r^{(c)} = r^{(c-1)} - e_{q_c}$ a $12.5\text{--}75\text{ Hz}$, resultando en una tasa acústica de $f_s \cdot Q \cdot \log_2 K$ bits/segundo.</p>
+<ol>
+<li><strong>Híbrido Temprano Autorregresivo + Difusión/Flujo (Transfusion):</strong> Para evitar artefactos de discretización en imágenes, los modelos híbridos optimizan entropía cruzada discreta sobre tokens de texto y emparejamiento de flujo (<em>flow matching</em>) o difusión continua sobre parches de imagen dentro de los mismos pesos del Transformer, usando máscaras causales en texto y bidireccionales dentro de cada imagen:</li>
+</ol>
+<div class="ia-math-block">$$
+   \mathcal{L}_{\text{híbrido}} = \mathcal{L}_{\text{LM}}(w_{\text{text}}) + \lambda_{\text{diff}} \, \mathbb{E}_{t, \epsilon}\!\left[\left\| v_\theta\!\left(x_t, t, c_{\text{ctx}}\right) - (\epsilon - x_0) \right\|_2^2\right].
+$$</div>
+<h3 id="2-3-el-fenomeno-de-la-brecha-de-modalidad-modality-gap">2.3 El Fenómeno de la Brecha de Modalidad (<em>Modality Gap</em>)</h3>
+<p>Liang et al. (2022) demostraron que, incluso tras la convergencia de CLIP, los embeddings de imagen $\{u_i\}$ y texto $\{v_j\}$ permanecen linealmente separables sobre la hiperesfera unitaria $\mathbb{S}^{d-1}$, ocupando dos conos estrechos y disjuntos separados por una distancia euclidiana media $\Delta_{\text{gap}} = \|\bar{u} - \bar{v}\|_2 \approx 0.8\text{--}1.0$. Este <em>efecto cono</em> nace de la geometría de inicialización de redes profundas y es preservado por InfoNCE, que solo depende de márgenes relativos de productos punto y no de alinear los centroides absolutos.</p>
+<h3 id="2-4-complejidad-asintotica-exacta">2.4 Complejidad Asintótica Exacta</h3>
+<p>Considere un Transformer multimodal de $L$ capas y dimensión $d$ procesando $S_{\text{txt}}$ tokens textuales y $F$ fotogramas de video de resolución $H \times W$ con parche $P$ y factor de fusión espacial $m^2$ (p. ej., $m = 2$):</p>
 <ul>
-<li><strong>Imágenes:</strong> Se dividen en parches regulares (por ejemplo, fragmentos de 16 × 16 píxeles) que se transforman en vectores numéricos.</li>
-<li><strong>Audio:</strong> La onda de sonido se comprime mediante códecs neuronales (como EnCodec o SoundStream) en tokens acústicos.</li>
-<li><strong>Acciones físicas:</strong> Las trayectorias de un brazo robótico con 7 grados de libertad (desplazamientos cartesianos <code class="ia-inline-code">Δx</code>, <code class="ia-inline-code">Δy</code>, <code class="ia-inline-code">Δz</code>, rotaciones de muñeca <code class="ia-inline-code">roll</code>, <code class="ia-inline-code">pitch</code>, <code class="ia-inline-code">yaw</code>, y apertura de pinza) se dividen en 256 intervalos discretos integrados en el vocabulario del modelo.</li>
+<li><strong>Conteo de Tokens Visuales:</strong> $S_{\text{vis}} = F \cdot \frac{H W}{m^2 P^2}$. Un video de 60 segundos a 2 fps ($F = 120$) en $448 \times 448$ con $P = 14, m = 2$ genera $S_{\text{vis}} = 120 \times \frac{1{,}024}{4} = 30{,}720$ tokens.</li>
+<li><strong>Complejidad de Prefill en Autoatención:</strong> $O\!\left(L (S_{\text{txt}} + S_{\text{vis}})^2 d + L (S_{\text{txt}} + S_{\text{vis}}) d^2\right)$. Los tokens visuales dominan rápidamente el término cuadrático y la memoria de caché KV $O(L (S_{\text{txt}} + S_{\text{vis}}) d_{\text{kv}})$.</li>
+<li><strong>Multiplicación Matricial Contrastiva:</strong> Calcular $S = U V^\top / \tau$ para lote global $N$ cuesta $O(N^2 d)$ FLOPs y $O(N^2)$ memoria para la matriz de logits, volviéndose prohibitivo más allá de $N &gt; 65{,}536$ sin particionado por bloques estilo SigLIP.</li>
 </ul>
-<h3 id="el-pegamento-matematico-perdida-contrastiva-simetrica">El pegamento matemático: Pérdida contrastiva simétrica</h3>
-<p>En el alineamiento sensorial (el principio de CLIP), el modelo aprende a emparejar vectores de imagen normalizados <code class="ia-inline-code">u</code> con vectores de texto normalizados <code class="ia-inline-code">v</code>. Para un lote de N pares, la función de pérdida simétrica InfoNCE penaliza las confusiones:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Similitud normalizada:
-s(i, j) = (u_i · v_j) / τ
-
-Pérdida Imagen a Texto:
-L(I→T) = - (1/N) × ∑ log [ exp(s(i, i)) / ∑ exp(s(i, j)) ]
-
-Pérdida Texto a Imagen:
-L(T→I) = - (1/N) × ∑ log [ exp(s(i, i)) / ∑ exp(s(j, i)) ]
-
-Pérdida total CLIP:
-L_total = 0.5 × (L(I→T) + L(T→I))</code></pre></div>
-<p>Donde <code class="ia-inline-code">u_i · v_j</code> es el producto escalar entre vectores unitarios, <code class="ia-inline-code">τ</code> (tau) es la temperatura que calibra la escala, y las sumatorias recorren todos los pares del lote.</p>
-<p>El siguiente bloque en PyTorch ilustra el cálculo de la pérdida contrastiva simétrica:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import torch
+<hr>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Los sistemas multimodales en producción resuelven tres retos críticos de ingeniería: (1) <strong>Teselado Dinámico de Relación de Aspecto (AnyRes / NaViT)</strong> para que documentos OCR y capturas panorámicas no sufran deformación; (2) <strong>QK-Norm y Regularización z-Loss</strong> para impedir explosiones de norma al entrenar modelos de fusión temprana sobre distribuciones de entropía heterogéneas (Chameleon, Team et al., 2024); y (3) <strong>Desacoplamiento del Codificador Visual y Caché Multimodal</strong>, ejecutando el ViT de manera asíncrona respecto a la decodificación textual.</p>
+<p>A continuación se presenta una implementación de referencia en PyTorch que integra las pérdidas CLIP InfoNCE y SigLIP junto a un proyector visual con compresión Pixel-Shuffle $2\times 2$ y formas tensoriales explícitas.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+import math
+from typing import Tuple
+import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-class ContrastiveCLIPLoss(nn.Module):
-    def __init__(self, tau_inicial: float = 0.07):
+
+class ContrastiveAlignmentLoss(nn.Module):
+    &quot;&quot;&quot;
+    Implementa tanto la pérdida CLIP InfoNCE simétrica como SigLIP sigmoidea por pares,
+    con log-temperatura entrenable acotada para estabilidad numérica.
+    &quot;&quot;&quot;
+
+    def __init__(self, init_temp: float = 0.07, max_logit_scale: float = 100.0) -&gt; None:
         super().__init__()
-        self.log_tau = nn.Parameter(torch.log(torch.tensor(tau_inicial)))
+        # Almacenar log(1 / tau), acotado &lt;= ln(100) según Radford et al. (2021)
+        self.logit_scale = nn.Parameter(torch.tensor(math.log(1.0 / init_temp)))
+        self.max_log_scale = math.log(max_logit_scale)
+        # Sesgo negativo entrenable en SigLIP para compensar el desbalance N*(N-1)
+        self.siglip_bias = nn.Parameter(torch.tensor(-10.0))
 
-    def forward(self, img_feat: torch.Tensor, txt_feat: torch.Tensor) -&gt; torch.Tensor:
-        u = F.normalize(img_feat, p=2, dim=-1)
-        v = F.normalize(txt_feat, p=2, dim=-1)
-        tau = torch.clamp(self.log_tau.exp(), min=1e-4, max=100.0)
+    def clip_loss(
+        self,
+        image_emb: torch.Tensor,  # Forma: (N, D)
+        text_emb: torch.Tensor,   # Forma: (N, D)
+    ) -&gt; torch.Tensor:
+        u = F.normalize(image_emb, p=2, dim=-1)                           # (N, D)
+        v = F.normalize(text_emb, p=2, dim=-1)                            # (N, D)
 
-        similitud = torch.matmul(u, v.t()) / tau
-        etiquetas = torch.arange(similitud.size(0), device=similitud.device)
+        scale = self.logit_scale.clamp(max=self.max_log_scale).exp()      # Escalar
+        logits = scale * (u @ v.T)                                        # (N, N)
+        targets = torch.arange(logits.shape[0], device=logits.device)     # (N,)
 
-        loss_i2t = F.cross_entropy(similitud, etiquetas)
-        loss_t2i = F.cross_entropy(similitud.t(), etiquetas)
-        return 0.5 * (loss_i2t + loss_t2i)</code></pre></div>
-<hr>
-<h2 id="3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</h2>
+        loss_i2t = F.cross_entropy(logits, targets)
+        loss_t2i = F.cross_entropy(logits.T, targets)
+        return 0.5 * (loss_i2t + loss_t2i)
+
+    def siglip_loss(
+        self,
+        image_emb: torch.Tensor,  # Forma: (N, D)
+        text_emb: torch.Tensor,   # Forma: (N, D)
+    ) -&gt; torch.Tensor:
+        N = image_emb.shape[0]
+        u = F.normalize(image_emb, p=2, dim=-1)                           # (N, D)
+        v = F.normalize(text_emb, p=2, dim=-1)                            # (N, D)
+
+        scale = self.logit_scale.clamp(max=self.max_log_scale).exp()      # Escalar
+        logits = scale * (u @ v.T) + self.siglip_bias                     # (N, N)
+
+        # z_ij = +1 en la diagonal, -1 fuera de la diagonal
+        labels = 2.0 * torch.eye(N, device=logits.device) - 1.0           # (N, N)
+        loss_matrix = -F.logsigmoid(labels * logits)                      # (N, N)
+        return loss_matrix.sum() / float(N)
+
+
+class PixelShuffleVisionProjector(nn.Module):
+    &quot;&quot;&quot;
+    Comprime una malla 2D de embeddings ViT por un factor m x m (2x2 = 4x menos tokens)
+    mediante concatenación espacial en canales y proyección MLP al espacio del LLM.
+    &quot;&quot;&quot;
+
+    def __init__(self, d_vis: int, d_llm: int, merge_factor: int = 2) -&gt; None:
+        super().__init__()
+        self.m = merge_factor
+        in_dim = d_vis * (merge_factor ** 2)
+        self.mlp = nn.Sequential(
+            nn.LayerNorm(in_dim),
+            nn.Linear(in_dim, d_llm, bias=True),
+            nn.GELU(),
+            nn.Linear(d_llm, d_llm, bias=True),
+        )
+
+    def forward(
+        self,
+        patch_tokens: torch.Tensor,  # Forma: (B, H_p * W_p, d_vis)
+        grid_hw: Tuple[int, int],    # (H_p, W_p), divisibles por merge_factor
+    ) -&gt; torch.Tensor:
+        &quot;&quot;&quot;
+        Retorna tokens visuales comprimidos de forma: (B, (H_p/m)*(W_p/m), d_llm)
+        &quot;&quot;&quot;
+        B, N_p, d_vis = patch_tokens.shape
+        H_p, W_p = grid_hw
+        assert H_p * W_p == N_p, &quot;El conteo de tokens debe coincidir con H_p * W_p.&quot;
+        assert H_p % self.m == 0 and W_p % self.m == 0, &quot;Las dimensiones deben dividir por merge_factor.&quot;
+
+        x = patch_tokens.view(B, H_p, W_p, d_vis)                         # (B, H_p, W_p, d_vis)
+        x = x.view(B, H_p // self.m, self.m, W_p // self.m, self.m, d_vis)
+        x = x.permute(0, 1, 3, 2, 4, 5).contiguous()                      # (B, H_p/m, W_p/m, m, m, d_vis)
+        x = x.view(B, (H_p // self.m) * (W_p // self.m), self.m * self.m * d_vis)
+        return self.mlp(x)                                                # (B, N_p / m^2, d_llm)</code></pre></div>
+<h3 id="consideraciones-de-ingenieria-en-produccion">Consideraciones de Ingeniería en Producción</h3>
 <ul>
-<li><strong>Asistentes orales en tiempo real:</strong> Herramientas como el modo de voz avanzado de GPT-4o o Gemini Live operan con latencias bajo 300 ms, detectando risas, entonación e interrupciones sin transcribir a texto.</li>
-<li><strong>Robótica en entornos abiertos:</strong> Brazos guiados por modelos Visión-Lenguaje-Acción (como RT-2) ejecutan órdenes imprecisas (&quot;guarda la fruta madura en el cesto&quot;), adaptándose a cambios de iluminación o posiciones imprevistas.</li>
-<li><strong>Diagnóstico médico multimodal:</strong> Sistemas clínicos que examinan simultáneamente tomografías, trazados electrocardiográficos e historiales escritos, detectando patrones que pasarían inadvertidos por separado.</li>
-<li><strong>Control de procesos en vídeo:</strong> Cámaras con modelos visuales continuos que auditan en vivo procedimientos quirúrgicos o líneas de ensamblaje industrial.</li>
+<li><strong>Estabilidad de Optimización en Fusión Temprana:</strong> En Chameleon (Team et al., 2024), los Transformers Pre-Norm estándar divergían a partir de 7B parámetros debido a la competencia entre tokens visuales y textuales en el flujo residual. Los modelos de fusión temprana en producción incorporan <strong>QK-Norm</strong> (normalización de capa aplicada a las proyecciones $Q$ y $K$ en cada cabeza) y penalización auxiliar <strong>z-loss</strong> $\lambda_z (\log \sum_v e^{\ell_v})^2$ para anclar la escala de los logits.</li>
+<li><strong>Relación de Aspecto Nativa y Empaquetado de Secuencias:</strong> Redimensionar imágenes a $224 \times 224$ destruye la legibilidad de documentos y capturas de interfaz. Los codificadores modernos (Qwen2-VL, NaViT) aplican <strong>Embeddings Posicionales Rotatorios 2D (2D-RoPE)</strong> sobre secuencias de parches de resolución variable sin distorsión.</li>
+<li><strong>Audio Full-Duplex en Tiempo Real:</strong> Los modelos de voz nativa intercalan tokens semánticos gruesos (libro 1) por delante de tokens acústicos residuales (libros 2–8) con un <strong>patrón de retardo escalonado</strong> (Copet et al., 2023), logrando latencias de turno conversacional $&lt; 300\text{ ms}$ e interrupciones naturales.</li>
 </ul>
 <hr>
-<h2 id="4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</h2>
-<h3 id="comparativa-de-paradigmas">Comparativa de paradigmas</h3>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Criterio</th><th>Canalización clásica (Pipeline)</th><th>Fusión tardía (Adaptadores)</th><th>Multimodal nativo (Any-to-Any / VLA)</th></tr></thead><tbody><tr><td><strong>Integración sensorial</strong></td><td>Módulos aislados en serie</td><td>Proyectada sobre LLM congelado</td><td>Unificada en todas las capas</td></tr><tr><td><strong>Latencia de respuesta</strong></td><td>Alta (acumula pasos)</td><td>Media</td><td>Mínima (flujo continuo)</td></tr><tr><td><strong>Comprensión de voz</strong></td><td>Nula (la transcripción borra el tono)</td><td>Nula (solo asocia texto e imagen)</td><td>Completa (capta ritmo, énfasis y prosodia)</td></tr><tr><td><strong>Control motor físico</strong></td><td>Requiere controladores externos</td><td>Incompatible</td><td>Integrado como tokens de acción</td></tr><tr><td><strong>Coste de cómputo</strong></td><td>Bajo por subsistema</td><td>Moderado</td><td>Altísimo en preentrenamiento</td></tr></tbody></table></div>
-<h3 id="limitaciones-tecnicas-y-riesgos">Limitaciones técnicas y riesgos</h3>
-<ul>
-<li><strong>Alucinaciones cruzadas:</strong> El modelo puede proyectar sobre la imagen lo que el texto insinúa, inventando detalles inexistentes guiado por correlaciones lingüísticas.</li>
-<li><strong>Sobrecarga de contexto:</strong> Procesar vídeo y audio continuo satura la ventana de contexto rápidamente, dado el coste cuadrático de la atención estándar.</li>
-<li>**Inyección de órdenes camufladas (<em>prompt injection</em> multimodal):** Un atacante puede camuflar instrucciones maliciosas en texturas de una imagen o frecuencias de audio para burlar filtros textuales.</li>
-<li><strong>Riesgo cinemático en robótica:</strong> Al ser aproximaciones estadísticas, los fallos de predicción motora pueden causar impactos físicos, exigiendo sensores de proximidad y paradas mecánicas independientes.</li>
-</ul>
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<h3 id="comparacion-arquitectonica-de-paradigmas-multimodales">Comparación Arquitectónica de Paradigmas Multimodales</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Clase de Arquitectura</th><th>Etapa de Fusión</th><th>Generación Transmodal Nativa</th><th>Eficiencia de Tokens Visuales</th><th>Fidelidad de Alineamiento</th><th>Estabilidad de Entrenamiento</th><th>Nicho Principal en Producción</th></tr></thead><tbody><tr><td>Codificador Dual (CLIP / SigLIP)</td><td>Tardía (producto punto)</td><td>No (solo recuperación)</td><td>N/A (vector único)</td><td>Semántica global gruesa</td><td>Alta</td><td>Búsqueda <em>zero-shot</em>, columna visual de VLM</td></tr><tr><td>VLM con Conector (LLaVA / Qwen-VL)</td><td>Entrada media (MLP/merge)</td><td>Solo texto</td><td>Moderada ($64\text{--}1{,}024$ tok/img)</td><td>Fuerte OCR y QA visual</td><td>Alta (congelado/por fases)</td><td>IA documental, agentes GUI, descripción</td></tr><tr><td>Resampler / Cross-Attn (Flamingo / BLIP-2)</td><td>Capas de atención cruzada</td><td>Solo texto</td><td>Alta ($32\text{--}64$ consultas fijas)</td><td>Puede perder OCR fino</td><td>Alta</td><td>QA de video y múltiples imágenes a escala</td></tr><tr><td>Fusión Temprana Discreta (Chameleon)</td><td>Capa 1 (vocab. unificado)</td><td>Sí (texto + imagen)</td><td>Baja ($1{,}024$ tok VQ/img)</td><td>Razonamiento + generación</td><td>Frágil (exige QK-Norm)</td><td>Generación intercalada texto-imagen</td></tr><tr><td>Fusión Temprana Híbrida (Transfusion / Omni)</td><td>Capa 1 (AR + Difusión)</td><td>Sí (alta fidelidad)</td><td>Adaptativa</td><td>Frontera en todas las tareas</td><td>Compleja (multipérdida)</td><td>Asistentes nativos de voz y video en vivo</td></tr><tr><td>Visión-Lenguaje-Acción (RT-2 / OpenVLA)</td><td>Unificada c/ bins motores</td><td>Texto + acciones 7-DoF</td><td>Alta (control en tiempo real)</td><td>Control físico anclado</td><td>Moderada (escasez datos)</td><td>Manipulación robótica generalista</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Alucinación de Objetos y Dominancia del Prior Lingüístico.</strong> Evaluados en benchmarks como POPE y HallusionBench, los LLMs multimodales afirman con frecuencia la presencia de objetos que suelen coocurrir en texto pero faltan en la imagen (p. ej., declarar un teclado al ver un monitor). Al estar $P(y \mid I, x)$ dominado por fuertes priors lingüísticos entrenados sobre billones de tokens textuales, una atención visual débil lleva al decodificador a alucinar por expectativa estadística.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Ceguera Composicional en Codificadores Contrastivos.</strong> Benchmarks como Winoground y ARO (Yuksekgonul et al., 2023) muestran que los codificadores duales tipo CLIP se comportan a menudo como &quot;bolsas de conceptos&quot;, fallando al distinguir <em>&quot;el caballo come la hierba&quot;</em> de <em>&quot;la hierba come el caballo&quot;</em> o al asignar atributos de color a objetos distintos. Al carecer los pies de foto web de negativos composicionales duros, la pérdida contrastiva premia la detección aislada sobre la sintaxis relacional.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Explosión de Tokens Visuales en Video Largo.</strong> Codificar 10 minutos de video a 1 fps y $512$ tokens/fotograma produce $307{,}200$ tokens, saturando la caché KV en HBM y diluyendo los pesos de atención. En producción se requiere muestreo adaptativo de fotogramas clave, agrupación temporal jerárquica o compresión recurrente de estado.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Fundaciones Unificadas Autorregresivo-Difusión:</strong> Entrenar conjuntamente predicción discreta del siguiente token y emparejamiento de flujo continuo dentro de un mismo Transformer (Transfusion, Show-o) para aunar razonamiento simbólico y síntesis visual fotorrealista.</li>
+<li><strong>Modelos Espaciales y de Mundo 3D:</strong> Avanzar desde parches 2D hacia representaciones de escena 3D condicionadas por pose de cámara y simuladores físicos predictivos.</li>
+<li><strong>Políticas VLA Encarnadas de Lazo Cerrado:</strong> Escalar políticas visuomotoras de alta frecuencia ($20\text{--}50\text{ Hz}$) con fragmentación de acciones capaces de transferirse <em>zero-shot</em> entre morfologías robóticas distintas.</li>
+</ol>
 <hr>
-<h2 id="5-temas-relacionados">5. Temas relacionados</h2>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Explosión de Tokens Visuales en Video y Compresión Pixel-Shuffle</h4></div><div class="ia-exercise-body"><p>Un LLM multimodal procesa un video instructivo de 30 segundos muestreado a $2$ fotogramas por segundo ($F = 60$ fotogramas) con resolución $448 \times 448$ usando un Vision Transformer con tamaño de parche $P = 14$.</p>
+<ol>
+<li>Calcule el número crudo de tokens visuales $S_{\text{vis}}^{\text{crudo}}$ antes de la compresión espacial.</li>
+<li>Calcule el conteo comprimido $S_{\text{vis}}^{\text{fusionado}}$ tras aplicar un fusor espacial Pixel-Shuffle $2 \times 2$ ($m = 2$).</li>
+<li>Dado que los FLOPs de autoatención en prefill escalan cuadráticamente con $S^2$, calcule el factor exacto de reducción en el cómputo de la matriz de atención ($Q K^\top$ y $A V$) logrado por el fusor $2 \times 2$ (ignorando tokens textuales).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Para cada fotograma de $448 \times 448$ con $P = 14$:</li>
+</ol>
+<div class="ia-math-block">$$
+H_p = W_p = \frac{448}{14} = 32 \implies N_p = 32 \times 32 = 1{,}024 \text{ parches/fotograma.}
+$$</div>
+<p>A lo largo de $F = 60$ fotogramas:</p>
+<div class="ia-math-block">$$
+S_{\text{vis}}^{\text{crudo}} = 60 \times 1{,}024 = 61{,}440 \text{ tokens visuales.}
+$$</div>
+<ol>
+<li>Aplicar fusión espacial $2 \times 2$ ($m^2 = 4$) reduce los tokens por fotograma a $N_p / 4 = 256$:</li>
+</ol>
+<div class="ia-math-block">$$
+S_{\text{vis}}^{\text{fusionado}} = 60 \times 256 = 15{,}360 \text{ tokens visuales.}
+$$</div>
+<ol>
+<li>Como el cómputo de puntajes de autoatención escala como $O(S^2)$:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Factor de Reducción} = \frac{\left(S_{\text{vis}}^{\text{crudo}}\right)^2}{\left(S_{\text{vis}}^{\text{fusionado}}\right)^2} = \left(\frac{61{,}440}{15{,}360}\right)^2 = 4^2 = 16\times.
+$$</div>
+<p>Una simple compresión espacial $2\times 2$ recorta la memoria de caché KV en $4\times$ y reduce los FLOPs cuadráticos de atención en $16\times$, razón por la cual prácticamente todos los VLM de producción fusionan parches antes del LLM.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Crítica Óptima de InfoNCE y Cota de Información Mutua</h4></div><div class="ia-exercise-body"><p>Considere un lote InfoNCE con un par positivo $(I, T_1) \sim p(I, T)$ y $N - 1$ descripciones negativas independientes $T_2, \dots, T_N \stackrel{\text{i.i.d.}}{\sim} p(T)$. Suponga que la función de puntuación alcanza su forma óptima de Bayes $g^*(I, T) = \log \frac{p(T \mid I)}{p(T)}$.</p>
+<ol>
+<li>Sustituya $g^*$ en la pérdida $\mathcal{L}_{\text{InfoNCE}}^{(N)}(g^*)$ y simplifique el cociente dentro del logaritmo.</li>
+<li>Usando la aproximación $\frac{1}{N-1}\sum_{j=2}^{N} \frac{p(T_j \mid I)}{p(T_j)} \approx \mathbb{E}_{T' \sim p(T)}\!\left[\frac{p(T' \mid I)}{p(T')}\right] = 1$ para $N$ grande, muestre que $\mathcal{L}_{\text{InfoNCE}}^{(N)}(g^*) \approx \log N - I(I; T)$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Sea $r(I, T) = \frac{p(T \mid I)}{p(T)} = \exp(g^*(I, T))$. Sustituyendo en el objetivo InfoNCE:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{InfoNCE}}^{(N)}(g^*) = -\mathbb{E}\!\left[\log \frac{r(I, T_1)}{r(I, T_1) + \sum_{j=2}^{N} r(I, T_j)}\right] = \mathbb{E}\!\left[\log\!\left(1 + \frac{1}{r(I, T_1)} \sum_{j=2}^{N} r(I, T_j)\right)\right].
+$$</div>
+<ol>
+<li>Para cada negativo $T_j \sim p(T)$ se cumple:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathbb{E}_{T_j \sim p(T)}\!\left[r(I, T_j)\right] = \int p(T_j) \frac{p(T_j \mid I)}{p(T_j)} \, dT_j = \int p(T_j \mid I) \, dT_j = 1.
+$$</div>
+<p>Por la Ley de los Grandes Números, para $N$ grande $\sum_{j=2}^{N} r(I, T_j) \approx N - 1$. Eliminando el término $+1$ dentro del logaritmo (lo cual acota inferiormente la pérdida):</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{InfoNCE}}^{(N)}(g^*) \ge \mathbb{E}_{(I, T_1) \sim p(I, T)}\!\left[\log\!\left(\frac{N - 1}{r(I, T_1)}\right)\right] = \log(N - 1) - \mathbb{E}_{p(I, T)}\!\left[\log \frac{p(T \mid I)}{p(T)}\right].
+$$</div>
+<p>Reconociendo el segundo término como la información mutua exacta $I(I; T) = \mathbb{E}_{p(I, T)}\!\left[\log \frac{p(I, T)}{p(I)p(T)}\right]$, resulta $\mathcal{L}_{\text{InfoNCE}}^{(N)}(g^*) \approx \log N - I(I; T)$, probando que $I(I; T) \ge \log N - \mathcal{L}_{\text{InfoNCE}}^{(N)}$ (y evidenciando por qué un $N$ pequeño limita la información mutua representable a $\log N$ nats).</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Estabilidad del Acotamiento de Temperatura en CLIP</h4></div><div class="ia-exercise-body"><p>En CLIP, la pérdida imagen-a-texto para el ancla $i$ es $\ell_i = -\log p_{ii}$ donde $p_{ij} = \frac{\exp((u_i^\top v_j)/\tau)}{\sum_k \exp((u_i^\top v_k)/\tau)}$.</p>
+<ol>
+<li>Derive el gradiente $\frac{\partial \ell_i}{\partial c_{ij}}$ respecto a la similitud coseno cruda $c_{ij} = u_i^\top v_j$ tanto para $j = i$ como para $j \neq i$.</li>
+<li>Explique matemáticamente por qué Radford et al. (2021) acotan la temperatura inversa entrenable a $1 / \tau \le 100$ (es decir, $\tau \ge 0.01$).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Escribiendo $s_{ij} = c_{ij} / \tau$, tenemos $\ell_i = -s_{ii} + \log \sum_{k=1}^{N} \exp(s_{ik})$. Diferenciando respecto a $s_{ij}$ se obtiene $\frac{\partial \ell_i}{\partial s_{ij}} = p_{ij} - \delta_{ij}$, con $\delta_{ij} = 1$ si $j = i$ y $0$ en otro caso. Aplicando la regla de la cadena $\frac{\partial s_{ij}}{\partial c_{ij}} = \frac{1}{\tau}$:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{\partial \ell_i}{\partial c_{ij}} = \begin{cases} -\dfrac{1 - p_{ii}}{\tau} &amp; \text{si } j = i, \\[8pt] +\dfrac{p_{ij}}{\tau} &amp; \text{si } j \neq i. \end{cases}
+$$</div>
+<ol>
+<li>Se observan dos mecanismos de fallo acoplados cuando $\tau \to 0^+$:</li>
+</ol>
 <ul>
-<li><strong>Grandes modelos de lenguaje (LLM):</strong> Redes autorregresivas que sirven de base para extender la atención a múltiples modalidades.</li>
-<li><strong>Transformers de visión (ViT):</strong> Técnica que procesa imágenes dividiéndolas en cuadrículas de parches equivalentes a tokens.</li>
-<li>**Inteligencia artificial corpórea (<em>Embodied AI</em>):** Disciplina que conecta modelos sensoriales con motores y articulaciones físicas.</li>
-<li><strong>Códecs neuronales de audio:</strong> Métodos como EnCodec que convierten audio continuo en secuencias de tokens acústicos compactos.</li>
-</ul>
+<li><strong>Explosión de Gradientes:</strong> El factor $1/\tau$ diverge linealmente, amplificando la norma del gradiente en cualquier par mal etiquetado o ruidoso de la web (donde $1-p_{ii} \approx 1$) y desestabilizando el entrenamiento en FP16/BF16.</li>
+<li><strong>Colapso en el Negativo Más Duro:</strong> La softmax concentra prácticamente todo el peso del gradiente en un único negativo extremo (frecuentemente un falso negativo en lotes web), ignorando negativos moderadamente difíciles y degradando la uniformidad de los embeddings en $\mathbb{S}^{d-1}$. Acotar $1/\tau \le 100$ limita simultáneamente la magnitud del gradiente y la agudeza de la softmax.</li>
+</ul></div></details></div>
+<hr>
+<h2 id="6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</h2>
+<ol class="ia-references-list">
+<li>Radford, A., Kim, J. W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., &amp; Sutskever, I. (2021). Learning Transferable Visual Models From Natural Language Supervision. <em>International Conference on Machine Learning (ICML)</em>, 8748–8763. <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener noreferrer">arXiv:2103.00020</a></li>
+<li>Zhai, X., Mustafa, B., Kolesnikov, A., &amp; Beyer, L. (2023). Sigmoid Loss for Language Image Pre-Training. <em>IEEE/CVF International Conference on Computer Vision (ICCV)</em>, 11975–11986.</li>
+<li>Alayrac, J.-B., Donahue, J., Luc, P., Miech, A., Barr, I., Hasson, Y., ... &amp; Simonyan, K. (2022). Flamingo: a Visual Language Model for Few-Shot Learning. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 23716–23736.</li>
+<li>Li, J., Li, D., Savarese, S., &amp; Hoi, S. (2023). BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models. <em>International Conference on Machine Learning (ICML)</em>, 19730–19742.</li>
+<li>Liu, H., Li, C., Wu, Q., &amp; Lee, Y. J. (2023). Visual Instruction Tuning. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36.</li>
+<li>Chameleon Team (2024). Chameleon: Mixed-Modal Early-Fusion Foundation Models. <em>Meta FAIR Technical Report</em>.</li>
+<li>Brohan, A., Brown, N., Carbajal, J., Chebotar, Y., Chen, X., Choromanski, K., ... &amp; Zitkovich, B. (2023). RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control. <em>Conference on Robot Learning (CoRL)</em>.</li>
+<li>Liang, W., Zhang, Y., Kwon, Y., Yeung, S., &amp; Zou, J. (2022). Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 17612–17625.</li>
+<li>van den Oord, A., Li, Y., &amp; Vinyals, O. (2018). Representation Learning with Contrastive Predictive Coding. <em>Preprint</em>.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta monografía">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Monografía</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_ia_multimodal,
+  author       = {{Ruichis Lab}},
+  title        = {{IA Multimodal: Texto, Imagen, Audio y Acción}},
+  year         = {2026},
+  howpublished = {Enciclopedia Universal de IA Ruichis Lab (https://ruichislab.com/enciclopedia/ia-multimodal.html)},
+  note         = {Monografía de Posgrado RL-231M}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). IA Multimodal: Texto, Imagen, Audio y Acción [Monografía RL-231M]. Enciclopedia Universal de IA Ruichis Lab. https://ruichislab.com/enciclopedia/ia-multimodal.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Conceptos Relacionados</h3><div class="ia-related-grid"><a href="/enciclopedia/vision-computacional.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
-          <div><strong>Visión Computacional: De CNNs a ViT y YOLO</strong><span>Intermedio - 7 min</span></div>
+          <div><strong>Visión Computacional: De CNNs a ViT y YOLO</strong><span>RL-231N - 14–17 min</span></div>
         </a>
                 <a href="/enciclopedia/voz-audio-sintesis.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg></span>
-          <div><strong>IA de Voz, Transcripción y Síntesis</strong><span>Intermedio - 7 min</span></div>
+          <div><strong>IA de Voz, Transcripción y Síntesis</strong><span>RL-231A - 14–17 min</span></div>
         </a>
                 <a href="/enciclopedia/video-generativo-simulacion.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15"/><path d="M16 4.5v15"/><path d="M3.5 9.5H8"/><path d="M3.5 14.5H8"/><path d="M16 9.5h4.5"/><path d="M16 14.5h4.5"/></svg></span>
-          <div><strong>Video Generativo y Simulación Temporal</strong><span>Avanzado - 7 min</span></div>
+          <div><strong>Video Generativo y Simulación Temporal</strong><span>RL-236V - 15–18 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -352,12 +577,16 @@ class ContrastiveCLIPLoss(nn.Module):
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/es/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
       </div>
 
       <div class="footer-bottom">
@@ -369,7 +598,28 @@ class ContrastiveCLIPLoss(nn.Module):
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

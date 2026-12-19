@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Enciclopedia IA: 30 Monografías | Ruichis Lab</title>
-  <meta name="description" content="Aprende Inteligencia Artificial con 30 monografías claras sobre Machine Learning, Transformers, LLMs, RAG, Agentes Autónomos, Robótica y Seguridad.">
+  <meta name="description" content="Estudia IA a nivel posgrado con 30 monografías bilingües con derivaciones LaTeX, código PyTorch, ejercicios de seminario y literatura primaria.">
   <meta name="author" content="Ruichis Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://ruichislab.com/enciclopedia/">
@@ -18,7 +20,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Enciclopedia IA: 30 Monografías | Ruichis Lab">
-  <meta property="og:description" content="Aprende Inteligencia Artificial con 30 monografías claras sobre Machine Learning, Transformers, LLMs, RAG, Agentes Autónomos, Robótica y Seguridad.">
+  <meta property="og:description" content="Estudia IA a nivel posgrado con 30 monografías bilingües con derivaciones LaTeX, código PyTorch, ejercicios de seminario y literatura primaria.">
   <meta property="og:url" content="https://ruichislab.com/enciclopedia/">
   <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,13 +30,13 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Enciclopedia IA: 30 Monografías | Ruichis Lab">
-  <meta name="twitter:description" content="Aprende Inteligencia Artificial con 30 monografías claras sobre Machine Learning, Transformers, LLMs, RAG, Agentes Autónomos, Robótica y Seguridad.">
+  <meta name="twitter:description" content="Estudia IA a nivel posgrado con 30 monografías bilingües con derivaciones LaTeX, código PyTorch, ejercicios de seminario y literatura primaria.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,9 +110,9 @@
           <a href="/encyclopedia/" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
           <a href="/enciclopedia/" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Modo Papel</span>
+          <span id="theme-toggle-label">Modo Claro</span>
         </button>
       </div>
     </div>
@@ -153,14 +155,14 @@
     <section class="editorial-section ia-encyclopedia-section" style="padding-top:2rem;border-bottom:none;">
       <div class="container">
         <header class="ia-hero-header">
-          <div class="ia-hero-kicker">BIBLIOTECA TÉCNICA ABIERTA - RUICHIS LAB</div>
+          <div class="ia-hero-kicker">BIBLIOTECA TÉCNICA DE POSGRADO - RUICHIS LAB</div>
           <h1 class="ia-hero-title">Enciclopedia Universal de Inteligencia Artificial</h1>
-          <p class="ia-hero-subtitle">Treinta monografías verificadas y explicadas en lenguaje claro: desde Machine Learning y Transformers hasta RAG, Agentes Autónomos, Medicina, Robótica, Modelos Locales y Seguridad.</p>
+          <p class="ia-hero-subtitle">Treinta monografías de nivel posgrado con derivaciones formales en LaTeX, código PyTorch de producción, ejercicios de seminario y literatura revisada por pares sobre ML, Transformers, Sistemas, IA Multimodal y Seguridad.</p>
           <div class="ia-hero-stats">
             <div class="ia-stat-pill"><strong>30</strong> Monografías</div>
-            <div class="ia-stat-pill"><strong>8</strong> Áreas Clave</div>
+            <div class="ia-stat-pill"><strong>5</strong> Rutas Académicas</div>
+            <div class="ia-stat-pill"><strong>LaTeX</strong> Matemática Formal</div>
             <div class="ia-stat-pill"><strong>EN / ES</strong> Bilingüe</div>
-            <div class="ia-stat-pill"><strong>Gratis</strong> Sin Anuncios</div>
           </div>
         </header>
 
@@ -174,7 +176,7 @@
           <div class="ia-search-row">
             <div class="ia-search-input-wrap">
               <span class="ia-search-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M16 16l4.5 4.5"/></svg></span>
-              <input type="search" id="ia-search" class="ia-search-input" placeholder="Buscar concepto (Transformer, LoRA, RAG, MCP)..." autocomplete="off" aria-label="Buscar en la Enciclopedia IA">
+              <input type="search" id="ia-search" class="ia-search-input" placeholder="Buscar concepto o curso (RL-224N, Transformer, LoRA, RAG)..." autocomplete="off" aria-label="Buscar en la Enciclopedia IA">
             </div>
             <div class="ia-quick-actions">
               <button type="button" class="btn-puzzle-tool" id="btn-ia-random"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M16.5 4.5h3v3"/><path d="M4 19.5l5.5-5.5"/><path d="M19.5 4.5l-6 6"/><path d="M16.5 19.5h3v-3"/><path d="M4 4.5l15.5 15"/></svg> Aleatorio</button>
@@ -205,450 +207,480 @@
 
         <div class="ia-articles-grid" id="ia-articles-grid">
           
-          <a href="/enciclopedia/que-es-ia.html" class="ia-article-card" data-article-id="que-es-ia" data-canonical-id="que-es-ia" data-cat="fundamentos" data-level="Esencial" data-search="fundamentos de la inteligencia artificial qué es realmente la ia, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre ia actual y ciencia ficción. fundamentos &amp; ml conceptos básicos test de turing ani agi historia">
+          <a href="/enciclopedia/que-es-ia.html" class="ia-article-card" data-article-id="que-es-ia" data-canonical-id="que-es-ia" data-cat="fundamentos" data-level="Esencial" data-search="rl-101 fundamentos (cs229) base fundamentos de la inteligencia artificial qué es realmente la ia, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre ia actual y ciencia ficción. fundamentos &amp; ml conceptos básicos test de turing ani agi historia">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="0.6"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-101</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 6 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Fundamentos &amp; ML</div>
+            <div class="ia-card-cat">Fundamentos (CS229)</div>
             <h3 class="ia-card-title">Fundamentos de la Inteligencia Artificial</h3>
             <p class="ia-card-desc">Qué es realmente la IA, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre IA actual y ciencia ficción.</p>
             <div class="ia-card-tags"><span>Conceptos Básicos</span><span>Test de Turing</span><span>ANI</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/machine-learning.html" class="ia-article-card" data-article-id="machine-learning" data-canonical-id="machine-learning" data-cat="fundamentos" data-level="Esencial" data-search="machine learning: cómo aprenden las máquinas aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender. fundamentos &amp; ml supervisado no supervisado sobreajuste xgboost validación">
+          <a href="/enciclopedia/machine-learning.html" class="ia-article-card" data-article-id="machine-learning" data-canonical-id="machine-learning" data-cat="fundamentos" data-level="Esencial" data-search="rl-229 fundamentos (cs229) posgrado machine learning: cómo aprenden las máquinas aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender. fundamentos &amp; ml supervisado no supervisado sobreajuste xgboost validación">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="11" rx="0.5"/><rect x="15" y="10" width="3" height="8" rx="0.5"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-229</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Fundamentos &amp; ML</div>
+            <div class="ia-card-cat">Fundamentos (CS229)</div>
             <h3 class="ia-card-title">Machine Learning: Cómo Aprenden las Máquinas</h3>
             <p class="ia-card-desc">Aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender.</p>
             <div class="ia-card-tags"><span>Supervisado</span><span>No Supervisado</span><span>Sobreajuste</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/redes-neuronales.html" class="ia-article-card" data-article-id="redes-neuronales" data-canonical-id="redes-neuronales" data-cat="deep-learning" data-level="Esencial" data-search="redes neuronales y backpropagation cómo funcionan las neuronas artificiales, por qué se apilan en capas y cómo el algoritmo de retropropagación corrige sus errores paso a paso. deep learning &amp; transformers perceptrón backpropagation relu gradiente capas">
+          <a href="/enciclopedia/redes-neuronales.html" class="ia-article-card" data-article-id="redes-neuronales" data-canonical-id="redes-neuronales" data-cat="deep-learning" data-level="Esencial" data-search="rl-230 fundamentos (cs229) posgrado redes neuronales y backpropagation cómo funcionan las neuronas artificiales, por qué se apilan en capas y cómo el algoritmo de retropropagación corrige sus errores paso a paso. deep learning &amp; transformers perceptrón backpropagation relu gradiente capas">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-230</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Deep Learning &amp; Transformers</div>
+            <div class="ia-card-cat">Fundamentos (CS229)</div>
             <h3 class="ia-card-title">Redes Neuronales y Backpropagation</h3>
             <p class="ia-card-desc">Cómo funcionan las neuronas artificiales, por qué se apilan en capas y cómo el algoritmo de retropropagación corrige sus errores paso a paso.</p>
             <div class="ia-card-tags"><span>Perceptrón</span><span>Backpropagation</span><span>ReLU</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/deep-learning.html" class="ia-article-card" data-article-id="deep-learning" data-canonical-id="deep-learning" data-cat="deep-learning" data-level="Intermedio" data-search="deep learning y leyes de escalamiento por qué las redes profundas superaron a los métodos clásicos, qué hacen adamw y las conexiones residuales, y cómo crece la calidad con más datos. deep learning &amp; transformers adamw resnet normalización chinchilla escalamiento">
+          <a href="/enciclopedia/deep-learning.html" class="ia-article-card" data-article-id="deep-learning" data-canonical-id="deep-learning" data-cat="deep-learning" data-level="Intermedio" data-search="rl-336a sistemas y escala (cs336) posgrado deep learning y leyes de escalamiento por qué las redes profundas superaron a los métodos clásicos, qué hacen adamw y las conexiones residuales, y cómo crece la calidad con más datos. deep learning &amp; transformers adamw resnet normalización chinchilla escalamiento">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3L3 7.8l9 4.7 9-4.7L12 3Z"/><path d="M3 12.2l9 4.7 9-4.7"/><path d="M3 16.6l9 4.7 9-4.7"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-336A</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Deep Learning &amp; Transformers</div>
+            <div class="ia-card-cat">Sistemas y Escala (CS336)</div>
             <h3 class="ia-card-title">Deep Learning y Leyes de Escalamiento</h3>
             <p class="ia-card-desc">Por qué las redes profundas superaron a los métodos clásicos, qué hacen AdamW y las conexiones residuales, y cómo crece la calidad con más datos.</p>
             <div class="ia-card-tags"><span>AdamW</span><span>ResNet</span><span>Normalización</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/transformers-atencion.html" class="ia-article-card" data-article-id="transformers-atencion" data-canonical-id="transformers-atencion" data-cat="deep-learning" data-level="Avanzado" data-search="arquitectura transformer y auto-atención el invento de 2017 que revolucionó la ia: cómo la auto-atención conecta palabras lejanas al instante y por qué reemplazó a las redes lentas anteriores. deep learning &amp; transformers self-attention multi-head rope flashattention 2017">
+          <a href="/enciclopedia/transformers-atencion.html" class="ia-article-card" data-article-id="transformers-atencion" data-canonical-id="transformers-atencion" data-cat="deep-learning" data-level="Avanzado" data-search="rl-224n llms y transformers (cs224n) investigación arquitectura transformer y auto-atención el invento de 2017 que revolucionó la ia: cómo la auto-atención conecta palabras lejanas al instante y por qué reemplazó a las redes lentas anteriores. deep learning &amp; transformers self-attention multi-head rope flashattention 2017">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-224N</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Deep Learning &amp; Transformers</div>
+            <div class="ia-card-cat">LLMs y Transformers (CS224N)</div>
             <h3 class="ia-card-title">Arquitectura Transformer y Auto-Atención</h3>
             <p class="ia-card-desc">El invento de 2017 que revolucionó la IA: cómo la auto-atención conecta palabras lejanas al instante y por qué reemplazó a las redes lentas anteriores.</p>
             <div class="ia-card-tags"><span>Self-Attention</span><span>Multi-Head</span><span>RoPE</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/llms-modelos-lenguaje.html" class="ia-article-card" data-article-id="llms-modelos-lenguaje" data-canonical-id="llms-modelos-lenguaje" data-cat="genai-llms" data-level="Intermedio" data-search="grandes modelos de lenguaje (llms) cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura. llms &amp; modelos abiertos llm tokens bpe temperatura top-p lenguaje">
+          <a href="/enciclopedia/llms-modelos-lenguaje.html" class="ia-article-card" data-article-id="llms-modelos-lenguaje" data-canonical-id="llms-modelos-lenguaje" data-cat="genai-llms" data-level="Intermedio" data-search="rl-224l llms y transformers (cs224n) posgrado grandes modelos de lenguaje (llms) cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura. llms &amp; modelos abiertos llm tokens bpe temperatura top-p lenguaje">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-224L</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">LLMs &amp; Modelos Abiertos</div>
+            <div class="ia-card-cat">LLMs y Transformers (CS224N)</div>
             <h3 class="ia-card-title">Grandes Modelos de Lenguaje (LLMs)</h3>
             <p class="ia-card-desc">Cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura.</p>
             <div class="ia-card-tags"><span>LLM</span><span>Tokens BPE</span><span>Temperatura</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/aprendizaje-por-refuerzo.html" class="ia-article-card" data-article-id="aprendizaje-por-refuerzo" data-canonical-id="aprendizaje-por-refuerzo" data-cat="fundamentos" data-level="Avanzado" data-search="aprendizaje por refuerzo, rlhf y dpo aprender por prueba, error y recompensa: desde videojuegos hasta cómo el feedback humano (rlhf y dpo) vuelve útiles y seguros a los asistentes. fundamentos &amp; ml refuerzo q-learning ppo rlhf dpo">
+          <a href="/enciclopedia/aprendizaje-por-refuerzo.html" class="ia-article-card" data-article-id="aprendizaje-por-refuerzo" data-canonical-id="aprendizaje-por-refuerzo" data-cat="fundamentos" data-level="Avanzado" data-search="rl-234 fundamentos (cs229) investigación aprendizaje por refuerzo, rlhf y dpo aprender por prueba, error y recompensa: desde videojuegos hasta cómo el feedback humano (rlhf y dpo) vuelve útiles y seguros a los asistentes. fundamentos &amp; ml refuerzo q-learning ppo rlhf dpo">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-234</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Fundamentos &amp; ML</div>
+            <div class="ia-card-cat">Fundamentos (CS229)</div>
             <h3 class="ia-card-title">Aprendizaje por Refuerzo, RLHF y DPO</h3>
             <p class="ia-card-desc">Aprender por prueba, error y recompensa: desde videojuegos hasta cómo el feedback humano (RLHF y DPO) vuelve útiles y seguros a los asistentes.</p>
             <div class="ia-card-tags"><span>Refuerzo</span><span>Q-Learning</span><span>PPO</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/vision-computacional.html" class="ia-article-card" data-article-id="vision-computacional" data-canonical-id="vision-computacional" data-cat="multimodal" data-level="Intermedio" data-search="visión computacional: de cnns a vit y yolo cómo las máquinas reconocen objetos, rostros y escenas médicas usando convoluciones, vision transformers, detección en vivo (yolo) y segmentación. visión, voz &amp; video cnn vit yolo segmentación imágenes">
+          <a href="/enciclopedia/vision-computacional.html" class="ia-article-card" data-article-id="vision-computacional" data-canonical-id="vision-computacional" data-cat="multimodal" data-level="Intermedio" data-search="rl-231n multimodal y corpórea (cs231n) posgrado visión computacional: de cnns a vit y yolo cómo las máquinas reconocen objetos, rostros y escenas médicas usando convoluciones, vision transformers, detección en vivo (yolo) y segmentación. visión, voz &amp; video cnn vit yolo segmentación imágenes">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-231N</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Visión, Voz &amp; Video</div>
+            <div class="ia-card-cat">Multimodal y Corpórea (CS231N)</div>
             <h3 class="ia-card-title">Visión Computacional: De CNNs a ViT y YOLO</h3>
             <p class="ia-card-desc">Cómo las máquinas reconocen objetos, rostros y escenas médicas usando convoluciones, Vision Transformers, detección en vivo (YOLO) y segmentación.</p>
             <div class="ia-card-tags"><span>CNN</span><span>ViT</span><span>YOLO</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/modelos-difusion.html" class="ia-article-card" data-article-id="modelos-difusion" data-canonical-id="modelos-difusion" data-cat="multimodal" data-level="Avanzado" data-search="modelos de difusión y creación de imágenes cómo se crean imágenes realistas quitando ruido paso a paso: difusión latente, vaes, controlnet y flow matching explicados sin rodeos. visión, voz &amp; video difusión vae stable diffusion controlnet flow matching">
+          <a href="/enciclopedia/modelos-difusion.html" class="ia-article-card" data-article-id="modelos-difusion" data-canonical-id="modelos-difusion" data-cat="multimodal" data-level="Avanzado" data-search="rl-236 multimodal y corpórea (cs231n) investigación modelos de difusión y creación de imágenes cómo se crean imágenes realistas quitando ruido paso a paso: difusión latente, vaes, controlnet y flow matching explicados sin rodeos. visión, voz &amp; video difusión vae stable diffusion controlnet flow matching">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3Z"/><path d="M19 15l.7 2.2L22 18l-2.3.8L19 21l-.7-2.2L16 18l2.3-.8L19 15Z"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-236</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Visión, Voz &amp; Video</div>
+            <div class="ia-card-cat">Multimodal y Corpórea (CS231N)</div>
             <h3 class="ia-card-title">Modelos de Difusión y Creación de Imágenes</h3>
             <p class="ia-card-desc">Cómo se crean imágenes realistas quitando ruido paso a paso: difusión latente, VAEs, ControlNet y Flow Matching explicados sin rodeos.</p>
             <div class="ia-card-tags"><span>Difusión</span><span>VAE</span><span>Stable Diffusion</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/embeddings-espacios-vectoriales.html" class="ia-article-card" data-article-id="embeddings-espacios-vectoriales" data-canonical-id="embeddings-espacios-vectoriales" data-cat="agentes-rag" data-level="Intermedio" data-search="embeddings y búsqueda por significado cómo la ia convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras. agentes, rag &amp; prompts embeddings vectores similitud coseno hnsw búsqueda">
+          <a href="/enciclopedia/embeddings-espacios-vectoriales.html" class="ia-article-card" data-article-id="embeddings-espacios-vectoriales" data-canonical-id="embeddings-espacios-vectoriales" data-cat="agentes-rag" data-level="Intermedio" data-search="rl-224v llms y transformers (cs224n) posgrado embeddings y búsqueda por significado cómo la ia convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras. agentes, rag &amp; prompts embeddings vectores similitud coseno hnsw búsqueda">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-224V</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 6 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Agentes, RAG &amp; Prompts</div>
+            <div class="ia-card-cat">LLMs y Transformers (CS224N)</div>
             <h3 class="ia-card-title">Embeddings y Búsqueda por Significado</h3>
             <p class="ia-card-desc">Cómo la IA convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras.</p>
             <div class="ia-card-tags"><span>Embeddings</span><span>Vectores</span><span>Similitud Coseno</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/rag-generacion-aumentada.html" class="ia-article-card" data-article-id="rag-generacion-aumentada" data-canonical-id="rag-generacion-aumentada" data-cat="agentes-rag" data-level="Intermedio" data-search="rag: conectar la ia a tus documentos cómo hacer que un modelo responda usando tus propios pdfs o bases de datos actualizadas en lugar de adivinar o alucinar información. agentes, rag &amp; prompts rag bm25 reranking graphrag alucinaciones">
+          <a href="/enciclopedia/rag-generacion-aumentada.html" class="ia-article-card" data-article-id="rag-generacion-aumentada" data-canonical-id="rag-generacion-aumentada" data-cat="agentes-rag" data-level="Intermedio" data-search="rl-224r llms y transformers (cs224n) posgrado rag: conectar la ia a tus documentos cómo hacer que un modelo responda usando tus propios pdfs o bases de datos actualizadas en lugar de adivinar o alucinar información. agentes, rag &amp; prompts rag bm25 reranking graphrag alucinaciones">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-224R</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Agentes, RAG &amp; Prompts</div>
+            <div class="ia-card-cat">LLMs y Transformers (CS224N)</div>
             <h3 class="ia-card-title">RAG: Conectar la IA a Tus Documentos</h3>
             <p class="ia-card-desc">Cómo hacer que un modelo responda usando tus propios PDFs o bases de datos actualizadas en lugar de adivinar o alucinar información.</p>
             <div class="ia-card-tags"><span>RAG</span><span>BM25</span><span>Reranking</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/agentes-autonomos.html" class="ia-article-card" data-article-id="agentes-autonomos" data-canonical-id="agentes-autonomos" data-cat="agentes-rag" data-level="Avanzado" data-search="agentes autónomos, herramientas y mcp cuando la ia deja de solo responder y empieza a actuar: planificar pasos, usar calculadoras o apis, conectarse por mcp y colaborar entre agentes. agentes, rag &amp; prompts agentes react tool use mcp multi-agente">
+          <a href="/enciclopedia/agentes-autonomos.html" class="ia-article-card" data-article-id="agentes-autonomos" data-canonical-id="agentes-autonomos" data-cat="agentes-rag" data-level="Avanzado" data-search="rl-324a llms y transformers (cs224n) investigación agentes autónomos, herramientas y mcp cuando la ia deja de solo responder y empieza a actuar: planificar pasos, usar calculadoras o apis, conectarse por mcp y colaborar entre agentes. agentes, rag &amp; prompts agentes react tool use mcp multi-agente">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-324A</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Agentes, RAG &amp; Prompts</div>
+            <div class="ia-card-cat">LLMs y Transformers (CS224N)</div>
             <h3 class="ia-card-title">Agentes Autónomos, Herramientas y MCP</h3>
             <p class="ia-card-desc">Cuando la IA deja de solo responder y empieza a actuar: planificar pasos, usar calculadoras o APIs, conectarse por MCP y colaborar entre agentes.</p>
             <div class="ia-card-tags"><span>Agentes</span><span>ReAct</span><span>Tool Use</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/prompt-engineering.html" class="ia-article-card" data-article-id="prompt-engineering" data-canonical-id="prompt-engineering" data-cat="agentes-rag" data-level="Esencial" data-search="cómo dar buenas instrucciones (prompting) técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (chain-of-thought) y formatos estructurados. agentes, rag &amp; prompts prompts chain-of-thought few-shot json razonamiento">
+          <a href="/enciclopedia/prompt-engineering.html" class="ia-article-card" data-article-id="prompt-engineering" data-canonical-id="prompt-engineering" data-cat="agentes-rag" data-level="Esencial" data-search="rl-224p llms y transformers (cs224n) base cómo dar buenas instrucciones (prompting) técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (chain-of-thought) y formatos estructurados. agentes, rag &amp; prompts prompts chain-of-thought few-shot json razonamiento">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M20.2 4.3a5.2 5.2 0 0 0-7.4 0L5.5 11.6V18.5h6.9l7.8-7.8a4.5 4.5 0 0 0 0-6.4Z"/><path d="M16 8L3.5 20.5"/><path d="M17.5 14.5H9.5"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-224P</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 6 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Agentes, RAG &amp; Prompts</div>
+            <div class="ia-card-cat">LLMs y Transformers (CS224N)</div>
             <h3 class="ia-card-title">Cómo Dar Buenas Instrucciones (Prompting)</h3>
             <p class="ia-card-desc">Técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (Chain-of-Thought) y formatos estructurados.</p>
             <div class="ia-card-tags"><span>Prompts</span><span>Chain-of-Thought</span><span>Few-Shot</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/fine-tuning-lora.html" class="ia-article-card" data-article-id="fine-tuning-lora" data-canonical-id="fine-tuning-lora" data-cat="genai-llms" data-level="Avanzado" data-search="fine-tuning, lora y qlora cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros lora y qlora. llms &amp; modelos abiertos fine-tuning lora qlora peft especialización">
+          <a href="/enciclopedia/fine-tuning-lora.html" class="ia-article-card" data-article-id="fine-tuning-lora" data-canonical-id="fine-tuning-lora" data-cat="genai-llms" data-level="Avanzado" data-search="rl-336f sistemas y escala (cs336) investigación fine-tuning, lora y qlora cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros lora y qlora. llms &amp; modelos abiertos fine-tuning lora qlora peft especialización">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M10.9 11.1L19.5 2.5"/><path d="M16.5 5.5l2.5 2.5"/><path d="M14 8l2 2"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-336F</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">LLMs &amp; Modelos Abiertos</div>
+            <div class="ia-card-cat">Sistemas y Escala (CS336)</div>
             <h3 class="ia-card-title">Fine-Tuning, LoRA y QLoRA</h3>
             <p class="ia-card-desc">Cómo especializar un modelo existente en una tarea concreta sin gastar millones: ajuste completo frente a adaptadores ligeros LoRA y QLoRA.</p>
             <div class="ia-card-tags"><span>Fine-Tuning</span><span>LoRA</span><span>QLoRA</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/ia-multimodal.html" class="ia-article-card" data-article-id="ia-multimodal" data-canonical-id="ia-multimodal" data-cat="multimodal" data-level="Intermedio" data-search="ia multimodal: texto, imagen, audio y acción modelos que entienden y generan varios formatos a la vez: alineación clip, asistentes de voz-visión en vivo y modelos para robots (vla). visión, voz &amp; video multimodal clip any-to-any vla visión-lenguaje">
+          <a href="/enciclopedia/ia-multimodal.html" class="ia-article-card" data-article-id="ia-multimodal" data-canonical-id="ia-multimodal" data-cat="multimodal" data-level="Intermedio" data-search="rl-231m multimodal y corpórea (cs231n) posgrado ia multimodal: texto, imagen, audio y acción modelos que entienden y generan varios formatos a la vez: alineación clip, asistentes de voz-visión en vivo y modelos para robots (vla). visión, voz &amp; video multimodal clip any-to-any vla visión-lenguaje">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-231M</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Visión, Voz &amp; Video</div>
+            <div class="ia-card-cat">Multimodal y Corpórea (CS231N)</div>
             <h3 class="ia-card-title">IA Multimodal: Texto, Imagen, Audio y Acción</h3>
             <p class="ia-card-desc">Modelos que entienden y generan varios formatos a la vez: alineación CLIP, asistentes de voz-visión en vivo y modelos para robots (VLA).</p>
             <div class="ia-card-tags"><span>Multimodal</span><span>CLIP</span><span>Any-to-Any</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/hardware-gpu-inferencia.html" class="ia-article-card" data-article-id="hardware-gpu-inferencia" data-canonical-id="hardware-gpu-inferencia" data-cat="sistemas" data-level="Avanzado" data-search="hardware de ia, gpus y cuantización por qué la ia necesita gpus y tpus, qué es la cuantización (fp8, int4, gguf) y cómo kv-cache y pagedattention aceleran las respuestas. datos, hardware &amp; eval gpu cuantización kv-cache gguf inferencia">
+          <a href="/enciclopedia/hardware-gpu-inferencia.html" class="ia-article-card" data-article-id="hardware-gpu-inferencia" data-canonical-id="hardware-gpu-inferencia" data-cat="sistemas" data-level="Avanzado" data-search="rl-336h sistemas y escala (cs336) investigación hardware de ia, gpus y cuantización por qué la ia necesita gpus y tpus, qué es la cuantización (fp8, int4, gguf) y cómo kv-cache y pagedattention aceleran las respuestas. datos, hardware &amp; eval gpu cuantización kv-cache gguf inferencia">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.2h.01"/><path d="M8 16.8h.01"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-336H</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Datos, Hardware &amp; Eval</div>
+            <div class="ia-card-cat">Sistemas y Escala (CS336)</div>
             <h3 class="ia-card-title">Hardware de IA, GPUs y Cuantización</h3>
             <p class="ia-card-desc">Por qué la IA necesita GPUs y TPUs, qué es la cuantización (FP8, INT4, GGUF) y cómo KV-Cache y PagedAttention aceleran las respuestas.</p>
             <div class="ia-card-tags"><span>GPU</span><span>Cuantización</span><span>KV-Cache</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/evaluacion-benchmarks.html" class="ia-article-card" data-article-id="evaluacion-benchmarks" data-canonical-id="evaluacion-benchmarks" data-cat="sistemas" data-level="Intermedio" data-search="cómo se evalúa la ia y qué miden los tests qué significan mmlu, humaneval o swe-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos. datos, hardware &amp; eval benchmarks swe-bench mmlu alucinaciones evaluación">
+          <a href="/enciclopedia/evaluacion-benchmarks.html" class="ia-article-card" data-article-id="evaluacion-benchmarks" data-canonical-id="evaluacion-benchmarks" data-cat="sistemas" data-level="Intermedio" data-search="rl-324e sistemas y escala (cs336) posgrado cómo se evalúa la ia y qué miden los tests qué significan mmlu, humaneval o swe-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos. datos, hardware &amp; eval benchmarks swe-bench mmlu alucinaciones evaluación">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-324E</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Datos, Hardware &amp; Eval</div>
+            <div class="ia-card-cat">Sistemas y Escala (CS336)</div>
             <h3 class="ia-card-title">Cómo Se Evalúa la IA y Qué Miden los Tests</h3>
             <p class="ia-card-desc">Qué significan MMLU, HumanEval o SWE-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos.</p>
             <div class="ia-card-tags"><span>Benchmarks</span><span>SWE-bench</span><span>MMLU</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/alineamiento-seguridad.html" class="ia-article-card" data-article-id="alineamiento-seguridad" data-canonical-id="alineamiento-seguridad" data-cat="etica-futuro" data-level="Avanzado" data-search="seguridad, alineamiento e interpretabilidad cómo abrir la caja negra de los modelos con sparse autoencoders, hacer pruebas de ataque (red teaming) y frenar inyecciones de prompt. seguridad, ética &amp; agi alineamiento interpretabilidad prompt injection red teaming saes">
+          <a href="/enciclopedia/alineamiento-seguridad.html" class="ia-article-card" data-article-id="alineamiento-seguridad" data-canonical-id="alineamiento-seguridad" data-cat="etica-futuro" data-level="Avanzado" data-search="rl-324s seguridad y gobernanza (hai) investigación seguridad, alineamiento e interpretabilidad cómo abrir la caja negra de los modelos con sparse autoencoders, hacer pruebas de ataque (red teaming) y frenar inyecciones de prompt. seguridad, ética &amp; agi alineamiento interpretabilidad prompt injection red teaming saes">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-324S</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Seguridad, Ética &amp; AGI</div>
+            <div class="ia-card-cat">Seguridad y Gobernanza (HAI)</div>
             <h3 class="ia-card-title">Seguridad, Alineamiento e Interpretabilidad</h3>
             <p class="ia-card-desc">Cómo abrir la caja negra de los modelos con Sparse Autoencoders, hacer pruebas de ataque (Red Teaming) y frenar inyecciones de prompt.</p>
             <div class="ia-card-tags"><span>Alineamiento</span><span>Interpretabilidad</span><span>Prompt Injection</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/etica-privacidad-regulacion.html" class="ia-article-card" data-article-id="etica-privacidad-regulacion" data-canonical-id="etica-privacidad-regulacion" data-cat="etica-futuro" data-level="Esencial" data-search="ética, privacidad y leyes de ia (eu ai act) sesgos en algoritmos reales, cómo entrenar sin exponer datos personales (privacidad diferencial y aprendizaje federado) y qué exige el eu ai act. seguridad, ética &amp; agi ética sesgos eu ai act privacidad regulación">
+          <a href="/enciclopedia/etica-privacidad-regulacion.html" class="ia-article-card" data-article-id="etica-privacidad-regulacion" data-canonical-id="etica-privacidad-regulacion" data-cat="etica-futuro" data-level="Esencial" data-search="rl-hai-1 seguridad y gobernanza (hai) posgrado ética, privacidad y leyes de ia (eu ai act) sesgos en algoritmos reales, cómo entrenar sin exponer datos personales (privacidad diferencial y aprendizaje federado) y qué exige el eu ai act. seguridad, ética &amp; agi ética sesgos eu ai act privacidad regulación">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6.5 20.5h11"/><path d="M4.5 7.5h15"/><path d="M6 7.5l-2.5 6h5L6 7.5Z"/><path d="M18 7.5l-2.5 6h5L18 7.5Z"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-HAI-1</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Seguridad, Ética &amp; AGI</div>
+            <div class="ia-card-cat">Seguridad y Gobernanza (HAI)</div>
             <h3 class="ia-card-title">Ética, Privacidad y Leyes de IA (EU AI Act)</h3>
             <p class="ia-card-desc">Sesgos en algoritmos reales, cómo entrenar sin exponer datos personales (privacidad diferencial y aprendizaje federado) y qué exige el EU AI Act.</p>
             <div class="ia-card-tags"><span>Ética</span><span>Sesgos</span><span>EU AI Act</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/historia-fronteras-agi.html" class="ia-article-card" data-article-id="historia-fronteras-agi" data-canonical-id="historia-fronteras-agi" data-cat="etica-futuro" data-level="Intermedio" data-search="historia de la ia y fronteras hacia la agi de dartmouth 1956 y los inviernos de la ia a alexnet, transformers, world models y los retos reales que aún separan la ia actual de una agi. seguridad, ética &amp; agi historia ia world models neuro-simbólica agi futuro">
+          <a href="/enciclopedia/historia-fronteras-agi.html" class="ia-article-card" data-article-id="historia-fronteras-agi" data-canonical-id="historia-fronteras-agi" data-cat="etica-futuro" data-level="Intermedio" data-search="rl-hai-2 seguridad y gobernanza (hai) posgrado historia de la ia y fronteras hacia la agi de dartmouth 1956 y los inviernos de la ia a alexnet, transformers, world models y los retos reales que aún separan la ia actual de una agi. seguridad, ética &amp; agi historia ia world models neuro-simbólica agi futuro">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-HAI-2</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Seguridad, Ética &amp; AGI</div>
+            <div class="ia-card-cat">Seguridad y Gobernanza (HAI)</div>
             <h3 class="ia-card-title">Historia de la IA y Fronteras hacia la AGI</h3>
             <p class="ia-card-desc">De Dartmouth 1956 y los inviernos de la IA a AlexNet, Transformers, World Models y los retos reales que aún separan la IA actual de una AGI.</p>
             <div class="ia-card-tags"><span>Historia IA</span><span>World Models</span><span>Neuro-Simbólica</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/ia-en-medicina-salud.html" class="ia-article-card" data-article-id="ia-en-medicina-salud" data-canonical-id="ia-en-medicina-salud" data-cat="aplicada" data-level="Esencial" data-search="ia en medicina, diagnóstico y fármacos cómo ayuda la ia a médicos e investigadores: lectura de radiografías, predicción de proteínas con alphafold y ensayos clínicos más rápidos. ia en la vida real salud alphafold radiología fármacos medicina">
+          <a href="/enciclopedia/ia-en-medicina-salud.html" class="ia-article-card" data-article-id="ia-en-medicina-salud" data-canonical-id="ia-en-medicina-salud" data-cat="aplicada" data-level="Esencial" data-search="rl-271m multimodal y corpórea (cs231n) posgrado ia en medicina, diagnóstico y fármacos cómo ayuda la ia a médicos e investigadores: lectura de radiografías, predicción de proteínas con alphafold y ensayos clínicos más rápidos. ia en la vida real salud alphafold radiología fármacos medicina">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M3 12h3.5l2.4-6.5 4.2 13 2.4-6.5H21"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-271M</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">IA en la Vida Real</div>
+            <div class="ia-card-cat">Multimodal y Corpórea (CS231N)</div>
             <h3 class="ia-card-title">IA en Medicina, Diagnóstico y Fármacos</h3>
             <p class="ia-card-desc">Cómo ayuda la IA a médicos e investigadores: lectura de radiografías, predicción de proteínas con AlphaFold y ensayos clínicos más rápidos.</p>
             <div class="ia-card-tags"><span>Salud</span><span>AlphaFold</span><span>Radiología</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/ia-en-educacion-aprendizaje.html" class="ia-article-card" data-article-id="ia-en-educacion-aprendizaje" data-canonical-id="ia-en-educacion-aprendizaje" data-cat="aplicada" data-level="Esencial" data-search="ia en educación y pensamiento crítico tutores socráticos que explican a tu ritmo, adaptación a cada estudiante y cómo usar la ia para aprender más sin atrofiar el criterio propio. ia en la vida real educación tutores ia aprendizaje pensamiento crítico estudio">
+          <a href="/enciclopedia/ia-en-educacion-aprendizaje.html" class="ia-article-card" data-article-id="ia-en-educacion-aprendizaje" data-canonical-id="ia-en-educacion-aprendizaje" data-cat="aplicada" data-level="Esencial" data-search="rl-272e seguridad y gobernanza (hai) base ia en educación y pensamiento crítico tutores socráticos que explican a tu ritmo, adaptación a cada estudiante y cómo usar la ia para aprender más sin atrofiar el criterio propio. ia en la vida real educación tutores ia aprendizaje pensamiento crítico estudio">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-272E</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 6 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">IA en la Vida Real</div>
+            <div class="ia-card-cat">Seguridad y Gobernanza (HAI)</div>
             <h3 class="ia-card-title">IA en Educación y Pensamiento Crítico</h3>
             <p class="ia-card-desc">Tutores socráticos que explican a tu ritmo, adaptación a cada estudiante y cómo usar la IA para aprender más sin atrofiar el criterio propio.</p>
             <div class="ia-card-tags"><span>Educación</span><span>Tutores IA</span><span>Aprendizaje</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/ia-en-negocios-productividad.html" class="ia-article-card" data-article-id="ia-en-negocios-productividad" data-canonical-id="ia-en-negocios-productividad" data-cat="aplicada" data-level="Esencial" data-search="ia en empresas, flujos y retorno real dónde genera valor medible la ia hoy en empresas reales, qué tareas conviene automatizar y cómo mantener control humano sin caer en modas vacías. ia en la vida real empresas productividad roi automatización flujos">
+          <a href="/enciclopedia/ia-en-negocios-productividad.html" class="ia-article-card" data-article-id="ia-en-negocios-productividad" data-canonical-id="ia-en-negocios-productividad" data-cat="aplicada" data-level="Esencial" data-search="rl-273b sistemas y escala (cs336) base ia en empresas, flujos y retorno real dónde genera valor medible la ia hoy en empresas reales, qué tareas conviene automatizar y cómo mantener control humano sin caer en modas vacías. ia en la vida real empresas productividad roi automatización flujos">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/><path d="M3.5 12h17"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-273B</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">IA en la Vida Real</div>
+            <div class="ia-card-cat">Sistemas y Escala (CS336)</div>
             <h3 class="ia-card-title">IA en Empresas, Flujos y Retorno Real</h3>
             <p class="ia-card-desc">Dónde genera valor medible la IA hoy en empresas reales, qué tareas conviene automatizar y cómo mantener control humano sin caer en modas vacías.</p>
             <div class="ia-card-tags"><span>Empresas</span><span>Productividad</span><span>ROI</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/ia-en-codigo-desarrollo.html" class="ia-article-card" data-article-id="ia-en-codigo-desarrollo" data-canonical-id="ia-en-codigo-desarrollo" data-cat="aplicada" data-level="Intermedio" data-search="ia para programación y software de autocompletar líneas a agentes que editan repositorios, escriben pruebas y buscan fallos: qué aceleran y por qué la revisión humana sigue siendo vital. ia en la vida real programación copilotos testing seguridad software">
+          <a href="/enciclopedia/ia-en-codigo-desarrollo.html" class="ia-article-card" data-article-id="ia-en-codigo-desarrollo" data-canonical-id="ia-en-codigo-desarrollo" data-cat="aplicada" data-level="Intermedio" data-search="rl-274c llms y transformers (cs224n) posgrado ia para programación y software de autocompletar líneas a agentes que editan repositorios, escriben pruebas y buscan fallos: qué aceleran y por qué la revisión humana sigue siendo vital. ia en la vida real programación copilotos testing seguridad software">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M8.5 8l-4 4 4 4"/><path d="M15.5 8l4 4-4 4"/><path d="M13.3 5.5l-2.6 13"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-274C</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">IA en la Vida Real</div>
+            <div class="ia-card-cat">LLMs y Transformers (CS224N)</div>
             <h3 class="ia-card-title">IA para Programación y Software</h3>
             <p class="ia-card-desc">De autocompletar líneas a agentes que editan repositorios, escriben pruebas y buscan fallos: qué aceleran y por qué la revisión humana sigue siendo vital.</p>
             <div class="ia-card-tags"><span>Programación</span><span>Copilotos</span><span>Testing</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/voz-audio-sintesis.html" class="ia-article-card" data-article-id="voz-audio-sintesis" data-canonical-id="voz-audio-sintesis" data-cat="multimodal" data-level="Intermedio" data-search="ia de voz, transcripción y síntesis cómo entiende la ia lo que dices (whisper), cómo habla con entonación natural en milisegundos y qué riesgos trae la clonación de voz. visión, voz &amp; video whisper tts voz audio clonación">
+          <a href="/enciclopedia/voz-audio-sintesis.html" class="ia-article-card" data-article-id="voz-audio-sintesis" data-canonical-id="voz-audio-sintesis" data-cat="multimodal" data-level="Intermedio" data-search="rl-231a multimodal y corpórea (cs231n) posgrado ia de voz, transcripción y síntesis cómo entiende la ia lo que dices (whisper), cómo habla con entonación natural en milisegundos y qué riesgos trae la clonación de voz. visión, voz &amp; video whisper tts voz audio clonación">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-231A</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Visión, Voz &amp; Video</div>
+            <div class="ia-card-cat">Multimodal y Corpórea (CS231N)</div>
             <h3 class="ia-card-title">IA de Voz, Transcripción y Síntesis</h3>
             <p class="ia-card-desc">Cómo entiende la IA lo que dices (Whisper), cómo habla con entonación natural en milisegundos y qué riesgos trae la clonación de voz.</p>
             <div class="ia-card-tags"><span>Whisper</span><span>TTS</span><span>Voz</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/video-generativo-simulacion.html" class="ia-article-card" data-article-id="video-generativo-simulacion" data-canonical-id="video-generativo-simulacion" data-cat="multimodal" data-level="Avanzado" data-search="video generativo y simulación temporal por qué generar video es mucho más difícil que crear fotos: coherencia entre cuadros, física visual y el costo energético de renderizar tiempo. visión, voz &amp; video video ia difusión temporal cine simulación render">
+          <a href="/enciclopedia/video-generativo-simulacion.html" class="ia-article-card" data-article-id="video-generativo-simulacion" data-canonical-id="video-generativo-simulacion" data-cat="multimodal" data-level="Avanzado" data-search="rl-236v multimodal y corpórea (cs231n) investigación video generativo y simulación temporal por qué generar video es mucho más difícil que crear fotos: coherencia entre cuadros, física visual y el costo energético de renderizar tiempo. visión, voz &amp; video video ia difusión temporal cine simulación render">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15"/><path d="M16 4.5v15"/><path d="M3.5 9.5H8"/><path d="M3.5 14.5H8"/><path d="M16 9.5h4.5"/><path d="M16 14.5h4.5"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-236V</span>
                 <span class="ia-level-badge level-avanzado">Avanzado</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Visión, Voz &amp; Video</div>
+            <div class="ia-card-cat">Multimodal y Corpórea (CS231N)</div>
             <h3 class="ia-card-title">Video Generativo y Simulación Temporal</h3>
             <p class="ia-card-desc">Por qué generar video es mucho más difícil que crear fotos: coherencia entre cuadros, física visual y el costo energético de renderizar tiempo.</p>
             <div class="ia-card-tags"><span>Video IA</span><span>Difusión Temporal</span><span>Cine</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/robotica-ia-fisica.html" class="ia-article-card" data-article-id="robotica-ia-fisica" data-canonical-id="robotica-ia-fisica" data-cat="aplicada" data-level="Intermedio" data-search="robótica inteligente e ia física cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides. ia en la vida real robótica sim-to-real humanoides sensores control">
+          <a href="/enciclopedia/robotica-ia-fisica.html" class="ia-article-card" data-article-id="robotica-ia-fisica" data-canonical-id="robotica-ia-fisica" data-cat="aplicada" data-level="Intermedio" data-search="rl-237r multimodal y corpórea (cs231n) investigación robótica inteligente e ia física cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides. ia en la vida real robótica sim-to-real humanoides sensores control">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="0.6"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-237R</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">IA en la Vida Real</div>
+            <div class="ia-card-cat">Multimodal y Corpórea (CS231N)</div>
             <h3 class="ia-card-title">Robótica Inteligente e IA Física</h3>
             <p class="ia-card-desc">Cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides.</p>
             <div class="ia-card-tags"><span>Robótica</span><span>Sim-to-Real</span><span>Humanoides</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/datos-entrenamiento-calidad.html" class="ia-article-card" data-article-id="datos-entrenamiento-calidad" data-canonical-id="datos-entrenamiento-calidad" data-cat="sistemas" data-level="Intermedio" data-search="datos de entrenamiento y datos sintéticos por qué la calidad de los datos importa más que la cantidad: limpieza, eliminación de duplicados, datos sintéticos y el riesgo de colapso de modelo. datos, hardware &amp; eval datasets limpieza datos sintéticos deduplicación calidad">
+          <a href="/enciclopedia/datos-entrenamiento-calidad.html" class="ia-article-card" data-article-id="datos-entrenamiento-calidad" data-canonical-id="datos-entrenamiento-calidad" data-cat="sistemas" data-level="Intermedio" data-search="rl-336d sistemas y escala (cs336) posgrado datos de entrenamiento y datos sintéticos por qué la calidad de los datos importa más que la cantidad: limpieza, eliminación de duplicados, datos sintéticos y el riesgo de colapso de modelo. datos, hardware &amp; eval datasets limpieza datos sintéticos deduplicación calidad">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-336D</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Datos, Hardware &amp; Eval</div>
+            <div class="ia-card-cat">Sistemas y Escala (CS336)</div>
             <h3 class="ia-card-title">Datos de Entrenamiento y Datos Sintéticos</h3>
             <p class="ia-card-desc">Por qué la calidad de los datos importa más que la cantidad: limpieza, eliminación de duplicados, datos sintéticos y el riesgo de colapso de modelo.</p>
             <div class="ia-card-tags"><span>Datasets</span><span>Limpieza</span><span>Datos Sintéticos</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/ia-open-source-local.html" class="ia-article-card" data-article-id="ia-open-source-local" data-canonical-id="ia-open-source-local" data-cat="genai-llms" data-level="Intermedio" data-search="ia open-source y modelos locales en tu pc diferencia entre pesos abiertos y código abierto, modelos como llama, mistral o qwen, y cómo correr ia gratis y privada sin internet en tu equipo. llms &amp; modelos abiertos open-source llama mistral ollama privacidad local">
+          <a href="/enciclopedia/ia-open-source-local.html" class="ia-article-card" data-article-id="ia-open-source-local" data-canonical-id="ia-open-source-local" data-cat="genai-llms" data-level="Intermedio" data-search="rl-336o sistemas y escala (cs336) posgrado ia open-source y modelos locales en tu pc diferencia entre pesos abiertos y código abierto, modelos como llama, mistral o qwen, y cómo correr ia gratis y privada sin internet en tu equipo. llms &amp; modelos abiertos open-source llama mistral ollama privacidad local">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-336O</span>
                 <span class="ia-level-badge level-intermedio">Intermedio</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">LLMs &amp; Modelos Abiertos</div>
+            <div class="ia-card-cat">Sistemas y Escala (CS336)</div>
             <h3 class="ia-card-title">IA Open-Source y Modelos Locales en Tu PC</h3>
             <p class="ia-card-desc">Diferencia entre pesos abiertos y código abierto, modelos como Llama, Mistral o Qwen, y cómo correr IA gratis y privada sin internet en tu equipo.</p>
             <div class="ia-card-tags"><span>Open-Source</span><span>Llama</span><span>Mistral</span></div>
             <div class="ia-card-cta">Leer monografía <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></div>
           </a>
 
-          <a href="/enciclopedia/ciberseguridad-deepfakes-ia.html" class="ia-article-card" data-article-id="ciberseguridad-deepfakes-ia" data-canonical-id="ciberseguridad-deepfakes-ia" data-cat="etica-futuro" data-level="Esencial" data-search="ciberseguridad, deepfakes y defensa digital cómo protegerte de estafas de voz, videos falsos (deepfakes) y phishing automatizado; marcas de autenticidad c2pa y defensa de redes con ia. seguridad, ética &amp; agi ciberseguridad deepfakes c2pa phishing defensa">
+          <a href="/enciclopedia/ciberseguridad-deepfakes-ia.html" class="ia-article-card" data-article-id="ciberseguridad-deepfakes-ia" data-canonical-id="ciberseguridad-deepfakes-ia" data-cat="etica-futuro" data-level="Esencial" data-search="rl-hai-3 seguridad y gobernanza (hai) posgrado ciberseguridad, deepfakes y defensa digital cómo protegerte de estafas de voz, videos falsos (deepfakes) y phishing automatizado; marcas de autenticidad c2pa y defensa de redes con ia. seguridad, ética &amp; agi ciberseguridad deepfakes c2pa phishing defensa">
             <div class="ia-card-top">
               <span class="ia-card-icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
               <div class="ia-card-meta-pills">
+                <span class="ia-course-code">RL-HAI-3</span>
                 <span class="ia-level-badge level-esencial">Esencial</span>
-                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+                <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               </div>
             </div>
-            <div class="ia-card-cat">Seguridad, Ética &amp; AGI</div>
+            <div class="ia-card-cat">Seguridad y Gobernanza (HAI)</div>
             <h3 class="ia-card-title">Ciberseguridad, Deepfakes y Defensa Digital</h3>
             <p class="ia-card-desc">Cómo protegerte de estafas de voz, videos falsos (deepfakes) y phishing automatizado; marcas de autenticidad C2PA y defensa de redes con IA.</p>
             <div class="ia-card-tags"><span>Ciberseguridad</span><span>Deepfakes</span><span>C2PA</span></div>
@@ -693,12 +725,16 @@
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/es/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
       </div>
 
       <div class="footer-bottom">
@@ -711,6 +747,7 @@
 
   <script defer src="/src/js/icons.js"></script>
   
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

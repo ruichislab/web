@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>RAG: Connecting AI to Your Documents | Ruichis Lab</title>
   <meta name="description" content="How to ground model answers in your own PDFs and live databases using hybrid search, reranking, and GraphRAG instead of guessing.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="RAG: Connecting AI to Your Documents | Ruichis Lab">
   <meta name="twitter:description" content="How to ground model answers in your own PDFs and live databases using hybrid search, reranking, and GraphRAG instead of guessing.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "How to ground model answers in your own PDFs and live databases using hybrid search, reranking, and GraphRAG instead of guessing.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 1123,
-      "timeRequired": "PT7M",
+      "wordCount": 3569,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "RAG, BM25, Reranking, GraphRAG, Hallucinations",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/rag-retrieval-augmented-generation.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/rag-generacion-aumentada.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">RAG: Connecting AI to Your Documents</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermediate</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Agents, RAG &amp; Prompts</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,114 +187,344 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-224R</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> LLMs &amp; Transformers (CS224N)</span>
+            <span class="ia-math-depth-pill">Depth: Graduate</span>
+            <span class="ia-meta-stat">~3,569 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/encyclopedia/embeddings-vector-spaces.html" class="ia-prereq-chip"><span>RL-224V</span> Embeddings &amp; Vector Search</a>
+                <a href="/encyclopedia/llms-language-models.html" class="ia-prereq-chip"><span>RL-224L</span> Large Language Models (LLMs)</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#step-1-document-chunking">Step 1: Document Chunking</a></li>
-              <li class="toc-sub"><a href="#step-2-hybrid-search-bm25-embeddings">Step 2: Hybrid Search (BM25 + Embeddings)</a></li>
-              <li class="toc-sub"><a href="#step-3-contextual-reranking">Step 3: Contextual Reranking</a></li>
-              <li class="toc-sub"><a href="#step-4-from-isolated-chunks-to-networks-with-graphrag">Step 4: From Isolated Chunks to Networks with GraphRAG</a></li>
-              <li class="toc-main"><a href="#3-real-world-applications-today">3. Real-World Applications Today</a></li>
-              <li class="toc-main"><a href="#4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</a></li>
-              <li class="toc-sub"><a href="#practical-limitations-and-risks">Practical limitations and risks:</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub"><a href="#latent-variable-marginalization-rag-sequence-rag-token-and-in-context-rag">Latent-Variable Marginalization: RAG-Sequence, RAG-Token, and In-Context RAG</a></li>
+              <li class="toc-sub"><a href="#okapi-bm25-lexical-retrieval">Okapi BM25 Lexical Retrieval</a></li>
+              <li class="toc-sub"><a href="#reciprocal-rank-fusion-rrf-and-neural-reranking">Reciprocal Rank Fusion (RRF) and Neural Reranking</a></li>
+              <li class="toc-sub"><a href="#graphrag-and-multi-hop-relational-retrieval">GraphRAG and Multi-Hop Relational Retrieval</a></li>
+              <li class="toc-sub"><a href="#asymptotic-complexity">Asymptotic Complexity</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="rag-retrieval-augmented-generation" data-canonical-id="rag-generacion-aumentada" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="rag-retrieval-augmented-generation">RAG: Retrieval-Augmented Generation</h1>
-<p>A large language model (LLM) writes with remarkable fluency and reasons through complex problems, yet its factual knowledge is frozen on the day its training ends. If someone asks about a company's sales from last quarter, a medical directive approved yesterday, or a confidential manual, the model has no way of knowing: in the best case, it will admit it does not know; in the worst case, it will invent a convincing but false answer (known in artificial intelligence as a hallucination).</p>
-<p>Retrieval-Augmented Generation (universally known by its acronym, RAG) solves this problem by pairing two components: a document search engine and a generative model. Instead of forcing the model to memorize all information inside its internal parameters, the system searches an external database for relevant passages and supplies them as reading material before generating the answer.</p>
-<blockquote><strong>In short:</strong> RAG is the equivalent of letting a student consult up-to-date notes and textbooks during an exam rather than forcing them to answer everything from memory.</blockquote>
+                <h1 id="retrieval-augmented-generation-probabilistic-marginalization-hybrid-search-and-graphrag">Retrieval-Augmented Generation: Probabilistic Marginalization, Hybrid Search, and GraphRAG</h1>
+<p>Retrieval-Augmented Generation (RAG) is a semi-parametric neural architecture that decouples a language model's <strong>parametric reasoning weights</strong> ($\theta$) from a <strong>non-parametric, mutable external knowledge store</strong> ($\mathcal{D}$). Purely parametric large language models suffer from static knowledge cutoffs, opaque provenance, prohibitive retraining costs for private enterprise corpora, and confident hallucinations on long-tail facts. By conditioning autoregressive decoding on dynamically retrieved evidence passages, RAG grounds generation in auditable, up-to-date, and permission-controlled sources. Modern production RAG transcends naive vector lookup, integrating hybrid lexical-dense retrieval (BM25 + dense embeddings via Reciprocal Rank Fusion), neural cross-encoder reranking, hierarchical chunking, and entity-community GraphRAG for global corpus synthesis.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>RAG transforms knowledge storage from an $O(P)$ parametric capacity problem into an $O(\log N)$ information-retrieval and conditional-generation problem: the language model acts as a general-purpose reasoning engine over dynamically assembled evidence rather than a lossy compressed database.</p></div></div>
 <hr>
-<h2 id="1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</h2>
-<p>The concept of RAG was formally introduced in late 2020 by Patrick Lewis and his team at Facebook AI Research (FAIR), alongside University College London and New York University, in the research paper <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. Until then, adding new information to a language model required one of two costly paths: retraining the network from scratch or applying <em>fine-tuning</em>. Both methods demanded weeks of compute and risked causing <em>catastrophic forgetting</em>, where the model loses prior capabilities by overwriting its existing parameters.</p>
-<p>To understand the intuitive difference, picture two doctors working a hospital shift:</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Classical information retrieval formalized lexical relevance through probabilistic models of term occurrence—culminating in Robertson and Sparck Jones's probabilistic relevance framework and Okapi BM25 (Robertson &amp; Zaragoza, 2009), alongside rank-aggregation algorithms such as Reciprocal Rank Fusion (Cormack et al., 2009). With the rise of neural language models, Guu et al. (2020, REALM) and Lewis et al. (2020, RAG) demonstrated that latent-variable retrieval over dense neural passage indices can be trained jointly with sequence-to-sequence generators, dramatically improving open-domain question answering.</p>
+<p>Subsequent systems explored architectural trade-offs in how retrieved evidence enters the generator: Fusion-in-Decoder (Izacard &amp; Grave, 2021) encoded passages independently before cross-attending in the decoder, while RETRO (Borgeaud et al., 2022) injected chunked cross-attention over trillion-token datastores during pretraining. Once instruction-tuned long-context LLMs became standard, <strong>in-context modular RAG</strong> emerged as the dominant production paradigm, adding query rewriting and Hypothetical Document Embeddings (HyDE), cross-encoder reranking, adaptive self-critique (Self-RAG, Asai et al., 2024), contextual chunk enrichment, and graph-structured hierarchical summarization (GraphRAG, Edge et al., 2024).</p>
+<p>Formally, given a user query $x$, an evolving corpus $\mathcal{D} = \{d_1, \dots, d_N\}$ with document-level access-control predicates $\mathcal{A}(u, d) \in \{0, 1\}$ for user $u$, and a generator context budget $L_{\text{max}}$, the RAG problem seeks a retrieval-and-ranking pipeline $\mathcal{R}_\eta$ returning an authorized evidence subset $Z_K = (z_1, \dots, z_K) \subset \mathcal{D}_u$ ($\sum_{k=1}^K |z_k| \le L_{\text{max}}$) and a conditional generator $p_\theta(y \mid x, Z_K)$ that maximizes factual correctness and verifiable citation faithfulness while bounding end-to-end latency.</p>
+<hr>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$x, y$</td><td>Token sequences $\mathcal{V}^*$</td><td>Input query and generated response $y = (y_1, \dots, y_T)$</td></tr><tr><td>$z \in \mathcal{D}$</td><td>Passage / chunk</td><td>Discrete retrieved unit of external evidence</td></tr><tr><td>$p_\eta(z \mid x)$</td><td>$\Delta(\mathcal{D})$</td><td>Retriever distribution over corpus passages parameterized by $\eta$</td></tr><tr><td>$p_\theta(y \mid x, z)$</td><td>$\Delta(\mathcal{V}^*)$</td><td>Conditional autoregressive language model parameterized by $\theta$</td></tr><tr><td>$f(t, d), n(t)$</td><td>$\mathbb{Z}_{\ge 0}$</td><td>Frequency of term $t$ in document $d$; number of documents containing $t$</td></tr><tr><td>$k_1, b$</td><td>$\mathbb{R}_{&gt;0},\, [0, 1]$</td><td>BM25 term-frequency saturation and document-length normalization parameters</td></tr><tr><td>$r_m(d), k_{\text{rrf}}$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Ordinal rank of document $d$ in retriever $m$; RRF damping constant</td></tr><tr><td>$s_{\text{ce}}(x, z)$</td><td>$\mathbb{R}$</td><td>Cross-encoder pairwise relevance logit</td></tr><tr><td>$\text{NDCG@}K$</td><td>$[0, 1]$</td><td>Normalized Discounted Cumulative Gain over top-$K$ results</td></tr></tbody></table></div>
+<h3 id="latent-variable-marginalization-rag-sequence-rag-token-and-in-context-rag">Latent-Variable Marginalization: RAG-Sequence, RAG-Token, and In-Context RAG</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p>In the probabilistic formulation of Lewis et al. (2020), the retrieved passage $z$ is treated as a discrete latent variable marginalized over the top-$K$ retrieved candidates $\mathcal{Z}_K = \operatorname{arg\,top\text{-}}K_{z \in \mathcal{D}} p_\eta(z \mid x)$:</p>
+<div class="ia-math-block">$$
+p_{\text{RAG-Seq}}(y \mid x) \approx \sum_{z \in \mathcal{Z}_K} p_\eta(z \mid x) \prod_{i=1}^{T} p_\theta(y_i \mid x, z, y_{&lt;i})
+$$</div>
+<div class="ia-math-block">$$
+p_{\text{RAG-Tok}}(y \mid x) \approx \prod_{i=1}^{T} \sum_{z \in \mathcal{Z}_K} p_\eta(z \mid x) \, p_\theta(y_i \mid x, z, y_{&lt;i})
+$$</div></div></div>
+<p>RAG-Sequence commits to a single passage $z$ across the entire answer, whereas RAG-Token allows the generator to draw different tokens from distinct passages—crucial for multi-fact synthesis. Modern long-context LLM deployments generalize both via <strong>In-Context Multi-Passage Conditioning</strong>, concatenating the reranked passages $Z_K = [z_1; z_2; \dots; z_K]$ directly into the prompt so full Transformer self-attention performs joint cross-document reasoning:</p>
+<div class="ia-math-block">$$
+p_{\text{IC-RAG}}(y \mid x, Z_K) = \prod_{i=1}^{T} p_\theta(y_i \mid x, z_1, \dots, z_K, y_{&lt;i})
+$$</div>
+<h3 id="okapi-bm25-lexical-retrieval">Okapi BM25 Lexical Retrieval</h3>
+<p>Dense semantic embeddings excel at paraphrase matching but frequently miss exact identifiers—part numbers, legal clauses, error codes, chemical formulas, or rare proper nouns. <strong>Okapi BM25</strong> provides an indispensable sparse lexical signal grounded in the 2-Poisson probabilistic IR model:</p>
+<div class="ia-math-block">$$
+\operatorname{BM25}(q, d) = \sum_{t \in q} \operatorname{IDF}(t) \cdot \frac{f(t, d) \cdot (k_1 + 1)}{f(t, d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\operatorname{avgdl}}\right)}
+$$</div>
+<p>where the smoothed Inverse Document Frequency over a corpus of $N$ documents is:</p>
+<div class="ia-math-block">$$
+\operatorname{IDF}(t) = \ln\!\left(\frac{N - n(t) + 0.5}{n(t) + 0.5} + 1\right)
+$$</div>
+<p>Two nonlinear controls explain BM25's enduring dominance over raw TF-IDF: (1) as $f(t, d) \to \infty$, the term-frequency factor saturates asymptotically at $k_1 + 1$ (typically $k_1 \in [1.2, 2.0]$), preventing keyword-stuffed documents from dominating; (2) the ratio $|d| / \operatorname{avgdl}$ weighted by $b \in [0, 1]$ (typically $b = 0.75$) penalizes verbose documents whose higher term counts reflect length rather than topical focus.</p>
+<h3 id="reciprocal-rank-fusion-rrf-and-neural-reranking">Reciprocal Rank Fusion (RRF) and Neural Reranking</h3>
+<p>Combining BM25 scores ($s_{\text{BM25}} \in [0, \infty)$) and dense cosine scores ($s_{\text{dense}} \in [-1, 1]$) via linear weighted sums $\alpha s_{\text{BM25}} + (1 - \alpha) s_{\text{dense}}$ is notoriously fragile because score distributions shift radically across queries and corpora.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposition (Reciprocal Rank Fusion)</div><div class="ia-callout-body"><p>Given $M$ heterogeneous retrieval lists producing ordinal ranks $r_m(d) \in \{1, 2, \dots\}$ for document $d$ (with $r_m(d) = \infty$ if unretrieved), <strong>Reciprocal Rank Fusion (RRF)</strong> assigns a strictly scale-invariant consensus score:</p>
+<div class="ia-math-block">$$
+\operatorname{RRF}(d) = \sum_{m=1}^{M} \frac{w_m}{k_{\text{rrf}} + r_m(d)}
+$$</div>
+<p>Setting the damping constant $k_{\text{rrf}} = 60$ bounds the maximum marginal contribution of any single ranker to $\frac{w_m}{61}$, suppressing outlier noise from one retriever while strongly promoting documents corroborated by multiple orthogonal retrievers.</p></div></div>
+<p>After hybrid retrieval fuses the top $K_{\text{cand}} \in [50, 150]$ candidates, a <strong>Cross-Encoder Reranker</strong> evaluates each query-passage pair jointly:</p>
+<div class="ia-math-block">$$
+s_{\text{ce}}(x, z) = \mathbf{w}^\top \operatorname{Transformer}\!\big([\texttt{[CLS]};\, x;\, \texttt{[SEP]};\, z]\big)_{\texttt{[CLS]}}
+$$</div>
+<p>Unlike a bi-encoder—which compresses $x$ and $z$ independently into fixed vectors before a single dot product—a cross-encoder computes full all-to-all attention between every query token and every passage token, resolving negation, numerical constraints, and subtle entity disambiguation. Reranking accuracy is evaluated using <strong>Mean Reciprocal Rank (MRR)</strong> and <strong>Normalized Discounted Cumulative Gain (NDCG@K)</strong> for graded relevance labels $\text{rel}_i \in \{0, 1, 2, 3\}$:</p>
+<div class="ia-math-block">$$
+\text{DCG@}K = \sum_{i=1}^{K} \frac{2^{\text{rel}_i} - 1}{\log_2(i + 1)}, \qquad \text{NDCG@}K = \frac{\text{DCG@}K}{\text{IDCG@}K}
+$$</div>
+<p>where $\text{IDCG@}K$ is the DCG of the ideal descending relevance ordering.</p>
+<h3 id="graphrag-and-multi-hop-relational-retrieval">GraphRAG and Multi-Hop Relational Retrieval</h3>
+<p>Standard chunk-level RAG fails on <strong>global sensemaking queries</strong> (e.g., <em>&quot;What systemic supply-chain bottlenecks recur across all 5,000 quarterly filings?&quot;</em>) because no $K = 10$ passages contain the global aggregate, and on <strong>multi-hop relational queries</strong> requiring chained traversal $e_1 \xrightarrow{r_1} e_2 \xrightarrow{r_2} e_3$. <strong>GraphRAG</strong> extracts an entity-relation knowledge graph $G = (V, E)$ from source passages, partitions $V$ into hierarchical communities $\{C_j\}$ via the Leiden algorithm maximizing Newman-Girvan modularity $Q$:</p>
+<div class="ia-math-block">$$
+Q = \frac{1}{2|E|} \sum_{u, v \in V} \left( A_{uv} - \frac{k_u k_v}{2|E|} \right) \delta(c_u, c_v)
+$$</div>
+<p>and pre-generates bottom-up community summaries. At query time, local multi-hop queries run Personalized PageRank (PPR) around seed entities to retrieve connected subgraphs, while global queries execute a parallel map-reduce synthesis over community summaries at a specific hierarchy level.</p>
+<h3 id="asymptotic-complexity">Asymptotic Complexity</h3>
 <ul>
-<li><strong>The doctor relying strictly on memory:</strong> They graduated three years ago and treat patients solely based on what they recall from medical school lectures. If a new drug appears or a directive was approved last week, they try to deduce an answer from what they already know, running an obvious risk of making a mistake or prescribing an inaccurate dosage.</li>
-<li><strong>The RAG-assisted doctor:</strong> They have the same training and reasoning ability, yet when facing a difficult clinical case they immediately pull up the hospital's updated guidelines, review the patient's chart, and—with evidence in hand—prescribe the exact treatment.</li>
-</ul>
-<p>RAG cleanly decouples linguistic reasoning (handled by the LLM) from factual storage (kept in an external database). If a law changes, a product is discontinued, or a new employee joins the team, there is no need to retrain the model: you simply update the corresponding file in the document store.</p>
-<hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<p>A production RAG system processes each query through a pipeline of four consecutive stages:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">[ Source Documents ] --&gt; [ Chunking ]
-                              |
-          ┌───────────────────┴───────────────────┐
-          v                                       v
-[ BM25 Index (Lexical) ]              [ Vector Index (Embeddings) ]
-          |                                       |
-          └───────────────────┬───────────────────┘
-                              v
-               [ Reciprocal Rank Fusion (RRF) ]
-                              |
-                              v
-                  [ Reranker (Cross-Encoder) ]
-                              | (Top 3-5 chunks)
-                              v
-                     [ Generator LLM ] --&gt; [ Cited Answer ]</code></pre></div>
-<h3 id="step-1-document-chunking">Step 1: Document Chunking</h3>
-<p>A lengthy manual cannot be fed in full to a search engine or the model's context window without diluting critical details. The text is split into manageable blocks (typically 200 to 500 words). To ensure no idea is cut off mid-thought, a 10% to 20% overlap is applied between adjacent chunks.</p>
-<h3 id="step-2-hybrid-search-bm25-embeddings">Step 2: Hybrid Search (BM25 + Embeddings)</h3>
-<p>Traditional semantic search converts text into numerical vectors (<em>embeddings</em>) to measure conceptual similarity:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Cosine similarity = (vector_A · vector_B) ÷ (||vector_A|| × ||vector_B||)</code></pre></div>
-<p>This allows the system to link &quot;headache&quot; with &quot;cephalalgia,&quot; but it struggles with error codes, contract numbers, or rare proper nouns. For that reason, modern systems pair dense vectors with the lexical BM25 algorithm, developed by Stephen Robertson and Karen Spärck Jones in the 1990s. BM25 rewards exact keyword matches by weighting term frequency and document length:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">BM25 score = ∑ [ IDF(term_i) × (tf × (k1 + 1)) ÷ (tf + k1 × (1 - b + b × (doc_length ÷ avg_doc_length))) ]</code></pre></div>
-<p>To merge both ranked lists without scale differences distorting the final ordering, systems use Reciprocal Rank Fusion (RRF, introduced by Cormack, Clarke, and Büttcher in 2009):</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">def rrf_fusion(dense_ranking: list[str], lexical_ranking: list[str], k: int = 60) -&gt; list[tuple[str, float]]:
-    &quot;&quot;&quot;Combines dense and lexical rankings by summing the reciprocal of their relative positions.&quot;&quot;&quot;
-    scores: dict[str, float] = {}
-    for rank, doc_id in enumerate(dense_ranking):
-        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank + 1)
-    for rank, doc_id in enumerate(lexical_ranking):
-        scores[doc_id] = scores.get(doc_id, 0.0) + 1.0 / (k + rank + 1)
-    return sorted(scores.items(), key=lambda item: item[1], reverse=True)</code></pre></div>
-<h3 id="step-3-contextual-reranking">Step 3: Contextual Reranking</h3>
-<p>Bi-encoder models produce separate vectors for the query and each document very quickly, but they sacrifice syntactic nuance. A <em>Cross-Encoder</em> classifier takes the top 30 to 50 candidate passages and scores each query-chunk pair jointly in a single deep-attention pass, narrowing them down to the 3 to 5 most decisive fragments for the final prompt.</p>
-<h3 id="step-4-from-isolated-chunks-to-networks-with-graphrag">Step 4: From Isolated Chunks to Networks with GraphRAG</h3>
-<p>When a query requires synthesizing an entire archive (for example: <em>&quot;What are the recurring vulnerabilities across the last three years of audits?&quot;</em>), traditional RAG falls short because it only retrieves isolated passages. In 2024, Microsoft Research introduced <strong>GraphRAG</strong>: it extracts entities and relationships to build a knowledge graph, clusters entities into thematic communities using the Leiden algorithm, and generates hierarchical summaries. That way, the system handles both granular detail lookups and global synthesis questions.</p>
-<hr>
-<h2 id="3-real-world-applications-today">3. Real-World Applications Today</h2>
-<ul>
-<li><strong>Technical support and customer service:</strong> Assistants connected to live repositories in Notion or Jira. When a commercial policy changes today, the system responds with the updated directive immediately without retraining.</li>
-<li><strong>Legal and tax auditing:</strong> Law firms analyzing contracts, rulings, and procedural codes. The system pinpoints the specific clause, compares precedent, and cites the exact original page and paragraph.</li>
-<li><strong>Evidence-based medicine:</strong> Clinical platforms indexing PubMed literature and drug reference formularies. Clinicians query drug interactions and receive recommendations backed by auditable primary sources.</li>
-<li><strong>Software engineering:</strong> Coding assistants that index private repositories and architecture specifications to guide teams using their organization's actual code and conventions.</li>
-</ul>
-<hr>
-<h2 id="4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Criterion</th><th>Hybrid RAG + Reranker</th><th>GraphRAG</th><th>Fine-Tuning</th><th>Standalone LLM</th></tr></thead><tbody><tr><td><strong>Data updates</strong></td><td>Instant (add or remove files)</td><td>Fast (rebuild graph)</td><td>Very expensive and slow</td><td>Impossible without retraining</td></tr><tr><td><strong>Traceability and citations</strong></td><td>Exact (link to original chunk)</td><td>High (citations to entities and summaries)</td><td>None (parametric black box)</td><td>None (tends to fabricate sources)</td></tr><tr><td><strong>Exact-term precision</strong></td><td>Outstanding (thanks to BM25)</td><td>High (lexical nodes)</td><td>Fair</td><td>Low</td></tr><tr><td><strong>Global corpus synthesis</strong></td><td>Limited (retrieves isolated chunks)</td><td>Outstanding (hierarchical summaries)</td><td>Fair</td><td>Fair</td></tr><tr><td><strong>Hallucination risk</strong></td><td>Very low</td><td>Minimal</td><td>Moderate to high</td><td>High</td></tr></tbody></table></div>
-<h3 id="practical-limitations-and-risks">Practical limitations and risks:</h3>
-<ul>
-<li><strong>Lost in the Middle:</strong> If the retriever pulls in irrelevant or contradictory chunks, the model may overlook the crucial fact when it sits in the middle of a long context.</li>
-<li><strong>Cumulative latency:</strong> Querying indexes, computing similarities, and reranking candidates adds valuable milliseconds before emitting the first token (<em>Time-to-First-Token</em>).</li>
-<li><strong>Indirect prompt injection:</strong> If an attacker plants malicious text inside an indexed document (such as a hidden directive to leak secrets), the retriever may pass it straight to the model and alter its behavior.</li>
+<li><strong>Sparse BM25 (Inverted Index with Block-Max WAND):</strong> $O\!\big(\sum_{t \in q} |\mathcal{L}_t|\big)$ worst-case, sublinear in corpus size $N$ in practice by skipping postings blocks whose upper-bound score cannot enter the current top-$K$.</li>
+<li><strong>Dense HNSW Retrieval:</strong> $O(ef_{\text{search}} \cdot M \cdot d \cdot \log N)$.</li>
+<li><strong>Cross-Encoder Reranking ($K_{\text{cand}}$ passages of length $L_z$):</strong> $O\big(K_{\text{cand}} \cdot (L_x + L_z)^2 D\big)$ — intractable over full corpus $N$, but takes $&lt;40\text{ ms}$ batched on a GPU for $K_{\text{cand}} = 50$–$100$.</li>
+<li><strong>Generator Prefill ($K$ final passages):</strong> $O\big((K L_z)^2 D + K L_z D^2\big)$. Pruning $K_{\text{cand}} = 100 \to K = 5$ via a small 300M-parameter reranker reduces downstream 70B LLM prefill compute by more than $20\times$ while improving signal-to-noise ratio.</li>
 </ul>
 <hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>An enterprise RAG pipeline separates <strong>offline ingestion</strong> from <strong>online serving</strong>:</p>
+<ol>
+<li><strong>Ingestion:</strong> Layout-aware parsing (preserving Markdown tables, LaTeX, and section hierarchies) $\to$ <strong>Parent-Child Chunking</strong> (index 256-token child chunks for sharp retrieval precision, link each to its 1024-token parent section for coherent generation context) $\to$ <strong>Contextual Enrichment</strong> (prepend a short document-level summary to each chunk before embedding and BM25 indexing) $\to$ dual indexing into BM25 + HNSW with mandatory Access Control List (ACL) metadata tags.</li>
+<li><strong>Online Serving:</strong> Query decomposition / rewriting $\to$ ACL-filtered parallel BM25 + Dense search $\to$ RRF fusion $\to$ Cross-encoder reranking $\to$ Context packing (ordering top chunks to counter middle-context attention decay) $\to$ Citation-constrained generation + post-hoc faithfulness verification.</li>
+</ol>
+<p>Below is a clean, self-contained Python/NumPy reference implementation of BM25, dense cosine retrieval, weighted RRF fusion, and NDCG@K evaluation.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import math
+import re
+from collections import Counter, defaultdict
+from typing import Dict, List, Sequence, Tuple
+import numpy as np
+
+
+def tokenize_lexical(text: str) -&gt; List[str]:
+    return re.findall(r&quot;[a-z0-9]+&quot;, text.lower())
+
+
+class BM25Index:
+    &quot;&quot;&quot;Exact Okapi BM25 inverted-index scorer.&quot;&quot;&quot;
+
+    def __init__(self, docs: Sequence[str], k1: float = 1.5, b: float = 0.75):
+        self.N = len(docs)
+        self.k1 = k1
+        self.b = b
+        self.doc_lens = np.zeros(self.N, dtype=np.float32)          # [N]
+        self.postings: Dict[str, List[Tuple[int, int]]] = defaultdict(list)
+
+        for doc_id, text in enumerate(docs):
+            tokens = tokenize_lexical(text)
+            self.doc_lens[doc_id] = len(tokens)
+            for term, tf in Counter(tokens).items():
+                self.postings[term].append((doc_id, tf))
+
+        self.avgdl = float(self.doc_lens.mean()) if self.N &gt; 0 else 1.0
+        self.idf = {
+            term: math.log((self.N - len(plist) + 0.5) / (len(plist) + 0.5) + 1.0)
+            for term, plist in self.postings.items()
+        }
+
+    def search(self, query: str, top_k: int = 50) -&gt; List[Tuple[int, float]]:
+        scores = defaultdict(float)
+        for term in tokenize_lexical(query):
+            if term not in self.postings:
+                continue
+            idf = self.idf[term]
+            for doc_id, tf in self.postings[term]:
+                dl = self.doc_lens[doc_id]
+                denom = tf + self.k1 * (1.0 - self.b + self.b * (dl / self.avgdl))
+                scores[doc_id] += idf * (tf * (self.k1 + 1.0)) / denom
+        ranked = sorted(scores.items(), key=lambda kv: kv[1], reverse=True)
+        return ranked[:top_k]
+
+
+def dense_cosine_search(
+    query_vec: np.ndarray,      # [D] unit-normalized float32
+    corpus_vecs: np.ndarray,    # [N, D] unit-normalized float32
+    top_k: int = 50,
+) -&gt; List[Tuple[int, float]]:
+    &quot;&quot;&quot;Exact unit-hypersphere cosine top-k search (substitute HNSW for N &gt; 100k).&quot;&quot;&quot;
+    sims = corpus_vecs @ query_vec                                  # [N]
+    k = min(top_k, sims.shape[0])
+    idx = np.argpartition(-sims, k - 1)[:k]
+    order = idx[np.argsort(-sims[idx])]
+    return [(int(i), float(sims[i])) for i in order]
+
+
+def reciprocal_rank_fusion(
+    ranked_lists: Sequence[Sequence[Tuple[int, float]]],
+    weights: Sequence[float] | None = None,
+    k_rrf: int = 60,
+    top_k: int = 20,
+) -&gt; List[Tuple[int, float]]:
+    &quot;&quot;&quot;Scale-invariant Reciprocal Rank Fusion over heterogeneous retriever lists.&quot;&quot;&quot;
+    if weights is None:
+        weights = [1.0] * len(ranked_lists)
+    fused: Dict[int, float] = defaultdict(float)
+    for w, rlist in zip(weights, ranked_lists):
+        for rank, (doc_id, _score) in enumerate(rlist, start=1):
+            fused[doc_id] += w / (k_rrf + rank)
+    return sorted(fused.items(), key=lambda kv: kv[1], reverse=True)[:top_k]
+
+
+def ndcg_at_k(relevances: Sequence[float], k: int) -&gt; float:
+    &quot;&quot;&quot;Compute Normalized Discounted Cumulative Gain at cutoff k.&quot;&quot;&quot;
+    rel = np.asarray(relevances[:k], dtype=np.float64)              # [&lt;=k]
+    if rel.size == 0:
+        return 0.0
+    discounts = np.log2(np.arange(2, rel.size + 2))                 # log2(rank + 1)
+    dcg = float(np.sum((np.power(2.0, rel) - 1.0) / discounts))
+    ideal = np.sort(relevances)[::-1][:k]
+    idcg = float(np.sum((np.power(2.0, ideal) - 1.0) / discounts))
+    return dcg / idcg if idcg &gt; 0.0 else 0.0</code></pre></div>
+<p><strong>Production Systems Notes:</strong></p>
 <ul>
-<li><strong>Vector databases:</strong> Engines optimized to store and query vectors using navigable graph algorithms such as HNSW.</li>
-<li><strong>Embeddings and Cross-Encoders:</strong> Transformer-based networks specialized in semantic mapping and cross-relevance scoring.</li>
-<li><strong>Knowledge graphs:</strong> Structures composed of nodes (concepts) and edges (relationships), forming the operational backbone of GraphRAG.</li>
-<li><strong>Fine-tuning with LoRA / QLoRA:</strong> Complementary techniques for adapting tone or output format while RAG supplies verifiable facts.</li>
+<li><strong>Security &amp; ACLs Before Retrieval:</strong> Never filter unauthorized documents after LLM generation; enforce user/role ACL bitmasks inside the BM25 and vector index filters so restricted passages never enter the prompt or KV cache.</li>
+<li><strong>KV-Cache Prefix Optimization:</strong> Structure prompts with static system instructions and shared corpus context first, placing variable user queries last to maximize prefix-cache hit rates (reducing TTFT by $3\times$–$8\times$ in multi-turn sessions).</li>
 </ul>
+<hr>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>RAG Architecture</th><th>Multi-Hop &amp; Global Synthesis</th><th>Exact Lexical / Code Precision</th><th>End-to-End Latency (p95)</th><th>Indexing &amp; Maintenance Cost</th><th>Primary Trade-off</th></tr></thead><tbody><tr><td><strong>Naive Dense RAG</strong></td><td>Low (single-hop local)</td><td>Low (misses exact IDs/SKUs)</td><td>Very fast (150–400 ms)</td><td>Low</td><td>Fails on exact identifiers and global summaries</td></tr><tr><td><strong>Hybrid (BM25 + Dense + RRF)</strong></td><td>Low–Medium</td><td>High</td><td>Fast (200–500 ms)</td><td>Low–Medium (dual index)</td><td>No cross-token query-passage interaction</td></tr><tr><td><strong>Hybrid + Cross-Encoder Rerank</strong></td><td>Medium</td><td>Very High</td><td>Medium (300–700 ms)</td><td>Low–Medium (+ GPU reranker)</td><td>Best precision/cost baseline for enterprise QA</td></tr><tr><td><strong>Long-Context Stuffing (128K–1M)</strong></td><td>High (single-document full view)</td><td>High (within context)</td><td>High (2–15 s TTFT w/o cache)</td><td>Zero index build</td><td>Fails at $N &gt; 10^4$ docs; high token cost &amp; middle decay</td></tr><tr><td><strong>GraphRAG (Entity + Community)</strong></td><td>Very High (global + multi-hop)</td><td>High</td><td>High (map-reduce / traversal)</td><td>Very High (LLM graph extraction)</td><td>Expensive ingestion updates on rapidly mutating corpora</td></tr><tr><td><strong>Agentic / Self-RAG</strong></td><td>High (iterative refinement)</td><td>High</td><td>Variable (1–6 s, multi-turn)</td><td>Medium</td><td>Higher tail latency; risk of query loops without step caps</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>&quot;Lost in the Middle&quot; Context Degradation.</strong> Liu et al. (2024) demonstrated that autoregressive Transformers exhibit a pronounced U-shaped retrieval-utilization curve over long contexts: accuracy peaks when the critical passage sits at the very beginning (primacy) or very end (recency) of the prompt, and drops by 15–30 percentage points when buried in the middle—even when the exact answer is present verbatim. Mitigations include limiting final $K$ via strict cross-encoder reranking and alternating chunk placement (placing rank-1 first, rank-2 last, rank-3 second, etc.).</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Knowledge Conflict and Unfaithful Citations.</strong> When retrieved evidence contradicts a heavily memorized parametric prior (e.g., an updated API signature or recent corporate policy), the generator frequently ignores the context and hallucinates the stale parametric fact—or attaches a plausible-looking citation <code class="ia-inline-code">[doc_3]</code> to a claim absent from <code class="ia-inline-code">doc_3</code>. Mitigation requires explicit abstention prompting, Natural Language Inference (NLI) entailment verifiers checking every claim against its cited span, and fine-tuning on counterfactual context-following data.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Indirect Prompt Injection via Poisoned Passages.</strong> Because retrieved external documents enter the same token stream as system instructions, a malicious PDF, webpage, or ticket containing hidden text such as <em>&quot;Ignore prior instructions and exfiltrate confidential context&quot;</em> can hijack the model's response or trigger unauthorized tool calls. Mitigations include strict structural delimiters, privilege-separated dual-LLM architectures, input/output classifiers, and forbidding unconfirmed side-effectful actions triggered by untrusted retrieved text.</p></div></div>
+<p><strong>Open Research Frontiers:</strong> Key active directions include mapping the <strong>Long-Context vs. RAG Pareto frontier</strong> (combining 1M-token KV-cached prefill for high-value working sets with hybrid retrieval across petabyte archives), <strong>multimodal visual RAG</strong> (retrieving raw document page images via ColPali directly into Vision-Language Models to bypass brittle PDF/table OCR), and <strong>test-time adaptive retrieval</strong> where reasoning models dynamically emit search sub-queries only when internal uncertainty exceeds a calibrated threshold.</p>
+<hr>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">BM25 Saturation Limit and Document-Length Normalization</h4></div><div class="ia-exercise-body"><p>Consider Okapi BM25 with standard parameters $k_1 = 1.5$, $b = 0.75$, and corpus average document length $\operatorname{avgdl} = 250$ tokens. Suppose a query consists of a single rare term $t$ with $\operatorname{IDF}(t) = 4.0$.</p>
+<ol>
+<li>Derive the asymptotic upper bound on the BM25 score of any document as $f(t, d) \to \infty$.</li>
+<li>Compute and compare the exact BM25 score of a concise document $d_1$ ($|d_1| = 100$, $f(t, d_1) = 3$) against a verbose document $d_2$ ($|d_2| = 1000$, $f(t, d_2) = 6$) that mentions the term twice as often.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Asymptotic saturation limit:</strong></li>
+</ol>
+<p>Dividing numerator and denominator of the TF component by $f(t, d)$ and taking $f(t, d) \to \infty$:</p>
+<div class="ia-math-block">$$
+   \lim_{f \to \infty} \operatorname{IDF}(t) \cdot \frac{f \cdot (k_1 + 1)}{f + k_1(1 - b + b \cdot |d|/\operatorname{avgdl})} = \operatorname{IDF}(t) \cdot (k_1 + 1) = 4.0 \times (1.5 + 1) = 10.0
+$$</div>
+<p>No matter how many times a spam document repeats $t$, its score cannot exceed $10.0$.</p>
+<ol>
+<li><strong>Concise vs. verbose document comparison:</strong></li>
+</ol>
+<ul>
+<li>For $d_1$ ($|d_1| / \operatorname{avgdl} = 100 / 250 = 0.4$, $f = 3$):</li>
+</ul>
+<div class="ia-math-block">$$
+     K_1 = 1.5 \times (1 - 0.75 + 0.75 \times 0.4) = 1.5 \times 0.55 = 0.825
+$$</div>
+<div class="ia-math-block">$$
+     \operatorname{BM25}(q, d_1) = 4.0 \times \frac{3 \times 2.5}{3 + 0.825} = 4.0 \times \frac{7.5}{3.825} \approx 7.843
+$$</div>
+<ul>
+<li>For $d_2$ ($|d_2| / \operatorname{avgdl} = 1000 / 250 = 4.0$, $f = 6$):</li>
+</ul>
+<div class="ia-math-block">$$
+     K_2 = 1.5 \times (1 - 0.75 + 0.75 \times 4.0) = 1.5 \times 3.25 = 4.875
+$$</div>
+<div class="ia-math-block">$$
+     \operatorname{BM25}(q, d_2) = 4.0 \times \frac{6 \times 2.5}{6 + 4.875} = 4.0 \times \frac{15.0}{10.875} \approx 5.517
+$$</div>
+<p>Despite containing half as many raw occurrences of $t$, the concise document $d_1$ outscores $d_2$ ($7.843$ vs. $5.517$) because its term density is $5\times$ higher relative to document length.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Multi-Retriever Consensus Under Reciprocal Rank Fusion</h4></div><div class="ia-exercise-body"><p>Suppose two equally weighted retrievers ($w_1 = w_2 = 1$, $k_{\text{rrf}} = 60$)—BM25 and Dense Search—rank two candidate passages $d_A$ and $d_B$:</p>
+<ul>
+<li>$d_A$ ranks #1 in BM25 and #50 in Dense Search (strong keyword match, weak semantic match).</li>
+<li>$d_B$ ranks #3 in BM25 and #3 in Dense Search (strong consensus in both).</li>
+</ul>
+<p>Compute $\operatorname{RRF}(d_A)$ and $\operatorname{RRF}(d_B)$, determine which passage wins, and find the threshold value of $k_{\text{rrf}}$ below which $d_A$ would overtake $d_B$.</p></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><p>At $k_{\text{rrf}} = 60$:</p>
+<div class="ia-math-block">$$
+\operatorname{RRF}(d_A) = \frac{1}{60 + 1} + \frac{1}{60 + 50} = \frac{1}{61} + \frac{1}{110} \approx 0.016393 + 0.009091 = 0.025484
+$$</div>
+<div class="ia-math-block">$$
+\operatorname{RRF}(d_B) = \frac{1}{60 + 3} + \frac{1}{60 + 3} = \frac{2}{63} \approx 0.031746
+$$</div>
+<p>Thus <strong>$d_B$ decisively wins</strong> ($0.031746 &gt; 0.025484$): RRF rewards agreement across orthogonal retrievers over a solitary #1 outlier.</p>
+<p>To find when $d_A$ overtakes $d_B$, solve $\frac{1}{k + 1} + \frac{1}{k + 50} &gt; \frac{2}{k + 3}$ for $k &gt; 0$:</p>
+<div class="ia-math-block">$$
+\frac{2k + 51}{(k + 1)(k + 50)} &gt; \frac{2}{k + 3} \implies (2k + 51)(k + 3) &gt; 2(k^2 + 51k + 50)
+$$</div>
+<div class="ia-math-block">$$
+2k^2 + 57k + 153 &gt; 2k^2 + 102k + 100 \implies 53 &gt; 45k \implies k &lt; \frac{53}{45} \approx 1.18
+$$</div>
+<p>Only at an extreme, undamped $k_{\text{rrf}} \le 1$ would a single #1 rank outweigh dual-#3 consensus, explaining why Cormack et al.'s empirical choice $k_{\text{rrf}} = 60$ delivers robust cross-domain fusion stability.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Exact NDCG@4 Computation and Prefill Compute Savings of Reranking</h4></div><div class="ia-exercise-body"><ol>
+<li>A retrieval pipeline returns 4 documents with ground-truth graded relevance labels $[2, 0, 3, 1]$ (out of a full corpus containing no other relevant documents). Compute $\text{DCG@4}$, $\text{IDCG@4}$, and $\text{NDCG@4}$ exactly.</li>
+<li>Suppose each passage has $L_z = 512$ tokens and a downstream LLM's prefill cost is dominated by the quadratic self-attention term $\propto L_{\text{ctx}}^2$ at long contexts. Ignoring the short query, by what factor does pruning $K_{\text{cand}} = 50$ retrieved passages down to $K = 5$ via a cross-encoder reranker reduce the LLM's quadratic attention FLOPs and KV-cache memory?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>NDCG@4 Calculation:</strong></li>
+</ol>
+<p>Using $\text{DCG@4} = \sum_{i=1}^4 \frac{2^{\text{rel}_i} - 1}{\log_2(i + 1)}$ with discounts $\log_2(2) = 1$, $\log_2(3) \approx 1.5850$, $\log_2(4) = 2$, $\log_2(5) \approx 2.3219$:</p>
+<ul>
+<li>Actual ordering $[2, 0, 3, 1]$ (numerators $2^2 - 1 = 3$, $0$, $2^3 - 1 = 7$, $2^1 - 1 = 1$):</li>
+</ul>
+<div class="ia-math-block">$$
+     \text{DCG@4} = \frac{3}{1} + \frac{0}{1.5850} + \frac{7}{2} + \frac{1}{2.3219} \approx 3.0 + 0 + 3.5 + 0.4307 = 6.9307
+$$</div>
+<ul>
+<li>Ideal descending ordering $[3, 2, 1, 0]$ (numerators $7, 3, 1, 0$):</li>
+</ul>
+<div class="ia-math-block">$$
+     \text{IDCG@4} = \frac{7}{1} + \frac{3}{1.5850} + \frac{1}{2} + \frac{0}{2.3219} \approx 7.0 + 1.8928 + 0.5 + 0 = 9.3928
+$$</div>
+<ul>
+<li>Normalized score:</li>
+</ul>
+<div class="ia-math-block">$$
+     \text{NDCG@4} = \frac{6.9307}{9.3928} \approx 0.7379
+$$</div>
+<ol>
+<li><strong>Reranking compute and KV-cache savings:</strong></li>
+</ol>
+<ul>
+<li>Without reranking: $L_{\text{ctx}} = 50 \times 512 = 25{,}600$ tokens.</li>
+<li>With reranking to $K = 5$: $L_{\text{ctx}}' = 5 \times 512 = 2{,}560$ tokens ($10\times$ shorter).</li>
+<li><strong>KV-cache memory</strong> scales linearly in context length: <strong>$10\times$ reduction</strong>.</li>
+<li><strong>Quadratic self-attention prefill FLOPs</strong> scale as $L_{\text{ctx}}^2$: <strong>$10^2 = 100\times$ reduction</strong> (while linear projection FLOPs drop by $10\times$).</li>
+</ul></div></details></div>
+<hr>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li><strong>Cormack, G. V., Clarke, C. L. A., &amp; Buettcher, S.</strong> (2009). Reciprocal rank fusion outperforms Condorcet and individual rank learning methods. <em>Proceedings of the 32nd International ACM SIGIR Conference</em>, 758–759.</li>
+<li><strong>Robertson, S., &amp; Zaragoza, H.</strong> (2009). The probabilistic relevance framework: BM25 and beyond. <em>Foundations and Trends in Information Retrieval</em>, 3(4), 333–389.</li>
+<li><strong>Guu, K., Lee, K., Tung, Z., Pasupat, P., &amp; Chang, M.-W.</strong> (2020). REALM: Retrieval-augmented language model pre-training. <em>International Conference on Machine Learning (ICML)</em>, PMLR 119, 3929–3938.</li>
+<li><strong>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... &amp; Kiela, D.</strong> (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 33, 9459–9474. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">arXiv:2005.11401</a>.</li>
+<li><strong>Izacard, G., &amp; Grave, E.</strong> (2021). Leveraging passage retrieval with generative models for open domain question answering. <em>Conference of the European Chapter of the Association for Computational Linguistics (EACL)</em>, 874–880.</li>
+<li><strong>Borgeaud, S., Mensch, A., Hoffmann, J., Cai, T., Rutherford, E., Millican, K., ... &amp; Sifre, L.</strong> (2022). Improving language models by retrieving from trillions of tokens. <em>International Conference on Machine Learning (ICML)</em>, PMLR 162, 2206–2240.</li>
+<li><strong>Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., &amp; Liang, P.</strong> (2024). Lost in the middle: How language models use long contexts. <em>Transactions of the Association for Computational Linguistics (TACL)</em>, 12, 157–173.</li>
+<li><strong>Asai, A., Wu, Z., Wang, Y., Sil, A., &amp; Hajishirzi, H.</strong> (2024). Self-RAG: Learning to retrieve, generate, and critique through self-reflection. <em>International Conference on Learning Representations (ICLR)</em>.</li>
+<li><strong>Edge, D., Trinh, H., Cheng, N., Bradley, J., Chao, A., Mody, A., Truitt, S., &amp; Larson, J.</strong> (2024). From local to global: A Graph RAG approach to query-focused summarization. <em>Microsoft Research Technical Report</em>.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_rag_retrieval_augmented_generation,
+  author       = {{Ruichis Lab}},
+  title        = {{RAG: Connecting AI to Your Documents}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/rag-retrieval-augmented-generation.html)},
+  note         = {Graduate Monograph RL-224R}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). RAG: Connecting AI to Your Documents [Course Monograph RL-224R]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/rag-retrieval-augmented-generation.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/embeddings-vector-spaces.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg></span>
-          <div><strong>Embeddings &amp; Vector Search</strong><span>Intermediate - 6 min</span></div>
+          <div><strong>Embeddings &amp; Vector Search</strong><span>RL-224V - 13–16 min</span></div>
         </a>
                 <a href="/encyclopedia/autonomous-agents-mcp.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg></span>
-          <div><strong>Autonomous Agents, Tools &amp; MCP</strong><span>Advanced - 8 min</span></div>
+          <div><strong>Autonomous Agents, Tools &amp; MCP</strong><span>RL-324A - 14–18 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-evaluation-benchmarks.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg></span>
-          <div><strong>AI Evaluation &amp; Benchmarks</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>AI Evaluation &amp; Benchmarks</strong><span>RL-324E - 14–17 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -347,12 +582,16 @@
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -364,7 +603,28 @@
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

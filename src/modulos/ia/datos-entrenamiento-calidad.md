@@ -1,100 +1,387 @@
-# Datos de Entrenamiento: Curación, Limpieza y Calidad en Inteligencia Artificial
+# Ingeniería de Datos de Entrenamiento: Leyes de Escala, Deduplicación Masiva y Dinámica de Datos Sintéticos
 
-Un automóvil de carreras con el motor más sofisticado del mundo se averiará a los pocos minutos si su depósito se llena con combustible mezclado con lodo y agua. En el aprendizaje automático sucede exactamente lo mismo: una red neuronal de miles de millones de parámetros entrenada con textos incoherentes, copias redundantes o datos con errores solo producirá respuestas absurdas, sesgadas y poco fiables.
+A escala de frontera, las capacidades, fiabilidad factual y fronteras de seguridad de un modelo fundacional dependen tanto de la geometría estadística de su corpus de entrenamiento como de su arquitectura neuronal. La ingeniería moderna de datos formula la construcción de corpus como un problema de optimización que abarca leyes de escala óptimas en cómputo, deduplicación subcuadrática mediante *Locality-Sensitive Hashing*, filtrado educativo por clasificadores y estabilidad estocástica bajo generación recursiva de datos sintéticos. Esta monografía desarrolla los fundamentos matemáticos, las tuberías distribuidas a escala de petabytes, los compromisos empíricos y los modos de fallo estadísticos de la curación de datos masivos.
 
-La informática acuñó hace décadas el principio *garbage in, garbage out* (si entra basura, sale basura), anticipado ya en 1864 por Charles Babbage al advertir que ninguna máquina analítica puede arrojar respuestas acertadas a partir de premisas erróneas. Hoy, la curación, el filtrado y la procedencia de los datos marcan la diferencia entre un modelo torpe y un sistema preciso.
-
-> **En pocas palabras:** Los datos de entrenamiento son el material del que aprende un modelo; si contienen errores, textos basura o repeticiones masivas, la inteligencia artificial reproducirá esos mismos fallos sin importar la potencia de sus algoritmos.
+> **Idea clave:** Bajo las leyes de escala óptimas en cómputo, el número de parámetros y los tokens únicos deben crecer proporcionalmente ($N \propto C^{0.5}, D \propto C^{0.5}$); al saturarse el texto humano público de alta calidad, las mejoras dependen de maximizar la densidad informativa por token mediante deduplicación rigurosa, optimización de mezclas y datos sintéticos anclados en verificadores que eviten el colapso de modelos.
 
 ---
 
-## 1. De dónde viene y cómo se entiende fácil
+## 1. Contexto Histórico y Formulación del Problema
 
-Pensemos en cómo aprende a leer un niño. Si en su casa solo encuentra folletos publicitarios rotos, carteles con erratas y cientos de copias del mismo volante comercial, su vocabulario será pobre y repetitivo. Para que desarrolle un lenguaje rico, sus educadores seleccionan libros bien redactados, cuentos variados y enciclopedias contrastadas.
+El papel de los datos de entrenamiento evolucionó desde colecciones académicas etiquetadas manualmente hasta la recolección industrial y la selección matemática de datos a través de cuatro etapas:
 
-En los inicios del aprendizaje automático moderno, los conjuntos de datos eran pequeños y se elaboraban a mano. En 1998, Yann LeCun y su equipo presentaron MNIST, una colección de 70.000 dígitos manuscritos procedentes de formularios censales y códigos postales. En 2009, Fei-Fei Li presentó ImageNet en la Universidad de Stanford: catorce millones de imágenes etiquetadas manualmente mediante microtareas de personas en todo el mundo. Ambos hitos demostraron que los saltos en inteligencia artificial dependían del orden y la calidad de los ejemplos disponibles.
+- **Corpus académicos curados (1990–2018):** El aprendizaje supervisado dependía de conjuntos etiquetados a mano como Penn Treebank, ImageNet (14M de imágenes) y Wikipedia. La creación de datos era manual, acotada y ligada a métricas específicas.
+- **Rastreo web masivo sin filtrado profundo (2019–2021):** Modelos como GPT-2, T5 (C4) y GPT-3 escalaron el preentrenamiento a cientos de miles de millones de tokens extraídos de Common Crawl aplicando filtros heurísticos (detección de idioma, longitud de línea y listas de bloqueo). Sin embargo, la web cruda contiene enorme duplicación de plantillas, spam SEO y ruido que desperdician FLOPs y degradan la generalización.
+- **Leyes de escala óptimas en cómputo y ciencia de deduplicación (2022–2023):** Hoffmann et al. (Chinchilla) revirtieron las prescripciones previas centradas en parámetros (Kaplan et al., 2020), demostrando que casi todos los LLMs contemporáneos estaban severamente subentrenados en datos. Paralelamente, Lee et al. (2022) demostraron que eliminar subcadenas exactas y casi duplicados mediante MinHash LSH y arreglos de sufijos reduce la perplejidad de validación y recorta la memorización literal en un orden de magnitud.
+- **Currículos filtrados por modelos y datos sintéticos verificables (2024–presente):** Al aproximarse el techo estimado de texto web humano único de calidad ($10^{13}\text{–}10^{14}$ tokens), tuberías como FineWeb-Edu, DCLM y Phi probaron que puntuar valor pedagógico con clasificadores, optimizar pesos de dominio (DoReMi) y generar datos sintéticos formalmente verificados (demostraciones matemáticas, código con pruebas unitarias) multiplican la eficiencia de datos evitando el colapso observado en el entrenamiento sintético recursivo ingenuo.
 
-Con la explosión del aprendizaje profundo a partir de 2017, la necesidad de datos creció exponencialmente. Los laboratorios recurrieron a volcados masivos de la web pública, como Common Crawl (fundado en 2007). Sin embargo, internet contiene toneladas de páginas automatizadas para publicidad, foros con lenguaje de odio y copias idénticas del mismo texto. Esta realidad impulsó el movimiento de *Data-Centric AI* (IA centrada en los datos), promovido por Andrew Ng hacia 2021: resulta más eficaz depurar a fondo los datos de entrenamiento que intentar compensar sus defectos modificando una y otra vez la arquitectura del modelo.
+Formalmente, dado un repositorio crudo multifuente $\mathcal{D}_{\text{raw}} = \bigcup_{k=1}^K \mathcal{D}_k$, un presupuesto fijo de preentrenamiento $C$ (en FLOPs) y una distribución de evaluación objetivo $P_{\text{eval}}$, la ingeniería de datos busca un corpus curado $\mathcal{D}^* = \mathcal{F}(\mathcal{D}_{\text{raw}})$ de $D$ tokens y pesos de mezcla de dominio $\boldsymbol{\alpha} \in \Delta^{K-1}$ que minimicen la entropía cruzada esperada:
+
+$$
+\min_{N,\, \mathcal{F},\, \boldsymbol{\alpha}} \;\; \mathbb{E}_{x \sim P_{\text{eval}}} \left[ -\log p_{\theta^*(N, \mathcal{F}, \boldsymbol{\alpha})}(x) \right] \qquad \text{sujeto a} \quad 6 N D(\mathcal{F}) \le C
+$$
 
 ---
 
-## 2. Cómo funciona por dentro
+## 2. Fundamentos Matemáticos y Formalismo
 
-Transformar terabytes de páginas web en un conjunto de entrenamiento útil requiere varias etapas de depuración:
+### Tabla de Notación
 
-### Extracción y filtrado de calidad
-El texto se extrae de páginas HTML o documentos PDF eliminando menús, avisos de cookies y pies de página (*boilerplate*). Luego se normalizan las codificaciones a UTF-8 para evitar caracteres corruptos (*mojibake*). A continuación, se aplican dos tipos de filtros:
-1. **Reglas heurísticas:** Se descartan documentos con menos de 50 palabras, páginas con alta proporción de símbolos respecto a palabras reales o listas repetitivas pensadas para engañar a buscadores.
-2. **Clasificadores estadísticos:** Modelos ligeros de texto como FastText (creado por Meta en 2016) se entrenan con fuentes de alta calidad (Wikipedia, libros editados) para calcular si un texto web arbitrario tiene un nivel de redacción similar.
+| Símbolo | Espacio / Forma | Interpretación |
+| :--- | :--- | :--- |
+| $N, D, C$ | $\mathbb{R}_+$ | Parámetros sin embeddings $N$, tokens de entrenamiento $D$, cómputo $C \approx 6ND$ FLOPs |
+| $L(N, D)$ | $\mathbb{R}_+$ | Pérdida de validación por entropía cruzada (nats por token) |
+| $E, A, B, \alpha, \beta$ | $\mathbb{R}_+$ | Entropía irreducible del lenguaje $E$ y constantes empíricas de Chinchilla |
+| $S_k(d)$ | $\mathcal{P}(\Sigma^k)$ | Conjunto de tejas (*shingles*) contiguas de $k$ tokens o caracteres del documento $d$ |
+| $J(A, B)$ | $[0, 1]$ | Similitud exacta de Jaccard $\lvert A \cap B \rvert / \lvert A \cup B \rvert$ entre conjuntos de tejas |
+| $b, r$ | $\mathbb{Z}_+$ | Bandas LSH ($b$) y filas hash por banda ($r$), firma de longitud $m = b r$ |
+| $\boldsymbol{\alpha} \in \Delta^{K-1}$ | $\mathbb{R}_{\ge 0}^K$ | Vector en el símplice de probabilidades de muestreo por dominio ($\sum_{k=1}^K \alpha_k = 1$) |
+| $\hat{\mu}_n, \hat{\sigma}_n^2$ | $\mathbb{R}, \mathbb{R}_{\ge 0}$ | Media y varianza muestral en la generación sintética $n$ con $M$ muestras por generación |
 
-### Deduplicación masiva
-Internet contiene miles de copias del mismo aviso legal, boletín de prensa o plantilla comercial. Si una red lee el mismo texto miles de veces, memoriza esas oraciones palabra por palabra en lugar de generalizar conceptos, lo que eleva el sobreajuste y el coste de cómputo.
+### Leyes de Escala Óptimas en Cómputo (Derivación de Chinchilla)
 
-Para detectar duplicados a gran escala se utiliza el algoritmo MinHash junto con LSH (*Locality-Sensitive Hashing*), ideado por Andrei Broder en 1997. Cada documento se descompone en secuencias cortas y se calcula la similitud de Jaccard:
+Hoffmann et al. (2022) modelaron la entropía irreducible más los errores por capacidad finita y datos finitos en Transformers autorregresivos mediante la ley paramétrica:
 
-```
-Similitud Jaccard(A, B) = |A ∩ B| ÷ |A ∪ B|
-```
+$$
+L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}
+$$
 
-Donde `|A ∩ B|` representa las secuencias comunes entre ambos textos y `|A ∪ B|` el total de secuencias únicas sumadas. Si la coincidencia supera un umbral fijado (por ejemplo, 0,80), el documento redundante se elimina. En 2021, Katherine Lee demostró que deduplicar los datos de preentrenamiento reduce notablemente la memorización accidental sin perjudicar el rendimiento del sistema.
+Para el preentrenamiento denso de un Transformer (sumando $2ND$ en pasada directa y $4ND$ en retropropagación), el cómputo total satisface $C \approx 6 N D$.
 
-### Anonimización de privacidad
-Para proteger la privacidad de los usuarios, se detectan y reemplazan números de teléfono, direcciones particulares, identificadores fiscales y correos electrónicos:
+> **Teorema:** **Frontera Óptima de Chinchilla.** Minimizar $L(N, D)$ sujeto a la restricción $C = 6 N D$ produce un tamaño óptimo único de modelo $N_{\text{opt}}(C)$ y de corpus $D_{\text{opt}}(C)$ que escalan como leyes de potencia del cómputo $C$:
+
+$$
+N_{\text{opt}}(C) = G \left(\frac{C}{6}\right)^a, \qquad D_{\text{opt}}(C) = G^{-1} \left(\frac{C}{6}\right)^b
+$$
+
+donde los exponentes y el prefactor se obtienen analíticamente mediante multiplicadores de Lagrange:
+
+$$
+a = \frac{\beta}{\alpha + \beta}, \qquad b = \frac{\alpha}{\alpha + \beta}, \qquad G = \left(\frac{\alpha A}{\beta B}\right)^{\frac{1}{\alpha + \beta}}
+$$
+
+**Derivación:** Sustituyendo $D = \frac{C}{6N}$ en $L(N, D)$ resulta $f(N) = E + A N^{-\alpha} + B (C/6)^{-\beta} N^{\beta}$. Igualando $\frac{df}{dN} = 0$:
+
+$$
+-\alpha A N^{-\alpha - 1} + \beta B \left(\frac{C}{6}\right)^{-\beta} N^{\beta - 1} = 0 \implies N^{\alpha + \beta} = \frac{\alpha A}{\beta B} \left(\frac{C}{6}\right)^{\beta}
+$$
+
+Tomar la raíz $(\alpha + \beta)$-ésima entrega inmediatamente $N_{\text{opt}}(C) = G (C/6)^{\beta / (\alpha + \beta)}$ y $D_{\text{opt}}(C) = (C/6) / N_{\text{opt}}(C)$. Empíricamente, Hoffmann et al. ajustaron $\alpha \approx 0.34, \beta \approx 0.28$ (ajustes simétricos posteriores arrojan $\alpha \approx \beta \approx 0.50$), dando $a \approx b \approx 0.50$ y la regla clásica de $\sim 20$ tokens por parámetro para minimizar solo coste de entrenamiento. En producción con alta demanda de inferencia, los modelos modernos *sobreentrenan* deliberadamente ($100\text{–}1000+$ tokens/parámetro) para reducir el coste por consulta al servir modelos más compactos.
+
+Cuando se agotan los tokens únicos de alta calidad $U_D$ y se repiten durante $R_D = D / U_D - 1$ épocas, Muennighoff et al. (2023) demostraron que los tokens efectivos decaen exponencialmente con la repetición:
+
+$$
+D' = U_D + U_D R_D^* \left(1 - \exp\!\left(-\frac{R_D}{R_D^*}\right)\right)
+$$
+
+con constante empírica $R_D^* \approx 15$: repetir datos de alta calidad hasta $\sim 4$ épocas provoca degradación mínima frente a datos nuevos, mientras que repeticiones excesivas rinden retornos marginales nulos.
+
+### MinHash Locality-Sensitive Hashing (LSH) para Casi-Deduplicación
+
+La deduplicación por hash exacto ignora páginas web que difieren en una fecha o un menú lateral. La casi-deduplicación representa cada documento $d$ como su conjunto de $k$-tejas $S_k(d)$ (usualmente $k = 5$ palabras o $k = 13$ caracteres) y detecta pares por encima de un umbral de Jaccard $s^* \in [0.7, 0.85]$:
+
+$$
+J(A, B) = \frac{\lvert A \cap B \rvert}{\lvert A \cup B \rvert}
+$$
+
+> **Proposición:** **Insesgamiento de MinHash.** Para cualquier permutación aleatoria uniforme $\pi$ sobre el universo de tejas, defina la firma MinHash $h_\pi(A) = \min_{x \in A} \pi(x)$. Entonces se cumple exactamente $\Pr_{\pi}[h_\pi(A) = h_\pi(B)] = J(A, B)$.
+
+Evaluar $m = b \cdot r$ funciones MinHash independientes produce una firma compacta $\mathbf{s}(d) \in \mathbb{Z}^{b \cdot r}$. Particionando la firma en $b$ bandas de $r$ filas y aplicando hash a cada banda en cubetas, dos documentos se marcan como candidatos duplicados si colisionan en **al menos una** de las $b$ bandas. Para un par con similitud verdadera $s = J(A, B)$, la probabilidad de coincidir en las $r$ filas de una banda es $s^r$, por lo que la probabilidad de colisión candidata sigue la curva S:
+
+$$
+P_{\text{cand}}(s) = 1 - \left(1 - s^r\right)^b, \qquad s^* \approx \left(\frac{1}{b}\right)^{1/r}
+$$
+
+Ajustar $(b, r)$ calibra la pendiente y el punto de inflexión $s^*$ de la curva S, transformando una comparación cuadrática intratable $\mathcal{O}(\lvert \mathcal{D} \rvert^2)$ en un índice lineal escalable.
+
+### Datos Sintéticos Recursivos y Colapso de Modelos
+
+Al proliferar el texto generado por IA en la web pública, entrenar la Generación $n$ con muestras generadas por la Generación $n-1$ induce **Colapso de Modelos** (Shumailov et al., 2024): desaparecen primero las colas de baja probabilidad hasta converger a una distribución degenerada.
+
+> **Teorema:** **Decaimiento de Varianza en Remuestreo Gaussiano Recursivo.** Considere una distribución de datos gaussiana 1D $\mathcal{N}(\mu_0, \sigma_0^2)$. En cada generación $n = 1, 2, \dots$, se extraen $M$ muestras i.i.d. $X_1^{(n)}, \dots, X_M^{(n)} \sim \mathcal{N}(\hat{\mu}_{n-1}, \hat{\sigma}_{n-1}^2)$ y se ajusta la siguiente generación por Máxima Verosimilitud (MLE):
+
+$$
+\hat{\mu}_n = \frac{1}{M} \sum_{i=1}^{M} X_i^{(n)}, \qquad \hat{\sigma}_n^2 = \frac{1}{M} \sum_{i=1}^{M} \left(X_i^{(n)} - \hat{\mu}_n\right)^2
+$$
+
+Por el teorema de Cochran, condicionado a $\hat{\sigma}_{n-1}^2$ se cumple $\frac{M \hat{\sigma}_n^2}{\hat{\sigma}_{n-1}^2} \sim \chi^2_{M-1}$, cuya esperanza es $M - 1$. Aplicando la ley de esperanza iterada inductivamente sobre $n$ generaciones resulta el decaimiento exponencial exacto de la varianza:
+
+$$
+\mathbb{E}\!\left[\hat{\sigma}_n^2\right] = \left(\frac{M - 1}{M}\right)^n \sigma_0^2 \xrightarrow[n \to \infty]{} 0
+$$
+
+Adicionalmente, como $\operatorname{Var}(\hat{\mu}_n \mid \hat{\mu}_{n-1}, \hat{\sigma}_{n-1}^2) = \hat{\sigma}_{n-1}^2 / M$, la varianza total de la deriva de la media tras $n$ generaciones es:
+
+$$
+\operatorname{Var}(\hat{\mu}_n) = \sum_{k=0}^{n-1} \frac{\mathbb{E}[\hat{\sigma}_k^2]}{M} = \frac{\sigma_0^2}{M} \sum_{k=0}^{n-1} \left(\frac{M - 1}{M}\right)^k = \sigma_0^2 \left[1 - \left(\frac{M - 1}{M}\right)^n\right] \xrightarrow[n \to \infty]{} \sigma_0^2
+$$
+
+Incluso aplicando la corrección insesgada de Bessel $\frac{1}{M-1}$, $\hat{\sigma}_n^2$ forma una martingala no negativa que converge casi seguramente a $0$ (teorema de convergencia de Doob) siempre que se descarten los datos reales originales. Fundamentalmente, Gerstgrasser et al. (2024) demostraron que **acumular** datos sintéticos junto con los datos humanos originales (en vez de reemplazarlos) acota el error de prueba y evita el colapso.
+
+### Análisis de Complejidad Asintótica
+
+- **Comparación Exacta por Pares de Jaccard:** $\mathcal{O}(\lvert \mathcal{D} \rvert^2 \cdot \bar{L})$ — inviable para $\lvert \mathcal{D} \rvert = 10^9$ páginas web ($10^{18}$ comparaciones).
+- **Casi-Deduplicación MinHash LSH:** $\mathcal{O}(\lvert \mathcal{D} \rvert \cdot (\bar{L} \cdot b r) + \lvert \mathcal{P}_{\text{cand}} \rvert)$ — lineal en el tamaño del corpus mediante distribución por cubetas en Spark/Datatrove.
+- **Deduplicación de Subcadenas por Arreglo de Sufijos:** $\mathcal{O}(N_{\text{bytes}} \log N_{\text{bytes}})$ en construcción, localizando toda subcadena repetida de $50$ tokens a través de terabytes en un recorrido lineal.
+
+---
+
+## 3. Arquitectura de Sistemas e Implementación en Producción
+
+Las tuberías de preentrenamiento a escala de petabytes (como FineWeb de HuggingFace, RefinedWeb y DCLM) se ejecutan como Grafos Acíclicos Dirigidos (DAGs) deterministas sobre almacenamiento de objetos:
+
+1. **Extracción Textual y Filtrado de URLs:** Extraer texto limpio de archivos WARC mediante trafilatura/Resiliparse, descartando dominios maliciosos y filtrando idioma con clasificadores fastText.
+2. **Deduplicación Multigranular:** Encadenar deduplicación exacta por URL/SHA-256, MinHash LSH a nivel documento ($b = 14\text{–}20, r = 8$ sobre $5$-gramas) y deduplicación de subcadenas exactas por arreglo de sufijos para eliminar avisos legales y plantillas repetidas.
+3. **Puntuación Educativa basada en Modelos:** Destilar un anotador LLM de alta capacidad (calificando documentos de $0$ a $5$ en claridad pedagógica) en un codificador rápido o fastText ($\sim 10^5$ documentos/s por núcleo CPU) para retener el $10\text{–}20\%$ superior de la web.
+4. **Limpieza PII y Descontaminación de Benchmarks:** Enmascarar correos, teléfonos e IPs mediante expresiones regulares/NER deterministas y purgar solapamientos de $13$-gramas contra bancos de prueba (MMLU, GSM8K, HumanEval) para impedir fugas de evaluación.
+
+La implementación de referencia en Python/NumPy construye un casi-deduplicador MinHash LSH con hashing universal y un simulador Monte Carlo que verifica el decaimiento de varianza en Colapso de Modelos frente a acumulación de datos.
 
 ```python
-import re
 import hashlib
+import re
+from collections import defaultdict
+import numpy as np
 
-def filtrar_documento(texto: str, min_palabras: int = 50) -> dict | None:
-    # 1. Normalizar espacios
-    texto_limpio = re.sub(r"\s+", " ", texto).strip()
-    palabras = texto_limpio.split()
-    if len(palabras) < min_palabras:
-        return None
-    
-    # 2. Anonimizar correos electrónicos
-    texto_anonimo = re.sub(r"[\w\.-]+@[\w\.-]+\.\w+", "[CORREO]", texto_limpio)
-    
-    # 3. Huella SHA-256 para detectar duplicados idénticos
-    huella = hashlib.sha256(texto_anonimo.lower().encode("utf-8")).hexdigest()
-    return {"texto": texto_anonimo, "huella": huella, "conteo": len(palabras)}
+
+class MinHashLSHDeduplicator:
+    """Casi-deduplicador MinHash + LSH en flujo usando familias de hashing universal."""
+
+    def __init__(
+        self,
+        num_bands: int = 20,
+        rows_per_band: int = 5,
+        shingle_size: int = 5,
+        seed: int = 42,
+    ):
+        self.b = num_bands
+        self.r = rows_per_band
+        self.m = num_bands * rows_per_band  # numero total de permutaciones MinHash
+        self.k = shingle_size
+        self.prime = (1 << 61) - 1  # primo de Mersenne > 2^60
+
+        rng = np.random.default_rng(seed)
+        # Familia universal: h_i(x) = (a_i * x + c_i) mod prime
+        self.a = rng.integers(1, self.prime - 1, size=(self.m,), dtype=np.uint64)
+        self.c = rng.integers(0, self.prime - 1, size=(self.m,), dtype=np.uint64)
+        self.buckets: list[dict[bytes, list[int]]] = [defaultdict(list) for _ in range(self.b)]
+
+    def _shingles(self, text: str) -> np.ndarray:
+        tokens = re.findall(r"\w+", text.lower())
+        if len(tokens) < self.k:
+            grams = [" ".join(tokens)]
+        else:
+            grams = [" ".join(tokens[i : i + self.k]) for i in range(len(tokens) - self.k + 1)]
+        # Proyecta cada k-teja unica a un entero de 64 bits
+        hashes = [
+            int.from_bytes(hashlib.blake2b(g.encode("utf-8"), digest_size=8).digest(), "little")
+            % self.prime
+            for g in set(grams)
+        ]
+        return np.array(hashes, dtype=np.uint64)  # [num_shingles]
+
+    def signature(self, text: str) -> np.ndarray:
+        # Calcula firma MinHash de forma [m] sin desbordamiento modular
+        sh = self._shingles(text)[:, None]  # [S, 1]
+        sig = np.full(self.m, self.prime, dtype=np.uint64)
+        for x in sh[:, 0].tolist():
+            vals = (self.a.astype(object) * x + self.c.astype(object)) % self.prime
+            sig = np.minimum(sig, np.array(vals, dtype=np.uint64))
+        return sig  # [b * r]
+
+    def index_and_find_duplicates(self, docs: list[str], verify_threshold: float = 0.75) -> set[tuple[int, int]]:
+        sigs = [self.signature(d) for d in docs]
+        candidates: set[tuple[int, int]] = set()
+        for doc_id, sig in enumerate(sigs):
+            bands = sig.reshape(self.b, self.r)  # [b, r]
+            for band_idx in range(self.b):
+                key = bands[band_idx].tobytes()
+                for prev_id in self.buckets[band_idx][key]:
+                    candidates.add((min(prev_id, doc_id), max(prev_id, doc_id)))
+                self.buckets[band_idx][key].append(doc_id)
+
+        # Verifica candidatos mediante estimacion de Jaccard sobre la firma completa
+        verified = set()
+        for i, j in candidates:
+            est_jaccard = float(np.mean(sigs[i] == sigs[j]))
+            if est_jaccard >= verify_threshold:
+                verified.add((i, j))
+        return verified
+
+
+def simulate_model_collapse(
+    generations: int = 60,
+    samples_per_gen: int = 100,
+    trials: int = 500,
+    accumulate: bool = False,
+    seed: int = 0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Simula decaimiento de varianza MLE gaussiana 1D bajo reemplazo vs acumulacion."""
+    rng = np.random.default_rng(seed)
+    mu = np.zeros(trials)  # [trials]
+    var = np.ones(trials)  # [trials], sigma_0^2 = 1.0
+    mean_var_history = np.zeros(generations + 1)
+    theory_var_history = np.zeros(generations + 1)
+    mean_var_history[0] = 1.0
+    theory_var_history[0] = 1.0
+
+    pool_sum = np.zeros(trials)
+    pool_sq_sum = np.zeros(trials)
+    pool_count = 0
+
+    if accumulate:
+        x0 = rng.normal(0.0, 1.0, size=(trials, samples_per_gen))  # [trials, M]
+        pool_sum += x0.sum(axis=1)
+        pool_sq_sum += (x0 ** 2).sum(axis=1)
+        pool_count += samples_per_gen
+        mu = pool_sum / pool_count
+        var = np.maximum(pool_sq_sum / pool_count - mu ** 2, 1e-12)
+
+    for g in range(1, generations + 1):
+        x = rng.normal(mu[:, None], np.sqrt(var)[:, None], size=(trials, samples_per_gen))
+        if accumulate:
+            pool_sum += x.sum(axis=1)
+            pool_sq_sum += (x ** 2).sum(axis=1)
+            pool_count += samples_per_gen
+            mu = pool_sum / pool_count
+            var = np.maximum(pool_sq_sum / pool_count - mu ** 2, 1e-12)
+        else:
+            mu = x.mean(axis=1)
+            var = x.var(axis=1)  # denominador MLE M
+
+        mean_var_history[g] = var.mean()
+        theory_var_history[g] = ((samples_per_gen - 1.0) / samples_per_gen) ** g
+
+    return mean_var_history, theory_var_history
 ```
 
-### Datos sintéticos y colapso de modelos
-Como el texto humano público de alta calidad es finito, los investigadores generan datos sintéticos: explicaciones paso a paso de problemas matemáticos o código generadas por modelos avanzados. En 2023, Microsoft demostró con su trabajo *Phi-1* que entrenar un modelo pequeño con ejercicios sintéticos de estilo libro de texto superaba a modelos mayores alimentados con datos web genéricos.
+---
 
-Sin embargo, los datos sintéticos conllevan un riesgo demostrado: el **colapso del modelo** (*Model Collapse*). En 2024, un estudio publicado en *Nature* por Ilia Shumailov y su equipo demostró que cuando varias generaciones de modelos se entrenan con textos producidos por modelos previos, las colas de la distribución estadística desaparecen. El sistema olvida los hechos infrecuentes y el lenguaje generado se vuelve repetitivo, uniforme y sin sentido.
+## 4. Benchmarks Empíricos, Compromisos y Modos de Fallo
+
+Las ablaciones controladas de preentrenamiento (fijando arquitectura y presupuesto de FLOPs mientras varía únicamente el corpus) demuestran que la calidad de datos entrega multiplicadores de eficiencia computacional de $2\times\text{–}5\times$ en benchmarks de razonamiento (MMLU, ARC, GSM8K).
+
+| Régimen de Corpus | Conjuntos Representativos | Escala Típica (Tokens) | Densidad Informativa | Riesgo de Memorización Literal | Multiplicador de Cómputo (vs CC Crudo) | Cuello de Botella Principal |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Common Crawl Crudo** | Extractos WARC sin filtrar | $> 100\,\text{T}$ | Muy baja (spam, HTML, duplicados) | Muy alto (repetición de plantillas) | $1.0\times$ (base) | Enorme desperdicio de FLOPs en ruido |
+| **Web Heurística + Deduplicada** | C4, RefinedWeb, Dolma | $1\text{–}5\,\text{T}$ | Moderada; prosa limpia | Bajo-moderado | $\sim 1.5\text{–}2.0\times$ | Baja densidad STEM y razonamiento |
+| **Web Filtrada por Clasificador** | FineWeb-Edu, DCLM-Baseline | $1.3\text{–}4\,\text{T}$ | Alta; fuerte contenido enciclopédico | Bajo | $\sim 3.0\text{–}4.0\times$ | Sesgo del clasificador poda nichos válidos |
+| **Libros Curados + Sintéticos Verificados** | Serie Phi, matemáticas/código R1 | $0.1\text{–}2\,\text{T}$ (fase media/post) | Muy alta; lógica paso a paso densa | Muy bajo | $> 5.0\times$ en razonamiento | Disponibilidad de verificadores y diversidad |
+| **Web Sintética Recursiva sin Filtro** | Reentrenamiento web autorreferente | Ilimitada | Colapsante (truncamiento de colas) | Baja diversidad / bucles | $< 0.5\times$ (retorno negativo) | Colapso estadístico irreversible de modelos |
+
+> **Modo de fallo:** **Memorización Literal Amplificada por Duplicados y Fuga de Privacidad.** Carlini et al. y Lee et al. demostraron que la probabilidad de memorización crece superlinealmente con la frecuencia de duplicación: un fragmento repetido $100$ veces en el corpus tiene órdenes de magnitud más probabilidad de ser regurgitado textualmente que un pasaje único, exponiendo obras protegidas, claves de API y datos personales (PII) frente a ataques de extracción.
+
+> **Modo de fallo:** **Contaminación Silenciosa de Benchmarks.** Incluso tras deduplicación por documento, preguntas de evaluación de MMLU, GSM8K o competencias de código se filtran en Common Crawl mediante blogs, repositorios GitHub y guías parafraseadas. La contaminación no detectada infla artificialmente las métricas sin mejorar la generalización real; la descontaminación estricta de $n$-gramas y los conjuntos privados dinámicos son obligatorios.
+
+> **Modo de fallo:** **Homogeneización por Clasificadores de Calidad.** Filtrar agresivamente con un clasificador educativo destilado de un único LLM descarta sistemáticamente diálogos coloquiales válidos, dialectos de bajos recursos, ficción creativa y conocimiento cultural no anglosajón, logrando puntuaciones elevadas en exámenes pero menor amplitud en uso real.
+
+### Fronteras Abiertas de Investigación
+
+1. **Generación Sintética Anclada en Verificadores:** Acoplar modelos generativos con verificadores formales (demostradores como Lean, cajas de pruebas unitarias, simuladores físicos) purga las alucinaciones sintéticas, rompiendo la barrera del Colapso de Modelos al inyectar señal externa verificada.
+2. **Selección Activa de Datos en Línea (RHO-1 / JEST):** Pasar del filtrado estático fuera de línea a puntuación por token durante el entrenamiento que descarta tokens ya dominados o ruido irreducible en cada lote, reduciendo los FLOPs de preentrenamiento entre $30\%$ y $50\%$.
+3. **Atribución Escalable de Datos de Entrenamiento (TRAK / Funciones de Influencia):** Cuantificar el impacto contrafactual exacto de documentos individuales sobre las predicciones del modelo para auditoría de derechos de autor, valoración de datos y desaprendizaje dirigido.
 
 ---
 
-## 3. Dónde se usa hoy en la vida real
+## 5. Autoevaluación de Nivel Posgrado
 
-- **Modelos abiertos de referencia:** Iniciativas como FineWeb (creado por Hugging Face en 2024 con 15 billones de tokens) procesan petabytes de la web para proporcionar a investigadores conjuntos de datos limpios, libres de textos duplicados y de baja calidad.
-- **Conducción autónoma:** Empresas de vehículos autónomos filtran miles de horas de grabaciones en autopistas despejadas y seleccionan solo eventos infrecuentes (lluvia densa, cruce repentino de animales) para evitar que la red aprenda solo la rutina sencilla.
-- **Medicina y salud:** Los registros hospitalarios se someten a estrictas limpiezas bajo el RGPD europeo y la ley HIPAA estadounidense, eliminando nombres de pacientes pero preservando patrones clínicos clave para el diagnóstico temprano.
-- **Sistemas contra el fraude bancario:** Como el fraude representa menos del 0,1% de los movimientos, los bancos balancean sus datos mediante curación rigurosa para evitar que los algoritmos ignoren los casos raros.
+:::exercise Asignación Óptima en Cómputo de Chinchilla
+Usando la ley paramétrica de Hoffmann et al. $L(N, D) = E + A N^{-\alpha} + B D^{-\beta}$ con $A = 406.4$, $B = 410.7$, $\alpha = 0.34$ y $\beta = 0.28$, considere un presupuesto de cómputo $C = 6 \times 10^{23}\,\text{FLOPs}$ (es decir, $C / 6 = 10^{23}$).
+1. Calcule los exponentes $a$ y $b$ y el prefactor $G$.
+2. Calcule el número óptimo de parámetros $N_{\text{opt}}$, de tokens $D_{\text{opt}}$ y la razón óptima $D_{\text{opt}} / N_{\text{opt}}$.
+3. ¿Por qué los modelos abiertos de producción de $8\text{B}$ parámetros entrenan intencionalmente con $15\,\text{T}$ tokens ($\sim 1{,}875$ tokens/parámetro) desviándose deliberadamente de $N_{\text{opt}}$?
+:::solution
+1. Aplicando las expresiones derivadas por multiplicadores de Lagrange:
+
+$$
+a = \frac{\beta}{\alpha + \beta} = \frac{0.28}{0.34 + 0.28} = \frac{0.28}{0.62} \approx 0.4516, \qquad b = \frac{\alpha}{\alpha + \beta} = \frac{0.34}{0.62} \approx 0.5484
+$$
+
+Calculando el prefactor $G$:
+
+$$
+G = \left(\frac{\alpha A}{\beta B}\right)^{\frac{1}{\alpha + \beta}} = \left(\frac{0.34 \times 406.4}{0.28 \times 410.7}\right)^{\frac{1}{0.62}} = \left(\frac{138.176}{114.996}\right)^{1.6129} \approx (1.2016)^{1.6129} \approx 1.344
+$$
+
+2. Para $C / 6 = 10^{23}$:
+
+$$
+N_{\text{opt}} = 1.344 \times (10^{23})^{0.4516} = 1.344 \times 10^{10.387} \approx 3.28 \times 10^{10} \text{ parámetros } (\approx 32.8\text{B})
+$$
+
+$$
+D_{\text{opt}} = \frac{10^{23}}{3.28 \times 10^{10}} \approx 3.05 \times 10^{12} \text{ tokens } (\approx 3.05\text{T})
+$$
+
+La razón óptima en esta escala es $D_{\text{opt}} / N_{\text{opt}} \approx 93$ tokens/parámetro (con el ajuste simétrico $\alpha \approx \beta \approx 0.5$ se obtiene la regla clásica de $\sim 20$ tokens/parámetro).
+
+3. Chinchilla minimiza exclusivamente los FLOPs de *entrenamiento* e ignora los FLOPs de *inferencia*. En un modelo desplegado a millones de usuarios, el cómputo total de ciclo de vida es $C_{\text{total}} = 6 N D + 2 N D_{\text{inf}}$. Cuando el volumen servido satisface $D_{\text{inf}} \gg 3 D$, sobreentrenar un modelo compacto de $8\text{B}$ en $15\,\text{T}$ tokens reduce drásticamente la latencia, la VRAM requerida y el coste global del ciclo de vida para un nivel dado de precisión.
+:::
+
+:::exercise Diseño de Bandas y Filas en MinHash LSH
+Una tubería de deduplicación web emplea $m = 100$ funciones MinHash organizadas en $b = 20$ bandas de $r = 5$ filas cada una.
+1. Calcule el umbral aproximado de inflexión de la curva S, $s^* = (1 / b)^{1/r}$.
+2. Calcule la probabilidad exacta $P_{\text{cand}}(s)$ de que dos documentos colisionen en al menos una banda cuando su similitud verdadera de Jaccard es (a) $s = 0.80$ (casi-duplicado) y (b) $s = 0.25$ (par no relacionado).
+3. Si repartimos los mismos $m = 100$ hashes en $b = 10$ bandas de $r = 10$ filas, ¿cómo cambian los falsos positivos y los falsos negativos?
+:::solution
+1. El umbral aproximado es:
+
+$$
+s^* = \left(\frac{1}{20}\right)^{1/5} = (0.05)^{0.2} \approx 0.549
+$$
+
+2. Usando $P_{\text{cand}}(s) = 1 - (1 - s^r)^b$:
+- Para $s = 0.80$: $s^5 = 0.80^5 = 0.32768$, por lo que:
+
+$$
+P_{\text{cand}}(0.80) = 1 - (1 - 0.32768)^{20} = 1 - (0.67232)^{20} \approx 1 - 0.00035 = 0.99965 \text{ (99.97\% de sensibilidad)}
+$$
+
+- Para $s = 0.25$: $s^5 = 0.25^5 = 0.0009766$, por lo que:
+
+$$
+P_{\text{cand}}(0.25) = 1 - (1 - 0.0009766)^{20} \approx 20 \times 0.0009766 \approx 0.0193 \text{ (1.93\% de falsos candidatos)}
+$$
+
+3. Cambiar a $b = 10, r = 10$ eleva el umbral a $s^* = (0.1)^{0.1} \approx 0.794$. Los falsos positivos en $s = 0.25$ se desploman a $\approx 10 \times 0.25^{10} \approx 9.5 \times 10^{-6}$ (prácticamente cero), mientras la sensibilidad en $s = 0.80$ baja a $1 - (1 - 0.8^{10})^{10} \approx 0.679$ (más falsos negativos). Así, aumentar $r$ intercambia sensibilidad por precisión y velocidad de verificación.
+:::
+
+:::exercise Decaimiento Exacto de Varianza bajo Colapso de Modelos
+En el modelo recursivo gaussiano 1D con tamaño de muestra $M = 100$ por generación y varianza inicial $\sigma_0^2 = 1.0$:
+1. Calcule la varianza esperada exacta $\mathbb{E}[\hat{\sigma}_n^2]$ tras $n = 50$ y $n = 200$ generaciones de reemplazo sintético puro.
+2. Calcule la varianza de la deriva de la media $\operatorname{Var}(\hat{\mu}_n)$ en $n = 200$.
+3. ¿Cuántas generaciones $n_{1/2}$ transcurren hasta que la varianza esperada pierda la mitad de su dispersión original?
+:::solution
+1. Usando $\mathbb{E}[\hat{\sigma}_n^2] = \left(\frac{M-1}{M}\right)^n \sigma_0^2 = (0.99)^n$:
+- En $n = 50$: $\mathbb{E}[\hat{\sigma}_{50}^2] = (0.99)^{50} \approx 0.6050$.
+- En $n = 200$: $\mathbb{E}[\hat{\sigma}_{200}^2] = (0.99)^{200} \approx 0.1340$ (se pierde el $86.6\%$ de la dispersión original de la distribución).
+
+2. La varianza de la media errante en $n = 200$ es:
+
+$$
+\operatorname{Var}(\hat{\mu}_{200}) = \sigma_0^2 \left[1 - (0.99)^{200}\right] \approx 1.0 \times (1 - 0.1340) = 0.8660
+$$
+
+El modelo individual ha colapsado a un pico estrecho ($\hat{\sigma}_{200}^2 \approx 0.134$) centrado en un punto aleatorio alejado de $\mu_0 = 0$.
+
+3. Resolviendo $(0.99)^{n_{1/2}} = 0.5$:
+
+$$
+n_{1/2} = \frac{\ln(0.5)}{\ln(0.99)} \approx \frac{-0.69315}{-0.01005} \approx 69 \text{ generaciones}
+$$
+
+En general, para $M$ grande se cumple $n_{1/2} \approx M \ln 2 \approx 0.693 M$.
+:::
 
 ---
 
-## 4. Qué hace bien, qué falla y qué riesgos tiene
+## 6. Literatura Primaria y Referencias
 
-| Dimensión de curación | Ventaja comprobada | Límite práctico | Riesgo principal |
-| :--- | :--- | :--- | :--- |
-| **Filtrado heurístico** | Descarta rápido grandes volúmenes de texto basura | Reglas fijas que pueden eliminar lenguaje informal útil | Exclusión involuntaria de dialectos minoritarios |
-| **Deduplicación MinHash** | Reduce la memorización forzada y ahorra cómputo | Requiere grandes estructuras de índices en memoria | Eliminación accidental de textos breves legítimos |
-| **Datos sintéticos** | Genera ejemplos en tareas donde faltan datos reales | Carece de la variedad y matices del lenguaje vivo | Colapso del modelo por retroalimentación recursiva |
-| **Anonimización** | Cumple con leyes de privacidad y evita filtraciones | Difícil de aplicar en menciones indirectas de personas | Fuga involuntaria de información personal memorizada |
-
-### Riesgos operativos y legales
-- **Agotamiento del contenido humano:** Estudios de Epoch AI sugieren que el inventario accesible de texto escrito por personas podría agotarse antes del final de esta década, haciendo indispensable una curación mucho más eficiente.
-- **Propiedad intelectual y derechos de autor:** El uso sin autorización de obras protegidas para preentrenamiento enfrenta demandas judiciales internacionales, lo que obliga a las empresas a negociar licencias y respetar mecanismos de exclusión (*opt-out*).
-- **Regulación estricta:** El Reglamento Europeo de Inteligencia Artificial (aprobado en 2024) impone obligaciones de trazabilidad y gobernanza de datos para modelos de uso general y sistemas de alto riesgo.
-
----
-
-## 5. Temas relacionados
-
-- **Alineamiento y Seguridad en IA:** Métodos como RLHF para orientar las respuestas del modelo hacia criterios de utilidad y veracidad tras el preentrenamiento.
-- **Fine-Tuning y LoRA:** Ajuste de modelos generales a tareas específicas mediante lotes reducidos de datos de alta especialización.
-- **Evaluación y Benchmarks:** Mediciones objetivas para cuantificar si la limpieza de datos se traduce en un rendimiento superior en pruebas de razonamiento.
-- **Ética, Privacidad y Regulación:** Normativas globales sobre derechos de autor, protección de datos personales y transparencia algorítmica.
+1. **Broder, A. Z. (1997).** *On the Resemblance and Containment of Documents.* Proceedings of Compression and Complexity of SEQUENCES 1997, IEEE, pp. 21–29.
+2. **Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., & Amodei, D. (2020).** *Scaling Laws for Neural Language Models.* [arXiv:2001.08361](https://arxiv.org/abs/2001.08361).
+3. **Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., & Carlini, N. (2022).** *Deduplicating Training Data Makes Language Models Better.* Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL), Vol. 1, pp. 8424–8445.
+4. **Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., Casas, D. d. L., Hendricks, L. A., Welbl, J., Clark, A., Hennigan, T., Noland, E., Millican, K., van den Driessche, G., Damoc, B., Guy, A., Osindero, S., Simonyan, K., Elsen, E., Rae, J. W., Vinyals, O., & Sifre, L. (2022).** *Training Compute-Optimal Large Language Models (Chinchilla).* Advances in Neural Information Processing Systems (NeurIPS), 35, [arXiv:2203.15556](https://arxiv.org/abs/2203.15556).
+5. **Muennighoff, N., Rush, A. M., Barak, B., Le Scao, T., Tazi, N., Piktus, A., Pyysalo, S., Wolf, T., & Raffel, C. (2023).** *Scaling Data-Constrained Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 36.
+6. **Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2024).** *AI Models Collapse When Trained on Recursively Generated Data.* Nature, 631, pp. 755–759.
+7. **Penedo, G., Kydlíček, H., Ben Allal, L., Lozhkov, A., Mitchell, M., Raffel, C., von Werra, L., & Wolf, T. (2024).** *The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale.* Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track.
+8. **Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Korbak, T., Sleight, H., Agrawal, R., Hughes, J., Pai, D. B., Gromov, A., Roberts, D., Yang, D., Donoho, D. L., & Koyejo, S. (2024).** *Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data.* Conference on Language Modeling (COLM).

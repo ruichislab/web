@@ -1,5 +1,5 @@
 // sw.js — Service Worker for Ruichis Lab (Network-first with offline cache)
-const CACHE_NAME = 'ruichis-lab-v12';
+const CACHE_NAME = 'ruichis-lab-v13';
 
 const CORE_ASSETS = [
   '/',
@@ -18,6 +18,12 @@ const CORE_ASSETS = [
   '/guias/juegos-mentales-sin-internet.html',
   '/games/ruichis-lab-mental-games.html',
   '/juegos/ruichis-lab-juegos-mentales.html',
+  '/legal/privacy-policy.html',
+  '/legal/politica-de-privacidad.html',
+  '/legal/cookies.html',
+  '/legal/politica-de-cookies.html',
+  '/legal/terms.html',
+  '/legal/terminos-y-condiciones.html',
   '/manifest.webmanifest',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
@@ -26,6 +32,7 @@ const CORE_ASSETS = [
   '/src/js/catalogo-datos.js',
   '/src/js/enciclopedia-datos.js',
   '/src/js/juegos-mentales.js',
+  '/src/js/consent-analytics.js',
   '/src/js/retention.js',
   '/src/js/site.js'
 ];

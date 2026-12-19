@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Generative Video &amp; Temporal Simulation | Ruichis Lab</title>
-  <meta name="description" content="Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Free bilingual guide by Ruichis Lab.">
+  <meta name="description" content="Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Graduate monograph with LaTeX math.">
   <meta name="author" content="Ruichis Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://ruichislab.com/encyclopedia/generative-video-simulation.html">
@@ -18,7 +20,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Generative Video &amp; Temporal Simulation | Ruichis Lab">
-  <meta property="og:description" content="Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Free bilingual guide by Ruichis Lab.">
+  <meta property="og:description" content="Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Graduate monograph with LaTeX math.">
   <meta property="og:url" content="https://ruichislab.com/encyclopedia/generative-video-simulation.html">
   <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,18 +30,18 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Generative Video &amp; Temporal Simulation | Ruichis Lab">
-  <meta name="twitter:description" content="Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Free bilingual guide by Ruichis Lab.">
+  <meta name="twitter:description" content="Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Graduate monograph with LaTeX math.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,11 +90,14 @@
     {
       "@type": "TechArticle",
       "headline": "Generative Video & Temporal Simulation",
-      "description": "Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Free bilingual guide by Ruichis Lab.",
+      "description": "Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost. Graduate monograph with LaTeX math.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 1026,
-      "timeRequired": "PT7M",
+      "wordCount": 4058,
+      "timeRequired": "PT15M",
+      "proficiencyLevel": "Research",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Video AI, Temporal Diffusion, Cinema, Simulation, Rendering",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/generative-video-simulation.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/video-generativo-simulacion.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Generative Video &amp; Temporal Simulation</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-avanzado">Advanced</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15"/><path d="M16 4.5v15"/><path d="M3.5 9.5H8"/><path d="M3.5 14.5H8"/><path d="M16 9.5h4.5"/><path d="M16 14.5h4.5"/></svg> Vision, Voice &amp; Video</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,105 +187,394 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-236V</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Multimodal &amp; Embodied (CS231N)</span>
+            <span class="ia-math-depth-pill">Depth: Research</span>
+            <span class="ia-meta-stat">~4,058 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/encyclopedia/diffusion-models.html" class="ia-prereq-chip"><span>RL-236</span> Diffusion Models &amp; Image Generation</a>
+                <a href="/encyclopedia/transformers-attention.html" class="ia-prereq-chip"><span>RL-224N</span> Transformer Architecture &amp; Self-Attention</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#spatiotemporal-compression-with-a-3d-vae">Spatiotemporal Compression with a 3D VAE</a></li>
-              <li class="toc-sub"><a href="#spacetime-patches">Spacetime Patches</a></li>
-              <li class="toc-sub"><a href="#factorized-attention-and-flow-matching">Factorized Attention and Flow Matching</a></li>
-              <li class="toc-main"><a href="#3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</a></li>
-              <li class="toc-main"><a href="#4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</a></li>
-              <li class="toc-sub"><a href="#open-challenges-and-ethical-considerations">Open Challenges and Ethical Considerations</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub"><a href="#3d-causal-spatiotemporal-variational-autoencoder-3d-vae">3D Causal Spatiotemporal Variational Autoencoder (3D VAE)</a></li>
+              <li class="toc-sub"><a href="#diffusion-transformer-dit-spacetime-patchification-and-adaln-zero">Diffusion Transformer (DiT) Spacetime Patchification and adaLN-Zero</a></li>
+              <li class="toc-sub"><a href="#rectified-flow-latent-diffusion-and-classifier-free-guidance-cfg">Rectified Flow Latent Diffusion and Classifier-Free Guidance (CFG)</a></li>
+              <li class="toc-sub"><a href="#temporal-coherence-and-physical-consistency-formalism">Temporal Coherence and Physical Consistency Formalism</a></li>
+              <li class="toc-sub"><a href="#asymptotic-complexity-full-3d-vs-factorized-attention">Asymptotic Complexity: Full 3D vs Factorized Attention</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-sub"><a href="#open-research-frontiers">Open Research Frontiers</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="generative-video-simulation" data-canonical-id="video-generativo-simulacion" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="generative-video-ai-and-temporal-simulation-how-machines-create-coherent-motion">Generative Video AI and Temporal Simulation: How Machines Create Coherent Motion</h1>
-<p>Generating a convincing still image with artificial intelligence is a formidable challenge, but animating it multiplies the difficulty. A single second of video contains dozens of frames in which shadows, textures, and characters must preserve their identity and obey the laws of motion. For years, early experiments produced warped figures marred by uncontrollable flickering. Today, combining diffusion models with Transformer networks makes it possible to synthesize fluid scenes and dynamic simulations from simple text prompts.</p>
-<blockquote><strong>In short:</strong> Generative video AI creates animated sequences by learning to predict how objects and light evolve over time, ensuring that each frame connects smoothly, believably, and consistently to the next.</blockquote>
+                <h1 id="generative-video-and-temporal-simulation-spatiotemporal-diffusion-transformers-and-world-dynamics">Generative Video and Temporal Simulation: Spatiotemporal Diffusion, Transformers, and World Dynamics</h1>
+<p>Synthesizing coherent high-definition video is fundamentally more challenging than still-image generation because a video clip is a four-dimensional tensor sampling an underlying three-dimensional physical scene evolving under conservation laws, perspective projection, occlusion, and illumination transport. Modern generative video models solve this problem by compressing raw pixels through 3D causal spatiotemporal variational autoencoders, patchifying latent volumes into spacetime tokens processed by Diffusion Transformers (DiT), and integrating conditional velocity fields via Rectified Flow and Classifier-Free Guidance. This monograph develops the mathematical foundations, distributed systems architecture, empirical trade-offs, and physical failure modes of modern video generation and neural world simulation.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Replacing fixed-resolution 2D U-Nets with 3D causal latent compression and full-attention Diffusion Transformers unifies images and videos of arbitrary duration and aspect ratio as variable-length sequences of spacetime patches, enabling emergent 3D geometric persistence and smooth camera motion at scale.</p></div></div>
 <hr>
-<h2 id="1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</h2>
-<p>To grasp the challenge of synthetic video, think of a childhood flipbook: a tiny booklet where a figure walks as you flick through the pages with your thumb. If on one page the character wears a blue coat and on the next page the coat vanishes or a hand changes size, the visual illusion collapses instantly. The human eye immediately detects flickering and any jump that feels out of place.</p>
-<p>Until 2022, experimental tools relied on Generative Adversarial Networks (GANs), such as MoCoGAN (2018) and DeepMind's DVD-GAN (2019). These systems could barely produce blurry one- or two-second clips at resolutions of 64×64 or 128×128 pixels because of mode collapse: the network got stuck repeating mechanical motions or churning out shapeless blobs.</p>
-<p>The breakthrough came from bringing diffusion models into the temporal domain. In 2022, Jonathan Ho and Tim Salimans published <em>Video Diffusion Models</em> (VDM). Projects such as Meta's Make-A-Video and Google's Imagen Video proved a key principle: you could start with a model capable of rendering sharp still images and insert intermediate layers dedicated to learning trajectories, velocities, and shifts in perspective.</p>
-<p>In late 2023, the release of Stable Video Diffusion (Stability AI) brought the technique to the public. In February 2024, OpenAI unveiled Sora (led by Tim Brooks and William Peebles), pairing diffusion with the <em>Diffusion Transformer</em> (DiT) architecture. By partitioning space and time into three-dimensional blocks, Sora demonstrated scenes up to a minute long with stable camera perspectives. Shortly afterward, systems such as Runway Gen-3 Alpha, Kling AI, Luma Dream Machine, and Meta's Movie Gen followed, establishing cinematic generation with synchronized audio.</p>
-<hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<p>Processing video pixel by pixel would overwhelm any server's memory. Modern architectures organize the computation into three stages:</p>
-<h3 id="spatiotemporal-compression-with-a-3d-vae">Spatiotemporal Compression with a 3D VAE</h3>
-<p>A three-dimensional Variational Autoencoder (3D VAE) compresses the video volume across width, height, and time. This compression uses causal layers: to compute the representation of a given frame, the network consults only present and past information, preventing future frames from distorting earlier chronology.</p>
-<h3 id="spacetime-patches">Spacetime Patches</h3>
-<p>Just as a language model breaks text into lexical <em>tokens</em>, a video model splits the latent volume into small three-dimensional cubes of space and time. Each patch summarizes a visual region and how it evolves over a fraction of a second, allowing the video to be processed as a structured sequence of data.</p>
-<h3 id="factorized-attention-and-flow-matching">Factorized Attention and Flow Matching</h3>
-<p>Computing the correlation between every pixel and every other pixel across time would cause computational cost to explode. To avoid this, attention is split into two phases:</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Generative video modeling evolved through four distinct architectural generations, moving from pixel-space extrapolation to scalable latent spacetime Transformers:</p>
 <ul>
-<li><strong>Spatial attention:</strong> analyzes relationships within a single frame so that people and objects retain proper anatomy and proportions.</li>
-<li><strong>Temporal attention:</strong> links corresponding locations across consecutive frames to ensure smooth motion without abrupt jumps.</li>
+<li><strong>Recurrent Frame Prediction and Video GANs (2015–2020):</strong> Early approaches trained ConvLSTMs and 3D Generative Adversarial Networks (VGAN, MoCoGAN, DVD-GAN) to factorize video into static content and dynamic motion codes. Pixel-space MSE losses averaged over multimodal futures, yielding blurry predictions after a few frames, while adversarial video objectives suffered severe mode collapse and temporal flicker.</li>
+<li><strong>Autoregressive Discrete Video Tokenizers (2021–2022):</strong> Inspired by VQ-VAE and GPT, models such as VideoGPT and Phenaki quantized spacetime blocks into discrete visual codebooks and trained causal Transformers to predict future tokens. Although structurally clean, discrete token quantization imposed fidelity ceilings and accumulated exposure bias over long rollouts.</li>
+<li><strong>2D-Inflated U-Net Latent Video Diffusion (2022–2023):</strong> Video Diffusion Models (Ho et al., 2022) and Stable Video Diffusion (SVD) adapted pretrained image Latent Diffusion Models by inserting factorized 1D temporal convolution and temporal attention layers between frozen or fine-tuned 2D spatial U-Net blocks. This unlocked photorealistic short clips ($2\text{–}4\,\text{s}$), but 2D spatial VAEs lacked temporal compression, causing high-frequency texture shimmering and limited global 3D motion coherence.</li>
+<li><strong>3D Causal VAEs, Spacetime DiT, and Rectified Flow World Models (2024–Present):</strong> Architectures exemplified by Sora, CogVideoX, HunyuanVideo, and Wan replaced 2D U-Nets with 3D spatiotemporal VAEs (compressing time by $4\times$ and space by $8\times 8$) paired with pure Diffusion Transformers (DiT) trained under flow-matching / Rectified Flow objectives. Joint 3D spacetime attention coupled with 3D Rotary Positional Embeddings (3D RoPE) enabled coherent $5\text{–}20\,\text{s}$ HD trajectories, consistent multi-view camera orbits, and action-conditioned interactive world simulators.</li>
 </ul>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Total_Attention(Z) = Temporal_Block( Spatial_Block(Z) )</code></pre></div>
-<p>Using <em>Flow Matching</em>, the system replaces noise along straight-line trajectories toward a clean video in just a few steps:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">x(t + dt) = x(t) + v(x(t), t) × dt</code></pre></div>
-<p>The following PyTorch snippet illustrates how tensors are reshaped to run temporal attention without scrambling spatial geometry:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import torch
-import torch.nn as nn
-
-class TemporalAttention(nn.Module):
-    &quot;&quot;&quot;Computes attention across frames for each spatial coordinate.&quot;&quot;&quot;
-    def __init__(self, channels, heads=8):
-        super().__init__()
-        self.attention = nn.MultiheadAttention(embed_dim=channels, num_heads=heads, batch_first=True)
-
-    def forward(self, x):
-        # x: [Batch, Channels, Time, Height, Width]
-        b, c, t, h, w = x.shape
-        x_seq = x.permute(0, 3, 4, 2, 1).reshape(b * h * w, t, c)
-        output, _ = self.attention(x_seq, x_seq, x_seq)
-        return output.reshape(b, h, w, t, c).permute(0, 4, 3, 1, 2)</code></pre></div>
-<hr>
-<h2 id="3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</h2>
-<ul>
-<li><strong>Film pre-production:</strong> Directors and animators assemble draft shots in minutes to evaluate framing and lighting before shooting on physical sets.</li>
-<li><strong>Visual effects and digital cleanup:</strong> Intelligent temporal <em>inpainting</em> removes rigging cables and unwanted objects from moving shots without weeks of manual rotoscoping.</li>
-<li><strong>Robotics and autonomous driving training:</strong> Synthetic simulators recreate rare high-risk scenarios (such as pedestrians in dense fog) to train navigation sensors.</li>
-<li><strong>Dubbing and localization:</strong> Algorithmic <em>lip-sync</em> adapts an actor's mouth movements to other languages while preserving the original performance.</li>
-</ul>
-<hr>
-<h2 id="4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Technical Approach</th><th>Temporal Continuity</th><th>Typical Duration</th><th>Visual Quality</th><th>Inference Cost</th></tr></thead><tbody><tr><td><strong>Video GANs (2018-2020)</strong></td><td>Very low (recurring flicker)</td><td>1 to 2 seconds</td><td>Low</td><td>Low (1 step)</td></tr><tr><td><strong>2D Diffusion + Temporal Modules</strong></td><td>Acceptable (local consistency)</td><td>2 to 4 seconds</td><td>High</td><td>Medium (20 to 40 steps)</td></tr><tr><td><strong>3D Diffusion Transformers (DiT)</strong></td><td>Outstanding (steady trajectory)</td><td>5 to 60 seconds</td><td>Very high</td><td>Very high (multiple GPUs)</td></tr><tr><td><strong>Autoregressive Models (tokens)</strong></td><td>Good (flexible dynamics)</td><td>5 to 10 seconds</td><td>Medium-high</td><td>High (step by step)</td></tr></tbody></table></div>
-<h3 id="open-challenges-and-ethical-considerations">Open Challenges and Ethical Considerations</h3>
+<p>Formally, let $\mathbf{V} \in \mathbb{R}^{T \times H \times W \times 3}$ denote a continuous RGB video clip of $T$ frames at spatial resolution $H \times W$, and let $\mathbf{c}$ denote conditioning information (text prompt embeddings, initial reference frames, camera pose trajectories, or agent control actions). The generative video problem seeks a conditional generative distribution $p_\theta(\mathbf{V} \mid \mathbf{c})$ that simultaneously maximizes:</p>
 <ol>
-<li><strong>Physical amnesia and dynamic warping:</strong> Without an underlying physics engine, the network reproduces statistical appearances rather than physical laws. This leads to artifacts such as solid objects melting into one another or liquids flowing upward.</li>
-<li><strong>High computational demand:</strong> Training and running 3D models requires clusters of hundreds of GPUs (such as Nvidia H100s), driving up energy consumption and limiting instant interactivity.</li>
-<li>**Disinformation and impersonation (<em>deepfakes</em>):** Generating hyperrealistic videos of public figures poses serious risks to elections and information verification.</li>
-<li><strong>Provenance and regulation:</strong> To curb fraud, the C2PA initiative promotes cryptographic content provenance credentials, while the European Union Artificial Intelligence Act (approved in 2024) requires synthetic audiovisual material to be labeled.</li>
+<li><strong>Per-frame perceptual fidelity</strong> matching natural image statistics;</li>
+<li><strong>Temporal coherence</strong> preserving object identity, lighting, and smooth optical flow across $t \in \{1, \dots, T\}$; and</li>
+<li><strong>Physical plausibility</strong> respecting 3D projective geometry, occlusion permanence, and dynamical causality.</li>
 </ol>
 <hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$\mathbf{V}$</td><td>$\mathbb{R}^{T \times H \times W \times 3}$</td><td>Raw RGB video tensor ($T$ frames, height $H$, width $W$)</td></tr><tr><td>$\mathbf{z}_0 = E_\phi(\mathbf{V})$</td><td>$\mathbb{R}^{T' \times H' \times W' \times C}$</td><td>Compressed 3D VAE latent volume ($T' = \lceil T / c_t \rceil$, $H' = H/c_h$, $W' = W/c_w$)</td></tr><tr><td>$\mathbf{x} \in \mathbb{R}^{N \times d}$</td><td>$\mathbb{R}^{N \times d}$</td><td>Sequence of $N$ spacetime patch tokens entering DiT blocks</td></tr><tr><td>$(p_t, p_h, p_w)$</td><td>$\mathbb{Z}_+^3$</td><td>Temporal, height, and width patchification strides in DiT</td></tr><tr><td>$\mathbf{z}_t$</td><td>$\mathbb{R}^{T' \times H' \times W' \times C}$</td><td>Noisy latent state at continuous flow time $t \in [0, 1]$</td></tr><tr><td>$\mathbf{v}_\theta(\mathbf{z}_t, t, \mathbf{c})$</td><td>$\mathbb{R}^{T' \times H' \times W' \times C}$</td><td>Learned conditional velocity field parameterized by DiT weights $\theta$</td></tr><tr><td>$w \ge 1$</td><td>$\mathbb{R}_{\ge 1}$</td><td>Classifier-Free Guidance (CFG) extrapolation scale</td></tr><tr><td>$\mathbf{u}_{t \to t+1}$</td><td>$\mathbb{R}^{H \times W \times 2}$</td><td>Dense 2D optical flow field mapping pixel coordinates from frame $t$ to $t+1$</td></tr></tbody></table></div>
+<h3 id="3d-causal-spatiotemporal-variational-autoencoder-3d-vae">3D Causal Spatiotemporal Variational Autoencoder (3D VAE)</h3>
+<p>Operating directly on pixel space for a $5\,\text{s}$, $24\,\text{fps}$, $1080\text{p}$ clip ($T=120, H=1080, W=1920$) involves $7.46 \times 10^8$ scalar values. A 3D causal VAE compresses $\mathbf{V}$ jointly along time and space by factors $(c_t, c_h, c_w)$ (commonly $(4, 8, 8)$) into a compact latent volume $\mathbf{z}_0 \in \mathbb{R}^{T' \times H' \times W' \times C}$ with $C \in \{16, 32\}$.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p>A <strong>3D Causal Convolution</strong> with temporal kernel size $k_t$ pads strictly on the past side ($k_t - 1$ frames before $t = 0$) and zero frames in the future, guaranteeing that latent frame $t'$ depends exclusively on input frames $\le c_t t'$. Consequently, the first frame ($T = 1$) can be encoded independently without temporal leakage, unifying image and video latent spaces.</p></div></div>
+<p>The 3D VAE is trained by minimizing a regularized perceptual-adversarial negative ELBO:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{3D-VAE}}(\phi, \psi) = \mathbb{E}_{q_\phi(\mathbf{z}_0 \mid \mathbf{V})} \left[\lVert \mathbf{V} - D_\psi(\mathbf{z}_0) \rVert_1 + \lambda_{\text{perc}} \mathcal{L}_{\text{LPIPS}}(\mathbf{V}, D_\psi(\mathbf{z}_0)) + \lambda_{\text{adv}} \mathcal{L}_{\text{GAN}}(D_\psi(\mathbf{z}_0))\right] + \beta_{\text{KL}} D_{\text{KL}}\!\left(q_\phi(\mathbf{z}_0 \mid \mathbf{V}) \,\Vert\, \mathcal{N}(\mathbf{0}, \mathbf{I})\right)
+$$</div>
+<p>Setting $\beta_{\text{KL}} \in [10^{-6}, 10^{-5}]$ prevents posterior collapse while keeping latent marginals approximately unit-variance for downstream diffusion.</p>
+<h3 id="diffusion-transformer-dit-spacetime-patchification-and-adaln-zero">Diffusion Transformer (DiT) Spacetime Patchification and adaLN-Zero</h3>
+<p>Given a latent tensor $\mathbf{z}_t \in \mathbb{R}^{T' \times H' \times W' \times C}$, a 3D convolutional patchifier with kernel and stride $(p_t, p_h, p_w)$ converts the volume into a flat sequence of $N$ spacetime tokens of hidden dimension $d$:</p>
+<div class="ia-math-block">$$
+N = \left\lfloor \frac{T'}{p_t} \right\rfloor \cdot \left\lfloor \frac{H'}{p_h} \right\rfloor \cdot \left\lfloor \frac{W'}{p_w} \right\rfloor, \qquad \mathbf{X} = \operatorname{Patchify}_{3\text{D}}(\mathbf{z}_t) \in \mathbb{R}^{N \times d}
+$$</div>
+<p>To support variable video lengths and aspect ratios without interpolating fixed positional grids, each attention head applies <strong>3D Rotary Positional Embeddings (3D RoPE)</strong> by partitioning head dimension $d_h$ into three orthogonal subspaces $(d_t, d_h^{(y)}, d_h^{(x)})$ rotated independently by coordinates $(t_i, y_i, x_i)$:</p>
+<div class="ia-math-block">$$
+\mathbf{R}_{3\text{D}}(t_i, y_i, x_i) = \operatorname{diag}\!\left(\mathbf{R}_{\Theta_t}(t_i),\, \mathbf{R}_{\Theta_y}(y_i),\, \mathbf{R}_{\Theta_x}(x_i)\right) \in \mathrm{SO}(d_h)
+$$</div>
+<p>Because $\mathbf{R}_{3\text{D}}(p_i)^\top \mathbf{R}_{3\text{D}}(p_j) = \mathbf{R}_{3\text{D}}(p_j - p_i)$, attention dot products depend strictly on relative 3D spacetime displacement $(\Delta t, \Delta y, \Delta x)$.</p>
+<p>Timestep $t$ and global conditioning $\mathbf{c}_{\text{pool}}$ modulate each DiT block via <strong>adaptive LayerNorm-Zero (adaLN-Zero)</strong>, which regresses six modulation vectors $(\gamma_1, \beta_1, \alpha_1, \gamma_2, \beta_2, \alpha_2) = \operatorname{MLP}(\mathbf{e}_t + \mathbf{e}_c)$ with zero-initialized gates $\alpha_1, \alpha_2$:</p>
+<div class="ia-math-block">$$
+\mathbf{H}' = \mathbf{H} + \alpha_1 \odot \operatorname{MSA}\!\left((1 + \gamma_1) \odot \operatorname{LN}(\mathbf{H}) + \beta_1\right)
+$$</div>
+<div class="ia-math-block">$$
+\mathbf{H}_{\text{out}} = \mathbf{H}' + \alpha_2 \odot \operatorname{FFN}\!\left((1 + \gamma_2) \odot \operatorname{LN}(\mathbf{H}') + \beta_2\right)
+$$</div>
+<p>Zero-initializing $\alpha_1, \alpha_2$ forces every DiT block to start training as the identity map, stabilizing optimization at multi-billion-parameter scale.</p>
+<h3 id="rectified-flow-latent-diffusion-and-classifier-free-guidance-cfg">Rectified Flow Latent Diffusion and Classifier-Free Guidance (CFG)</h3>
+<p>While early video models used variance-preserving DDPM schedules, frontier DiT video models adopt <strong>Rectified Flow</strong> (linear interpolant flow matching) between clean latent data $\mathbf{z}_0 \sim p_{\text{data}}$ and standard Gaussian noise $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$:</p>
+<div class="ia-math-block">$$
+\mathbf{z}_t = (1 - t)\,\mathbf{z}_0 + t\,\boldsymbol{\epsilon}, \qquad t \in [0, 1]
+$$</div>
+<p>Taking the time derivative yields a constant target velocity $\mathbf{v}^* = \frac{d\mathbf{z}_t}{dt} = \boldsymbol{\epsilon} - \mathbf{z}_0$. The DiT network $\mathbf{v}_\theta(\mathbf{z}_t, t, \mathbf{c})$ is trained under logit-normal timestep weighting $\pi_{\text{ln}}(t)$ (concentrating capacity on intermediate noise levels where global motion structure forms):</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{RF}}(\theta) = \mathbb{E}_{t \sim \pi_{\text{ln}},\, \mathbf{z}_0,\, \boldsymbol{\epsilon}} \left[ \left\lVert \mathbf{v}_\theta(\mathbf{z}_t, t, \mathbf{c}) - (\boldsymbol{\epsilon} - \mathbf{z}_0) \right\rVert_2^2 \right]
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposition</div><div class="ia-callout-body"><p>Under the Rectified Flow linear path $\mathbf{z}_t = (1-t)\mathbf{z}_0 + t\boldsymbol{\epsilon}$, the Bayes-optimal velocity $\mathbf{v}^*(\mathbf{z}_t, t) = \mathbb{E}[\boldsymbol{\epsilon} - \mathbf{z}_0 \mid \mathbf{z}_t]$ is algebraically equivalent to the score function $\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t)$ via:</p></div></div>
+<div class="ia-math-block">$$
+\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t) = -\frac{\mathbf{z}_t + (1 - t)\,\mathbf{v}^*(\mathbf{z}_t, t)}{t}
+$$</div>
+<p>To enforce strong text-prompt alignment at inference, <strong>Classifier-Free Guidance (CFG)</strong> randomly drops $\mathbf{c} \leftarrow \varnothing$ during training (e.g., $10\%$ of steps) and extrapolates the conditional velocity away from the unconditional velocity during ODE integration from $t = 1$ down to $t = 0$:</p>
+<div class="ia-math-block">$$
+\tilde{\mathbf{v}}_\theta(\mathbf{z}_t, t, \mathbf{c}) = \mathbf{v}_\theta(\mathbf{z}_t, t, \varnothing) + w \left(\mathbf{v}_\theta(\mathbf{z}_t, t, \mathbf{c}) - \mathbf{v}_\theta(\mathbf{z}_t, t, \varnothing)\right)
+$$</div>
+<p>This corresponds to sampling from a sharpened implicit distribution proportional to $p_t(\mathbf{z}_t) \cdot p_t(\mathbf{c} \mid \mathbf{z}_t)^w$.</p>
+<h3 id="temporal-coherence-and-physical-consistency-formalism">Temporal Coherence and Physical Consistency Formalism</h3>
+<p>Pure generative denoising does not explicitly enforce Newtonian kinematics. Quantitative temporal consistency is evaluated and regularized via <strong>optical-flow warping error</strong> between adjacent decoded frames $\hat{\mathbf{I}}_t$ and $\hat{\mathbf{I}}_{t+1}$ using an occlusion mask $\mathbf{M}_{\text{occ}} \in \{0, 1\}^{H \times W}$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{warp}}(\hat{\mathbf{V}}) = \frac{1}{T - 1} \sum_{t=1}^{T-1} \frac{\left\lVert \mathbf{M}_{\text{occ}}^{(t)} \odot \left(\hat{\mathbf{I}}_t - \mathcal{W}(\hat{\mathbf{I}}_{t+1}, \mathbf{u}_{t \to t+1})\right) \right\rVert_1}{\lVert \mathbf{M}_{\text{occ}}^{(t)} \rVert_1}
+$$</div>
+<p>where $\mathcal{W}(\cdot, \mathbf{u})$ denotes backward bilinear warping along flow $\mathbf{u}_{t \to t+1}$. In action-conditioned world models predicting latent states $\mathbf{z}_{t+1}$ from control $\mathbf{a}_t$, physics consistency additionally tracks <strong>epipolar geometry residuals</strong> ($\mathbf{p}_{t+1}^\top \mathbf{F}_{t \to t+1} \mathbf{p}_t = 0$ for rigid static backgrounds under fundamental matrix $\mathbf{F}$) and multi-step rollout energy drift.</p>
+<h3 id="asymptotic-complexity-full-3d-vs-factorized-attention">Asymptotic Complexity: Full 3D vs Factorized Attention</h3>
+<p>Let $N_t = T'/p_t$ and $N_s = (H'/p_h)(W'/p_w)$, so total spacetime tokens are $N = N_t \cdot N_s$:</p>
 <ul>
-<li><strong>Diffusion Models:</strong> The iterative denoising principle underlying modern visual generators.</li>
-<li><strong>Diffusion Transformers (DiT):</strong> The fusion of attention mechanisms with diffusion to model complex visual sequences.</li>
-<li><strong>AI Hardware: GPUs and Accelerators:</strong> The compute and memory components that sustain video tensor calculations.</li>
-<li><strong>Computer Vision:</strong> Methods for tracking motion, estimating optical flow, and segmenting dynamic elements.</li>
-<li><strong>AI Ethics, Privacy, and Regulation:</strong> International rules such as the 2024 EU AI Act and C2PA standards designed to safeguard digital authenticity.</li>
+<li><strong>Full 3D Spacetime Self-Attention:</strong> $\mathcal{O}(L \cdot (N_t N_s)^2 d + L \cdot N_t N_s d^2)$. Captures arbitrary long-range diagonal camera-object motion directly in a single layer, but scales quadratically with both resolution and duration.</li>
+<li><strong>Factorized Spatial + Temporal Attention:</strong> Alternates spatial attention over $N_s$ tokens per frame and temporal attention over $N_t$ frames per spatial coordinate: $\mathcal{O}(L \cdot (N_t N_s^2 + N_s N_t^2) d)$. Dramatically lowers FLOPs when $N_t$ and $N_s$ are large, yet cannot directly link a fast-moving object at $(t, y_1, x_1)$ to $(t+\Delta t, y_2, x_2)$ without multi-layer message passing.</li>
+<li><strong>Memory Complexity with FlashAttention-2/3:</strong> Reduces attention activation memory from $\mathcal{O}(N^2)$ to $\mathcal{O}(N)$ SRAM-tiled streaming, while multi-GPU <strong>Ring Attention / DeepSpeed-Ulysses</strong> distributes $N$ across $P$ GPUs to achieve $\mathcal{O}(N^2 / P)$ compute per device.</li>
 </ul>
+<hr>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Serving multi-billion-parameter video DiTs in production requires orchestrating four tightly coupled subsystems:</p>
+<ol>
+<li><strong>Sequence Parallelism (Ulysses + Ring Attention):</strong> A $10\,\text{s}$ HD latent sequence easily exceeds $N = 80{,}000$ tokens, overflowing single-GPU activation memory during both training and inference. DeepSpeed-Ulysses shards the sequence across $P$ GPUs and executes an all-to-all transpose onto attention heads, while Ring Attention pipelines KV blocks across nodes when $N$ exceeds head count.</li>
+<li><strong>Temporal Tiling in 3D VAE Decoding:</strong> Even though diffusion runs on compressed latents $\mathbf{z}_0$, decoding the full pixel tensor $\mathbf{V} \in \mathbb{R}^{120 \times 1080 \times 1920 \times 3}$ at once spikes VRAM above $40\,\text{GB}$. Production pipelines decode overlapping temporal slices of $8\text{–}16$ latent frames using causal feature caches and linear cross-fading at tile boundaries.</li>
+<li><strong>Timestep Shift and Step Distillation:</strong> High-resolution videos contain much higher spatial redundancy than low-resolution images; shifting the noise schedule via $t' = \frac{\alpha t}{1 + (\alpha - 1) t}$ with $\alpha \in [3, 7]$ allocates more ODE steps to high-noise macro-motion formation. Progressive / consistency distillation further compresses $50$-step CFG sampling down to $4\text{–}8$ deterministic steps.</li>
+<li><strong>Prompt Re-Captioning and Multimodal Text Encoders:</strong> Short user prompts are expanded by an LLM into dense cinematographic descriptions (camera lens, lighting, trajectory) encoded by dual text backbones (e.g., T5-XXL + CLIP or a frozen MLLM) injected via cross-attention or MMDiT joint attention.</li>
+</ol>
+<p>The PyTorch reference implementation below builds a clean 3D Spacetime Patchifier, an adaLN-Zero DiT Block, and a Rectified Flow CFG Euler sampler with explicit tensor shape tracking.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class SpacetimePatchify3D(nn.Module):
+    &quot;&quot;&quot;Projects 3D VAE video latents into a sequence of spacetime DiT tokens.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        in_channels: int = 16,
+        hidden_dim: int = 768,
+        patch_size: tuple[int, int, int] = (1, 2, 2),
+    ):
+        super().__init__()
+        self.patch_size = patch_size
+        self.proj = nn.Conv3d(
+            in_channels, hidden_dim, kernel_size=patch_size, stride=patch_size
+        )
+
+    def forward(self, z: torch.Tensor):
+        # z: [B, C, T', H', W']
+        x = self.proj(z)  # [B, D, T_p, H_p, W_p]
+        grid_shape = x.shape[2:]  # (T_p, H_p, W_p)
+        tokens = x.flatten(2).transpose(1, 2)  # [B, N, D], N = T_p * H_p * W_p
+        return tokens, grid_shape
+
+
+class AdaLNZeroDiTBlock(nn.Module):
+    &quot;&quot;&quot;Diffusion Transformer block with adaptive LayerNorm-Zero conditioning.&quot;&quot;&quot;
+
+    def __init__(self, hidden_dim: int = 768, num_heads: int = 12, mlp_ratio: float = 4.0):
+        super().__init__()
+        self.norm1 = nn.LayerNorm(hidden_dim, elementwise_affine=False, eps=1e-6)
+        self.attn = nn.MultiheadAttention(hidden_dim, num_heads, batch_first=True)
+        self.norm2 = nn.LayerNorm(hidden_dim, elementwise_affine=False, eps=1e-6)
+        mlp_hidden = int(hidden_dim * mlp_ratio)
+        self.ffn = nn.Sequential(
+            nn.Linear(hidden_dim, mlp_hidden),
+            nn.GELU(approximate=&quot;tanh&quot;),
+            nn.Linear(mlp_hidden, hidden_dim),
+        )
+        # Regress (shift1, scale1, gate1, shift2, scale2, gate2)
+        self.ada_mlp = nn.Sequential(nn.SiLU(), nn.Linear(hidden_dim, 6 * hidden_dim))
+        nn.init.zeros_(self.ada_mlp[1].weight)
+        nn.init.zeros_(self.ada_mlp[1].bias)
+
+    def forward(self, x: torch.Tensor, cond: torch.Tensor) -&gt; torch.Tensor:
+        # x: [B, N, D], cond: [B, D] (timestep + pooled text embedding)
+        shift1, scale1, gate1, shift2, scale2, gate2 = self.ada_mlp(cond).chunk(6, dim=-1)
+        # Unsqueeze to [B, 1, D] for broadcasting over N spacetime tokens
+        h1 = self.norm1(x) * (1.0 + scale1.unsqueeze(1)) + shift1.unsqueeze(1)
+        attn_out, _ = self.attn(h1, h1, h1, need_weights=False)  # [B, N, D]
+        x = x + gate1.unsqueeze(1) * attn_out
+
+        h2 = self.norm2(x) * (1.0 + scale2.unsqueeze(1)) + shift2.unsqueeze(1)
+        x = x + gate2.unsqueeze(1) * self.ffn(h2)  # [B, N, D]
+        return x
+
+
+class MiniVideoDiT(nn.Module):
+    &quot;&quot;&quot;Minimal 3D Latent Video Diffusion Transformer with Rectified Flow CFG sampling.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        in_channels: int = 16,
+        hidden_dim: int = 512,
+        depth: int = 4,
+        num_heads: int = 8,
+        patch_size: tuple[int, int, int] = (1, 2, 2),
+    ):
+        super().__init__()
+        self.in_channels = in_channels
+        self.patch_size = patch_size
+        self.patchify = SpacetimePatchify3D(in_channels, hidden_dim, patch_size)
+        self.time_mlp = nn.Sequential(
+            nn.Linear(1, hidden_dim), nn.SiLU(), nn.Linear(hidden_dim, hidden_dim)
+        )
+        self.blocks = nn.ModuleList(
+            [AdaLNZeroDiTBlock(hidden_dim, num_heads) for _ in range(depth)]
+        )
+        self.final_norm = nn.LayerNorm(hidden_dim, elementwise_affine=False, eps=1e-6)
+        patch_vol = patch_size[0] * patch_size[1] * patch_size[2]
+        self.unpatch_proj = nn.Linear(hidden_dim, in_channels * patch_vol)
+        nn.init.zeros_(self.unpatch_proj.weight)
+        nn.init.zeros_(self.unpatch_proj.bias)
+
+    def unpatchify(self, tokens: torch.Tensor, grid_shape: tuple[int, int, int]) -&gt; torch.Tensor:
+        # tokens: [B, N, C * p_t * p_h * p_w] -&gt; [B, C, T', H', W']
+        b = tokens.shape[0]
+        tp, hp, wp = grid_shape
+        pt, ph, pw = self.patch_size
+        x = tokens.view(b, tp, hp, wp, self.in_channels, pt, ph, pw)
+        x = x.permute(0, 4, 1, 5, 2, 6, 3, 7).contiguous()
+        return x.view(b, self.in_channels, tp * pt, hp * ph, wp * pw)
+
+    def forward(self, z_t: torch.Tensor, t: torch.Tensor, text_emb: torch.Tensor) -&gt; torch.Tensor:
+        # z_t: [B, C, T', H', W'], t: [B, 1], text_emb: [B, D]
+        tokens, grid_shape = self.patchify(z_t)  # [B, N, D]
+        cond = self.time_mlp(t) + text_emb  # [B, D]
+        for blk in self.blocks:
+            tokens = blk(tokens, cond)
+        vel_tokens = self.unpatch_proj(self.final_norm(tokens))  # [B, N, C*vol]
+        return self.unpatchify(vel_tokens, grid_shape)  # [B, C, T', H', W']
+
+    @torch.no_grad()
+    def sample_rectified_flow_cfg(
+        self,
+        shape: tuple[int, int, int, int, int],
+        cond_emb: torch.Tensor,
+        uncond_emb: torch.Tensor,
+        steps: int = 25,
+        cfg_scale: float = 6.0,
+        shift_alpha: float = 3.0,
+    ) -&gt; torch.Tensor:
+        # Integrates from pure noise (t=1) to clean latent (t=0)
+        device = cond_emb.device
+        z = torch.randn(shape, device=device)  # [B, C, T', H', W']
+        u = torch.linspace(1.0, 0.0, steps + 1, device=device)
+        # Resolution-dependent timestep shift
+        timesteps = (shift_alpha * u) / (1.0 + (shift_alpha - 1.0) * u)
+
+        for i in range(steps):
+            t_curr, t_next = timesteps[i], timesteps[i + 1]
+            dt = t_next - t_curr  # negative step integrating 1 -&gt; 0
+            t_batch = torch.full((shape[0], 1), t_curr.item(), device=device)
+            v_uncond = self.forward(z, t_batch, uncond_emb)
+            v_cond = self.forward(z, t_batch, cond_emb)
+            v_guided = v_uncond + cfg_scale * (v_cond - v_uncond)
+            z = z + dt * v_guided
+        return z  # [B, C, T', H', W']</code></pre></div>
+<hr>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<p>Generative video evaluation requires multi-dimensional benchmarks such as <strong>VBench</strong> (decomposing subject consistency, motion smoothness, aesthetic quality, and temporal flickering) alongside Frechet Video Distance (FVD), because FVD alone correlates poorly with human perception of physical correctness.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Architecture Class</th><th>Representative Systems</th><th>Latent Compression</th><th>Temporal Coherence</th><th>3D Physical Realism</th><th>Inference Cost (5s 720p)</th><th>Interactive Control</th></tr></thead><tbody><tr><td><strong>3D GAN / Recurrent Pixel</strong></td><td>DVD-GAN, MoCoGAN</td><td>None (pixel space)</td><td>Low ($&lt; 2\,\text{s}$ before collapse)</td><td>Very low; blur &amp; mode collapse</td><td>Very low</td><td>Limited latent vector</td></tr><tr><td><strong>2D-Inflated U-Net LDM</strong></td><td>Video LDM, Stable Video Diffusion</td><td>2D VAE ($1\times 8 \times 8$)</td><td>Moderate; fine-texture flicker</td><td>Moderate; short camera pans</td><td>Moderate ($1\text{–}2$ A100-min eq.)</td><td>Image-to-video / camera LoRA</td></tr><tr><td><strong>Factorized Space-Time DiT</strong></td><td>Latte, Open-Sora 1.x</td><td>3D Causal VAE ($4\times 8 \times 8$)</td><td>High across $4\text{–}8\,\text{s}$</td><td>Moderate-high; struggles on fast occlusion</td><td>Moderate-high</td><td>Text + image conditioning</td></tr><tr><td><strong>Full 3D Spacetime DiT + RF</strong></td><td>Sora, CogVideoX, HunyuanVideo, Wan</td><td>3D Causal VAE ($4\times 8 \times 8$)</td><td>Very high ($10\text{–}20\,\text{s}$ multi-shot)</td><td>High geometric persistence; emergent lighting</td><td>High ($\mathcal{O}(N^2)$ attention)</td><td>Text, keyframe, camera trajectory</td></tr><tr><td><strong>Causal Autoregressive World Model</strong></td><td>GameNGen, Genie, Oasis</td><td>Frame/chunk VAE + KV-cache</td><td>Streaming indefinite (drifts over time)</td><td>High locally; degrades in long rollouts</td><td>Real-time ($10\text{–}30\,\text{fps}$ distilled)</td><td>Frame-level action/keyboard input</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Violation of Conservation Laws and Object Permanence.</strong> Because standard Rectified Flow maximizes statistical visual likelihood rather than solving rigid-body or fluid PDEs, video DiTs routinely violate conservation of mass and momentum: a glass shatters without fluid spilling accurately, fingers merge or multiply during hand-object contact, or an occluded pedestrian transforms identity upon emerging from behind a pillar. Visual plausibility masks the absence of an explicit 3D physical state simulator.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Autoregressive Rollout Drift and Long-Horizon Forgetting.</strong> In interactive causal world models that condition each new frame on previously generated frames, tiny per-step distribution errors compound exponentially. Without explicit 3D scene memory or retrieval over past keyframes, turning a virtual camera $360^\circ$ frequently reveals a hallucinated room that contradicts the original geometry.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>CFG Oversaturation and High-Frequency Flicker.</strong> Setting Classifier-Free Guidance $w &gt; 9$ to force strict prompt adherence inflates the variance of predicted velocities, saturating color channels into cartoonish contrast and inducing temporal jitter across fine textures (foliage, water ripples, text signage). Dynamic CFG rescaling and APG (Adaptive Projected Guidance) are required to damp orthogonal overshoot.</p></div></div>
+<h3 id="open-research-frontiers">Open Research Frontiers</h3>
+<ol>
+<li><strong>Physics-Grounded World Simulators:</strong> Integrating differentiable rigid-body engines, 3D Gaussian Splatting representations, or explicit camera/object pose conditioning to guarantee exact conservation laws and 3D geometric consistency across arbitrary camera trajectories.</li>
+<li><strong>Sub-Quadratic Linear/Sparse Video Attention:</strong> Replacing dense $\mathcal{O}(N^2)$ 3D attention with hardware-aware block-sparse spacetime attention (e.g., sliding 3D tile attention or state-space hybrids) to unlock native $4\text{K}$ $60\,\text{fps}$ minute-long generation.</li>
+<li><strong>Joint Audio-Visual Synchronization:</strong> Co-generating synchronized 3D video latents and neural audio codec latents inside a unified multimodal DiT so footsteps, speech lip-sync, and acoustic reverberation match visual collisions natively.</li>
+</ol>
+<hr>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Spacetime Token Count and Attention Scaling</h4></div><div class="ia-exercise-body"><p>Consider a $1080\text{p}$ ($H = 1088, W = 1920$, padded to multiples of $16$) video clip lasting $5\,\text{s}$ at $24\,\text{fps}$ ($T = 120$ frames). It is encoded by a 3D causal VAE with compression factors $(c_t, c_h, c_w) = (4, 8, 8)$ and fed into a DiT with patch size $(p_t, p_h, p_w) = (1, 2, 2)$ and hidden dimension $d = 2048$.</p>
+<ol>
+<li>Calculate the latent tensor dimensions $(T', H', W')$ and the total number of spacetime tokens $N$.</li>
+<li>Compute the ratio of attention dot-product operations between Full 3D Self-Attention ($N^2$) and Factorized Spatial+Temporal Attention ($N_t N_s^2 + N_s N_t^2$).</li>
+<li>How many gigabytes would a single materialized FP16 attention score matrix ($N \times N$) per head occupy without FlashAttention?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Applying the 3D VAE compression $(4, 8, 8)$:</li>
+</ol>
+<div class="ia-math-block">$$
+T' = \frac{120}{4} = 30, \qquad H' = \frac{1088}{8} = 136, \qquad W' = \frac{1920}{8} = 240
+$$</div>
+<p>Applying the DiT patchifier $(1, 2, 2)$ gives temporal tokens $N_t$ and per-frame spatial tokens $N_s$:</p>
+<div class="ia-math-block">$$
+N_t = \frac{30}{1} = 30, \qquad N_s = \frac{136}{2} \times \frac{240}{2} = 68 \times 120 = 8{,}160
+$$</div>
+<div class="ia-math-block">$$
+N = N_t \cdot N_s = 30 \times 8{,}160 = 244{,}800 \text{ tokens}
+$$</div>
+<ol>
+<li>Comparing dot-product pair counts:</li>
+</ol>
+<ul>
+<li>Full 3D Self-Attention: $N^2 = (30 \times 8{,}160)^2 = 900 \cdot N_s^2 \approx 5.993 \times 10^{10}$ pairs.</li>
+<li>Factorized Attention: $N_t N_s^2 + N_s N_t^2 = 30 N_s^2 + 900 N_s \approx 30.11 \cdot N_s^2 \approx 2.005 \times 10^9$ pairs.</li>
+</ul>
+<p>The speedup ratio in attention pairs is:</p>
+<div class="ia-math-block">$$
+\frac{N^2}{N_t N_s^2 + N_s N_t^2} = \frac{N_t N_s}{N_s + N_t} = \frac{30 \times 8{,}160}{8{,}160 + 30} \approx 29.89\times
+$$</div>
+<ol>
+<li>A single FP16 ($2\,\text{bytes}$) $N \times N$ score matrix requires:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Memory} = 244{,}800^2 \times 2\,\text{bytes} \approx 1.199 \times 10^{11}\,\text{bytes} \approx 111.6\,\text{GiB per head!}
+$$</div>
+<p>Even for a single attention head (out of $16\text{–}32$ heads), materializing the full score matrix exceeds an entire $80\,\text{GB}$ H100 GPU, explaining why FlashAttention (zero $N \times N$ HBM materialization) and Sequence Parallelism are mathematically mandatory for HD 3D video DiTs.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Rectified Flow Velocity and Score Equivalence</h4></div><div class="ia-exercise-body"><p>Let $\mathbf{z}_t = (1 - t)\mathbf{z}_0 + t\boldsymbol{\epsilon}$ with $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ independent of $\mathbf{z}_0$.</p>
+<ol>
+<li>Using Tweedie's formula for Gaussian noise corruption, derive the exact relation between the marginal score $\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t)$ and the conditional expectation $\mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{z}_t]$.</li>
+<li>Express the Bayes-optimal Rectified Flow velocity $\mathbf{v}^*(\mathbf{z}_t, t) = \mathbb{E}[\boldsymbol{\epsilon} - \mathbf{z}_0 \mid \mathbf{z}_t]$ purely in terms of $\mathbf{z}_t$, $t$, and $\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t)$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Conditioned on $\mathbf{z}_0$, $\mathbf{z}_t \sim \mathcal{N}((1 - t)\mathbf{z}_0, t^2 \mathbf{I})$, so the conditional score is:</li>
+</ol>
+<div class="ia-math-block">$$
+\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t \mid \mathbf{z}_0) = -\frac{\mathbf{z}_t - (1 - t)\mathbf{z}_0}{t^2} = -\frac{\boldsymbol{\epsilon}}{t}
+$$</div>
+<p>Taking the posterior expectation over $\mathbf{z}_0 \mid \mathbf{z}_t$ (via Bayes' identity $\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t) = \mathbb{E}[\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t \mid \mathbf{z}_0) \mid \mathbf{z}_t]$) gives:</p>
+<div class="ia-math-block">$$
+\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t) = -\frac{1}{t}\,\mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{z}_t] \implies \mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{z}_t] = -t\,\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t)
+$$</div>
+<ol>
+<li>From $\mathbf{z}_t = (1 - t)\mathbf{z}_0 + t\boldsymbol{\epsilon}$, solve for $\mathbf{z}_0 = \frac{\mathbf{z}_t - t\boldsymbol{\epsilon}}{1 - t}$ (for $t \in (0, 1)$) and substitute into $\mathbf{v}^*(\mathbf{z}_t, t)$:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathbf{v}^*(\mathbf{z}_t, t) = \mathbb{E}\!\left[\boldsymbol{\epsilon} - \frac{\mathbf{z}_t - t\boldsymbol{\epsilon}}{1 - t} \,\middle|\, \mathbf{z}_t\right] = \frac{\mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{z}_t] - \mathbf{z}_t}{1 - t}
+$$</div>
+<p>Substituting $\mathbb{E}[\boldsymbol{\epsilon} \mid \mathbf{z}_t] = -t\,\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t)$ yields the exact identity:</p>
+<div class="ia-math-block">$$
+\mathbf{v}^*(\mathbf{z}_t, t) = -\frac{\mathbf{z}_t + t\,\nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t)}{1 - t} \iff \nabla_{\mathbf{z}_t} \log p_t(\mathbf{z}_t) = -\frac{\mathbf{z}_t + (1 - t)\,\mathbf{v}^*(\mathbf{z}_t, t)}{t}
+$$</div>
+<p>This proves that Rectified Flow training directly recovers the probability flow ODE of score-based diffusion without singular weighting near $t \to 0$ or $t \to 1$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Classifier-Free Guidance Variance Amplification</h4></div><div class="ia-exercise-body"><p>Suppose the unconditional velocity distribution at a fixed $(\mathbf{z}_t, t)$ has isotropic Gaussian prior $p(\mathbf{z}_0) = \mathcal{N}(\mathbf{0}, \mathbf{I})$, while the conditional distribution given prompt $\mathbf{c}$ is $p(\mathbf{z}_0 \mid \mathbf{c}) = \mathcal{N}(\boldsymbol{\mu}_c, \sigma_c^2 \mathbf{I})$ with $\sigma_c^2 &lt; 1$. Show how CFG guidance scale $w &gt; 1$ modifies the effective mean and variance of the implicit target distribution $p_w(\mathbf{z}_0 \mid \mathbf{c}) \propto p(\mathbf{z}_0)^{1-w} p(\mathbf{z}_0 \mid \mathbf{c})^w$, and explain why large $w$ degrades video realism.</p></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><p>Taking the log-density up to additive constants:</p>
+<div class="ia-math-block">$$
+\log p_w(\mathbf{z}_0 \mid \mathbf{c}) = -\frac{1 - w}{2}\lVert \mathbf{z}_0 \rVert_2^2 - \frac{w}{2\sigma_c^2}\lVert \mathbf{z}_0 - \boldsymbol{\mu}_c \rVert_2^2 + \text{const}
+$$</div>
+<p>Completing the square reveals that $p_w(\mathbf{z}_0 \mid \mathbf{c}) = \mathcal{N}(\boldsymbol{\mu}_w, \sigma_w^2 \mathbf{I})$ with effective precision (inverse variance) and mean:</p>
+<div class="ia-math-block">$$
+\frac{1}{\sigma_w^2} = (1 - w) + \frac{w}{\sigma_c^2} = 1 + w\left(\frac{1}{\sigma_c^2} - 1\right), \qquad \boldsymbol{\mu}_w = \frac{w / \sigma_c^2}{1 + w(1/\sigma_c^2 - 1)}\,\boldsymbol{\mu}_c
+$$</div>
+<p>As $w$ increases above $1$:</p>
+<ol>
+<li>The effective variance $\sigma_w^2$ shrinks strictly toward $0$ (suppressing natural stochastic diversity in motion and texture).</li>
+<li>If $\sigma_c^2 \approx 1$ (broad conditional modes), the mean is pushed past $\boldsymbol{\mu}_c$ along the conditioning direction toward extreme out-of-distribution norms ($\lVert \boldsymbol{\mu}_w \rVert &gt; \lVert \boldsymbol{\mu}_c \rVert$), manifesting visually as oversaturated colors, unnatural high-contrast edges, and temporal shimmer when decoded through the 3D VAE.</li>
+</ol></div></details></div>
+<hr>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li><strong>Ho, J., Jain, A., &amp; Abbeel, P. (2020).</strong> <em>Denoising Diffusion Probabilistic Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 33, pp. 6840–6851, <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">arXiv:2006.11239</a>.</li>
+<li><strong>Ho, J., &amp; Salimans, T. (2021).</strong> <em>Classifier-Free Diffusion Guidance.</em> NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications.</li>
+<li><strong>Ho, J., Salimans, T., Gritsenko, A., Chan, W., Norouzi, M., &amp; Fleet, D. J. (2022).</strong> <em>Video Diffusion Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 35, pp. 8633–8646.</li>
+<li><strong>Rombach, R., Blattmann, A., Lorenz, D., Esser, P., &amp; Ommer, B. (2022).</strong> <em>High-Resolution Image Synthesis with Latent Diffusion Models.</em> Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 10684–10695, <a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener noreferrer">arXiv:2112.10752</a>.</li>
+<li><strong>Peebles, W., &amp; Xie, S. (2023).</strong> <em>Scalable Diffusion Models with Transformers (DiT).</em> Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pp. 4195–4205, <a href="https://arxiv.org/abs/2212.09748" target="_blank" rel="noopener noreferrer">arXiv:2212.09748</a>.</li>
+<li><strong>Liu, X., Gong, C., &amp; Liu, Q. (2023).</strong> <em>Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow.</em> International Conference on Learning Representations (ICLR), <a href="https://arxiv.org/abs/2209.03003" target="_blank" rel="noopener noreferrer">arXiv:2209.03003</a>.</li>
+<li><strong>Brooks, T., Peebles, B., Holmes, C., DePue, W., Guo, Y., Jing, L., Schnurr, D., Taylor, J., Luhman, T., Luhman, E., Ng, C., Wang, R., &amp; Ramesh, A. (2024).</strong> <em>Video Generation Models as World Simulators.</em> OpenAI Technical Report.</li>
+<li><strong>Huang, Z., He, Y., Yu, J., Zhang, F., Si, C., Jiang, Y., Zhang, Y., Wu, T., Jin, Q., Chanpaisit, N., Wang, Y., Chen, X., Wang, L., Lin, D., Qiao, Y., &amp; Liu, Z. (2024).</strong> <em>VBench: Comprehensive Benchmark Suite for Video Generative Models.</em> Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 21807–21818.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_generative_video_simulation,
+  author       = {{Ruichis Lab}},
+  title        = {{Generative Video &amp; Temporal Simulation}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/generative-video-simulation.html)},
+  note         = {Graduate Monograph RL-236V}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Generative Video &amp; Temporal Simulation [Course Monograph RL-236V]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/generative-video-simulation.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/diffusion-models.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3Z"/><path d="M19 15l.7 2.2L22 18l-2.3.8L19 21l-.7-2.2L16 18l2.3-.8L19 15Z"/></svg></span>
-          <div><strong>Diffusion Models &amp; Image Generation</strong><span>Advanced - 8 min</span></div>
+          <div><strong>Diffusion Models &amp; Image Generation</strong><span>RL-236 - 15–19 min</span></div>
         </a>
                 <a href="/encyclopedia/multimodal-ai.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
-          <div><strong>Multimodal AI: Text, Image, Audio &amp; Action</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>Multimodal AI: Text, Image, Audio &amp; Action</strong><span>RL-231M - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-hardware-gpu-inference.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.2h.01"/><path d="M8 16.8h.01"/></svg></span>
-          <div><strong>AI Hardware, GPUs &amp; Quantization</strong><span>Advanced - 8 min</span></div>
+          <div><strong>AI Hardware, GPUs &amp; Quantization</strong><span>RL-336H - 15–19 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -338,12 +632,16 @@ class TemporalAttention(nn.Module):
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -355,7 +653,28 @@ class TemporalAttention(nn.Module):
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

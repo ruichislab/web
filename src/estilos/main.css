@@ -1,4 +1,4 @@
-/* Estilos Globales y Layout Profesional */
+/* Estilos Globales y Layout Profesional — Laboratorio Tecnológico Oscuro */
 
 /* --- RESET BÁSICO --- */
 *, *::before, *::after {
@@ -8,6 +8,11 @@
 }
 
 /* --- ESTILOS BASE DEL BODY --- */
+html {
+  background-color: var(--background-primary);
+  color: var(--text-primary);
+}
+
 body {
   font-family: var(--font-primary);
   color: var(--text-primary);
@@ -29,7 +34,7 @@ body {
 /* --- JERARQUÍA TIPOGRÁFICA --- */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: var(--primary-color);
+  color: var(--text-primary);
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: var(--spacing-md);
@@ -53,7 +58,7 @@ a {
 }
 
 a:hover, a:focus {
-  color: var(--accent-color);
+  color: var(--primary-hover);
   text-decoration: none;
   outline: 2px solid transparent;
   outline-offset: 2px;
@@ -61,13 +66,13 @@ a:hover, a:focus {
 
 /* --- HEADER PROFESIONAL --- */
 .header-cyber {
-  background-color: var(--background-secondary);
-  border-bottom: var(--border-width) solid var(--border-color);
+  background-color: var(--surface-glass);
+  border-bottom: var(--border-width) solid var(--border-subtle);
   padding: var(--spacing-md) 0;
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-sm);
 }
 
 .header-cyber .container {
@@ -82,7 +87,7 @@ a:hover, a:focus {
 }
 
 .logo-img {
-  height: 50px; /* Adjust as needed */
+  height: 50px;
   width: auto;
   transition: transform var(--transition-base);
 }
@@ -104,12 +109,12 @@ a:hover, a:focus {
 }
 
 .nav-link {
-  font-family: var(--font-heading);
+  font-family: var(--font-primary);
   font-weight: 600;
   font-size: var(--text-sm);
   color: var(--text-primary);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.04em;
   padding: var(--spacing-sm) 0;
   position: relative;
   border-bottom: 2px solid transparent;
@@ -122,7 +127,7 @@ a:hover, a:focus {
 }
 
 .nav-icon {
-  display: none; /* Opcional: ocultar iconos para un look más limpio */
+  display: none;
 }
 
 /* --- SUBMENÚ PROFESIONAL --- */
@@ -145,13 +150,13 @@ a:hover, a:focus {
   position: absolute;
   left: 0;
   top: 100%;
-  background: var(--background-secondary);
+  background: var(--surface-elevated);
   border-radius: var(--border-radius-md);
   box-shadow: var(--shadow-md);
   min-width: 220px;
   z-index: var(--z-dropdown);
   padding: var(--spacing-sm) 0;
-  border: var(--border-width) solid var(--border-color);
+  border: var(--border-width) solid var(--border-subtle);
   opacity: 0;
   transform: translateY(10px);
   transition: opacity var(--transition-base), transform var(--transition-base);
@@ -171,7 +176,7 @@ a:hover, a:focus {
 }
 
 .submenu-link:hover {
-  background-color: var(--background-primary);
+  background-color: var(--background-tertiary);
   color: var(--primary-color);
   text-decoration: none;
 }
@@ -185,7 +190,7 @@ a:hover, a:focus {
 /* --- FOOTER PROFESIONAL --- */
 .footer-cyber {
   background-color: var(--background-secondary);
-  border-top: var(--border-width) solid var(--border-color);
+  border-top: var(--border-width) solid var(--border-subtle);
   padding: var(--spacing-2xl) 0;
   margin-top: var(--spacing-2xl);
 }
@@ -199,7 +204,7 @@ a:hover, a:focus {
 
 .footer-section h3 {
   font-size: var(--text-lg);
-  color: var(--primary-color);
+  color: var(--text-primary);
   margin-bottom: var(--spacing-md);
 }
 
@@ -233,7 +238,7 @@ a:hover, a:focus {
   text-align: center;
   margin-top: var(--spacing-xl);
   padding-top: var(--spacing-xl);
-  border-top: var(--border-width) solid var(--border-color);
+  border-top: var(--border-width) solid var(--border-subtle);
   font-size: var(--text-sm);
   color: var(--text-secondary);
 }

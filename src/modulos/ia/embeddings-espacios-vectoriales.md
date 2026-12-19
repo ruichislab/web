@@ -1,114 +1,297 @@
-# Embeddings y Espacios Vectoriales: El Mapa Matemático del Significado
+# Embeddings, Espacios Vectoriales Contrastivos y Búsqueda Aproximada de Vecinos Más Cercanos
 
-Las computadoras no comprenden el significado de las palabras ni de las imágenes; para un procesador, todo se reduce a cadenas de ceros y unos. Si queremos que una máquina entienda que "médico" y "doctor" expresan la misma idea, o que buscar "reparar un grifo" se vincula con "fontanería", debemos traducir esos conceptos a coordenadas numéricas comparables. A esa representación se le denomina incrustación o *embedding*.
+Los *embeddings* vectoriales densos proyectan objetos discretos y no estructurados —pasajes de lenguaje natural, código fuente, imágenes, clips de audio y grafos moleculares— en variedades continuas de baja dimensión donde la proximidad geométrica codifica directamente la equivalencia semántica. En lugar de depender de coincidencias léxicas rígidas, los bicodificadores neuronales aprenden espacios métricos mediante maximización contrastiva de información mutua, acercando entradas semánticamente equivalentes sobre la hiperesfera unitaria $\mathbb{S}^{d-1}$ y dispersando uniformemente los elementos no relacionados. A escala productiva —de decenas de millones a miles de millones de vectores— convertir estas representaciones continuas en motores de recuperación de latencia milisegundo requiere estructuras de Búsqueda Aproximada de Vecinos Más Cercanos (ANN) que combinen grafos de proximidad navegables (HNSW, Vamana) con compresión por subespacios (Cuantización por Producto y Cuantización Binaria).
 
-> **En pocas palabras:** Un embedding es una lista de números que resume el significado de un dato, situándolo en un mapa matemático donde los conceptos parecidos quedan juntos y los diferentes se distancian.
-
----
-
-## 1. De dónde viene y cómo se entiende fácil
-
-Antes de los embeddings modernos, la informática trataba las palabras como etiquetas aisladas mediante la codificación *one-hot*. Si un vocabulario tenía 50.000 palabras, cada término se guardaba en una lista de 50.000 casillas llena de ceros, con un único "1" en la posición de ese vocablo. Con esa técnica, la distancia matemática entre "perro" y "gato" era idéntica a la que había entre "perro" y "submarino": cero coincidencia computable.
-
-Para resolver este límite, los investigadores recurrieron al principio del lingüista británico John Rupert Firth en 1957: *"Conocerás a una palabra por las compañías que frecuenta"*. En cualquier texto, términos como "perro", "cachorro" y "mascota" conviven junto a palabras similares ("ladrar", "pasear", "veterinario"). El contexto compartido define el significado.
-
-Una analogía sencilla es un club de lectura. Si en vez de registrar a los socios por su nombre los evalúas con notas del 1 al 10 en tres temas —ciencia ficción, cocina e historia—, cada socio ocupa una posición física en una sala tridimensional. Dos amantes de la cocina y la historia conversarán cerca, mientras que un lector exclusivo de ciencia ficción se situará en el extremo opuesto. 
-
-En inteligencia artificial ocurre lo mismo, pero en lugar de 3 ejes, el espacio suele tener entre 256 y 1.536 dimensiones abstractas.
-
-En 2013, Tomáš Mikolov y su equipo en Google publicaron Word2Vec, demostrando que estos vectores resolvían analogías mediante álgebra básica:
-
-vector("rey") - vector("hombre") + vector("mujer") ≈ vector("reina")
-
-Con la llegada de la arquitectura Transformer en 2017 y modelos como BERT en 2018, los embeddings pasaron de ser estáticos a ser contextuales: la palabra "banco" recibe coordenadas distintas si acompaña a "dinero" o a "parque".
+> **Idea clave:** La recuperación semántica moderna desacopla el aprendizaje de representaciones de la geometría de búsqueda en dos problemas acoplados: el **aprendizaje métrico contrastivo** moldea una variedad hiperesférica isotrópica maximizando alineamiento y uniformidad, mientras la **indexación ANN sublineal** intercambia una pérdida mínima y acotada de *recall* por ganancias de varios órdenes de magnitud en ancho de banda de memoria y latencia.
 
 ---
 
-## 2. Cómo funciona por dentro
+## 1. Contexto Histórico y Formulación del Problema
 
-El sistema articula tres componentes: cálculo de cercanía, optimización del mapa y búsqueda acelerada.
+La semántica en espacios vectoriales nació con la hipótesis distribucional (Harris, 1954; Firth, 1957) —las palabras que aparecen en contextos similares comparten significado— operacionalizada en el Análisis Semántico Latente (Deerwester et al., 1990) mediante Descomposición en Valores Singulares truncada de matrices término-documento. Mikolov et al. (2013) y Pennington et al. (2014) sustituyeron las factorizaciones globales dispersas por incrustaciones neuronales densas (Word2Vec *Skip-gram* con muestreo negativo y GloVe), revelando estructura analógica lineal en $\mathbb{R}^d$.
 
-### Similitud del coseno
-Medir distancias en línea recta suele fallar en textos, pues un documento largo acumula valores mayores solo por su extensión. Por ello se emplea la **similitud del coseno**, que calcula el ángulo entre dos vectores desde el origen:
+Los vectores estáticos colapsaban palabras polisémicas en un solo punto. Los codificadores Transformer contextuales (BERT, RoBERTa) resolvieron la ambigüedad, y Reimers & Gurevych (2019) junto con Karpukhin et al. (2020, DPR) demostraron que agrupar representaciones Transformer bajo entrenamiento contrastivo de doble codificador supera a BM25 en recuperación semántica de dominio abierto. Avances posteriores unificaron texto e imagen en espacios hiperesféricos compartidos (CLIP, Radford et al., 2021), introdujeron interacción tardía a nivel de token (ColBERT, Khattab & Zaharia, 2020) y habilitaron el truncamiento elástico de dimensiones mediante *Matryoshka Representation Learning* (Kusupati et al., 2022). Paralelamente, la indexación vectorial superó el colapso de los árboles espaciales en alta dimensión mediante Cuantización por Producto (Jégou et al., 2011), grafos *Hierarchical Navigable Small World* (Malkov & Yashunin, 2020) y grafos Vamana optimizados para SSD (DiskANN).
 
-```
-                  A · B                ∑ (A[i] × B[i])
-similitud = ----------------- = -----------------------------
-            ||A||₂ × ||B||₂     √(∑ (A[i])²) × √(∑ (B[i])²)
-```
+Formalmente, dado un espacio de entradas $\mathcal{X}$ y un corpus $\mathcal{C} = \{x_1, \dots, x_N\} \subset \mathcal{X}$, el problema de representación y recuperación consiste en:
 
-Si dos flechas apuntan en idéntica dirección, el ángulo es 0° y su coseno es 1 (afinidad total). Si son perpendiculares, el resultado es 0. Al normalizar los vectores a longitud unitaria, la similitud equivale al producto escalar directo.
+1. Aprender un codificador $f_\theta: \mathcal{X} \to \mathbb{S}^{d-1}$ (o codificadores duales $f_{\theta_q}, f_{\theta_d}$) tal que los pares relevantes $(q, d^+)$ maximicen la similitud $s(f_{\theta_q}(q), f_{\theta_d}(d^+))$ respecto a pares no relevantes $(q, d^-)$.
+2. Construir un índice $\mathcal{I}(\mathcal{C})$ que, para cualquier consulta $\mathbf{q} \in \mathbb{R}^d$, aproxime el conjunto exacto de los $k$ vecinos más cercanos $\mathcal{R}_k^*(\mathbf{q}) = \operatorname{arg\,top\text{-}}k_{i \in \{1,\dots,N\}} s(\mathbf{q}, \mathbf{v}_i)$ en tiempo sublineal $o(N d)$ maximizando $\text{Recall@}k = \frac{|\hat{\mathcal{R}}_k(\mathbf{q}) \cap \mathcal{R}_k^*(\mathbf{q})|}{k}$.
 
-### Entrenamiento contrastivo
-Los modelos se entrenan enfrentando ejemplos positivos y negativos con funciones como InfoNCE (Aaron van den Oord, 2018). Ante una pregunta, el algoritmo ajusta sus parámetros para acercar la respuesta correcta y repeler pasajes no relacionados, estructurando el espacio semántico.
+---
 
-### Búsqueda rápida con HNSW
-Comparar una consulta contra millones de vectores uno a uno colapsaría el servicio. Por ello se emplea **HNSW** (*Hierarchical Navigable Small World*, Malkov y Yashunin, 2016), una estructura multicapa inspirada en las redes de transporte:
+## 2. Fundamentos Matemáticos y Formalismo
 
-```
-Capa 2 (Autopistas veloces):   [A] ------------------------> [B]
-                                │                             │
-Capa 1 (Vías comarcales):      [A] ---------> [C] ----------> [B]
-                                │              │              │
-Capa 0 (Calles locales):       [A]──[D]──[E]──[C]──[F]───────[B]──[G]
-```
+### Tabla de Notación
 
-La búsqueda inicia en la capa superior con saltos amplios y desciende hacia capas más densas hasta hallar los vecinos más cercanos en milisegundos.
+| Símbolo | Espacio / Forma | Interpretación |
+| :--- | :--- | :--- |
+| $f_\theta(x)$ | $\mathbb{R}^d$ o $\mathbb{S}^{d-1}$ | Función neuronal de incrustación que proyecta $x$ a dimensión $d$ |
+| $\mathbf{q}, \mathbf{k}^+, \mathbf{k}_j^-$ | $\mathbb{S}^{d-1}$ | Vectores unitarios de consulta, clave positiva y $j$-ésima clave negativa |
+| $\tau$ | $\mathbb{R}_{>0}$ | Hiperparámetro de temperatura en el softmax contrastivo |
+| $B$ | $\mathbb{Z}_{>1}$ | Tamaño de lote contrastivo ($1$ positivo y $B-1$ negativos) |
+| $N, d$ | $\mathbb{Z}_{>0}$ | Cardinalidad del corpus y dimensionalidad del *embedding* |
+| $M, ef_{\text{search}}$ | $\mathbb{Z}_{>0}$ | Máximo de aristas por nodo en HNSW y ancho de haz de búsqueda |
+| $M_{\text{pq}}, K^*$ | $\mathbb{Z}_{>0}$ | Número de subespacios PQ y centroides por subespacio ($2^b$) |
+| $\mathbf{c}_{m, k}$ | $\mathbb{R}^{d / M_{\text{pq}}}$ | $k$-ésimo centroide del $m$-ésimo subespacio de Cuantización por Producto |
+| $S_{\text{MaxSim}}(Q, D)$ | $\mathbb{R}$ | Puntuación de relevancia por interacción tardía multivector (ColBERT) |
+
+### Equivalencia Métrica Hiperesférica: Coseno, Producto Interno y $\ell_2$
+
+> **Definición:** Para vectores no nulos $\mathbf{u}, \mathbf{v} \in \mathbb{R}^d$, la **similitud coseno** es $\cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u}^\top \mathbf{v}}{\|\mathbf{u}\|_2 \|\mathbf{v}\|_2}$. Proyectar todos los vectores sobre la hiperesfera unitaria $\mathbb{S}^{d-1} = \{\mathbf{z} \in \mathbb{R}^d : \|\mathbf{z}\|_2 = 1\}$ mediante $\hat{\mathbf{u}} = \mathbf{u}/\|\mathbf{u}\|_2$ induce una equivalencia monótona exacta entre Similitud Coseno, Producto Interno y Distancia Euclidiana al Cuadrado:
+> $$
+> \|\hat{\mathbf{u}} - \hat{\mathbf{v}}\|_2^2 = \|\hat{\mathbf{u}}\|_2^2 + \|\hat{\mathbf{v}}\|_2^2 - 2\hat{\mathbf{u}}^\top \hat{\mathbf{v}} = 2\big(1 - \cos(\mathbf{u}, \mathbf{v})\big)
+> $$
+
+Cuando los vectores **no** están normalizados, la Búsqueda de Máximo Producto Interno (MIPS, $\arg\max_i \mathbf{q}^\top \mathbf{v}_i$) difiere esencialmente de la búsqueda euclidiana: el producto interno no constituye una métrica (viola la desigualdad triangular y la automaximalidad, pues $\|\mathbf{v}\|_2 > \|\mathbf{q}\|_2$ permite $\mathbf{q}^\top \mathbf{v} > \mathbf{q}^\top \mathbf{q}$). En sistemas de recomendación las normas codifican deliberadamente popularidad; en recuperación semántica textual, normalizar sobre $\mathbb{S}^{d-1}$ elimina sesgos espurios de longitud y reduce la similitud coseno a productos punto SIMD ultrarrápidos.
+
+### Pérdida Contrastiva InfoNCE, Información Mutua y Alineamiento-Uniformidad
+
+Los modelos modernos de *embeddings* (E5, BGE, OpenAI text-embedding, CLIP) se entrenan mediante la pérdida **InfoNCE** sobre un lote de $B$ pares positivos $\{(\mathbf{q}_i, \mathbf{k}_i^+)\}_{i=1}^B$ complementados con negativos del lote y negativos difíciles minados:
+
+$$
+\mathcal{L}_{\text{InfoNCE}} = -\frac{1}{B} \sum_{i=1}^{B} \log \frac{\exp\!\big(\mathbf{q}_i^\top \mathbf{k}_i^+ / \tau\big)}{\exp\!\big(\mathbf{q}_i^\top \mathbf{k}_i^+ / \tau\big) + \sum_{j \ne i} \exp\!\big(\mathbf{q}_i^\top \mathbf{k}_j^+ / \tau\big)}
+$$
+
+> **Teorema (Cota de Información Mutua de InfoNCE y Descomposición Hiperesférica):** Sean $(Q, K)$ variables aleatorias conjuntas con $B - 1$ negativos independientes muestreados de la marginal $p(K)$. Entonces InfoNCE acota inferiormente la información mutua $I(Q; K)$:
+> $$
+> I(Q; K) \ge \log(B) - \mathcal{L}_{\text{InfoNCE}}
+> $$
+> Además, Wang e Isola (2020) demostraron que en el límite asintótico $B \to \infty$, $\mathcal{L}_{\text{InfoNCE}} - \log B$ se descompone en dos propiedades geométricas sobre $\mathbb{S}^{d-1}$:
+> $$
+> \lim_{B \to \infty} \big(\mathcal{L}_{\text{InfoNCE}} - \log B\big) = \underbrace{-\frac{1}{\tau}\,\mathbb{E}_{(q, k^+)} \big[\mathbf{q}^\top \mathbf{k}^+\big]}_{\text{Alineamiento}} + \underbrace{\mathbb{E}_{q}\left[\log \mathbb{E}_{k^-} \!\left[\exp\!\left(\frac{\mathbf{q}^\top \mathbf{k}^-}{\tau}\right)\right]\right]}_{\text{Uniformidad}}
+> $$
+
+*Interpretación.* El alineamiento junta los pares positivos para lograr invarianza frente a paráfrasis o cambios de modalidad; la uniformidad empuja los vectores hacia una distribución uniforme sobre $\mathbb{S}^{d-1}$ (maximizando la entropía diferencial) para prevenir el colapso dimensional. La temperatura $\tau$ regula la dureza de los negativos: valores bajos ($\tau \in [0.02, 0.07]$) concentran el gradiente casi exclusivamente en los falsos positivos más cercanos a la frontera de decisión.
+
+### Representaciones Matryoshka e Interacción Tardía (ColBERT)
+
+Los *embeddings* densos convencionales fijan una dimensión rígida $d$. **Matryoshka Representation Learning (MRL)** optimiza una suma anidada de pérdidas contrastivas sobre prefijos dimensionales $m \in \mathcal{M} = \{64, 128, 256, 512, 1024\}$:
+
+$$
+\mathcal{L}_{\text{MRL}}(\theta) = \sum_{m \in \mathcal{M}} c_m \, \mathcal{L}_{\text{InfoNCE}}\!\left(\frac{f_\theta(\cdot)_{1:m}}{\|f_\theta(\cdot)_{1:m}\|_2}\right)
+$$
+
+Esto concentra la semántica de grano grueso en las primeras coordenadas, permitiendo truncar vectores $4\times$–$8\times$ en producción con mínima pérdida de *recall*. En el extremo opuesto, cuando un solo vector de dimensión $d$ resulta insuficiente para documentos multifacéticos, **ColBERT** conserva un vector normalizado por token ($\mathbf{Q} \in \mathbb{R}^{|Q| \times d_{\text{tok}}}$, $\mathbf{D} \in \mathbb{R}^{|D| \times d_{\text{tok}}}$) y evalúa relevancia mediante **interacción tardía MaxSim**:
+
+$$
+S_{\text{MaxSim}}(Q, D) = \sum_{i=1}^{|Q|} \max_{j=1}^{|D|} \; \mathbf{q}_i^\top \mathbf{d}_j
+$$
+
+### Teoría de ANN Sublineal: HNSW y Cuantización por Producto (PQ)
+
+**1. Grafos Hierarchical Navigable Small World (HNSW):** HNSW construye una jerarquía multicapa de grafos de proximidad que generaliza las *skip lists* probabilísticas unidimensionales. Al insertar un vector $\mathbf{v}$, su capa máxima $\ell$ se muestrea de una distribución geométrica exponencialmente decreciente:
+
+$$
+\ell = \left\lfloor -\ln\big(\operatorname{unif}(0, 1)\big) \cdot m_L \right\rfloor, \qquad m_L = \frac{1}{\ln(M)}
+$$
+
+Las capas superiores dispersas contienen enlaces de largo alcance ("autopistas" para enrutamiento grueso); la capa $0$ aloja los $N$ vectores con hasta $2M$ vecinos cercanos elegidos mediante una heurística de diversidad angular. La búsqueda desciende vorazmente hasta la capa $1$ con haz $1$, y ejecuta búsqueda *best-first* en la capa $0$ manteniendo $ef_{\text{search}}$ candidatos activos.
+
+**2. Cuantización por Producto (PQ) y Cálculo Asimétrico de Distancias (ADC):** PQ particiona $\mathbf{x} \in \mathbb{R}^d$ en $M_{\text{pq}}$ subvectores disjuntos $\mathbf{x}^{(m)} \in \mathbb{R}^{d/M_{\text{pq}}}$, entrenando un diccionario $k$-medias $\mathcal{C}_m = \{\mathbf{c}_{m, 1}, \dots, \mathbf{c}_{m, K^*}\}$ independiente por subespacio (habitualmente $K^* = 256 = 2^8$, codificado en 1 byte). Cada vector del corpus se comprime a una tupla de $M_{\text{pq}}$ bytes $(i_1, \dots, i_{M_{\text{pq}}})$, reduciendo la memoria FP32 en un factor $\frac{4d}{M_{\text{pq}}}$. Dada una consulta *sin cuantizar* $\mathbf{q}$, **ADC** precalcula una pequeña tabla de consulta $T[m, k] = \|\mathbf{q}^{(m)} - \mathbf{c}_{m, k}\|_2^2$ en $O(K^* d)$ y aproxima la distancia a cualquier vector comprimido $\tilde{\mathbf{x}}$ con solo $M_{\text{pq}}$ sumas en tabla:
+
+$$
+\|\mathbf{q} - \tilde{\mathbf{x}}\|_2^2 \approx \sum_{m=1}^{M_{\text{pq}}} T\big[m,\, i_m(\mathbf{x})\big]
+$$
+
+### Complejidad Asintótica
+
+* **Barrido Plano Exacto:** Tiempo de consulta $O(N d)$, memoria $4 N d$ bytes (FP32).
+* **IVF-Flat ($n_{\text{list}} \approx \sqrt{N}$ clústeres de Voronoi, sondeando $n_{\text{probe}}$):** Tiempo $O(n_{\text{list}} d + \frac{n_{\text{probe}}}{n_{\text{list}}} N d)$, memoria $4 N d$ bytes.
+* **IVF-PQ ($M_{\text{pq}}$ subdiccionarios de tamaño $K^*$):** Tiempo $O(n_{\text{list}} d + K^* d + \frac{n_{\text{probe}}}{n_{\text{list}}} N M_{\text{pq}})$, memoria $N M_{\text{pq}}$ bytes (compresión típica de $32\times$–$64\times$).
+* **HNSW:** Complejidad esperada de búsqueda $O(ef_{\text{search}} \cdot M \cdot d \cdot \log N)$ bajo condiciones de mundo pequeño navegable; memoria $O(N(b_{\text{vec}} d + 8 M))$ bytes incluyendo listas de adyacencia (la capa 0 almacena hasta $2M$ identificadores uint32).
+
+---
+
+## 3. Arquitectura de Sistemas e Implementación en Producción
+
+Los motores de búsqueda vectorial en producción (FAISS, Qdrant, Milvus, Vespa, pgvectorscale) están fundamentalmente **limitados por el ancho de banda de memoria** y no por cómputo aritmético: leer 10 millones de vectores FP32 de dimensión 1024 exige transferir 40 GB por consulta. Por ello, las arquitecturas productivas implementan un **embudo en dos etapas**: (1) recorrer en RAM un grafo HNSW o DiskANN usando vectores fuertemente comprimidos (cuantización escalar INT8, PQ o cuantización binaria de 1 bit evaluada con instrucciones SIMD `VPOPCNTDQ` de distancia de Hamming) recuperando $R \cdot k$ candidatos ($R \in [4, 20]$), y (2) reevaluar esos $R \cdot k$ candidatos con vectores FP16/FP32 exactos leídos desde NVMe SSD o archivos mapeados en memoria.
+
+A continuación se presenta una implementación de referencia en PyTorch y NumPy para entrenamiento contrastivo Matryoshka InfoNCE y un cuantizador por producto con búsqueda ADC vectorizada.
 
 ```python
 import numpy as np
+import torch
+import torch.nn.functional as F
+from typing import Sequence, Tuple
 
-def buscar(consulta, documentos, top_k=2):
-    q = consulta / np.linalg.norm(consulta)
-    docs = documentos / np.linalg.norm(documentos, axis=1, keepdims=True)
-    puntuaciones = np.dot(docs, q)
-    mejores = np.argsort(puntuaciones)[::-1][:top_k]
-    return [(idx, puntuaciones[idx]) for idx in mejores]
 
-corpus = np.array([
-    [0.85, 0.12, 0.44, 0.20],  # Doc 0: Redes neuronales
-    [0.80, 0.15, 0.50, 0.18],  # Doc 1: Aprendizaje automático
-    [0.05, 0.95, 0.10, 0.88],  # Doc 2: Recetas de cocina
-])
-query = np.array([0.88, 0.11, 0.45, 0.19])  # "Inteligencia artificial"
+def matryoshka_infonce_loss(
+    queries: torch.Tensor,          # [B, D] embeddings de consulta sin normalizar
+    positives: torch.Tensor,        # [B, D] embeddings de claves positivas sin normalizar
+    dims: Sequence[int] = (64, 128, 256, 512),
+    tau: float = 0.05,
+) -> torch.Tensor:
+    """Pérdida simétrica Matryoshka InfoNCE sobre prefijos dimensionales anidados."""
+    B, D = queries.shape
+    labels = torch.arange(B, device=queries.device)  # [B] coincidencias en diagonal
+    total_loss = queries.new_tensor(0.0)
 
-for doc_id, puntaje in buscar(query, corpus):
-    print(f"Doc {doc_id} -> Afinidad: {puntaje:.4f}")
+    for m in dims:
+        assert m <= D, f"Dimensión Matryoshka {m} excede dimensión {D}"
+        q_m = F.normalize(queries[:, :m].float(), p=2, dim=-1)    # [B, m] en S^{m-1}
+        k_m = F.normalize(positives[:, :m].float(), p=2, dim=-1)  # [B, m] en S^{m-1}
+
+        logits = (q_m @ k_m.T) / tau                              # [B, B]
+        loss_q2k = F.cross_entropy(logits, labels)
+        loss_k2q = F.cross_entropy(logits.T, labels)
+        total_loss = total_loss + 0.5 * (loss_q2k + loss_k2q)
+
+    return total_loss / len(dims)
+
+
+class ProductQuantizerADC:
+    """Cuantización por Producto con tablas de consulta ADC (Asymmetric Distance)."""
+
+    def __init__(self, centroids: np.ndarray):
+        # centroids: [M_pq, K, d_sub] float32 aprendidos con k-medias por subespacio
+        self.centroids = centroids.astype(np.float32)
+        self.M_pq, self.K, self.d_sub = centroids.shape
+        self.d = self.M_pq * self.d_sub
+
+    def encode(self, vectors: np.ndarray) -> np.ndarray:
+        """Comprime vectores [N, d] float32 a códigos [N, M_pq] uint8."""
+        N = vectors.shape[0]
+        sub = vectors.reshape(N, self.M_pq, self.d_sub)           # [N, M_pq, d_sub]
+        codes = np.empty((N, self.M_pq), dtype=np.uint8)
+        for m in range(self.M_pq):
+            # Distancias L2 al cuadrado entre [N, d_sub] y [K, d_sub]
+            x = sub[:, m, :]                                      # [N, d_sub]
+            c = self.centroids[m]                                 # [K, d_sub]
+            dists = (
+                np.sum(x * x, axis=1, keepdims=True)
+                + np.sum(c * c, axis=1, keepdims=True).T
+                - 2.0 * (x @ c.T)
+            )                                                     # [N, K]
+            codes[:, m] = np.argmin(dists, axis=1).astype(np.uint8)
+        return codes                                              # [N, M_pq]
+
+    def search_adc(
+        self,
+        query: np.ndarray,          # [d] float32 consulta exacta sin cuantizar
+        codes: np.ndarray,          # [N, M_pq] códigos uint8 de la base de datos
+        top_k: int = 10,
+    ) -> Tuple[np.ndarray, np.ndarray]:
+        """Puntúa N vectores comprimidos mediante O(M_pq) lecturas en tabla por ítem."""
+        q_sub = query.reshape(self.M_pq, self.d_sub)              # [M_pq, d_sub]
+        # Precalcular tabla de consulta [M_pq, K] de distancias cuadráticas
+        diff = self.centroids - q_sub[:, None, :]                 # [M_pq, K, d_sub]
+        lut = np.sum(diff * diff, axis=-1)                        # [M_pq, K]
+
+        # Sumar M_pq distancias para los N ítems sin descomprimir vectores
+        subspace_idx = np.arange(self.M_pq)[None, :]              # [1, M_pq]
+        approx_dists = lut[subspace_idx, codes].sum(axis=1)       # [N]
+
+        idx = np.argpartition(approx_dists, top_k)[:top_k]        # Selección parcial O(N)
+        order = idx[np.argsort(approx_dists[idx])]
+        return order, approx_dists[order]
 ```
 
----
-
-## 3. Dónde se usa hoy en la vida real
-
-* **Generación Aumentada por Recuperación (RAG):** Los asistentes corporativos convierten manuales y políticas en embeddings para recuperar el fragmento idóneo antes de contestar, reduciendo alucinaciones.
-* **Comercio electrónico:** Al buscar "zapatillas impermeables", el sistema localiza calzado de montaña aunque la ficha comercial no use esas palabras exactas.
-* **Sistemas de recomendación:** Spotify o Netflix sitúan usuarios y contenidos en el mismo mapa para sugerir canciones o películas según su cercanía vectorial.
-* **Búsqueda multimodal:** Con modelos como CLIP (OpenAI, 2021), fotos y textos conviven en un espacio compartido, permitiendo buscar imágenes mediante lenguaje natural.
-* **Prevención de fraudes:** Operaciones inusuales con tarjeta generan vectores apartados del patrón habitual del cliente, activando alertas preventivas.
+**Notas de Ingeniería en Producción:**
+* **Normalización y Logits en FP32:** Ejecute siempre `F.normalize` y la matriz de similitud `q @ k.T / tau` en FP32. Con $\tau = 0.02$, los logits abarcan $[-50, 50]$, induciendo desbordamiento o ruido de cuantización grave en FP16.
+* **Recolección Distribuida de Negativos:** Dado que la cota de información mutua de InfoNCE crece como $\log B$, el entrenamiento multi-GPU utiliza `all_gather` con preservación de gradiente (`GradCache` o `torch.distributed.nn.all_gather`) para ampliar los negativos del lote de $B$ a $W \cdot B$ en $W$ GPUs.
+* **Cuantización Binaria + Reevaluación:** Sustituir FP32 por $\operatorname{sign}(\mathbf{v}) \in \{0, 1\}^d$ reduce vectores de 1024 dimensiones de 4.096 bytes a 128 bytes ($32\times$). Combinada con sobremuestreo $10\times$ y reevaluación exacta en FP16, alcanza habitualmente Recall@10 superior al 95% en modelos isotrópicos de alta dimensión ($d \ge 1024$).
 
 ---
 
-## 4. Qué hace bien, qué falla y qué riesgos tiene
+## 4. Benchmarks Empíricos, Compromisos y Modos de Fallo
 
-| Método | Principio operativo | Velocidad | Precisión (*Recall*) | Memoria RAM | Escala recomendada |
+| Arquitectura de Índice | RAM para 10M × 1024-d | Complejidad de Consulta | Recall@10 Típico | Inserciones / Borrados | Régimen Óptimo en Producción |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Exacto (Flat)** | Compara la consulta con todos los vectores | Lenta | 100% | Mínima | Menos de 100.000 |
-| **IVF** | Agrupa en celdas y revisa solo las más próximas | Rápida | Media-Alta (85%-95%) | Bajo | De 100.000 a 10 millones |
-| **HNSW** | Grafos jerárquicos de largo y corto alcance | Ultrarrápida | Muy alta (95%-99%) | Alto (grafo en RAM) | De 1 a 50 millones |
-| **PQ** | Comprime vectores dividiéndolos en subvectores | Ultrarrápida | Moderada (75%-90%) | Muy bajo (ahorro 90%) | Cientos de millones |
+| **Flat (FP32 Exacto)** | ~41.0 GB | $O(N d)$ | 100.0% | Instantáneos | Corpus pequeños ($N < 10^5$) o evaluación exacta |
+| **IVF-Flat (FP16)** | ~20.5 GB | $O(n_{\text{list}} d + \frac{n_{\text{probe}}}{n_{\text{list}}} N d)$ | 95–99% | Sencillos (añadir a clúster) | Escala media con consumo de memoria predecible |
+| **IVF-PQ ($M_{\text{pq}}=128$, 8 bits)** | ~1.3 GB | $O(n_{\text{list}} d + K^* d + \frac{n_{\text{probe}}}{n_{\text{list}}} N M_{\text{pq}})$ | 80–92% (96%+ con rescore) | Exige reagrupación periódica | Escala de miles de millones con RAM acotada |
+| **HNSW (FP16 / SQ8)** | ~23 GB (FP16) / ~13 GB (SQ8) | $O(ef \cdot M \cdot d \cdot \log N)$ | 96–99.5% | Inserción rápida; borrado lógico | RAG productivo de baja latencia (<5 ms p99) y alto *recall* |
+| **DiskANN (Vamana + PQ)** | ~1.5 GB RAM + ~22 GB NVMe | $O(L_{\text{beam}} \cdot R \cdot \text{E/S SSD})$ | 95–98% | Soportados (FreshDiskANN) | Corpus de 100M–1B vectores rentables sobre SSD NVMe |
+| **HNSW Binario + Rescore** | ~3.0 GB RAM (+ FP16 en SSD) | $O(ef \cdot M \cdot \frac{d}{64} \log N)$ | 94–97% (sobremuestreo $10\times$) | Igual que HNSW | Plataformas SaaS multi-inquilino con $d \ge 1024$ |
 
-### Limitaciones y riesgos principales
+> **Modo de fallo:** **Anisotropía y Efecto de Cono Representacional.** Ethayarajh (2019) demostró que los estados ocultos crudos de modelos de lenguaje autorregresivos o enmascarados no llenan $\mathbb{S}^{d-1}$ de forma isotrópica, sino que colapsan en un cono estrecho donde oraciones no relacionadas exhiben similitud coseno $> 0.8$. Indexar directamente *embeddings* de LLMs sin adaptación contrastiva destruye el *recall* de ANN. El ajuste con InfoNCE (presión de uniformidad) o blanqueamiento posentrenamiento restaura la isotropía.
 
-* **Efecto cono (anisotropía):** En varios modelos, los vectores se concentran en un cono estrecho, arrojando similitudes altas entre frases inconexas.
-* **Maldición de la dimensión:** En espacios de cientos de dimensiones, las distancias entre puntos tienden a uniformarse, exigiendo calibraciones finas.
-* **Costes de infraestructura:** Mantener grafos HNSW en memoria RAM encarece los servidores a medida que el catálogo crece a decenas de millones.
-* **Propagación de sesgos:** Al alimentarse de la web, los embeddings pueden heredar y amplificar prejuicios sociales y laborales.
+> **Modo de fallo:** **Fenómeno de *Hubness* en Alta Dimensión.** Conforme crece $d$, la distribución del número de veces que un punto aparece entre los $k$ vecinos más cercanos de otros vectores se vuelve fuertemente asimétrica hacia la derecha (Radovanović et al., 2010). Una fracción diminuta de vectores "concentradores" (*hubs*) —usualmente pasajes genéricos cercanos al centroide de la variedad— contaminan los resultados top-$k$ de consultas no relacionadas. El escalado local de similitud cruzada (CSLS) penaliza estos concentradores restando la similitud media de cada vector con su propio vecindario de tamaño $K$: $\operatorname{CSLS}(\mathbf{q}, \mathbf{v}) = 2\cos(\mathbf{q}, \mathbf{v}) - r_T(\mathbf{q}) - r_S(\mathbf{v})$.
+
+> **Modo de fallo:** **Desconexión de Grafos HNSW bajo Filtros de Metadatos.** Las consultas productivas combinan búsqueda vectorial con predicados estructurados (p. ej., `tenant_id = 42 AND fecha >= '2026-01-01'`). El posfiltrado falla drásticamente cuando la selectividad es baja (un 0.5% de filas válidas deja vacíos los 100 primeros candidatos sin filtrar). Por el contrario, el prefiltrado ingenuo durante el recorrido de HNSW fragmenta la conectividad del grafo atrapando la búsqueda voraz en callejones sin salida. Los motores productivos lo resuelven con **planificadores conscientes de cardinalidad**: conmutan a barrido filtrado sobre índice invertido bajo un umbral de selectividad (<1–2%), particionan subgrafos por inquilino o emplean recorridos de dos saltos conscientes de predicados (ACORN).
+
+**Fronteras Abiertas de Investigación:** La investigación actual examina **cotas teóricas de expresividad de vectores únicos** (mostrando que el producto interno de dimensión fija $d$ no puede representar combinaciones arbitrarias de intersecciones multidocumento más allá de rango $d$), **recuperación visual multivector de documentos** (ColPali / ColQwen aplicando MaxSim de ColBERT directamente sobre parches de páginas PDF sin OCR frágil) e **índices unificados disperso-densos** que fusionan expansión léxica neuronal (SPLADE) con vectores Matryoshka.
 
 ---
 
-## 5. Temas relacionados
+## 5. Autoevaluación de Nivel Posgrado
 
-* **Generación Aumentada por Recuperación (RAG):** Enlace de bases vectoriales con modelos de lenguaje para asegurar respuestas verídicas.
-* **Modelos de Lenguaje Grande (LLMs) y Atención:** Redes profundas que extraen embeddings dinámicos según el contexto.
-* **Reducción de Dimensionalidad (t-SNE, UMAP, PCA):** Métodos matemáticos para proyectar vectores a planos 2D o 3D y visualizarlos.
-* **Bases de Datos Vectoriales:** Motores especializados (Milvus, Qdrant, Chroma, pgvector) para indexar y consultar embeddings a escala.
+:::exercise Ponderación del Gradiente por Temperatura en Negativos Difíciles de InfoNCE
+Considere una consulta $\mathbf{q} \in \mathbb{S}^{d-1}$ con clave positiva $\mathbf{k}^+$ y $B - 1$ claves negativas $\{\mathbf{k}_j^-\}_{j=1}^{B-1}$, todas sobre $\mathbb{S}^{d-1}$. Sean $s^+ = \mathbf{q}^\top \mathbf{k}^+$, $s_j^- = \mathbf{q}^\top \mathbf{k}_j^-$ y las probabilidades softmax:
+$$
+p^+ = \frac{\exp(s^+ / \tau)}{Z}, \qquad p_j^- = \frac{\exp(s_j^- / \tau)}{Z}, \qquad Z = \exp(s^+ / \tau) + \sum_{j=1}^{B-1} \exp(s_j^- / \tau)
+$$
+Calcule el gradiente exacto $\nabla_{\mathbf{q}} \mathcal{L}_{\text{InfoNCE}}$ (antes de proyectar al espacio tangente de $\mathbb{S}^{d-1}$) y explique cuantitativamente cómo reducir $\tau \to 0^+$ concentra la optimización sobre los negativos difíciles.
+:::solution
+Escribimos la pérdida para una consulta como $\mathcal{L} = -\frac{s^+}{\tau} + \log Z$. Diferenciando respecto a $\mathbf{q}$ por la regla de la cadena ($\nabla_{\mathbf{q}} s^+ = \mathbf{k}^+$ y $\nabla_{\mathbf{q}} s_j^- = \mathbf{k}_j^-$):
+
+$$
+\begin{aligned}
+\nabla_{\mathbf{q}} \mathcal{L} &= -\frac{1}{\tau}\,\mathbf{k}^+ + \frac{1}{Z} \left( \frac{1}{\tau}\exp(s^+/\tau)\,\mathbf{k}^+ + \sum_{j=1}^{B-1} \frac{1}{\tau}\exp(s_j^-/\tau)\,\mathbf{k}_j^- \right) \\
+&= -\frac{1}{\tau}(1 - p^+)\,\mathbf{k}^+ + \frac{1}{\tau}\sum_{j=1}^{B-1} p_j^- \,\mathbf{k}_j^-
+\end{aligned}
+$$
+
+Obsérvese que $\sum_{j=1}^{B-1} p_j^- = 1 - p^+$. Así, el gradiente repulsivo aleja $\mathbf{q}$ de una combinación convexa de los negativos ponderada por sus pesos softmax relativos $w_j = \frac{p_j^-}{\sum_r p_r^-} = \frac{\exp(s_j^- / \tau)}{\sum_r \exp(s_r^- / \tau)}$. Conforme $\tau \to 0^+$, $w_j$ converge a una delta de Dirac concentrada en $j^* = \arg\max_j s_j^-$ (el negativo más difícil). Aunque esto afila la separación fina, elegir $\tau$ demasiado pequeño desestabiliza el entrenamiento ante cualquier falso negativo en el lote, ya que un solo negativo mal etiquetado domina todo el gradiente repulsivo.
+:::
+
+:::exercise Ingeniería de Memoria para 100 Millones de Embeddings de Dimensión 1536
+Un motor de búsqueda en producción debe indexar $N = 10^8$ vectores unitarios de dimensión $d = 1536$. Calcule la huella exacta de memoria bruta (en GB, usando $1\text{ GB} = 10^9\text{ bytes}$) para:
+1. Almacenamiento exacto Flat en FP32.
+2. Grafo HNSW en memoria con vectores FP16 y $M = 16$ (asumiendo que la capa 0 guarda $2M = 32$ IDs uint32 de 4 bytes por nodo y las capas superiores añaden un overhead $\approx 1/(M-1)$).
+3. Cuantización por Producto con $M_{\text{pq}} = 96$ subespacios y $K^* = 256$ centroides por subespacio (códigos de 8 bits), más el tamaño del propio diccionario de centroides.
+:::solution
+1. **Flat FP32 exacto (4 bytes/flotante):**
+   $$
+   \text{RAM}_{\text{Flat}} = 10^8 \times 1536 \times 4\text{ bytes} = 6.144 \times 10^{11}\text{ bytes} = 614.4\text{ GB}
+   $$
+
+2. **HNSW (vectores FP16 + listas de adyacencia, $M = 16$):**
+   * Vectores FP16 (2 bytes/flotante): $10^8 \times 1536 \times 2 = 307.2\text{ GB}$.
+   * Enlaces de capa 0 ($2M = 32$ IDs uint32 $\times 4\text{ bytes} = 128\text{ bytes/nodo}$): $10^8 \times 128 = 12.8\text{ GB}$.
+   * Sobrecarga de capas superiores ($\approx \frac{M \times 4}{M - 1} \approx 4.27\text{ bytes/nodo}$): $\approx 0.43\text{ GB}$.
+   * **Total HNSW-FP16:** $\approx 320.4\text{ GB}$ (requiriendo un clúster distribuido de RAM).
+
+3. **Cuantización por Producto ($M_{\text{pq}} = 96$, $K^* = 256$, $d_{\text{sub}} = 1536 / 96 = 16$):**
+   * Códigos comprimidos ($1\text{ byte/subespacio} \implies 96\text{ bytes/vector}$):
+     $$
+     10^8 \times 96\text{ bytes} = 9.6\text{ GB}
+     $$
+   * Almacenamiento del diccionario ($M_{\text{pq}} \times K^* \times d_{\text{sub}}$ flotantes FP32):
+     $$
+     96 \times 256 \times 16 \times 4\text{ bytes} = 1{,}572{,}864\text{ bytes} \approx 1.57\text{ MB}
+     $$
+   * **Total PQ:** $\approx 9.60\text{ GB}$ — una **compresión de $64\times$** frente a Flat FP32, capaz de residir en un único servidor estándar combinado con reevaluación exacta en NVMe.
+:::
+
+:::exercise Concentración de Productos Internos en la Hiperesfera de Alta Dimensión
+Suponga que dos vectores $\mathbf{u}, \mathbf{v}$ se muestrean independiente y uniformemente de la hiperesfera unitaria $\mathbb{S}^{d-1}$.
+1. Calcule exactamente $\mathbb{E}[\mathbf{u}^\top \mathbf{v}]$ y $\operatorname{Var}(\mathbf{u}^\top \mathbf{v})$.
+2. Usando este resultado, compare la desviación estándar de la similitud coseno aleatoria en $d = 64$ frente a $d = 1536$, y explique por qué los umbrales fijos de similitud coseno (p. ej., "aceptar si $\cos > 0.75$") no son transferibles entre modelos ni dimensiones.
+:::solution
+1. **Media y Varianza:**
+   Por invarianza rotacional de la medida uniforme en $\mathbb{S}^{d-1}$, fijamos sin pérdida de generalidad $\mathbf{u} = \mathbf{e}_1 = (1, 0, \dots, 0)^\top$. Entonces $\mathbf{u}^\top \mathbf{v} = v_1$.
+   * Por simetría ($v_1 \stackrel{d}{=} -v_1$), $\mathbb{E}[v_1] = 0$.
+   * Como $\|\mathbf{v}\|_2^2 = \sum_{i=1}^d v_i^2 = 1$ idénticamente y todas las coordenadas $v_1, \dots, v_d$ son idénticamente distribuidas por simetría permutacional:
+     $$
+     1 = \mathbb{E}\!\left[\sum_{i=1}^d v_i^2\right] = d\,\mathbb{E}[v_1^2] \implies \operatorname{Var}(\mathbf{u}^\top \mathbf{v}) = \mathbb{E}[v_1^2] = \frac{1}{d}
+     $$
+
+2. **Comparación e implicación práctica:**
+   * Para $d = 64$: $\sigma = 1/\sqrt{64} = 0.125$.
+   * Para $d = 1536$: $\sigma = 1/\sqrt{1536} \approx 0.0255$.
+   En alta dimensión, los pares aleatorios se concentran estrechamente cerca de la ortogonalidad ($0 \pm 2/\sqrt{d}$), reduciendo el piso de ruido casi $5\times$ al pasar de $d=64$ a $d=1536$. Además, cada modelo posee un grado propio de anisotropía y calibración de temperatura que desplaza su media base lejos de $0$. Por ello, los umbrales de corte en producción deben calibrarse empíricamente por modelo mediante curvas precisión-exhaustividad de validación (o normalización $z$), nunca codificarse como constantes universales.
+:::
+
+---
+
+## 6. Literatura Primaria y Referencias
+
+1. **Jégou, H., Douze, M., & Schmid, C.** (2011). Product quantization for nearest neighbor search. *IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)*, 33(1), 117–128.
+2. **Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J.** (2013). Distributed representations of words and phrases and their compositionality. *Advances in Neural Information Processing Systems (NeurIPS)*, 26, 3111–3119.
+3. **Oord, A. v. d., Li, Y., & Vinyals, O.** (2018). Representation learning with contrastive predictive coding. [arXiv:1807.03748](https://arxiv.org/abs/1807.03748).
+4. **Malkov, Y. A., & Yashunin, D. A.** (2020). Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. *IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)*, 42(4), 824–836.
+5. **Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t.** (2020). Dense passage retrieval for open-domain question answering. *Empirical Methods in Natural Language Processing (EMNLP)*, 6769–6781. [arXiv:2004.04906](https://arxiv.org/abs/2004.04906).
+6. **Wang, T., & Isola, P.** (2020). Understanding contrastive representation learning through alignment and uniformity on the hypersphere. *International Conference on Machine Learning (ICML)*, PMLR 119, 9929–9939.
+7. **Khattab, O., & Zaharia, M.** (2020). ColBERT: Efficient and effective passage search via contextualized late interaction over BERT. *Proceedings of the 43rd International ACM SIGIR Conference*, 39–48.
+8. **Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., ... & Farhadi, A.** (2022). Matryoshka representation learning. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 30233–30249.

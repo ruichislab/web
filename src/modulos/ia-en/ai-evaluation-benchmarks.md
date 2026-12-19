@@ -1,105 +1,348 @@
-# Model Evaluation and Benchmarks in Artificial Intelligence
+# Model Evaluation, Statistical Psychometrics, and Benchmark Theory
 
-Determining whether an artificial intelligence system truly understands a task or is merely improvising fluently is one of the greatest technical challenges in modern computing. Measuring a language model's performance goes far beyond counting right answers on a school quiz: it requires testing its logic in unforeseen situations, verifying that its code compiles without bugs, and checking that it does not fabricate dangerous information when interacting with real people.
+Measuring the true capabilities of foundation models is one of the central scientific bottlenecks in modern artificial intelligence. Unlike classical supervised classifiers evaluated on clean i.i.d. test splits, frontier language and multimodal models exhibit open-ended generative behavior, absorb vast portions of the public internet during pretraining (invalidating static test sets via **data contamination**), and display systematic discrepancies between surface fluency and factual reliability. Rigorous evaluation therefore requires statistical measurement theory: minimum-variance unbiased estimators for stochastic code synthesis ($\text{pass@}k$), latent-trait psychometric models (**Bradley-Terry** maximum likelihood and style-controlled preference arenas), proper scoring rules for probability calibration (**ECE** and **Brier score**), and paired hypothesis testing with contamination audits.
 
-> **In short:** Evaluating an artificial intelligence means putting it through theoretical exams, practical programming challenges, and blind head-to-head duels to measure whether it genuinely reasons and solves problems or simply memorized answers from the internet.
-
----
-
-## 1. Origins and Intuitive Explanation
-
-Imagine you need to hire an auto mechanic. If you only give them a ten-question multiple-choice written test whose answers anyone can look up online, they will probably earn a perfect score after memorizing the key the night before. Yet that does not guarantee they can fix a broken transmission in a real garage. To verify true skill, you have to put them in front of a faulty engine, hand them tools, and watch whether they diagnose the fault and get the car running.
-
-Language model evaluation followed a remarkably similar path. In 2002, an IBM research team led by Kishore Papineni introduced BLEU (*Bilingual Evaluation Understudy*) to score machine translations. Two years later, in 2004, Chin-Yew Lin introduced ROUGE (*Recall-Oriented Understudy for Gisting Evaluation*) to evaluate text summaries. Both tools measured exact word overlap between machine-generated text and a human-written reference answer. If the model used a valid synonym absent from the reference key, the metric penalized it as if it were a serious mistake.
-
-When large models built on the Transformer architecture (introduced in 2017 by Ashish Vaswani and colleagues at Google) arrived, machines stopped limiting themselves to translating isolated sentences. They began drafting contracts, diagnosing code, and debating complex ideas. To gauge these new abilities, the research community built standardized test suites called *benchmarks*. In 2020, Dan Hendrycks and a team at the University of California, Berkeley launched MMLU (*Massive Multitask Language Understanding*), a battery of thousands of multiple-choice questions spanning 57 academic subjects, from moral philosophy to advanced calculus.
-
-A classic problem articulated in 1975 by British economist Charles Goodhart quickly surfaced: when a measure becomes a target, it ceases to be a good measure. Because models are trained on billions of web pages, many evaluation texts ended up inside their training data (a phenomenon known as data contamination). Models earned stellar scores not because they could reason, but because they had already read the exam during training. This shortcoming drove the shift toward interactive tests where memorization is no longer enough: writing code that compiles and passes unit tests, or competing in blind matchups judged by real users.
+> **Key Insight:** A benchmark score is not an intrinsic property of a model; it is a noisy statistical estimator whose construct validity depends jointly on uncontaminated test items, an unbiased aggregation metric, calibrated uncertainty intervals, and immunity to surface-level confounders such as response verbosity or prompt formatting.
 
 ---
 
-## 2. How It Works Under the Hood
+## 1. Historical Context & Formal Problem Statement
 
-Rigorously evaluating a modern model combines five complementary methodologies:
+Evaluation methodology in NLP and AI evolved through four paradigm shifts driven by rapid benchmark saturation:
+1. **Surface-Overlap Metrics and Discriminative Suites (2002–2020):** Early generation benchmarks relied on $n$-gram overlap against reference strings (BLEU, ROUGE), while understanding suites (GLUE, SuperGLUE) aggregated classification tasks. Both broke down once pretrained Transformers surpassed human baseline scores via spurious dataset artifacts.
+2. **Broad Knowledge and Holistic Multi-Metric Evaluation (2021–2023):** **MMLU** (Hendrycks et al., 2021) spanned 57 academic subjects in multiple-choice format, while Stanford's **HELM** (Liang et al., 2023) established that accuracy alone is insufficient—requiring simultaneous reporting of calibration, robustness, fairness, efficiency, and toxicity across standardized scenarios.
+3. **Execution-Based Verification (2021–2024):** To eliminate subjective grading in software engineering, **HumanEval** (Chen et al., 2021) evaluated synthesized Python functions against hidden unit tests via the unbiased $\text{pass@}k$ estimator, later scaled to full GitHub repository issue resolution in **SWE-bench** (Jimenez et al., 2024).
+4. **Blind Human Preference Arenas and Dynamic Benchmarks (2023–present):** Recognizing that static multiple-choice tests fail to capture real-world conversational utility, **Chatbot Arena** (Chiang et al., 2024) crowdsourced millions of blind pairwise human battles aggregated via the Bradley-Terry model, while **GPQA** (Rein et al., 2024) and **LiveBench** countered contamination using graduate-level "Google-proof" questions and continuously refreshed test items.
 
-### A. Intrinsic Metrics: Cross-Entropy and Perplexity
-During training, a model predicts the next token in a sequence of text. Cross-entropy measures the average error of those statistical predictions. Taking the natural exponential of that error gives perplexity (PPL):
+Formally, let $\mathcal{M} = \{m_1, \dots, m_M\}$ be a set of candidate models evaluated on a task distribution $\mathcal{D}$ over items $x \sim \mathcal{D}$, with stochastic sampling policy $\pi_m(y \mid x)$ and grading functional $g(x, y) \in [0, 1]$ (or pairwise preference oracle $O(x, y_A, y_B) \in \{0, 1\}$). The evaluation problem is to construct an estimator $\hat{\theta}_m$ of true out-of-distribution capability $\theta_m = \mathbb{E}_{x \sim \mathcal{D}, y \sim \pi_m}[g(x, y)]$ together with a valid $(1 - \alpha)$ confidence interval, minimizing bias from finite sampling, judge confounders, and pretraining contamination.
 
-```text
-Average cross-entropy: L = - (1 / N) × ∑ log(P(token_i | previous_tokens))
-Perplexity:            PPL = exp(L)
-```
+---
 
-Perplexity represents how many equally likely candidate tokens the model weighs on average at each step. A perplexity of 8 means the model is effectively choosing among roughly 8 plausible options; the lower the number, the greater its statistical certainty. Note that perplexity cannot be compared directly across models that use different vocabularies or tokenizers, since splitting text into smaller fragments yields an artificial mathematical advantage.
+## 2. Mathematical Foundations & Formalism
 
-### B. Execution Tests and the pass@k Metric
-In programming tasks, looking plausible is not enough: code must execute and pass real tests. In July 2021, Mark Chen and the OpenAI team introduced the HumanEval dataset alongside the pass@k metric. To test whether a model codes reliably without depending on a lucky break, it generates several independent solutions (n) for the same problem, and we compute the probability that at least one correct solution appears in a sample of size k:
+### Notation
 
-```text
-pass@k = 1 - [ C(n - c, k) ÷ C(n, k) ]
-```
+| Symbol | Space / Shape | Interpretation |
+| :--- | :--- | :--- |
+| $n, c, k$ | $\mathbb{N}^3$ ($k \le n, c \le n$) | Total generated samples, passing samples, and evaluation budget per problem |
+| $\text{pass@}k$ | $[0, 1]$ | Probability that at least one of $k$ independent samples passes all unit tests |
+| $\xi \in \mathbb{R}^M$ | $\mathbb{R}^M$ | Latent Bradley-Terry skill vector across $M$ models |
+| $R_i$ | $\mathbb{R}$ | Elo-scaled rating of model $i$ ($R_i = \frac{400}{\ln 10} \xi_i + R_0$) |
+| $P(i \succ j)$ | $(0, 1)$ | Probability that model $i$ beats model $j$ in a blind pairwise comparison |
+| $z_t$ | $\mathbb{R}^p$ | Style covariate difference vector (e.g., response length, markdown density) |
+| $\hat{p}_i, y_i$ | $[0, 1], \{0, 1\}$ | Predicted confidence probability and binary correctness outcome |
+| $I_b$ | Subset of $\{1, \dots, N\}$ | Indices falling in confidence bin $b \in \{1, \dots, B\}$ |
+| $\operatorname{ECE}$ | $[0, 1]$ | Expected Calibration Error |
+| $\Delta_{\text{order}}$ | $\mathbb{R}$ | Log-likelihood gap between canonical and permuted dataset orderings |
 
-Here, n is the total number of generated solutions, c is how many passed all unit tests, and C(a, b) is the binomial coefficient.
+### 2.1 Unbiased $\text{pass@}k$ Estimator for Stochastic Generation
+
+When evaluating code or mathematical synthesis under stochastic sampling ($\tau > 0$), a natural metric is the probability that at least one of $k$ independent rollouts solves a given problem. If a model's true per-sample pass probability on problem $x$ is $p \in [0, 1]$, then $\text{pass@}k(x) = 1 - (1 - p)^k$.
+
+A naive plug-in estimator generates $n$ samples, observes $c$ successes, computes $\hat{p} = c/n$, and outputs $1 - (1 - \hat{p})^k$. Because $f(p) = 1 - (1 - p)^k$ is strictly concave for $k \ge 2$, Jensen's inequality guarantees $\mathbb{E}[1 - (1 - \hat{p})^k] < 1 - (1 - p)^k$—the plug-in estimator is **systematically downward biased** with high variance.
+
+> **Theorem:** **Minimum-Variance Unbiased Estimator of $\text{pass@}k$ (Chen et al., 2021).** Draw $n \ge k$ independent samples from $\pi_m(\cdot \mid x)$ and let $c \in \{0, \dots, n\}$ be the number of correct samples. The estimator:
+> $$
+> \widehat{\text{pass@}k}(n, c) = 1 - \frac{\binom{n - c}{k}}{\binom{n}{k}} = 1 - \prod_{j=0}^{k-1} \left(1 - \frac{c}{n - j}\right)
+> $$
+> (defined as $1$ whenever $n - c < k$) is an **unbiased** estimator of $1 - (1 - p)^k$ with strictly lower variance than taking a single draw of size $k$.
+
+**Proof:** Conditioned on $c$, choosing $k$ samples uniformly without replacement from the $n$ i.i.d. samples yields a subset identical in distribution to $k$ fresh i.i.d. samples. The indicator $Z$ that all $k$ chosen samples fail has conditional expectation $\mathbb{E}[Z \mid c] = \frac{\binom{n-c}{k}}{\binom{n}{k}}$. By the Law of Iterated Expectations, $\mathbb{E}\!\left[1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}\right] = 1 - \mathbb{E}[Z] = 1 - (1 - p)^k$. Moreover, by the Rao-Blackwell theorem, conditioning on the complete sufficient statistic $c$ strictly minimizes variance. $\blacksquare$
+
+### 2.2 Bradley-Terry Skill Modeling and Style-Controlled Arenas
+
+Online Elo updates are order-dependent and suffer high variance when models join asynchronously. Modern arenas (Chiang et al., 2024) instead fit the static **Bradley-Terry (BT)** model via maximum likelihood over $T$ observed pairwise outcomes $\{(i_t, j_t, y_t)\}_{t=1}^T$, where $y_t = 1$ if model $i_t$ defeats $j_t$ and $0$ otherwise (ties can be modeled via Davidson's extension or split $0.5/0.5$).
+
+> **Definition:** **Bradley-Terry Preference Model (Bradley & Terry, 1952).** Assigning each model $i \in \{1, \dots, M\}$ a latent log-strength parameter $\xi_i \in \mathbb{R}$, the pairwise win probability is logistic in the skill difference:
+> $$
+> P(i \succ j) = \sigma(\xi_i - \xi_j) = \frac{1}{1 + \exp\!\left(-(\xi_i - \xi_j)\right)}.
+> $$
+> Mapping $\xi_i$ to the standard 400-point Elo scale uses $R_i = \frac{400}{\ln 10} \xi_i + R_0 \approx 173.718\,\xi_i + R_0$, so a $400$-point Elo advantage corresponds to $10:1$ win odds ($P = 10/11 \approx 90.9\%$).
+
+Maximizing the log-likelihood over $T$ battles minimizes a **strictly convex** cross-entropy objective (anchored by fixing $\xi_1 = 0$ or $\sum_i \xi_i = 0$):
+
+$$
+\mathcal{L}_{\text{BT}}(\xi) = -\sum_{t=1}^{T} \left[ y_t \log \sigma(\xi_{i_t} - \xi_{j_t}) + (1 - y_t) \log \sigma(\xi_{j_t} - \xi_{i_t}) \right].
+$$
+
+Because human raters exhibit strong stylistic biases (preferring longer, markdown-formatted responses regardless of factual accuracy), **Style-Controlled Bradley-Terry** augments the linear predictor with standardized style-difference covariates $z_t \in \mathbb{R}^p$ (token length ratio, header count, bullet list count):
+
+$$
+P(i_t \succ j_t \mid z_t) = \sigma\!\left(\xi_{i_t} - \xi_{j_t} + \beta^\top z_t\right).
+$$
+
+Jointly estimating $(\hat{\xi}, \hat{\beta})$ isolates intrinsic reasoning quality $\hat{\xi}$ from verbosity gaming $\hat{\beta}^\top z_t$. Uncertainty intervals are computed via non-parametric bootstrap resampling over the $T$ duels or via the inverse Fisher information matrix $\mathcal{I}(\hat{\xi})^{-1}$.
+
+### 2.3 Probability Calibration: ECE and Proper Scoring Rules
+
+A model is **perfectly calibrated** if its stated confidence matches its empirical accuracy: $P(Y = 1 \mid \hat{P} = p) = p$ for all $p \in [0, 1]$. Given $N$ evaluation items partitioned into $B$ disjoint confidence bins $I_b = \left(\frac{b-1}{B}, \frac{b}{B}\right]$:
+
+$$
+\operatorname{ECE} = \sum_{b=1}^{B} \frac{|I_b|}{N} \left| \operatorname{acc}(I_b) - \operatorname{conf}(I_b) \right|,
+$$
+
+where $\operatorname{acc}(I_b) = \frac{1}{|I_b|}\sum_{i \in I_b} y_i$ and $\operatorname{conf}(I_b) = \frac{1}{|I_b|}\sum_{i \in I_b} \hat{p}_i$. Complementarily, the **Brier Score** is a strictly proper scoring rule that admits the exact **Murphy decomposition**:
+
+$$
+\operatorname{Brier} = \frac{1}{N} \sum_{i=1}^{N} (\hat{p}_i - y_i)^2 = \underbrace{\sum_{b=1}^{B} \frac{|I_b|}{N}\left(\operatorname{conf}(I_b) - \operatorname{acc}(I_b)\right)^2}_{\text{Reliability (Calibration Error)}} - \underbrace{\sum_{b=1}^{B} \frac{|I_b|}{N}\left(\operatorname{acc}(I_b) - \bar{y}\right)^2}_{\text{Resolution}} + \underbrace{\bar{y}(1 - \bar{y})}_{\text{Uncertainty}}.
+$$
+
+Crucially, while RLHF post-training often improves accuracy (raising resolution), it collapses entropy over logits, pushing $\hat{p}_i \to 0.99$ even on incorrect answers and severely inflating both ECE and the Reliability term of the Brier Score (Kadavath et al., 2022).
+
+### 2.4 Statistical Contamination Auditing & Paired Significance Testing
+
+1. **Exchangeability Contamination Audit (Oren et al., 2024):** Under an uncontaminated model, an unordered benchmark test split $X = (x_1, \dots, x_m)$ is exchangeable: the model should assign identical average log-likelihood to the canonical published file ordering $X_{\text{canon}}$ and to random shuffles $X_\pi$. Observing a positive log-likelihood advantage $\Delta_{\text{order}} = \log P_\theta(X_{\text{canon}}) - \frac{1}{K}\sum_{r=1}^K \log P_\theta(X_{\pi_r})$ yields a distribution-free permutation $p$-value proving verbatim test-set memorization.
+2. **Paired Variance Reduction (Miller, 2024):** When comparing two models $A$ and $B$ on the *exact same* $N$ benchmark questions, treating their accuracies as independent drastically overestimates standard error. Let $d_i = g(x_i, y_i^A) - g(x_i, y_i^B) \in \{-1, 0, +1\}$. The exact paired standard error is:
+   $$
+   \operatorname{SE}_{\text{paired}}(\bar{d}) = \sqrt{\frac{1}{N(N-1)} \sum_{i=1}^{N} (d_i - \bar{d})^2},
+   $$
+   which shrinks dramatically whenever $A$ and $B$ succeed and fail on correlated hard questions—often cutting required test-set size $N$ by $3\times\text{--}5\times$ for the same statistical power.
+
+### 2.5 Exact Asymptotic Complexity
+
+- **Numerically Stable $\text{pass@}k$:** Evaluating the product $\prod_{j=0}^{k-1}(1 - \frac{c}{n-j})$ takes $O(k)$ time and $O(1)$ space per problem without integer overflow (unlike raw factorials).
+- **Bradley-Terry MLE:** One Newton-Raphson iteration constructs the $M \times M$ Hessian in $O(T + M^2)$ time and solves the linear system in $O(M^3)$ time; for typical arenas ($M \le 500, T \approx 10^6$), convergence completes in $< 10$ iterations ($< 0.5\text{ s}$).
+- **Adaptive Tournament Pairing:** Ranking $M$ models to precision $\varepsilon$ via all-pairs battles requires $O(M^2 / \varepsilon^2)$ duels, whereas active information-gain pairing (matching models with overlapping confidence intervals) achieves $O((M \log M) / \varepsilon^2)$.
+
+---
+
+## 3. Systems Architecture & Production Implementation
+
+Enterprise evaluation platforms combine three critical layers: (1) **Hermetic Sandboxed Execution** (microVMs such as Firecracker or rootless gVisor containers with disabled egress networking) for deterministic code and agent evaluation; (2) **Debiased Automated Judging Pipelines** that perform bidirectional position swapping ($(A, B)$ and $(B, A)$) and length-controlled Bradley-Terry regression; and (3) **Statistical Reporting Engines** computing paired confidence intervals, ECE reliability diagrams, and contamination alerts automatically on every checkpoint.
+
+Below is a clean, self-contained NumPy reference implementation covering numerically stable `pass@k`, style-controlled Bradley-Terry MLE via Newton-Raphson, ECE/Brier calibration, and paired bootstrap significance testing.
 
 ```python
-from math import comb
+from __future__ import annotations
+from typing import Dict, Optional, Tuple
+import numpy as np
+
 
 def pass_at_k(n: int, c: int, k: int) -> float:
-    """Compute the unbiased probability that at least one solution is valid."""
+    """
+    Minimum-variance unbiased estimator of pass@k (Chen et al., 2021).
+    Uses product formulation to avoid combinatorial overflow for large n.
+    """
+    if not (0 <= c <= n and 1 <= k <= n):
+        raise ValueError(f"Invalid parameters: n={n}, c={c}, k={k}")
     if n - c < k:
         return 1.0
-    return 1.0 - (comb(n - c, k) / comb(n, k))
+    # 1 - prod_{j=0}^{k-1} (1 - c / (n - j)) = 1 - prod_{d=n-c+1}^{n} (1 - k / d)
+    denom = np.arange(n - c + 1, n + 1, dtype=np.float64)                 # (c,)
+    return float(1.0 - np.prod(1.0 - k / denom))
 
-# Example: 20 generated programs, 4 passed all unit tests
-# Probability of success when picking only 1 attempt (pass@1)
-print(f"pass@1: {pass_at_k(n=20, c=4, k=1):.2%}")  # Output: 20.00%
+
+def fit_bradley_terry_mle(
+    model_a: np.ndarray,           # Shape: (T,), int indices in [0, M-1]
+    model_b: np.ndarray,           # Shape: (T,), int indices in [0, M-1]
+    outcomes: np.ndarray,          # Shape: (T,), float in {0.0, 0.5, 1.0} (1 = A wins)
+    num_models: int,
+    style_diffs: Optional[np.ndarray] = None,  # Shape: (T, P), optional style covariates
+    l2_reg: float = 1e-4,
+    max_iter: int = 50,
+    tol: float = 1e-8,
+) -> Tuple[np.ndarray, Optional[np.ndarray], np.ndarray]:
+    """
+    Fits (optionally style-controlled) Bradley-Terry model via Newton-Raphson.
+    Anchors model 0 at xi_0 = 0 for identifiability, then centers Elo around 1000.
+
+    Returns:
+        elo_ratings: Shape (M,), centered Elo ratings.
+        beta_style:  Shape (P,) or None, estimated style confounder weights.
+        se_elo:      Shape (M,), asymptotic standard errors via inverse Fisher info.
+    """
+    T = outcomes.shape[0]
+    P = 0 if style_diffs is None else style_diffs.shape[1]
+    # Design matrix X: Shape (T, M - 1 + P), excluding anchored column 0
+    X = np.zeros((T, (num_models - 1) + P), dtype=np.float64)
+    idx_t = np.arange(T)
+
+    mask_a = model_a > 0
+    mask_b = model_b > 0
+    X[idx_t[mask_a], model_a[mask_a] - 1] += 1.0
+    X[idx_t[mask_b], model_b[mask_b] - 1] -= 1.0
+    if style_diffs is not None:
+        X[:, num_models - 1 :] = style_diffs                              # (T, P)
+
+    dim = X.shape[1]
+    params = np.zeros(dim, dtype=np.float64)                              # (M-1+P,)
+
+    for _ in range(max_iter):
+        logits = np.clip(X @ params, -30.0, 30.0)                         # (T,)
+        probs = 1.0 / (1.0 + np.exp(-logits))                             # (T,)
+        grad = X.T @ (probs - outcomes) + l2_reg * params                 # (dim,)
+        weights = probs * (1.0 - probs)                                   # (T,)
+        hess = (X.T * weights) @ X + l2_reg * np.eye(dim)                 # (dim, dim)
+
+        step = np.linalg.solve(hess, grad)                                # (dim,)
+        params -= step
+        if np.linalg.norm(step, ord=np.inf) < tol:
+            break
+
+    # Recover full skill vector xi (M,) and covariance from inverse Hessian
+    cov = np.linalg.inv(hess)                                             # (dim, dim)
+    xi = np.zeros(num_models, dtype=np.float64)
+    xi[1:] = params[: num_models - 1]
+    xi -= xi.mean()
+
+    scale = 400.0 / np.log(10.0)
+    elo_ratings = 1000.0 + scale * xi                                     # (M,)
+
+    se_xi = np.zeros(num_models, dtype=np.float64)
+    se_xi[1:] = np.sqrt(np.maximum(np.diag(cov)[: num_models - 1], 0.0))
+    se_elo = scale * se_xi                                                # (M,)
+    beta_style = None if P == 0 else params[num_models - 1 :]
+    return elo_ratings, beta_style, se_elo
+
+
+def calibration_metrics(
+    confidences: np.ndarray,       # Shape: (N,), predicted probabilities in [0, 1]
+    correctness: np.ndarray,       # Shape: (N,), binary labels in {0, 1}
+    num_bins: int = 15,
+) -> Dict[str, float]:
+    """Computes Expected Calibration Error (ECE) and Brier Score."""
+    N = confidences.shape[0]
+    assert correctness.shape == (N,)
+    brier = float(np.mean((confidences - correctness) ** 2))
+
+    bin_edges = np.linspace(0.0, 1.0, num_bins + 1)
+    ece = 0.0
+    for b in range(num_bins):
+        lo, hi = bin_edges[b], bin_edges[b + 1]
+        in_bin = (confidences >= lo) & (confidences <= hi if b == num_bins - 1 else confidences < hi)
+        count = int(np.sum(in_bin))
+        if count > 0:
+            acc = float(np.mean(correctness[in_bin]))
+            conf = float(np.mean(confidences[in_bin]))
+            ece += (count / N) * abs(acc - conf)
+
+    return {"ece": ece, "brier": brier, "accuracy": float(np.mean(correctness))}
 ```
 
-### C. Agentic Environments: SWE-bench and GPQA
-To keep models from passing through sheer memorization, two landmark benchmarks emerged in 2023:
-- **GPQA (*Graduate-Level Google-Proof Q&A*):** Designed by David Rein and collaborators using questions authored by PhD specialists in biology, physics, and chemistry. It is so difficult that non-experts with unrestricted internet access take over half an hour to answer a single question.
-- **SWE-bench (*Software Engineering Benchmark*):** Created by Carlos E. Jimenez and colleagues at Princeton in October 2023. It places a model in front of real issues from popular open-source GitHub repositories (such as Django or SymPy). The AI agent must read thousands of lines across the codebase, edit the right files, and get the regression tests to pass inside an isolated container.
+### Production Engineering Considerations
 
-### D. Blind Voting and the Bradley-Terry Model (Chatbot Arena)
-In May 2023, the LMSYS organization (researchers from UC Berkeley, UCSD, and CMU) launched Chatbot Arena. Two anonymous models answer the same prompt side by side, and a human user votes on which response is better without knowing which model wrote it. From hundreds of thousands of matchups, skill ratings are inferred using the Bradley-Terry model (1952), which underpins the Elo rating system devised by Arpad Elo in 1960 for chess:
-
-```text
-Probability that Model A beats Model B:
-P(A > B) = 1 ÷ (1 + 10^((Elo_B - Elo_A) ÷ 400))
-```
-
-A 200-point Elo advantage corresponds to roughly a 76% win probability for the higher-rated model.
-
-### E. Automated Referees (LLM-as-a-Judge)
-To avoid relying solely on slow, expensive human annotators, Lianmin Zheng and colleagues proposed in 2023 using an advanced model to judge other models. While this speeds up large-scale evaluation, it introduces documented systematic biases: it tends to favor overly long, heavily formatted responses (verbosity bias), prefers the first answer it reads (position bias), and scores models from its own technical family more favorably.
+- **Mitigating LLM-as-a-Judge Biases:** Zheng et al. (2023) documented three systematic distortions when frontier LLMs act as automated judges: **position bias** (favoring the first presented answer), **verbosity bias** (rewarding longer answers even when padded with fluff), and **self-enhancement bias** (preferring outputs from the same model family). Production harnesses enforce **bidirectional swap evaluation** (declaring a win only if $A$ beats $B$ in both orderings, otherwise scoring a tie), use explicit scoring rubrics, and cross-validate against blinded human audit subsets.
+- **Clustered Standard Errors for Multi-Question Passages:** When multiple benchmark questions share a single reading passage or code repository (e.g., SWE-bench issues within the same repo), item outcomes are correlated. Treating them as i.i.d. understates confidence intervals; production evaluators compute **cluster-robust standard errors** grouped at the passage/repo level (Miller, 2024).
 
 ---
 
-## 3. Real-World Applications Today
+## 4. Empirical Benchmarks, Trade-offs & Failure Modes
 
-- **Continuous quality control in enterprise deployments:** Companies integrating language models into banking or medical platforms run automated test suites before every update, ensuring new versions do not lose accuracy on critical tasks or introduce regressions.
-- **Intelligent model routing:** Digital service platforms use benchmark scores to send each user message to the right model: everyday greetings go to a small, inexpensive model, while math reasoning or software edits are routed to a stronger frontier model.
-- **Safety audits and red teaming:** Cybersecurity teams subject systems to batteries of adversarial attacks to measure how reliably they refuse harmful requests, such as generating malware or leaking confidential data.
-- **Compliance with international regulations:** Under laws such as the European Union Artificial Intelligence Act (approved in 2024), companies developing high-impact general-purpose models are required to document standardized evaluations of capabilities, cybersecurity, and systemic risks.
+### Taxonomy of Modern AI Evaluation Paradigms
+
+| Benchmark Family | Canonical Examples | Verification Mechanism | Contamination Risk | Discriminative Headroom | Primary Blind Spot |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Static Academic Multiple-Choice | MMLU, MMLU-Pro, ARC | Exact option match | High (public web) | Saturating ($> 90\%$ on MMLU) | Memorization & prompt sensitivity |
+| Graduate Hard Reasoning | GPQA Diamond, AIME, FrontierMath | Exact numeric / symbolic | Low–Moderate (gated) | High | Narrow stem/math coverage |
+| Execution-Based Coding | HumanEval, LiveCodeBench, SWE-bench | Unit-test sandbox ($\text{pass@}k$) | Low (rolling / private) | High (repo-scale SWE) | Flaky tests, benchmark-specific overfitting |
+| Blind Human Preference Arena | Chatbot Arena (LMSYS) | Crowdsourced BT MLE | Very Low (live prompts) | High for general chat | Style/verbosity bias, non-expert raters |
+| Automated LLM-as-a-Judge | MT-Bench, AlpacaEval 2.0 (LC) | Frontier judge + length control | Moderate | Moderate | Judge blind spots on hard logic/math |
+| Holistic Multi-Metric Suites | Stanford HELM | Accuracy + ECE + Fairness + Cost | Moderate | Comprehensive profile | High compute cost per model run |
+
+> **Failure Mode:** **Silent Benchmark Contamination and Memorization Illusion.** Training corpora exceeding 15 trillion web tokens inevitably ingest public benchmark repositories, blog discussions, and paraphrased solutions. Models can score $> 85\%$ on contaminated suites while failing trivial isomorphic rephrasings (e.g., GSM-Symbolic, Mirzadeh et al., 2024, where changing numerical values or adding a single irrelevant clause drops reasoning accuracy by 15%–65%).
+
+> **Failure Mode:** **Goodhart's Law and Leaderboard Gaming.** *"When a measure becomes a target, it ceases to be a good measure."* Over-optimizing reward models or SFT mixtures specifically toward known arena prompt distributions or public benchmarks produces models that excel on leaderboard style (excessive markdown, sycophantic tone) while regressing on real-world enterprise reliability and tool-use precision.
+
+> **Failure Mode:** **Post-Training Calibration Collapse.** Base pretrained models trained solely on next-token cross-entropy (a strictly proper scoring rule) exhibit remarkably low ECE ($\approx 0.02\text{--}0.05$). Following RLHF/DPO alignment, probability distributions sharpen drastically, inflating ECE by $3\times\text{--}5\times$ and causing models to output $95\%+$ token probabilities on fabricated citations or arithmetic errors.
+
+### Open Research Frontiers
+
+1. **Computerized Adaptive Testing (IRT) for LLMs:** Modeling each benchmark item's difficulty $b_j$ and discrimination $a_j$ via 2-Parameter Logistic Item Response Theory $P(y_{ij} = 1) = \sigma(a_j(\theta_i - b_j))$ to estimate model ability with $10\times$ fewer evaluation queries.
+2. **Dynamic Procedural and Rolling Benchmarks:** Programmatically generating fresh isomorphic math/coding/agentic tasks after each model release cutoff (GSM-Symbolic, LiveCodeBench, LiveBench) to structurally preclude static memorization.
+3. **Agentic End-to-End Trajectory Verification:** Evaluating multi-turn computer-use, scientific discovery, and tool-orchestration agents inside stateful virtual environments (OSWorld, WebArena, SWE-bench Verified) with deterministic environment-state assertions.
 
 ---
 
-## 4. Strengths, Limitations, and Risks
+## 5. Graduate Seminar Self-Check
 
-| Evaluation Methodology | What It Measures Accurately | Where It Falls Short | Primary Risk |
-| :--- | :--- | :--- | :--- |
-| **Internal perplexity** | Statistical certainty and language compression during training. | Does not measure instruction following or factual logic. | Misleading comparisons between models with different tokenizers. |
-| **Static exams (MMLU, GPQA)** | Breadth of subject knowledge and formal concepts. | Vulnerable to process of elimination or lucky guesses. | **Data contamination:** memorizing test questions during pretraining. |
-| **Code tests (HumanEval, SWE-bench)** | Real execution and objective verification via unit tests. | Slow and expensive to run inside isolated environments. | Overfitting to syntactic tricks or failures from external dependencies. |
-| **Blind duels (Chatbot Arena)** | Real user preferences in open-ended conversation. | Subjective voting; rewards flattering, lengthy replies. | Coordinated vote manipulation (*brigading*) and shallow technical coverage. |
-| **Automated judges (LLM-as-a-Judge)** | Fast, scalable qualitative analysis with explanations. | Affected by length, position, and self-preference biases. | Closed feedback loop of models rewarding their own reasoning flaws. |
+:::exercise Unbiased $\text{pass@}k$ vs. Biased Plug-In Estimation
+On a hard algorithmic coding problem, a model generates $n = 20$ independent solutions, of which $c = 4$ pass all hidden unit tests.
+1. Compute the exact unbiased estimators $\widehat{\text{pass@}1}$ and $\widehat{\text{pass@}5}$.
+2. Compute the naive plug-in estimator $\tilde{p}_5 = 1 - (1 - c/n)^5$ and quantify its absolute and relative bias relative to the unbiased $\widehat{\text{pass@}5}$.
+:::solution
+1. **Unbiased $\widehat{\text{pass@}1}$ and $\widehat{\text{pass@}5}$:**
+- For $k = 1$:
+$$
+\widehat{\text{pass@}1} = 1 - \frac{\binom{16}{1}}{\binom{20}{1}} = 1 - \frac{16}{20} = 0.2000.
+$$
+- For $k = 5$: using the product form $\widehat{\text{pass@}5} = 1 - \prod_{j=0}^{4}\left(1 - \frac{4}{20 - j}\right) = 1 - \frac{16 \times 15 \times 14 \times 13 \times 12}{20 \times 19 \times 18 \times 17 \times 16}$:
+$$
+\frac{15 \times 14 \times 13 \times 12}{20 \times 19 \times 18 \times 17} = \frac{32{,}760}{116{,}280} \approx 0.281734.
+$$
+Therefore:
+$$
+\widehat{\text{pass@}5} = 1 - 0.281734 = 0.7183 \quad (71.83\%).
+$$
+2. **Naive plug-in estimator:** With $\hat{p} = 4/20 = 0.20$:
+$$
+\tilde{p}_5 = 1 - (1 - 0.20)^5 = 1 - (0.80)^5 = 1 - 0.32768 = 0.6723 \quad (67.23\%).
+$$
+The plug-in estimator underestimates $\widehat{\text{pass@}5}$ by $-4.60$ percentage points (a $-6.4\%$ relative downward bias). This discrepancy arises because sampling *with* replacement (implicit in $(1 - c/n)^k$) allows picking the same failing sample multiple times, whereas true unbiased estimation samples *without* replacement across the $n$ observed draws.
+:::
+
+:::exercise Bradley-Terry Win Probability and Statistical Power of an Arena Duel
+In a blind preference arena, Model A holds Elo rating $R_A = 1{,}320$ and Model B holds $R_B = 1{,}240$.
+1. Compute the exact predicted pairwise win probability $p = P(A \succ B)$ under the Bradley-Terry model.
+2. Assuming no ties, approximate the minimum number of independent human comparisons $T$ required to reject the null hypothesis $H_0 : p = 0.50$ at two-sided significance level $\alpha = 0.05$ ($z_{0.975} = 1.96$) with $80\%$ statistical power ($z_{0.80} = 0.842$).
+:::solution
+1. **Predicted win probability:** With rating gap $\Delta R = R_A - R_B = 80$:
+$$
+P(A \succ B) = \frac{1}{1 + 10^{-80 / 400}} = \frac{1}{1 + 10^{-0.2}} \approx \frac{1}{1 + 0.63096} \approx 0.6131.
+$$
+2. **Sample size for $80\%$ power:** Under normal approximation for a single proportion comparing $p_0 = 0.50$ against alternative $p_1 = 0.6131$, the required number of independent battles is:
+$$
+T \ge \left(\frac{z_{1-\alpha/2}\sqrt{p_0(1-p_0)} + z_{1-\beta}\sqrt{p_1(1-p_1)}}{p_1 - p_0}\right)^2.
+$$
+Evaluating each quantity:
+- $\sqrt{p_0(1-p_0)} = 0.5000$, so $1.96 \times 0.5000 = 0.9800$
+- $\sqrt{p_1(1-p_1)} = \sqrt{0.6131 \times 0.3869} \approx 0.4870$, so $0.842 \times 0.4870 \approx 0.4101$
+- Effect size $p_1 - p_0 = 0.1131$
+
+Substituting:
+$$
+T \ge \left(\frac{0.9800 + 0.4101}{0.1131}\right)^2 = (12.29)^2 \approx 151.1 \implies T = 152 \text{ battles.}
+$$
+Notice that if the rating gap narrows to $\Delta R = 20$ Elo points ($p_1 \approx 0.5288$), $(p_1 - p_0)$ shrinks by $\approx 4\times$, forcing required battles to explode by $16\times$ to $T \approx 2{,}370$ duels!
+:::
+
+:::exercise Accuracy vs. Calibration Paradox After Post-Training
+Consider two models evaluated on $N = 1{,}000$ binary questions grouped into two confidence bins:
+- **Base Model:** Predicts confidence $0.60$ on $500$ items (empirical accuracy $60\%$) and confidence $0.80$ on $500$ items (empirical accuracy $80\%$).
+- **RLHF Model:** Predicts confidence $0.98$ on all $1{,}000$ items, achieving higher overall accuracy of $75\%$.
+
+Compute Accuracy, ECE, and Brier Score for both models and interpret the trade-off.
+:::solution
+1. **Base Model:**
+- **Overall Accuracy:** $0.5(0.60) + 0.5(0.80) = 0.700$ ($70\%$).
+- **ECE:** Both bins satisfy $\operatorname{acc}(I_b) = \operatorname{conf}(I_b)$, so $\operatorname{ECE}_{\text{base}} = 0.000$.
+- **Brier Score:**
+  - Bin 1 ($500$ items, $\hat{p} = 0.60$, $60\%$ have $y=1$, $40\%$ have $y=0$):
+    $0.60(0.60 - 1)^2 + 0.40(0.60 - 0)^2 = 0.60(0.16) + 0.40(0.36) = 0.096 + 0.144 = 0.240$.
+  - Bin 2 ($500$ items, $\hat{p} = 0.80$, $80\%$ have $y=1$, $20\%$ have $y=0$):
+    $0.80(0.80 - 1)^2 + 0.20(0.80 - 0)^2 = 0.80(0.04) + 0.20(0.64) = 0.032 + 0.128 = 0.160$.
+  - Overall $\operatorname{Brier}_{\text{base}} = 0.5(0.240) + 0.5(0.160) = 0.200$.
+
+2. **RLHF Model:**
+- **Overall Accuracy:** $0.750$ ($75\%$, $+5$ points higher).
+- **ECE:** Single active bin with $\operatorname{conf} = 0.98$ and $\operatorname{acc} = 0.75$:
+  $\operatorname{ECE}_{\text{RLHF}} = |0.75 - 0.98| = 0.230$.
+- **Brier Score:** $75\%$ of items have $(0.98 - 1)^2 = 0.0004$ and $25\%$ have $(0.98 - 0)^2 = 0.9604$:
+  $\operatorname{Brier}_{\text{RLHF}} = 0.75(0.0004) + 0.25(0.9604) = 0.0003 + 0.2401 = 0.2404$.
+
+**Interpretation:** Although the RLHF model improves accuracy from $70\%$ to $75\%$, its severe overconfidence inflates ECE from $0.00$ to $0.23$ and worsens Brier Score from $0.200$ to $0.2404$. In high-stakes clinical or financial decision pipelines that rely on selective abstention (deferring low-confidence queries to humans), the calibrated base model is strictly safer until post-hoc temperature scaling restores calibration.
+:::
 
 ---
 
-## 5. Related Topics
+## 6. Primary Literature & Peer-Reviewed References
 
-- **Alignment via human preferences (RLHF and DPO):** Training methods designed to steer model behavior using judgments collected in comparative evaluations.
-- **Decoding strategies:** Parameters such as temperature and probabilistic sampling that directly affect creativity and determinism on tests.
-- **Data contamination and test set leakage:** Auditing and filtering techniques that prevent evaluation material from leaking into pretraining corpora.
-- **Guided reasoning (*Chain-of-Thought*):** Prompting and training strategy that instructs the model to break down reasoning step by step, substantially improving performance on complex problems.
-- **Safety evaluation and adversarial testing:** Protocols designed to measure a system's vulnerability to deliberate deception or manipulation attempts.
+1. Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... & Zaremba, W. (2021). Evaluating Large Language Models Trained on Code. *OpenAI Technical Report*. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374)
+2. Bradley, R. A., & Terry, M. E. (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. *Biometrika*, 39(3/4), 324–345.
+3. Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M., Gonzalez, J. E., & Stoica, I. (2024). Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference. *International Conference on Machine Learning (ICML)*.
+4. Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
+5. Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., ... & Koreeda, Y. (2023). Holistic Evaluation of Language Models. *Transactions on Machine Learning Research (TMLR)*.
+6. Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024). SWE-bench: Can Language Models Resolve Real-World GitHub Issues? *International Conference on Learning Representations (ICLR)*.
+7. Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., & Steinhardt, J. (2021). Measuring Massive Multitask Language Understanding. *International Conference on Learning Representations (ICLR)*.
+8. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. *International Conference on Machine Learning (ICML)*, 1321–1330.
+9. Oren, Y., Meister, N., Chatterji, N., Ladhak, F., & Hashimoto, T. B. (2024). Proving Test Set Contamination in Black-Box Language Models. *International Conference on Learning Representations (ICLR)*.
+10. Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. *Anthropic Technical Note*.

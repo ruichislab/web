@@ -1,9 +1,9 @@
-/* Estilos Específicos para Módulos - Tema Oscuro */
+/* Estilos Específicos para Módulos — Laboratorio Tecnológico Oscuro */
 
 /* --- LAYOUT GENERAL DE MÓDULOS --- */
 .section {
   padding: var(--spacing-3xl) 0;
-  border-bottom: var(--border-width) solid var(--border-color);
+  border-bottom: var(--border-width) solid var(--border-subtle);
 }
 
 .section:last-child {
@@ -47,7 +47,7 @@
 }
 
 .subtitulo-hero {
-  color: var(--accent-color);
+  color: var(--secondary-color);
   font-size: var(--text-xl);
 }
 
@@ -55,15 +55,15 @@
 .feature-card,
 .principio-card,
 .articulo-card {
-  background-color: var(--background-secondary);
-  border: var(--border-width) solid var(--border-color);
+  background-color: var(--surface-card);
+  border: var(--border-width) solid var(--border-subtle);
 }
 
 .action-card:hover,
 .feature-card:hover,
 .principio-card:hover,
 .articulo-card:hover {
-  border-color: var(--primary-color);
+  border-color: var(--border-color);
 }
 
 .action-icon,
@@ -78,22 +78,22 @@
 }
 
 .call-to-action {
-  background-color: var(--primary-color);
+  background-color: #2563EB;
 }
 
 .call-to-action h2,
 .call-to-action p {
-  color: var(--background-primary);
+  color: #FFFFFF;
 }
 
 /* --- MÓDULO FILOSOFÍA --- */
 .cyber-quote {
-  border-left-color: var(--accent-color);
-  background-color: var(--background-secondary);
+  border-left-color: var(--secondary-color);
+  background-color: var(--surface-card);
 }
 
 .vision-card {
-  background-color: var(--background-secondary);
+  background-color: var(--surface-card);
 }
 
 .vision-card li::before {
@@ -110,10 +110,10 @@
 }
 
 .faq-item {
-  border-bottom-color: var(--border-color);
+  border-bottom-color: var(--border-subtle);
 }
 
 /* --- MÓDULO ENCICLOPEDIA IA --- */
 .articulo-badge {
-  color: var(--accent-color);
+  color: var(--secondary-color);
 }

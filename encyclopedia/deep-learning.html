@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Deep Learning &amp; Scaling Laws | Ruichis Lab</title>
   <meta name="description" content="Why deep networks surpassed classical methods, what AdamW and residual connections do, and how performance scales with more data and compute.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Deep Learning &amp; Scaling Laws | Ruichis Lab">
   <meta name="twitter:description" content="Why deep networks surpassed classical methods, what AdamW and residual connections do, and how performance scales with more data and compute.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "Why deep networks surpassed classical methods, what AdamW and residual connections do, and how performance scales with more data and compute.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 1347,
-      "timeRequired": "PT7M",
+      "wordCount": 3456,
+      "timeRequired": "PT15M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "AdamW, ResNet, Normalization, Chinchilla, Scaling",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/deep-learning.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/deep-learning.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Deep Learning &amp; Scaling Laws</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermediate</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 3L3 7.8l9 4.7 9-4.7L12 3Z"/><path d="M3 12.2l9 4.7 9-4.7"/><path d="M3 16.6l9 4.7 9-4.7"/></svg> Deep Learning &amp; Transformers</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,104 +187,340 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-336A</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Systems &amp; Scale (CS336)</span>
+            <span class="ia-math-depth-pill">Depth: Graduate</span>
+            <span class="ia-meta-stat">~3,456 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/encyclopedia/neural-networks.html" class="ia-prereq-chip"><span>RL-230</span> Neural Networks &amp; Backpropagation</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#a-residual-connections-information-highways">A. Residual Connections (Information Highways)</a></li>
-              <li class="toc-sub"><a href="#b-signal-normalization-keeping-numbers-in-range">B. Signal Normalization (Keeping Numbers in Range)</a></li>
-              <li class="toc-sub"><a href="#c-adaptive-optimizers-adamw">C. Adaptive Optimizers (AdamW)</a></li>
-              <li class="toc-sub"><a href="#d-scaling-laws-and-the-chinchilla-rule">D. Scaling Laws and the Chinchilla Rule</a></li>
-              <li class="toc-main"><a href="#3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</a></li>
-              <li class="toc-main"><a href="#4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-sub"><a href="#formal-problem-statement">Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub"><a href="#2-1-exponential-expressivity-of-depth">2.1 Exponential Expressivity of Depth</a></li>
+              <li class="toc-sub"><a href="#2-2-residual-networks-and-unimpeded-gradient-highways">2.2 Residual Networks and Unimpeded Gradient Highways</a></li>
+              <li class="toc-sub"><a href="#2-3-normalization-operators-and-scale-invariance">2.3 Normalization Operators and Scale Invariance</a></li>
+              <li class="toc-sub"><a href="#2-4-neural-tangent-kernel-and-compute-optimal-scaling-laws">2.4 Neural Tangent Kernel and Compute-Optimal Scaling Laws</a></li>
+              <li class="toc-sub"><a href="#complexity-of-activation-checkpointing-rematerialization">Complexity of Activation Checkpointing (Rematerialization)</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-sub"><a href="#distributed-systems-hardware-notes">Distributed Systems &amp; Hardware Notes</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-sub"><a href="#open-research-frontiers">Open Research Frontiers</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="deep-learning" data-canonical-id="deep-learning" class="ia-reader-article">
               <div class="ia-markdown-body">
                 <h1 id="deep-learning-how-machines-learn-in-layers">Deep Learning: How Machines Learn in Layers</h1>
-<blockquote><strong>In short:</strong> Deep Learning organizes millions of simple mathematical operations into stacked layers so that each level extracts more abstract concepts from the one below it—much like human vision moves from detecting edges and shadows to recognizing whole faces.</blockquote>
-<p>When a traditional machine learning system tries to distinguish between an X-ray of a healthy lung and one with pneumonia, a human engineer first has to tell it what to measure: the average brightness of specific regions, edge contrast, or tissue texture. <strong>Deep Learning</strong> eliminates that manual programming of clues. Rather than having a person design inspection rules, the machine receives thousands of images along with their correct diagnoses and discovers on its own which visual patterns matter, arranging them into a ladder of increasing complexity.</p>
+<p>Deep Learning is the subfield of machine learning centered on training high-depth compositional architectures ($L \gg 1$) that learn hierarchical abstractions directly from raw high-dimensional data—pixels, waveforms, token sequences, or molecular graphs. While shallow neural networks are universal approximators in theory, deep architectures achieve an <strong>exponential advantage in representational efficiency</strong> by factoring complex functions into cascades of reusable intermediate features. At a graduate research level, deep learning is governed by four foundational principles: <strong>depth-separation expressivity</strong>, <strong>residual signal and gradient propagation</strong>, <strong>scale-invariant normalization dynamics</strong>, and <strong>predictable empirical scaling laws</strong> linking parameter count, dataset size, and compute budgets.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Depth is not merely stacked capacity—it is a structural prior for <strong>compositional hierarchy</strong>. Training very deep models succeeds because residual identity highways, pre-normalization, and adaptive optimization stabilize Jacobian spectra across hundreds of layers.</p></div></div>
 <hr>
-<h2 id="1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</h2>
-<p>The question that sparked deep learning is straightforward: why stack dozens or hundreds of computational layers instead of building a single gigantic layer?</p>
-<p>In 1989 and 1991, mathematicians George Cybenko and Kurt Hornik proved the <strong>Universal Approximation Theorem</strong>: in theory, a neural network with a single sufficiently wide hidden layer can mimic any continuous mathematical function. Yet that theoretical result hid a practical trap: for complex real-world problems, that single layer would require an astronomical number of neurons, growing exponentially until it became impossible to train on any computer.</p>
-<p>Nature and language are hierarchical, and therein lies the power of depth. Think about how you read this page: first your eyes detect curved and straight strokes; then your brain groups those strokes into letters; letters form words; words build meaningful sentences. An assembly line split into specialized stations works far better than a single worker trying to build an entire car from scratch.</p>
-<p>In artificial intelligence, each layer of a deep network acts as one station on that assembly line:</p>
-<ul>
-<li><strong>Early layers:</strong> detect simple elements (diagonal lines, color shifts, sound frequencies).</li>
-<li><strong>Middle layers:</strong> combine those strokes to recognize shaped parts (eyes, wheels, syllables).</li>
-<li><strong>Final layers:</strong> assemble those parts to reach an overall decision (&quot;that is a pedestrian crossing,&quot; &quot;this sentence expresses doubt&quot;).</li>
-</ul>
-<p>Although the theoretical concept had existed since the 1980s, deep learning took off in 2012 when Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton trained <strong>AlexNet</strong> on graphics cards (GPUs, processors originally built for video games) and cut the error rate nearly in half on the landmark ImageNet vision benchmark. Since then, the combination of massive datasets, GPUs, and deep architectures has reshaped computing.</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Although hierarchical connectionist architectures date back to Kunihiko Fukushima's Neocognitron (1980) and Yann LeCun's convolutional LeNet-5 (1998), deep networks remained impractical for general-purpose modeling throughout the 1990s and 2000s due to three intertwined barriers: vanishing gradients across deep compositions, limited labeled data, and insufficient matrix-multiply throughput.</p>
+<p>The modern deep learning revolution crystallized through four successive breakthroughs:</p>
+<ol>
+<li><strong>GPU-Accelerated Deep Vision (2012):</strong> Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton trained <strong>AlexNet</strong> (8 layers, 60M parameters, ReLU, Dropout) on two CUDA GPUs, slashing ImageNet ILSVRC top-5 error from $26.2\%$ to $15.3\%$ and proving that end-to-end learned hierarchies crush hand-engineered descriptors (SIFT/HOG).</li>
+<li><strong>Residual Learning &amp; Normalization (2015–2016):</strong> Batch Normalization (Ioffe &amp; Szegedy, 2015), Layer Normalization (Ba et al., 2016), and <strong>Residual Networks</strong> (He et al., 2016) resolved the <em>degradation problem</em>—where naive 56-layer networks suffered higher <em>training</em> error than 20-layer networks—enabling stable optimization at depths exceeding $100$–$1{,}000$ layers.</li>
+<li><strong>Theoretical Foundations of Depth and Overparameterization (2016–2019):</strong> Telgarsky (2016) proved exponential depth separation for ReLU networks; Zhang et al. (2017) demonstrated that overparameterized deep networks can memorize random labels yet still generalize on real distributions; and Jacot et al. (2018) introduced the <strong>Neural Tangent Kernel (NTK)</strong> to analyze gradient flow in the infinite-width limit.</li>
+<li><strong>Compute-Optimal Scaling Laws (2020–Present):</strong> Kaplan et al. (2020) and Hoffmann et al. (2022, Chinchilla) discovered that cross-entropy test loss follows smooth power laws across over six orders of magnitude in parameters $N$, training tokens $D$, and compute FLOPs $C$, transforming deep learning from empirical guesswork into a quantitative scaling engineering discipline.</li>
+</ol>
+<h3 id="formal-problem-statement">Formal Problem Statement</h3>
+<p>Given raw inputs $x \in \mathbb{R}^{d_0}$ drawn from a structured high-dimensional manifold (e.g., natural images or language sequences), deep learning seeks an $L$-layer compositional map $f_\theta = T_L \circ T_{L-1} \circ \dots \circ T_1$ that simultaneously: (i) maintains well-conditioned forward activations and backward Jacobians across depth $L$, (ii) fits the data distribution within a fixed hardware compute budget $C$ (FLOPs) and memory envelope $M$ (HBM bytes), and (iii) achieves minimal out-of-sample generalization error $L(N, D)$.</p>
 <hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<p>Training networks with dozens or hundreds of layers posed a severe problem in early attempts: when correcting errors backward from the output (via <strong>backpropagation</strong>, the algorithm that assigns blame for each mistake across all neurons), the adjustment signal weakened as it multiplied layer by layer until it approached zero (<em>vanishing gradient</em>), or grew out of control (<em>exploding gradient</em>).</p>
-<p>Modern engineering solved this bottleneck with four key building blocks:</p>
-<h3 id="a-residual-connections-information-highways">A. Residual Connections (Information Highways)</h3>
-<p>In 2015, Kaiming He and his team introduced <strong>ResNet</strong>, an architecture featuring <strong>residual connections</strong> (<em>skip connections</em>). The idea is deeply intuitive: instead of forcing each block of neurons to reconstruct the entire signal from scratch, it lets the layer add the original input directly to its output:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">output = transform(input) + input</code></pre></div>
-<p>If an intermediate layer contributes nothing useful early in training, both the signal and the error can travel unimpeded along that direct shortcut. This principle made it possible to train networks with more than a hundred layers stably.</p>
-<h3 id="b-signal-normalization-keeping-numbers-in-range">B. Signal Normalization (Keeping Numbers in Range)</h3>
-<p>As a network learns, the numbers flowing between layers can spike to huge values or shrink toward zero, destabilizing weight updates. To prevent this, normalization layers rescale signals so they maintain a mean close to zero and controlled variance:</p>
-<ul>
-<li><strong>BatchNorm</strong> (Sergey Ioffe and Christian Szegedy, 2015): compares and normalizes each feature using the statistics of the current group of examples (<em>mini-batch</em>). It works very well in computer vision, though it depends on batch size.</li>
-<li><strong>LayerNorm</strong> (Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey Hinton, 2016): normalizes values within each individual example across its neurons, independent of other examples in the batch. It is the standard in language models and Transformers.</li>
-</ul>
-<h3 id="c-adaptive-optimizers-adamw">C. Adaptive Optimizers (AdamW)</h3>
-<p>Tuning millions of parameters requires deciding how much to change each weight after every error. The <strong>Adam</strong> optimizer (Diederik Kingma and Jimmy Ba, 2014) tracks the recent direction of updates (<em>momentum</em>) and adapts step size according to how much each parameter has varied. In 2017, Ilya Loshchilov and Frank Hutter proposed <strong>AdamW</strong>, which cleanly decouples the penalty on overly large weights (<em>weight decay</em>) from the adaptive step, keeping the network from memorizing noise instead of learning general rules:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python"># Conceptual AdamW update step (simplified)
-# g: current error (gradient) | lr: learning rate | wd: weight decay
-momentum = 0.9 * momentum + 0.1 * g
-scale = 0.999 * scale + 0.001 * (g ** 2)
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$x_\ell$</td><td>$\mathbb{R}^{B \times d}$</td><td>Residual stream hidden state entering layer $\ell \in \{0, \dots, L-1\}$</td></tr><tr><td>$\mathcal{F}_\ell(\cdot; \theta_\ell)$</td><td>$\mathbb{R}^d \to \mathbb{R}^d$</td><td>Parameterized residual sub-block (e.g., Attention, Conv, or SwiGLU MLP)</td></tr><tr><td>$\text{RMSNorm}(x)$</td><td>$\mathbb{R}^d \to \mathbb{R}^d$</td><td>Root Mean Square normalization operator with scale $\gamma \in \mathbb{R}^d$</td></tr><tr><td>$\Theta_t(x, x')$</td><td>$\mathbb{R}^{d_L \times d_L}$</td><td>Empirical Neural Tangent Kernel $\nabla_\theta f_{\theta_t}(x) \nabla_\theta f_{\theta_t}(x')^\top$</td></tr><tr><td>$N, D, C$</td><td>$\mathbb{R}_{&gt; 0}$</td><td>Non-embedding parameter count, training dataset size (tokens), total training FLOPs</td></tr><tr><td>$E, A, B, \alpha, \beta$</td><td>$\mathbb{R}_{&gt; 0}$</td><td>Irreducible entropy floor and empirical scaling law coefficients/exponents</td></tr><tr><td>$M_{\text{act}}, k$</td><td>$\mathbb{Z}_{&gt; 0}$</td><td>Peak activation memory footprint and number of gradient-checkpointed segments</td></tr></tbody></table></div>
+<h3 id="2-1-exponential-expressivity-of-depth">2.1 Exponential Expressivity of Depth</h3>
+<p>A ReLU neural network partitions its input space $\mathbb{R}^{d_0}$ into convex polytopes on each of which $f_\theta$ is affine. How many distinct linear regions can depth create versus width?</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem</div><div class="ia-callout-body"><p><strong>Exponential Depth Separation (Montúfar et al., 2014; Telgarsky, 2016).</strong></p>
+<ol>
+<li><em>(Linear Region Counting)</em> A ReLU network of depth $L$ and uniform width $m \ge d_0$ can express functions with at least $\Omega\!\left(\left(\frac{m}{d_0}\right)^{d_0 (L - 1)} m^{d_0}\right)$ distinct linear regions—growing <strong>exponentially in depth $L$</strong>, whereas a single hidden layer of total neuron budget $m L$ produces at most $O((m L)^{d_0})$ regions (<strong>polynomial in width</strong>).</li>
+<li><em>(Telgarsky Separation)</em> For every integer $k \ge 1$, there exists a depth-$O(k^3)$, constant-width ReLU network $g_k: [0,1] \to [0,1]$ (computing an oscillatory sawtooth wave with $2^{k^3}$ pieces) such that <em>any</em> shallower network of depth $O(k)$ requires width $\Omega(2^k)$ to approximate $g_k$ within constant $L_1$ error.</li>
+</ol></div></div>
+<h3 id="2-2-residual-networks-and-unimpeded-gradient-highways">2.2 Residual Networks and Unimpeded Gradient Highways</h3>
+<p>In a naive deep chain $x_{\ell+1} = \mathcal{F}_\ell(x_\ell)$, the backpropagated gradient multiplies $L$ layer Jacobians sequentially, causing exponential decay or explosion. A <strong>Pre-Norm Residual Network</strong> reformulates each layer as an additive perturbation to an identity highway:</p>
+<div class="ia-math-block">$$
+x_{\ell+1} = x_\ell + \mathcal{F}_\ell\big(\text{Norm}(x_\ell); \theta_\ell\big)
+$$</div>
+<p>Unrolling this recursion from any layer $\ell$ to the final layer $L$ yields an exact telescoping sum:</p>
+<div class="ia-math-block">$$
+x_L = x_\ell + \sum_{k = \ell}^{L - 1} \mathcal{F}_k\big(\text{Norm}(x_k); \theta_k\big)
+$$</div>
+<p>Differentiating the scalar loss $\mathcal{L}$ with respect to $x_\ell$ via the chain rule gives the fundamental <strong>residual gradient identity</strong>:</p>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial x_\ell} = \frac{\partial \mathcal{L}}{\partial x_L} \frac{\partial x_L}{\partial x_\ell} = \frac{\partial \mathcal{L}}{\partial x_L} \left( I_d + \frac{\partial}{\partial x_\ell} \sum_{k = \ell}^{L - 1} \mathcal{F}_k\big(\text{Norm}(x_k); \theta_k\big) \right)
+$$</div>
+<p>Because the identity term $I_d$ passes $\frac{\partial \mathcal{L}}{\partial x_L}$ directly to every earlier layer $\ell$ regardless of depth $L$, gradients cannot vanish even if the residual branch weights are arbitrarily small! However, notice the forward variance dynamics: if each residual branch contributes independent variance $\sigma_F^2$, then $\text{Var}(x_L) = \text{Var}(x_0) + L \sigma_F^2$, growing linearly with depth $L$. Scaling the output projection weight of every residual branch by $\frac{1}{\sqrt{2L}}$ (as in GPT-2/Llama initialization for $2L$ sub-blocks: $L$ attention + $L$ MLP) keeps total residual stream variance $O(1)$ independently of depth $L$.</p>
+<h3 id="2-3-normalization-operators-and-scale-invariance">2.3 Normalization Operators and Scale Invariance</h3>
+<p>For an activation vector $x \in \mathbb{R}^d$, <strong>LayerNorm</strong> (Ba et al., 2016) centers and rescales across features, while <strong>RMSNorm</strong> (Zhang &amp; Sennrich, 2019) drops mean-centering to save one reduction pass over memory while preserving re-scaling invariance:</p>
+<div class="ia-math-block">$$
+\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta, \qquad \text{RMSNorm}(x) = \gamma \odot \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^d x_i^2 + \epsilon}}
+$$</div>
+<p>where $\mu = \frac{1}{d}\sum_i x_i$ and $\sigma^2 = \frac{1}{d}\sum_i (x_i - \mu)^2$. Both operators satisfy positive scale invariance $\text{Norm}(\alpha x) = \text{Norm}(x)$ for $\alpha &gt; 0$. Consequently, for any weight matrix $W$ immediately preceding normalization, $\nabla_{\alpha W} \mathcal{L} = \frac{1}{\alpha} \nabla_W \mathcal{L}$—automatically stabilizing effective step sizes against weight-norm drift. Crucially, placing normalization <strong>inside</strong> the residual branch (<strong>Pre-Norm</strong>: $x + \mathcal{F}(\text{Norm}(x))$) preserves the clean identity path $I_d$, whereas <strong>Post-Norm</strong> ($\text{Norm}(x + \mathcal{F}(x))$) attenuates the residual shortcut through every layer's normalization Jacobian and requires delicate learning-rate warmup to avoid divergence.</p>
+<h3 id="2-4-neural-tangent-kernel-and-compute-optimal-scaling-laws">2.4 Neural Tangent Kernel and Compute-Optimal Scaling Laws</h3>
+<p>In the continuous-time gradient flow limit $\frac{d\theta_t}{dt} = -\eta \nabla_\theta \mathcal{L}(\theta_t)$ under squared error on training inputs $\mathcal{X}$, the network predictions $f_t = f_{\theta_t}(\mathcal{X})$ evolve according to:</p>
+<div class="ia-math-block">$$
+\frac{d f_t}{dt} = -\eta\, \Theta_t(\mathcal{X}, \mathcal{X})\, (f_t - y), \qquad \Theta_t(x, x') = \nabla_\theta f_{\theta_t}(x)\, \nabla_\theta f_{\theta_t}(x')^\top
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposition</div><div class="ia-callout-body"><p><strong>Neural Tangent Kernel Limit (Jacot, Gabriel &amp; Hongler, 2018).</strong> Under standard NTK parameterization as hidden width $m \to \infty$, $\Theta_t$ converges in probability to a deterministic, time-invariant positive-definite kernel $\Theta_\infty$ throughout training, reducing deep nonlinear training to linear kernel regression—though real finite-width deep networks escape this &quot;lazy&quot; regime to perform nonlinear feature learning.</p></div></div>
+<p>At macro scale, empirical test cross-entropy loss $L(N, D)$ of deep autoregressive networks follows the <strong>Chinchilla parametric scaling law</strong> (Hoffmann et al., 2022):</p>
+<div class="ia-math-block">$$
+L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}, \qquad \text{subject to } C \approx 6 N D
+$$</div>
+<p>Forming the Lagrangian $\mathcal{J}(N, D, \lambda) = E + A N^{-\alpha} + B D^{-\beta} + \lambda(6 N D - C)$ and setting $\frac{\partial \mathcal{J}}{\partial N} = \frac{\partial \mathcal{J}}{\partial D} = 0$ yields $\alpha A N^{-\alpha} = \beta B D^{-\beta}$. Solving jointly with $6 N D = C$ gives the compute-optimal allocation:</p>
+<div class="ia-math-block">$$
+N_{\text{opt}}(C) = G \left(\frac{C}{6}\right)^{a}, \qquad D_{\text{opt}}(C) = G^{-1} \left(\frac{C}{6}\right)^{b}, \qquad a = \frac{\beta}{\alpha + \beta}, \quad b = \frac{\alpha}{\alpha + \beta}
+$$</div>
+<p>where $G = \left(\frac{\alpha A}{\beta B}\right)^{\frac{1}{\alpha + \beta}}$. Empirically, Hoffmann et al. measured $\alpha \approx 0.34$ and $\beta \approx 0.28$, yielding $a \approx 0.45$–$0.50$ and $b \approx 0.50$–$0.55$—meaning model size $N$ and dataset tokens $D$ should scale <strong>roughly equally</strong> ($\approx 20$ tokens per parameter for pure training-compute optimality).</p>
+<h3 id="complexity-of-activation-checkpointing-rematerialization">Complexity of Activation Checkpointing (Rematerialization)</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Training Strategy</th><th>Peak Activation Memory</th><th>Total Training FLOPs</th><th>Practical Use Case</th></tr></thead><tbody><tr><td>Standard Backprop (store all $L$ layers)</td><td>$O(L \cdot B d)$</td><td>$6 B P$ ($1\times$ fwd + $2\times$ bwd)</td><td>Small/medium models with spare VRAM</td></tr><tr><td>Full Activation Checkpointing (every layer)</td><td>$O(L \cdot B d_{\text{in}} / \text{block}) \to O(B d)$ per block</td><td>$8 B P$ ($2\times$ fwd + $2\times$ bwd, $+33\%$)</td><td>Deep Transformers / long context lengths</td></tr><tr><td>Optimal $\sqrt{L}$-Segment Checkpointing</td><td>$O(\sqrt{L} \cdot B d)$</td><td>$\le 8 B P$ (sub-linear memory)</td><td>Ultra-deep networks ($L &gt; 100$)</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Training deep networks in production requires managing <strong>numerical stability</strong> (<code class="ia-inline-code">bfloat16</code> autocast, Pre-RMSNorm, depth-scaled residual projections), <strong>HBM memory walls</strong> (activation checkpointing), and <strong>optimization schedules</strong> (linear warmup + cosine decay). The PyTorch reference implementation below demonstrates a production-ready deep Pre-RMSNorm Residual Network with SwiGLU blocks, $1/\sqrt{2L}$ output projection scaling, selective activation checkpointing, and mixed-precision training.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">from __future__ import annotations
 
-adaptive_step = momentum / ((scale ** 0.5) + 1e-8)
-weight = weight - lr * adaptive_step - lr * wd * weight</code></pre></div>
-<h3 id="d-scaling-laws-and-the-chinchilla-rule">D. Scaling Laws and the Chinchilla Rule</h3>
-<p>In 2020, researchers at OpenAI observed that language-model loss decreases predictably when scaling three ingredients: model size, data volume, and compute capacity. Two years later, Jordan Hoffmann and his team at DeepMind (2022) demonstrated with the <strong>Chinchilla</strong> study that many giant models were underutilized because they had far too many parameters relative to their training text.</p>
-<p>For a compute budget measured in mathematical operations (<code class="ia-inline-code">C ≈ 6 × N × D</code>, where <code class="ia-inline-code">N</code> is the number of parameters and <code class="ia-inline-code">D</code> is the number of tokens, or text fragments):</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Chinchilla rule for compute-optimal training:
-If you multiply the compute budget by 10,
-you should multiply model size (N) by ~3.16
-and also multiply training data (D) by ~3.16.</code></pre></div>
-<p>In other words, a more compact model trained on far more high-quality data usually outperforms—and costs less to serve than—an undertrained giant.</p>
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
+
+
+class RMSNorm(nn.Module):
+    &quot;&quot;&quot;Production RMSNorm computing variance in FP32 for bf16 numerical stability.&quot;&quot;&quot;
+
+    def __init__(self, dim: int, eps: float = 1e-6) -&gt; None:
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))              # [D]
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        # Upcast to fp32 for mean-square reduction to prevent bf16 precision loss
+        x_fp32 = x.float()                                       # [B, ..., D]
+        inv_rms = torch.rsqrt(x_fp32.pow(2).mean(dim=-1, keepdim=True) + self.eps)
+        out = (x_fp32 * inv_rms).type_as(x)                      # [B, ..., D]
+        return out * self.weight                                 # [B, ..., D]
+
+
+class PreNormSwiGLUResidualBlock(nn.Module):
+    &quot;&quot;&quot;
+    Deep Pre-RMSNorm residual block using SwiGLU gated MLP.
+    Output projection W_down is scaled by 1 / sqrt(2 * num_layers) to bound
+    residual stream variance to O(1) across arbitrary depth L.
+    &quot;&quot;&quot;
+
+    def __init__(self, dim: int, hidden_dim: int, num_layers: int) -&gt; None:
+        super().__init__()
+        self.norm = RMSNorm(dim)
+        self.w_gate = nn.Linear(dim, hidden_dim, bias=False)     # [H, D]
+        self.w_up = nn.Linear(dim, hidden_dim, bias=False)       # [H, D]
+        self.w_down = nn.Linear(hidden_dim, dim, bias=False)     # [D, H]
+
+        # Standard fan-in init for gate/up; depth-scaled residual init for down proj
+        nn.init.normal_(self.w_gate.weight, mean=0.0, std=1.0 / math.sqrt(dim))
+        nn.init.normal_(self.w_up.weight, mean=0.0, std=1.0 / math.sqrt(dim))
+        residual_std = 1.0 / math.sqrt(hidden_dim * 2.0 * num_layers)
+        nn.init.normal_(self.w_down.weight, mean=0.0, std=residual_std)
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        &quot;&quot;&quot;Args: x [B, T, D] -&gt; Returns: [B, T, D].&quot;&quot;&quot;
+        h = self.norm(x)                                         # [B, T, D]
+        gated = F.silu(self.w_gate(h)) * self.w_up(h)            # [B, T, H]
+        delta = self.w_down(gated)                               # [B, T, D]
+        return x + delta                                         # [B, T, D]
+
+
+class DeepResidualStack(nn.Module):
+    &quot;&quot;&quot;Deep L-layer Pre-Norm stack supporting optional activation checkpointing.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        d_in: int,
+        dim: int,
+        d_out: int,
+        num_layers: int = 24,
+        use_checkpoint: bool = True,
+    ) -&gt; None:
+        super().__init__()
+        self.use_checkpoint = use_checkpoint
+        hidden_dim = int(8 * dim / 3)                            # parameter-matched to 4*D MLP
+        self.in_proj = nn.Linear(d_in, dim, bias=False)          # [D, D_in]
+        self.blocks = nn.ModuleList(
+            [PreNormSwiGLUResidualBlock(dim, hidden_dim, num_layers) for _ in range(num_layers)]
+        )
+        self.final_norm = RMSNorm(dim)
+        self.out_proj = nn.Linear(dim, d_out, bias=False)        # [C, D]
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        &quot;&quot;&quot;Args: x [B, T, D_in] -&gt; Returns: logits [B, T, C].&quot;&quot;&quot;
+        h = self.in_proj(x)                                      # [B, T, D]
+        for block in self.blocks:
+            if self.use_checkpoint and self.training:
+                # Recompute block activations during backward pass to cut VRAM
+                h = checkpoint(block, h, use_reentrant=False)    # [B, T, D]
+            else:
+                h = block(h)                                     # [B, T, D]
+        h = self.final_norm(h)                                   # [B, T, D]
+        return self.out_proj(h)                                  # [B, T, C]
+
+
+def train_step_bf16(
+    model: nn.Module,
+    optimizer: torch.optim.Optimizer,
+    x_batch: torch.Tensor,   # [B, T, D_in]
+    y_batch: torch.Tensor,   # [B, T] integer labels
+    max_grad_norm: float = 1.0,
+) -&gt; float:
+    &quot;&quot;&quot;Single mixed-precision bf16 training step with global gradient clipping.&quot;&quot;&quot;
+    optimizer.zero_grad(set_to_none=True)
+    device_type = x_batch.device.type
+    with torch.amp.autocast(device_type=device_type, dtype=torch.bfloat16):
+        logits = model(x_batch)                                  # [B, T, C]
+        loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), y_batch.reshape(-1))
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=max_grad_norm)
+    optimizer.step()
+    return float(loss.detach().item())</code></pre></div>
+<h3 id="distributed-systems-hardware-notes">Distributed Systems &amp; Hardware Notes</h3>
+<ol>
+<li><strong>FP32 Accumulation Inside Normalization and Softmax:</strong> Casting inputs to <code class="ia-inline-code">float32</code> inside <code class="ia-inline-code">RMSNorm</code> (<code class="ia-inline-code">x.float()</code>) adds negligible FLOPs (normalization is memory-bandwidth bound, not compute bound) while eliminating catastrophic rounding errors when squaring and summing across large hidden dimensions $D \ge 4{,}096$ in <code class="ia-inline-code">bfloat16</code>.</li>
+<li><strong>Distributed Training Parallelism:</strong> When model states exceed single-GPU HBM ($80$ GB on H100), deep systems combine <strong>Fully Sharded Data Parallelism (FSDP / ZeRO-3)</strong>—which shards parameters, gradients, and AdamW states across $P_{\text{data}}$ GPUs—with <strong>Tensor Parallelism (TP)</strong> (splitting weight matrices column/row-wise across NVLink-connected GPUs within a node) and <strong>Pipeline Parallelism (PP)</strong> (partitioning layers across nodes with micro-batch schedules like 1F1B to minimize pipeline bubbles).</li>
+<li><strong>Inference-Optimal Overtraining:</strong> While Chinchilla specifies $\approx 20$ tokens per parameter for <em>training-compute</em> optimality, production labs routinely train smaller models on $10\times$–$100\times$ more tokens (e.g., 8B parameters on 15T tokens $\approx 1{,}875$ tokens/param) to amortize training cost across billions of low-latency inference queries.</li>
+</ol>
 <hr>
-<h2 id="3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</h2>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Design Choice</th><th>Option A</th><th>Option B</th><th>Quantitative Trade-off &amp; Best Practice</th></tr></thead><tbody><tr><td>Normalization Type</td><td>BatchNorm (batch stats)</td><td>RMSNorm / LayerNorm (token stats)</td><td>BatchNorm breaks under small batches &amp; variable-length sequences; RMSNorm is $10$–$15\%$ faster than LayerNorm with equal quality</td></tr><tr><td>Residual Placement</td><td>Post-Norm: $\text{Norm}(x + \mathcal{F}(x))$</td><td>Pre-Norm: $x + \mathcal{F}(\text{Norm}(x))$</td><td>Pre-Norm trains reliably at $L &gt; 100$ without fragile warmup; Post-Norm has slightly sharper representations when stabilized</td></tr><tr><td>Memory Management</td><td>Standard Backprop ($O(L)$ VRAM)</td><td>Activation Checkpointing ($O(\sqrt{L})$ VRAM)</td><td>Checkpointing trades $\sim 33\%$ extra compute FLOPs for $4\times$–$10\times$ larger batch size or context length</td></tr><tr><td>Multi-GPU Sharding</td><td>DDP (replicate all states)</td><td>FSDP / ZeRO-3 (shard weights/grads/opt)</td><td>DDP minimizes communication; FSDP cuts per-GPU state memory by $N_{\text{GPU}}\times$ via <code class="ia-inline-code">AllGather</code> + <code class="ia-inline-code">ReduceScatter</code></td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Training Loss Spikes and Representation Instability at Scale.</strong> At deep scales ($L \ge 48$, $N \ge 10^{10}$), sudden gradient norm spikes ($10\times$–$100\times$ baseline) can destabilize AdamW's second-moment buffer $v_t$ and irreversibly degrade validation loss. Root causes include unchecked attention logit growth, residual stream variance explosion, and bad data batches containing repetitive boilerplate. Mitigations include QK-Norm, depth-scaled residual initialization, <code class="ia-inline-code">z-loss</code> stabilization, and automatic checkpoint rollback with batch skipping.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Shortcut Learning and Catastrophic Forgetting.</strong> Deep networks minimize empirical risk by exploiting the simplest predictive correlations available—for example, classifying medical radiographs by hospital watermark fonts rather than pathology (<strong>shortcut learning</strong>). Moreover, updating shared deep weights sequentially on a new task overwrites representations required by prior tasks (<strong>catastrophic forgetting</strong>), unless mitigated via replay buffers, low-rank adaptation, or elastic weight consolidation.</p></div></div>
+<h3 id="open-research-frontiers">Open Research Frontiers</h3>
+<ol>
+<li><strong>Grokking (Delayed Generalization):</strong> On algorithmic tasks, deep networks under weight decay can memorize the training set in hundreds of steps (near-zero train loss, random test accuracy) and then abruptly generalize to $100\%$ test accuracy tens of thousands of steps later as weight decay prunes memorization circuits in favor of compact generalizing algorithms.</li>
+<li><strong>Beyond Chinchilla — Data Walls and Synthetic Scaling:</strong> As high-quality public web text approaches exhaustion ($\sim 10^{13}$–$10^{14}$ tokens), scaling research is pivoting toward repeated-epoch data-constrained scaling laws, verifier-filtered synthetic data, and test-time compute scaling.</li>
+<li><strong>Continual and Test-Time Learning:</strong> Developing deep architectures capable of adapting weights or fast memory states online without catastrophic forgetting remains an unsolved milestone separating static foundation models from lifelong learners.</li>
+</ol>
+<hr>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Lagrangian Derivation of Chinchilla Compute-Optimal Scaling Exponents</h4></div><div class="ia-exercise-body"><p>Suppose test cross-entropy loss follows $L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}$ with $\alpha, \beta, A, B &gt; 0$, subject to a fixed training compute constraint $C = 6 N D$.</p>
+<ol>
+<li>Use the method of Lagrange multipliers to derive the exact compute-optimal exponents $a$ and $b$ such that $N_{\text{opt}}(C) \propto C^a$ and $D_{\text{opt}}(C) \propto C^b$.</li>
+<li>Evaluate $a$ and $b$ for $\alpha = 0.34$, $\beta = 0.28$. If your compute budget increases by $100\times$, by what multiplicative factors should you scale $N$ and $D$?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Define the Lagrangian $\mathcal{J}(N, D, \lambda) = E + A N^{-\alpha} + B D^{-\beta} + \lambda(6 N D - C)$. Taking partial derivatives and setting to zero:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{J}}{\partial N} = -\alpha A N^{-\alpha - 1} + 6 \lambda D = 0 \implies 6 \lambda N D = \alpha A N^{-\alpha}
+$$</div>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{J}}{\partial D} = -\beta B D^{-\beta - 1} + 6 \lambda N = 0 \implies 6 \lambda N D = \beta B D^{-\beta}
+$$</div>
+<p>Equating both expressions gives $\alpha A N^{-\alpha} = \beta B D^{-\beta}$. Substituting $D = \frac{C}{6 N}$:</p>
+<div class="ia-math-block">$$
+\alpha A N^{-\alpha} = \beta B \left(\frac{C}{6}\right)^{-\beta} N^{\beta} \implies N^{\alpha + \beta} = \frac{\alpha A}{\beta B} \left(\frac{C}{6}\right)^{\beta}
+$$</div>
+<p>Taking the $(\alpha + \beta)$-th root gives $N_{\text{opt}}(C) \propto C^a$ with $a = \frac{\beta}{\alpha + \beta}$, and symmetrically $D_{\text{opt}}(C) = \frac{C}{6 N_{\text{opt}}(C)} \propto C^{1 - a} = C^b$ with $b = \frac{\alpha}{\alpha + \beta}$.</p>
+<ol>
+<li>Substituting $\alpha = 0.34$ and $\beta = 0.28$:</li>
+</ol>
+<div class="ia-math-block">$$
+a = \frac{0.28}{0.34 + 0.28} = \frac{0.28}{0.62} \approx 0.4516, \qquad b = \frac{0.34}{0.62} \approx 0.5484
+$$</div>
+<p>When compute increases by $100\times$:</p>
 <ul>
-<li><strong>Text and code assistants:</strong> Models built on deep learning and the Transformer architecture draft documents, summarize case files, translate languages, and assist with writing software in seconds.</li>
-<li><strong>Medical imaging diagnosis:</strong> Deep networks examine mammograms, CT scans, and retinal images to flag millimeter-scale lesions that might otherwise slip past after a long shift.</li>
-<li><strong>Structural biology:</strong> <strong>AlphaFold 2</strong> (DeepMind, 2020) predicted the three-dimensional shape of millions of proteins from their genetic sequence, a breakthrough recognized with the 2024 Nobel Prize in Chemistry for Demis Hassabis and John Jumper.</li>
-<li><strong>Assisted driving and robotics:</strong> Cameras and sensors processed by deep networks identify lanes, traffic signs, pedestrians, and obstacles in milliseconds.</li>
-<li><strong>Audio, speech, and visual creation:</strong> Automatic transcription systems like Whisper, real-time voice translators, and image generators run entirely on stacked deep layers.</li>
+<li>Parameter count scales by $100^{0.4516} \approx 8.00\times$.</li>
+<li>Dataset tokens scale by $100^{0.5484} \approx 12.50\times$.</li>
 </ul>
+<p>(Verify: $8.00 \times 12.50 = 100.0\times$ total compute.)</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Controlling Residual Stream Variance Across Depth $L$</h4></div><div class="ia-exercise-body"><p>Consider a Pre-Norm residual network $x_{\ell+1} = x_\ell + c \cdot \mathcal{F}_\ell(\text{RMSNorm}(x_\ell))$ for $\ell = 0, \dots, L - 1$, where $x_0$ has per-coordinate variance $1$, and each unscaled branch output $\mathcal{F}_\ell(\text{RMSNorm}(x_\ell))$ has zero mean, per-coordinate variance $1$, and is uncorrelated with $x_\ell$ at initialization.</p>
+<ol>
+<li>Compute $\text{Var}(x_L)$ as a function of $L$ and scaling constant $c$.</li>
+<li>Choose $c$ such that $\text{Var}(x_L) = 2$ (bounded $O(1)$ independently of depth $L$). What happens to $\text{Var}(x_L)$ at $L = 96$ if $c = 1$?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Because $\mathcal{F}_\ell(\text{RMSNorm}(x_\ell))$ is zero-mean and uncorrelated with $x_\ell$ at initialization:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Var}(x_{\ell+1}) = \text{Var}(x_\ell) + c^2\, \text{Var}\big(\mathcal{F}_\ell(\text{RMSNorm}(x_\ell))\big) = \text{Var}(x_\ell) + c^2
+$$</div>
+<p>Unrolling from $\ell = 0$ to $L$ with $\text{Var}(x_0) = 1$:</p>
+<div class="ia-math-block">$$
+\text{Var}(x_L) = 1 + L c^2
+$$</div>
+<ol>
+<li>Setting $1 + L c^2 = 2$ gives $c = \frac{1}{\sqrt{L}}$ (or $\frac{1}{\sqrt{2L}}$ when each layer contains two residual sub-blocks such as Attention and MLP). If instead $c = 1$ at $L = 96$ layers (192 sub-blocks), $\text{Var}(x_L) = 1 + 192 = 193$, inflating activation standard deviation by nearly $14\times$ toward the top of the network and distorting logit scales.</li>
+</ol></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Optimal Segment Count for Gradient Checkpointing</h4></div><div class="ia-exercise-body"><p>Suppose an $L$-layer uniform network requires $m$ bytes of activation memory per layer during backpropagation. We partition the $L$ layers into $k$ contiguous segments of length $L / k$ each, storing only the boundary input activation of each segment during the forward pass ($k$ boundary tensors) and recomputing all $L / k$ activations inside one segment at a time during the backward pass.</p>
+<ol>
+<li>Express total peak activation memory $M(k)$ in terms of $L$, $m$, and $k$.</li>
+<li>Minimize $M(k)$ with respect to $k$ to find the optimal checkpoint interval and exact peak memory reduction for $L = 100$ layers.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>At peak memory during the backward pass over any single segment, we hold (i) all $k$ saved segment-boundary checkpoints and (ii) all $L / k$ recomputed intermediate activations inside the active segment:</li>
+</ol>
+<div class="ia-math-block">$$
+M(k) = m \left(k + \frac{L}{k}\right)
+$$</div>
+<ol>
+<li>Differentiating with respect to $k$ and setting to zero (or applying AM–GM):</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{d M}{d k} = m \left(1 - \frac{L}{k^2}\right) = 0 \implies k^* = \sqrt{L}
+$$</div>
+<p>At $k^* = \sqrt{L}$, peak activation memory is $M(k^*) = 2 m \sqrt{L} = O(\sqrt{L})$. For $L = 100$ layers, standard backpropagation requires $100 m$ bytes, whereas optimal checkpointing ($k^* = 10$ segments of 10 layers) requires only $20 m$ bytes—a <strong>$5\times$ VRAM reduction</strong> at the cost of one extra forward pass ($+33\%$ total training FLOPs).</p></div></details></div>
 <hr>
-<h2 id="4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Aspect</th><th>What It Does Well</th><th>Where It Fails or What Risks It Carries</th></tr></thead><tbody><tr><td><strong>Pattern learning</strong></td><td>Discovers hidden rules in images, audio, or text without anyone coding them by hand.</td><td>Acts as a &quot;black box&quot;: it is hard to explain with certainty why it made a given decision.</td></tr><tr><td><strong>Performance at scale</strong></td><td>Improves steadily when given more clean data and more compute.</td><td>Training large models consumes enormous amounts of electricity, cooling water, and costly chips.</td></tr><tr><td><strong>Generalization</strong></td><td>Tolerates everyday noise such as poor lighting, varied accents, or typos.</td><td>Can fail on manipulated inputs (<em>adversarial attacks</em>) or situations outside its training distribution.</td></tr><tr><td><strong>Data dependency</strong></td><td>Leverages millions of real examples without needing labels in self-supervised setups.</td><td>If historical data carries biases or errors, the network learns and amplifies them at scale.</td></tr></tbody></table></div>
-<p>A common failure mode in practice is <strong>shortcut learning</strong>: if every wolf photo in a training set has snow in the background and every dog photo has grass, a deep network may become an expert at detecting snow rather than recognizing the animal. Auditing with diverse data and independent tests remains mandatory before deploying any model in high-stakes decisions.</p>
-<hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
-<ul>
-<li><strong><a href="neural-networks.html">Artificial Neural Networks</a>:</strong> How an individual artificial neuron, activation functions, and basic training work.</li>
-<li><strong><a href="machine-learning.html">Machine Learning</a>:</strong> The broader framework of machine learning, from classical statistical models to error evaluation.</li>
-<li><strong><a href="transformers-attention.html">Transformer Architecture and Attention</a>:</strong> The deep layer design that revolutionized text, audio, and image processing.</li>
-<li><strong><a href="ai-hardware-gpu-inference.html">Hardware, GPU, and Inference</a>:</strong> Why graphics cards and quantization make it possible to train and run these models.</li>
-</ul>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li><strong>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012).</strong> <em>ImageNet Classification with Deep Convolutional Neural Networks.</em> Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105.</li>
+<li><strong>Ioffe, S., &amp; Szegedy, C. (2015).</strong> <em>Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift.</em> Proceedings of ICML, PMLR 37, 448–456.</li>
+<li><strong>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016).</strong> <em>Deep Residual Learning for Image Recognition.</em> Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 770–778, <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">arXiv:1512.03385</a>.</li>
+<li><strong>Ba, J. L., Kiros, J. R., &amp; Hinton, G. E. (2016).</strong> <em>Layer Normalization.</em> <a href="https://arxiv.org/abs/1607.06450" target="_blank" rel="noopener noreferrer">arXiv:1607.06450</a>.</li>
+<li><strong>Telgarsky, M. (2016).</strong> <em>Benefits of Depth in Neural Networks.</em> Proceedings of COLT, PMLR 49, 1517–1539.</li>
+<li><strong>Zhang, C., Bengio, S., Hardt, M., Recht, B., &amp; Vinyals, O. (2017).</strong> <em>Understanding Deep Learning Requires Rethinking Generalization.</em> International Conference on Learning Representations (ICLR 2017).</li>
+<li><strong>Jacot, A., Gabriel, F., &amp; Hongler, C. (2018).</strong> <em>Neural Tangent Kernel: Convergence and Generalization in Neural Networks.</em> Advances in Neural Information Processing Systems (NeurIPS), 31.</li>
+<li><strong>Zhang, B., &amp; Sennrich, R. (2019).</strong> <em>Root Mean Square Layer Normalization.</em> Advances in Neural Information Processing Systems (NeurIPS), 32, <a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noopener noreferrer">arXiv:1910.07467</a>.</li>
+<li><strong>Kaplan, J., McCandlish, S., Henighan, T., et al. (2020).</strong> <em>Scaling Laws for Neural Language Models.</em> <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener noreferrer">arXiv:2001.08361</a>.</li>
+<li><strong>Hoffmann, J., Borgeaud, S., Mensch, A., et al. (2022).</strong> <em>Training Compute-Optimal Large Language Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 35, <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener noreferrer">arXiv:2203.15556</a>.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_deep_learning,
+  author       = {{Ruichis Lab}},
+  title        = {{Deep Learning &amp; Scaling Laws}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/deep-learning.html)},
+  note         = {Graduate Monograph RL-336A}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Deep Learning &amp; Scaling Laws [Course Monograph RL-336A]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/deep-learning.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/neural-networks.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg></span>
-          <div><strong>Neural Networks &amp; Backpropagation</strong><span>Essential - 7 min</span></div>
+          <div><strong>Neural Networks &amp; Backpropagation</strong><span>RL-230 - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/transformers-attention.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg></span>
-          <div><strong>Transformer Architecture &amp; Self-Attention</strong><span>Advanced - 8 min</span></div>
+          <div><strong>Transformer Architecture &amp; Self-Attention</strong><span>RL-224N - 15–19 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-hardware-gpu-inference.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.2h.01"/><path d="M8 16.8h.01"/></svg></span>
-          <div><strong>AI Hardware, GPUs &amp; Quantization</strong><span>Advanced - 8 min</span></div>
+          <div><strong>AI Hardware, GPUs &amp; Quantization</strong><span>RL-336H - 15–19 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -337,12 +578,16 @@ and also multiply training data (D) by ~3.16.</code></pre></div>
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -354,7 +599,28 @@ and also multiply training data (D) by ~3.16.</code></pre></div>
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

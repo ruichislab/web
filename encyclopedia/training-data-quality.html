@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Training Data Quality &amp; Synthetic Data | Ruichis Lab</title>
-  <meta name="description" content="Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Free bilingual guide by Ruichis Lab.">
+  <meta name="description" content="Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Graduate monograph with LaTeX math and.">
   <meta name="author" content="Ruichis Lab">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://ruichislab.com/encyclopedia/training-data-quality.html">
@@ -18,7 +20,7 @@
   <meta property="og:locale:alternate" content="es_ES">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Training Data Quality &amp; Synthetic Data | Ruichis Lab">
-  <meta property="og:description" content="Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Free bilingual guide by Ruichis Lab.">
+  <meta property="og:description" content="Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Graduate monograph with LaTeX math and.">
   <meta property="og:url" content="https://ruichislab.com/encyclopedia/training-data-quality.html">
   <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,18 +30,18 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Training Data Quality &amp; Synthetic Data | Ruichis Lab">
-  <meta name="twitter:description" content="Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Free bilingual guide by Ruichis Lab.">
+  <meta name="twitter:description" content="Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Graduate monograph with LaTeX math and.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,11 +90,14 @@
     {
       "@type": "TechArticle",
       "headline": "Training Data Quality & Synthetic Data",
-      "description": "Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Free bilingual guide by Ruichis Lab.",
+      "description": "Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse. Graduate monograph with LaTeX math and.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 1170,
-      "timeRequired": "PT7M",
+      "wordCount": 3599,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Datasets, Filtering, Synthetic Data, Deduplication, Quality",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/training-data-quality.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/datos-entrenamiento-calidad.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Training Data Quality &amp; Synthetic Data</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermediate</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg> Data, Hardware &amp; Eval</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,107 +187,384 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-336D</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Systems &amp; Scale (CS336)</span>
+            <span class="ia-math-depth-pill">Depth: Graduate</span>
+            <span class="ia-meta-stat">~3,599 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/encyclopedia/machine-learning.html" class="ia-prereq-chip"><span>RL-229</span> Machine Learning: How Machines Learn</a>
+                <a href="/encyclopedia/llms-language-models.html" class="ia-prereq-chip"><span>RL-224L</span> Large Language Models (LLMs)</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#extraction-and-quality-filtering">Extraction and Quality Filtering</a></li>
-              <li class="toc-sub"><a href="#massive-deduplication">Massive Deduplication</a></li>
-              <li class="toc-sub"><a href="#privacy-anonymization">Privacy Anonymization</a></li>
-              <li class="toc-sub"><a href="#synthetic-data-and-model-collapse">Synthetic Data and Model Collapse</a></li>
-              <li class="toc-main"><a href="#3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</a></li>
-              <li class="toc-main"><a href="#4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</a></li>
-              <li class="toc-sub"><a href="#operational-and-legal-risks">Operational and Legal Risks</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub"><a href="#compute-optimal-scaling-laws-chinchilla-derivation">Compute-Optimal Scaling Laws (Chinchilla Derivation)</a></li>
+              <li class="toc-sub"><a href="#minhash-locality-sensitive-hashing-lsh-for-near-deduplication">MinHash Locality-Sensitive Hashing (LSH) for Near-Deduplication</a></li>
+              <li class="toc-sub"><a href="#recursive-synthetic-data-and-model-collapse">Recursive Synthetic Data and Model Collapse</a></li>
+              <li class="toc-sub"><a href="#asymptotic-complexity-analysis">Asymptotic Complexity Analysis</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-sub"><a href="#open-research-frontiers">Open Research Frontiers</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="training-data-quality" data-canonical-id="datos-entrenamiento-calidad" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="training-data-curation-cleaning-and-quality-in-artificial-intelligence">Training Data: Curation, Cleaning, and Quality in Artificial Intelligence</h1>
-<p>A race car with the most sophisticated engine in the world will break down within minutes if its tank is filled with fuel contaminated by mud and water. The exact same rule governs machine learning: a neural network with billions of parameters trained on incoherent text, redundant copies, or error-ridden records will only produce absurd, biased, and unreliable answers.</p>
-<p>Decades ago, computer science coined the principle <em>garbage in, garbage out</em>—anticipated as far back as 1864 by Charles Babbage when he warned that no analytical engine could return sound results from faulty premises. Today, data curation, filtering, and provenance separate a clumsy model from a precise system.</p>
-<blockquote><strong>In short:</strong> Training data is the material from which a model learns; if it contains errors, junk text, or massive duplication, the AI will reproduce those same flaws regardless of how powerful its algorithms are.</blockquote>
+                <h1 id="training-data-engineering-scaling-laws-large-scale-deduplication-and-synthetic-data-dynamics">Training Data Engineering: Scaling Laws, Large-Scale Deduplication, and Synthetic Data Dynamics</h1>
+<p>At frontier scale, the capabilities, factual reliability, and safety boundaries of a foundation model are governed as strongly by the statistical geometry of its training corpus as by its neural architecture. Modern data engineering treats corpus construction as a formal optimization problem spanning compute-optimal scaling laws, sub-quadratic near-deduplication via Locality-Sensitive Hashing, classifier-driven educational filtering, and the stochastic stability of recursive synthetic data generation. This monograph develops the mathematical foundations, distributed petabyte-scale data pipelines, empirical trade-offs, and statistical failure modes of large-scale training data curation.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Under compute-optimal scaling laws, parameter count and unique token count must grow proportionally ($N \propto C^{0.5}, D \propto C^{0.5}$); once high-quality public human text saturates, gains depend on maximizing information density per token through rigorous deduplication, mixture optimization, and verifier-grounded synthetic data that avoids recursive model collapse.</p></div></div>
 <hr>
-<h2 id="1-where-it-comes-from-and-how-to-understand-it-easily">1. Where It Comes From and How to Understand It Easily</h2>
-<p>Consider how a child learns to read. If the only reading material at home consists of torn advertising flyers, signs full of typos, and hundreds of copies of the same promotional leaflet, the child's vocabulary will be narrow and repetitive. To foster rich language skills, educators choose well-written books, varied stories, and verified encyclopedias.</p>
-<p>In the early days of modern machine learning, datasets were small and carefully assembled by hand. In 1998, Yann LeCun and his team introduced MNIST, a collection of 70,000 handwritten digits gathered from census forms and postal codes. In 2009, Fei-Fei Li launched ImageNet at Stanford University: 14 million images manually labeled through micro-tasks completed by workers around the world. Both milestones proved that major leaps in artificial intelligence hinged on the structure and quality of available examples.</p>
-<p>With the explosion of deep learning starting in 2017, demand for data surged exponentially. Labs turned to massive scrapes of the public web, such as Common Crawl (founded in 2007). Yet the internet is packed with automated ad-farm pages, hate-speech forums, and endless copies of identical text. That reality spurred the <em>Data-Centric AI</em> movement, championed by Andrew Ng around 2021: thoroughly cleaning training data is far more effective than trying to compensate for its flaws by repeatedly tweaking the model architecture.</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>The role of training data in artificial intelligence shifted from static curated benchmarks to industrial-scale web harvesting and mathematical data selection across four stages:</p>
+<ul>
+<li><strong>Curated Academic Corpora (1990–2018):</strong> Supervised machine learning relied on hand-labeled datasets such as Penn Treebank, ImageNet (14M labeled images), and Wikipedia. Dataset creation was manual, small-scale, and tightly bound to specific evaluation metrics.</li>
+<li><strong>Unfiltered Web-Scale Crawling (2019–2021):</strong> Models like GPT-2, T5 (C4), and GPT-3 scaled pretraining to hundreds of billions of tokens extracted from Common Crawl snapshots using heuristic filters (language ID, line-length thresholds, blocklists). However, raw web crawls contain massive boilerplate duplication, SEO spam, and toxic content that waste FLOPs and degrade generalization.</li>
+<li><strong>Compute-Optimal Scaling and Deduplication Science (2022–2023):</strong> Hoffmann et al. (Chinchilla) overturned earlier parameter-heavy scaling prescriptions (Kaplan et al., 2020), proving that most contemporary LLMs were severely undertrained relative to their size. Simultaneously, Lee et al. (2022) showed that removing exact substrings and near-duplicates via MinHash LSH and suffix arrays lowered validation perplexity while cutting verbatim memorization by an order of magnitude.</li>
+<li><strong>Model-Filtered Curricula and Verifier-Grounded Synthetic Data (2024–Present):</strong> With public high-quality web text approaching an estimated ceiling of $10^{13}\text{–}10^{14}$ unique tokens, pipelines such as FineWeb-Edu, DCLM, and Phi demonstrated that classifier-based quality scoring, optimal domain reweighting (DoReMi), and formally verified synthetic data (math proofs, executable unit-tested code) yield dramatic data-efficiency multipliers while preventing the statistical collapse observed under naive recursive synthetic training.</li>
+</ul>
+<p>Formally, given a raw multi-source document pool $\mathcal{D}_{\text{raw}} = \bigcup_{k=1}^K \mathcal{D}_k$, a fixed pretraining compute budget $C$ (in FLOPs), and a target validation distribution $P_{\text{eval}}$, training data engineering seeks a curated dataset $\mathcal{D}^* = \mathcal{F}(\mathcal{D}_{\text{raw}})$ of $D$ tokens and domain mixing weights $\boldsymbol{\alpha} \in \Delta^{K-1}$ minimizing expected downstream cross-entropy loss:</p>
+<div class="ia-math-block">$$
+\min_{N,\, \mathcal{F},\, \boldsymbol{\alpha}} \;\; \mathbb{E}_{x \sim P_{\text{eval}}} \left[ -\log p_{\theta^*(N, \mathcal{F}, \boldsymbol{\alpha})}(x) \right] \qquad \text{s.t.} \quad 6 N D(\mathcal{F}) \le C
+$$</div>
 <hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<p>Turning terabytes of raw web pages into a useful training corpus requires several cleaning stages:</p>
-<h3 id="extraction-and-quality-filtering">Extraction and Quality Filtering</h3>
-<p>Text is extracted from HTML pages or PDF documents by stripping away menus, cookie banners, and footers (<em>boilerplate</em>). Encodings are then normalized to UTF-8 to eliminate garbled characters (<em>mojibake</em>). Next, two layers of filters are applied:</p>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$N, D, C$</td><td>$\mathbb{R}_+$</td><td>Non-embedding parameter count $N$, training tokens $D$, compute budget $C \approx 6ND$ FLOPs</td></tr><tr><td>$L(N, D)$</td><td>$\mathbb{R}_+$</td><td>Pretraining validation cross-entropy loss (nats per token)</td></tr><tr><td>$E, A, B, \alpha, \beta$</td><td>$\mathbb{R}_+$</td><td>Irreducible text entropy $E$ and empirical Chinchilla power-law constants</td></tr><tr><td>$S_k(d)$</td><td>$\mathcal{P}(\Sigma^k)$</td><td>Set of contiguous $k$-gram character or token shingles extracted from document $d$</td></tr><tr><td>$J(A, B)$</td><td>$[0, 1]$</td><td>Exact Jaccard similarity $\lvert A \cap B \rvert / \lvert A \cup B \rvert$ between shingle sets</td></tr><tr><td>$b, r$</td><td>$\mathbb{Z}_+$</td><td>Number of LSH bands ($b$) and hash rows per band ($r$), signature length $m = b r$</td></tr><tr><td>$\boldsymbol{\alpha} \in \Delta^{K-1}$</td><td>$\mathbb{R}_{\ge 0}^K$</td><td>Simplex vector of domain sampling probabilities ($\sum_{k=1}^K \alpha_k = 1$)</td></tr><tr><td>$\hat{\mu}_n, \hat{\sigma}_n^2$</td><td>$\mathbb{R}, \mathbb{R}_{\ge 0}$</td><td>Sample mean and variance at synthetic generation $n$ with sample size $M$ per generation</td></tr></tbody></table></div>
+<h3 id="compute-optimal-scaling-laws-chinchilla-derivation">Compute-Optimal Scaling Laws (Chinchilla Derivation)</h3>
+<p>Hoffmann et al. (2022) modeled the irreducible entropy plus finite-capacity and finite-data approximation errors of autoregressive Transformers via the parametric scaling law:</p>
+<div class="ia-math-block">$$
+L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}
+$$</div>
+<p>For dense Transformer pretraining (counting forward pass $2ND$ and backward pass $4ND$), total compute obeys $C \approx 6 N D$.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem</div><div class="ia-callout-body"><p><strong>Compute-Optimal Chinchilla Frontier.</strong> Minimizing $L(N, D)$ subject to the compute constraint $C = 6 N D$ yields unique compute-optimal model size $N_{\text{opt}}(C)$ and dataset size $D_{\text{opt}}(C)$ scaling as power laws of compute $C$:</p></div></div>
+<div class="ia-math-block">$$
+N_{\text{opt}}(C) = G \left(\frac{C}{6}\right)^a, \qquad D_{\text{opt}}(C) = G^{-1} \left(\frac{C}{6}\right)^b
+$$</div>
+<p>where the exponents and prefactor are determined analytically by Lagrange multipliers:</p>
+<div class="ia-math-block">$$
+a = \frac{\beta}{\alpha + \beta}, \qquad b = \frac{\alpha}{\alpha + \beta}, \qquad G = \left(\frac{\alpha A}{\beta B}\right)^{\frac{1}{\alpha + \beta}}
+$$</div>
+<p><strong>Derivation:</strong> Substituting $D = \frac{C}{6N}$ into $L(N, D)$ gives $f(N) = E + A N^{-\alpha} + B (C/6)^{-\beta} N^{\beta}$. Setting $\frac{df}{dN} = 0$:</p>
+<div class="ia-math-block">$$
+-\alpha A N^{-\alpha - 1} + \beta B \left(\frac{C}{6}\right)^{-\beta} N^{\beta - 1} = 0 \implies N^{\alpha + \beta} = \frac{\alpha A}{\beta B} \left(\frac{C}{6}\right)^{\beta}
+$$</div>
+<p>Taking the $(\alpha + \beta)$-th root immediately yields $N_{\text{opt}}(C) = G (C/6)^{\beta / (\alpha + \beta)}$ and $D_{\text{opt}}(C) = (C/6) / N_{\text{opt}}(C)$. Empirically, Hoffmann et al. measured $\alpha \approx 0.34, \beta \approx 0.28$ (refined fits give $\alpha \approx \beta \approx 0.50$), yielding $a \approx b \approx 0.50$ and the classic Chinchilla ratio of roughly $20$ tokens per parameter for pure pretraining optimality. In practice, inference-heavy production models deliberately <em>overtrain</em> far past Chinchilla ($100\text{–}1000+$ tokens/parameter) to shrink serving cost at inference time.</p>
+<p>When unique high-quality tokens $U_D$ are exhausted and repeated across $R_D = D / U_D - 1$ epochs, Muennighoff et al. (2023) showed that effective unique tokens decay exponentially with repetition:</p>
+<div class="ia-math-block">$$
+D' = U_D + U_D R_D^* \left(1 - \exp\!\left(-\frac{R_D}{R_D^*}\right)\right)
+$$</div>
+<p>with empirical half-life constant $R_D^* \approx 15$, meaning repeating high-quality data up to $\sim 4$ epochs causes negligible degradation compared to fresh tokens, whereas excessive repetition yields rapidly vanishing returns.</p>
+<h3 id="minhash-locality-sensitive-hashing-lsh-for-near-deduplication">MinHash Locality-Sensitive Hashing (LSH) for Near-Deduplication</h3>
+<p>Exact hash deduplication misses web pages differing by a single timestamp or navigation banner. Near-deduplication represents each document $d$ as its set of $k$-shingles $S_k(d)$ (typically $k = 5$ words or $k = 13$ characters) and targets pairs exceeding a Jaccard similarity threshold $s^* \in [0.7, 0.85]$:</p>
+<div class="ia-math-block">$$
+J(A, B) = \frac{\lvert A \cap B \rvert}{\lvert A \cup B \rvert}
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposition</div><div class="ia-callout-body"><p><strong>MinHash Unbiasedness.</strong> For any random permutation $\pi$ drawn uniformly from the symmetric group over the shingle universe, define the MinHash signature $h_\pi(A) = \min_{x \in A} \pi(x)$. Then $\Pr_{\pi}[h_\pi(A) = h_\pi(B)] = J(A, B)$ exactly.</p></div></div>
+<p>Computing $m = b \cdot r$ independent MinHash functions produces a compact integer signature $\mathbf{s}(d) \in \mathbb{Z}^{b \cdot r}$. Partitioning the signature into $b$ bands of $r$ rows each and hashing each band into a bucket flags two documents as a candidate duplicate pair if they collide in <strong>at least one</strong> of the $b$ bands. For a pair with true Jaccard similarity $s = J(A, B)$, the probability of matching all $r$ rows in a specific band is $s^r$, so the candidate collision probability obeys the sharp S-curve:</p>
+<div class="ia-math-block">$$
+P_{\text{cand}}(s) = 1 - \left(1 - s^r\right)^b, \qquad s^* \approx \left(\frac{1}{b}\right)^{1/r}
+$$</div>
+<p>Choosing $(b, r)$ tunes the steepness and inflection point $s^*$ of the S-curve, converting an intractable $\mathcal{O}(\lvert \mathcal{D} \rvert^2)$ all-pairs comparison into a linear-time streaming index.</p>
+<h3 id="recursive-synthetic-data-and-model-collapse">Recursive Synthetic Data and Model Collapse</h3>
+<p>As AI-generated text proliferates across the public web, training Generation $n$ on data sampled from Generation $n-1$ induces <strong>Model Collapse</strong> (Shumailov et al., 2024): low-probability tails vanish first, followed by convergence to a degenerate delta distribution.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem</div><div class="ia-callout-body"><p><strong>Variance Decay in Recursive Gaussian Resampling.</strong> Consider a 1D Gaussian data distribution $\mathcal{N}(\mu_0, \sigma_0^2)$. At each generation $n = 1, 2, \dots$, draw $M$ i.i.d. samples $X_1^{(n)}, \dots, X_M^{(n)} \sim \mathcal{N}(\hat{\mu}_{n-1}, \hat{\sigma}_{n-1}^2)$ and fit the next generation via Maximum Likelihood Estimation (MLE):</p></div></div>
+<div class="ia-math-block">$$
+\hat{\mu}_n = \frac{1}{M} \sum_{i=1}^{M} X_i^{(n)}, \qquad \hat{\sigma}_n^2 = \frac{1}{M} \sum_{i=1}^{M} \left(X_i^{(n)} - \hat{\mu}_n\right)^2
+$$</div>
+<p>By Cochran's theorem, conditioned on $\hat{\sigma}_{n-1}^2$, $\frac{M \hat{\sigma}_n^2}{\hat{\sigma}_{n-1}^2} \sim \chi^2_{M-1}$, whose expectation is $M - 1$. Applying the law of iterated expectations inductively over $n$ generations proves exact exponential variance collapse:</p>
+<div class="ia-math-block">$$
+\mathbb{E}\!\left[\hat{\sigma}_n^2\right] = \left(\frac{M - 1}{M}\right)^n \sigma_0^2 \xrightarrow[n \to \infty]{} 0
+$$</div>
+<p>Additionally, since $\operatorname{Var}(\hat{\mu}_n \mid \hat{\mu}_{n-1}, \hat{\sigma}_{n-1}^2) = \hat{\sigma}_{n-1}^2 / M$, the total variance of the drifting mean across $n$ generations is:</p>
+<div class="ia-math-block">$$
+\operatorname{Var}(\hat{\mu}_n) = \sum_{k=0}^{n-1} \frac{\mathbb{E}[\hat{\sigma}_k^2]}{M} = \frac{\sigma_0^2}{M} \sum_{k=0}^{n-1} \left(\frac{M - 1}{M}\right)^k = \sigma_0^2 \left[1 - \left(\frac{M - 1}{M}\right)^n\right] \xrightarrow[n \to \infty]{} \sigma_0^2
+$$</div>
+<p>Even with unbiased Bessel correction $\frac{1}{M-1}$, $\hat{\sigma}_n^2$ forms a nonnegative martingale that converges almost surely to $0$ (by Doob's martingale convergence theorem) whenever fresh real data is discarded! Crucially, Gerstgrasser et al. (2024) proved that <strong>accumulating</strong> synthetic data alongside original real data (rather than replacing real data) bounds test error and prevents collapse.</p>
+<h3 id="asymptotic-complexity-analysis">Asymptotic Complexity Analysis</h3>
+<ul>
+<li><strong>Exact Pairwise Jaccard Comparison:</strong> $\mathcal{O}(\lvert \mathcal{D} \rvert^2 \cdot \bar{L})$ — completely infeasible for $\lvert \mathcal{D} \rvert = 10^9$ web pages ($10^{18}$ comparisons).</li>
+<li><strong>MinHash LSH Near-Deduplication:</strong> $\mathcal{O}(\lvert \mathcal{D} \rvert \cdot (\bar{L} \cdot b r) + \lvert \mathcal{P}_{\text{cand}} \rvert)$ — linear in corpus size using parallel MapReduce / Spark / Datatrove bucket shuffling.</li>
+<li><strong>Suffix-Array Substring Deduplication:</strong> $\mathcal{O}(N_{\text{bytes}} \log N_{\text{bytes}})$ construction, finding every exact repeated $50$-token substring across terabytes of text in linear scan time.</li>
+</ul>
+<hr>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Petabyte-scale pretraining pipelines (exemplified by HuggingFace FineWeb, RefinedWeb, and DCLM) execute as deterministic multi-stage Directed Acyclic Graphs (DAGs) over object storage:</p>
 <ol>
-<li><strong>Heuristic rules:</strong> Documents shorter than 50 words, pages with an abnormally high ratio of symbols to real words, or repetitive lists designed to game search engines are discarded.</li>
-<li><strong>Statistical classifiers:</strong> Lightweight text models such as FastText (created by Meta in 2016) are trained on high-quality sources (Wikipedia, edited books) to score whether an arbitrary web document matches a similar standard of writing.</li>
+<li><strong>Text Extraction &amp; URL Filtering:</strong> Extract clean text from raw WARC snapshots via trafilatura/Resiliparse, discarding adult/malware domains and non-target scripts via fastText language classifiers.</li>
+<li><strong>Multi-Granularity Deduplication:</strong> Combine exact URL/SHA-256 deduplication, document-level MinHash LSH (typically $b = 14\text{–}20, r = 8$ over $5$-grams), and cross-document exact substring suffix-array deduplication to eliminate repeated templates, licenses, and boilerplate.</li>
+<li><strong>Model-Based Quality &amp; Educational Scoring:</strong> Distill a high-capacity LLM annotator (scoring documents $0\text{–}5$ on reasoning clarity and pedagogical value) into an ultra-fast encoder or fastText classifier ($\sim 10^5$ docs/s per CPU core) to filter the top $10\text{–}20\%$ of web text.</li>
+<li><strong>PII Scrubbing &amp; Benchmark Decontamination:</strong> Redact emails, phone numbers, and IP addresses via deterministic regex/NER passes, and filter $13$-gram overlaps against held-out test sets (MMLU, GSM8K, HumanEval) to prevent evaluation leakage.</li>
 </ol>
-<h3 id="massive-deduplication">Massive Deduplication</h3>
-<p>The internet contains thousands of identical copies of the same legal notice, press release, or commercial template. If a network reads the same passage thousands of times, it memorizes those sentences verbatim instead of generalizing concepts, increasing overfitting and wasted compute.</p>
-<p>To spot duplicates at scale, pipelines pair the MinHash algorithm with LSH (<em>Locality-Sensitive Hashing</em>), introduced by Andrei Broder in 1997. Each document is broken into short sequences (shingles), and their Jaccard similarity is estimated:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Jaccard_Similarity(A, B) = |A ∩ B| ÷ |A ∪ B|</code></pre></div>
-<p>Where <code class="ia-inline-code">|A ∩ B|</code> represents the sequences shared by both texts and <code class="ia-inline-code">|A ∪ B|</code> the total number of unique sequences across both combined. If the overlap exceeds a chosen threshold (for example, 0.80), the redundant document is dropped. In 2021, Katherine Lee demonstrated that deduplicating pretraining data sharply reduces accidental memorization without hurting model performance.</p>
-<h3 id="privacy-anonymization">Privacy Anonymization</h3>
-<p>To protect user privacy, pipelines detect and redact phone numbers, street addresses, tax identifiers, and email addresses:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import re
-import hashlib
+<p>The Python/NumPy reference implementation below implements both a complete universal-hashing MinHash LSH near-deduplicator and a Monte Carlo verifier of recursive Gaussian Model Collapse versus data accumulation.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import hashlib
+import re
+from collections import defaultdict
+import numpy as np
 
-def filter_document(text: str, min_words: int = 50) -&gt; dict | None:
-    # 1. Normalize whitespace
-    clean_text = re.sub(r&quot;\s+&quot;, &quot; &quot;, text).strip()
-    words = clean_text.split()
-    if len(words) &lt; min_words:
-        return None
 
-    # 2. Anonymize email addresses
-    anonymized_text = re.sub(r&quot;[\w\.-]+@[\w\.-]+\.\w+&quot;, &quot;[EMAIL]&quot;, clean_text)
+class MinHashLSHDeduplicator:
+    &quot;&quot;&quot;Streaming MinHash + LSH near-deduplicator using universal linear hashing.&quot;&quot;&quot;
 
-    # 3. SHA-256 hash to detect exact duplicates
-    digest = hashlib.sha256(anonymized_text.lower().encode(&quot;utf-8&quot;)).hexdigest()
-    return {&quot;text&quot;: anonymized_text, &quot;hash&quot;: digest, &quot;word_count&quot;: len(words)}</code></pre></div>
-<h3 id="synthetic-data-and-model-collapse">Synthetic Data and Model Collapse</h3>
-<p>Because high-quality public human text is finite, researchers generate synthetic data: step-by-step math explanations or code produced by advanced models. In 2023, Microsoft demonstrated with <em>Phi-1</em> that training a small model on textbook-style synthetic exercises could outperform larger models fed generic web data.</p>
-<p>However, synthetic data carries a documented hazard: <strong>Model Collapse</strong>. In 2024, a <em>Nature</em> study by Ilia Shumailov and colleagues showed that when successive generations of models are trained on outputs produced by earlier models, the tails of the statistical distribution vanish. The system forgets rare facts, and generated language drifts toward repetition, uniformity, and nonsense.</p>
+    def __init__(
+        self,
+        num_bands: int = 20,
+        rows_per_band: int = 5,
+        shingle_size: int = 5,
+        seed: int = 42,
+    ):
+        self.b = num_bands
+        self.r = rows_per_band
+        self.m = num_bands * rows_per_band  # total MinHash permutations
+        self.k = shingle_size
+        self.prime = (1 &lt;&lt; 61) - 1  # Mersenne prime &gt; 2^60
+
+        rng = np.random.default_rng(seed)
+        # Universal hash family: h_i(x) = (a_i * x + c_i) mod prime
+        self.a = rng.integers(1, self.prime - 1, size=(self.m,), dtype=np.uint64)
+        self.c = rng.integers(0, self.prime - 1, size=(self.m,), dtype=np.uint64)
+        self.buckets: list[dict[bytes, list[int]]] = [defaultdict(list) for _ in range(self.b)]
+
+    def _shingles(self, text: str) -&gt; np.ndarray:
+        tokens = re.findall(r&quot;\w+&quot;, text.lower())
+        if len(tokens) &lt; self.k:
+            grams = [&quot; &quot;.join(tokens)]
+        else:
+            grams = [&quot; &quot;.join(tokens[i : i + self.k]) for i in range(len(tokens) - self.k + 1)]
+        # Map each unique k-shingle to a 64-bit integer
+        hashes = [
+            int.from_bytes(hashlib.blake2b(g.encode(&quot;utf-8&quot;), digest_size=8).digest(), &quot;little&quot;)
+            % self.prime
+            for g in set(grams)
+        ]
+        return np.array(hashes, dtype=np.uint64)  # [num_shingles]
+
+    def signature(self, text: str) -&gt; np.ndarray:
+        # Computes MinHash signature of shape [m] in vectorized NumPy
+        sh = self._shingles(text)[:, None]  # [S, 1]
+        # Note: use object/uint64 safe modular arithmetic via Python ints for exact 61-bit mod
+        sig = np.full(self.m, self.prime, dtype=np.uint64)
+        for x in sh[:, 0].tolist():
+            vals = (self.a.astype(object) * x + self.c.astype(object)) % self.prime
+            sig = np.minimum(sig, np.array(vals, dtype=np.uint64))
+        return sig  # [b * r]
+
+    def index_and_find_duplicates(self, docs: list[str], verify_threshold: float = 0.75) -&gt; set[tuple[int, int]]:
+        sigs = [self.signature(d) for d in docs]
+        candidates: set[tuple[int, int]] = set()
+        for doc_id, sig in enumerate(sigs):
+            bands = sig.reshape(self.b, self.r)  # [b, r]
+            for band_idx in range(self.b):
+                key = bands[band_idx].tobytes()
+                for prev_id in self.buckets[band_idx][key]:
+                    candidates.add((min(prev_id, doc_id), max(prev_id, doc_id)))
+                self.buckets[band_idx][key].append(doc_id)
+
+        # Verify candidates via exact signature Jaccard estimate
+        verified = set()
+        for i, j in candidates:
+            est_jaccard = float(np.mean(sigs[i] == sigs[j]))
+            if est_jaccard &gt;= verify_threshold:
+                verified.add((i, j))
+        return verified
+
+
+def simulate_model_collapse(
+    generations: int = 60,
+    samples_per_gen: int = 100,
+    trials: int = 500,
+    accumulate: bool = False,
+    seed: int = 0,
+) -&gt; tuple[np.ndarray, np.ndarray]:
+    &quot;&quot;&quot;Simulates 1D Gaussian MLE variance decay under replacement vs accumulation.&quot;&quot;&quot;
+    rng = np.random.default_rng(seed)
+    mu = np.zeros(trials)  # [trials]
+    var = np.ones(trials)  # [trials], sigma_0^2 = 1.0
+    mean_var_history = np.zeros(generations + 1)
+    theory_var_history = np.zeros(generations + 1)
+    mean_var_history[0] = 1.0
+    theory_var_history[0] = 1.0
+
+    # Store original human sample pool if accumulating
+    pool_sum = np.zeros(trials)
+    pool_sq_sum = np.zeros(trials)
+    pool_count = 0
+
+    if accumulate:
+        x0 = rng.normal(0.0, 1.0, size=(trials, samples_per_gen))  # [trials, M]
+        pool_sum += x0.sum(axis=1)
+        pool_sq_sum += (x0 ** 2).sum(axis=1)
+        pool_count += samples_per_gen
+        mu = pool_sum / pool_count
+        var = np.maximum(pool_sq_sum / pool_count - mu ** 2, 1e-12)
+
+    for g in range(1, generations + 1):
+        x = rng.normal(mu[:, None], np.sqrt(var)[:, None], size=(trials, samples_per_gen))
+        if accumulate:
+            pool_sum += x.sum(axis=1)
+            pool_sq_sum += (x ** 2).sum(axis=1)
+            pool_count += samples_per_gen
+            mu = pool_sum / pool_count
+            var = np.maximum(pool_sq_sum / pool_count - mu ** 2, 1e-12)
+        else:
+            mu = x.mean(axis=1)
+            var = x.var(axis=1)  # MLE denominator M
+
+        mean_var_history[g] = var.mean()
+        theory_var_history[g] = ((samples_per_gen - 1.0) / samples_per_gen) ** g
+
+    return mean_var_history, theory_var_history</code></pre></div>
 <hr>
-<h2 id="3-where-it-is-used-today-in-the-real-world">3. Where It Is Used Today in the Real World</h2>
-<ul>
-<li><strong>Benchmark open datasets:</strong> Initiatives like FineWeb (released by Hugging Face in 2024 with 15 trillion tokens) process petabytes of web data to give researchers clean, deduplicated, high-quality corpora.</li>
-<li><strong>Autonomous driving:</strong> Self-driving vehicle companies filter out thousands of hours of uneventful highway footage and isolate rare edge cases (heavy rain, sudden animal crossings) so the network does not learn only routine driving.</li>
-<li><strong>Medicine and healthcare:</strong> Hospital records undergo strict cleaning under Europe's GDPR and the U.S. HIPAA law, stripping patient names while retaining key clinical patterns needed for early diagnosis.</li>
-<li><strong>Bank fraud detection:</strong> Because fraud accounts for less than 0.1% of transactions, banks balance their datasets through rigorous curation so algorithms do not ignore rare fraudulent events.</li>
-</ul>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<p>Controlled pretraining ablations (fixing model architecture and FLOPs while varying only the training corpus) demonstrate that data quality routinely delivers $2\times\text{–}5\times$ compute-efficiency multipliers on reasoning benchmarks (MMLU, ARC, GSM8K).</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Corpus Regime</th><th>Representative Datasets</th><th>Typical Scale (Tokens)</th><th>Token Information Density</th><th>Verbatim Memorization Risk</th><th>Compute Multiplier (vs Raw CC)</th><th>Primary Bottleneck</th></tr></thead><tbody><tr><td><strong>Raw Common Crawl</strong></td><td>Unfiltered WARC extracts</td><td>$&gt; 100\,\text{T}$</td><td>Very low (spam, HTML, duplicates)</td><td>Very high (template repetition)</td><td>$1.0\times$ (baseline)</td><td>Massive wasted FLOPs on noise</td></tr><tr><td><strong>Heuristic + Deduplicated Web</strong></td><td>C4, RefinedWeb, Dolma</td><td>$1\text{–}5\,\text{T}$</td><td>Moderate; clean prose</td><td>Low-moderate</td><td>$\sim 1.5\text{–}2.0\times$</td><td>Lacks reasoning/STEM density</td></tr><tr><td><strong>Classifier-Filtered Educational Web</strong></td><td>FineWeb-Edu, DCLM-Baseline</td><td>$1.3\text{–}4\,\text{T}$</td><td>High; strong encyclopedic &amp; STEM</td><td>Low</td><td>$\sim 3.0\text{–}4.0\times$</td><td>Classifier bias can prune niche domains</td></tr><tr><td><strong>Curated Textbooks + Verified Synthetic</strong></td><td>Phi-series, DeepSeek-R1 math/code</td><td>$0.1\text{–}2\,\text{T}$ (mid/post-train)</td><td>Very high; dense step-by-step logic</td><td>Very low</td><td>$&gt; 5.0\times$ on reasoning</td><td>Verifier availability &amp; diversity ceiling</td></tr><tr><td><strong>Unfiltered Recursive Synthetic Web</strong></td><td>Self-retrained web scrapings</td><td>Unbounded</td><td>Collapsing (tail truncation)</td><td>Low diversity / mode loops</td><td>$&lt; 0.5\times$ (negative return)</td><td>Irreversible statistical Model Collapse</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Duplicate-Amplified Verbatim Memorization and Privacy Leakage.</strong> Carlini et al. and Lee et al. demonstrated that memorization probability scales super-linearly with duplication count: a passage repeated $100$ times in a training corpus is orders of magnitude more likely to be regurgitated verbatim than a unique passage, exposing copyrighted material, API keys, and personally identifiable information (PII) under extraction attacks.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Silent Benchmark Contamination.</strong> Even after document-level deduplication, evaluation questions from MMLU, GSM8K, or coding competitions leak into Common Crawl via blog posts, GitHub repositories, and paraphrased study guides. Unfiltered contamination inflates benchmark scores without improving genuine out-of-distribution generalization; strict $n$-gram decontamination and dynamic private test sets are mandatory.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Classifier Quality-Filter Homogenization.</strong> Aggressive filtering using an educational classifier trained on a single LLM's preferences systematically discards valid conversational dialogue, low-resource dialects, creative fiction, and non-English cultural knowledge, producing high benchmark scores alongside brittle real-world breadth.</p></div></div>
+<h3 id="open-research-frontiers">Open Research Frontiers</h3>
+<ol>
+<li><strong>Verifier-Grounded Synthetic Data Generation:</strong> Pairing generative models with formal verifiers (Lean theorem provers, unit-test sandboxes, physics simulators) filters out hallucinated synthetic rollouts, breaking the Model Collapse barrier by injecting external ground-truth signal.</li>
+<li><strong>Online Active Data Selection (RHO-1 / JEST):</strong> Moving from static offline corpus filtering to training-time token-level scoring that skips already-mastered or irreducible-noise tokens in each batch, cutting pretraining FLOPs by $30\text{–}50\%$.</li>
+<li><strong>Scalable Training Data Attribution (TRAK / Influence Functions):</strong> Quantifying the exact counterfactual impact of individual training documents on model predictions to support copyright auditing, data valuation, and targeted unlearning.</li>
+</ol>
 <hr>
-<h2 id="4-what-it-does-well-where-it-fails-and-what-risks-it-carries">4. What It Does Well, Where It Fails, and What Risks It Carries</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Curation Dimension</th><th>Proven Advantage</th><th>Practical Limit</th><th>Main Risk</th></tr></thead><tbody><tr><td><strong>Heuristic filtering</strong></td><td>Rapidly discards large volumes of junk text</td><td>Fixed rules can drop useful informal language</td><td>Unintended exclusion of minority dialects</td></tr><tr><td><strong>MinHash deduplication</strong></td><td>Cuts forced memorization and saves compute</td><td>Requires large in-memory index structures</td><td>Accidental removal of legitimate short texts</td></tr><tr><td><strong>Synthetic data</strong></td><td>Supplies examples where real data is scarce</td><td>Lacks the variety and nuance of living language</td><td>Model collapse from recursive feedback</td></tr><tr><td><strong>Anonymization</strong></td><td>Complies with privacy laws and prevents leaks</td><td>Hard to catch indirect mentions of individuals</td><td>Unintended leakage of memorized personal data</td></tr></tbody></table></div>
-<h3 id="operational-and-legal-risks">Operational and Legal Risks</h3>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Chinchilla Compute-Optimal Allocation</h4></div><div class="ia-exercise-body"><p>Using Hoffmann et al.'s parametric scaling law $L(N, D) = E + A N^{-\alpha} + B D^{-\beta}$ with $A = 406.4$, $B = 410.7$, $\alpha = 0.34$, and $\beta = 0.28$, consider a pretraining compute budget of $C = 6 \times 10^{23}\,\text{FLOPs}$ (so $C / 6 = 10^{23}$).</p>
+<ol>
+<li>Compute the scaling exponents $a$ and $b$ and the prefactor $G$.</li>
+<li>Calculate the compute-optimal parameter count $N_{\text{opt}}$ and token count $D_{\text{opt}}$, along with the optimal token-to-parameter ratio $D_{\text{opt}} / N_{\text{opt}}$.</li>
+<li>Why do production open-weight models like 8B-parameter Transformers intentionally train on $15\,\text{T}$ tokens ($\sim 1{,}875$ tokens/parameter) despite deviating sharply from $N_{\text{opt}}$?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Using the Lagrange multiplier derivation:</li>
+</ol>
+<div class="ia-math-block">$$
+a = \frac{\beta}{\alpha + \beta} = \frac{0.28}{0.34 + 0.28} = \frac{0.28}{0.62} \approx 0.4516, \qquad b = \frac{\alpha}{\alpha + \beta} = \frac{0.34}{0.62} \approx 0.5484
+$$</div>
+<p>Computing the prefactor $G$:</p>
+<div class="ia-math-block">$$
+G = \left(\frac{\alpha A}{\beta B}\right)^{\frac{1}{\alpha + \beta}} = \left(\frac{0.34 \times 406.4}{0.28 \times 410.7}\right)^{\frac{1}{0.62}} = \left(\frac{138.176}{114.996}\right)^{1.6129} \approx (1.2016)^{1.6129} \approx 1.344
+$$</div>
+<ol>
+<li>For $C / 6 = 10^{23}$:</li>
+</ol>
+<div class="ia-math-block">$$
+N_{\text{opt}} = 1.344 \times (10^{23})^{0.4516} = 1.344 \times 10^{10.387} \approx 3.28 \times 10^{10} \text{ parameters } (\approx 32.8\text{B})
+$$</div>
+<div class="ia-math-block">$$
+D_{\text{opt}} = \frac{10^{23}}{3.28 \times 10^{10}} \approx 3.05 \times 10^{12} \text{ tokens } (\approx 3.05\text{T})
+$$</div>
+<p>The optimal ratio at this scale is $D_{\text{opt}} / N_{\text{opt}} \approx 93$ tokens/parameter (note that with the symmetric fit $\alpha \approx \beta \approx 0.5$, the classic rule of thumb is $\sim 20$ tokens/parameter).</p>
+<ol>
+<li>Chinchilla minimizes <em>training</em> FLOPs alone, ignoring <em>inference</em> FLOPs. Once a model is deployed to millions of users, total lifecycle compute is $C_{\text{total}} = 6 N D + 2 N D_{\text{inf}}$. When total served inference tokens $D_{\text{inf}} \gg 3 D$, overtraining a smaller $8\text{B}$ model on $15\,\text{T}$ tokens dramatically lowers serving latency, VRAM cost, and total lifecycle FLOPs for a given accuracy target.</li>
+</ol></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">MinHash LSH Band and Row Design</h4></div><div class="ia-exercise-body"><p>A web deduplication pipeline uses $m = 100$ MinHash functions organized into $b = 20$ bands of $r = 5$ rows each.</p>
+<ol>
+<li>Compute the approximate S-curve inflection threshold $s^* = (1 / b)^{1/r}$.</li>
+<li>Compute the exact probability $P_{\text{cand}}(s)$ that two documents collide in at least one LSH band when their true Jaccard similarity is (a) $s = 0.80$ (near-duplicate) and (b) $s = 0.25$ (unrelated pair).</li>
+<li>If we re-partition the same $m = 100$ hashes into $b = 10$ bands of $r = 10$ rows, how do false positives and false negatives change?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>The approximate threshold is:</li>
+</ol>
+<div class="ia-math-block">$$
+s^* = \left(\frac{1}{20}\right)^{1/5} = (0.05)^{0.2} \approx 0.549
+$$</div>
+<ol>
+<li>Using $P_{\text{cand}}(s) = 1 - (1 - s^r)^b$:</li>
+</ol>
 <ul>
-<li><strong>Depletion of human-written content:</strong> Research by Epoch AI suggests the accessible stock of publicly written human text could run low before the end of the decade, making much more efficient curation essential.</li>
-<li><strong>Intellectual property and copyright:</strong> Using protected works for pretraining without permission faces lawsuits worldwide, pushing companies to negotiate licenses and honor <em>opt-out</em> mechanisms.</li>
-<li><strong>Strict regulation:</strong> The European Union Artificial Intelligence Act (approved in 2024) imposes traceability and data-governance duties on general-purpose models and high-risk AI systems.</li>
+<li>For $s = 0.80$: $s^5 = 0.80^5 = 0.32768$, so:</li>
 </ul>
+<div class="ia-math-block">$$
+P_{\text{cand}}(0.80) = 1 - (1 - 0.32768)^{20} = 1 - (0.67232)^{20} \approx 1 - 0.00035 = 0.99965 \text{ (99.97\% recall)}
+$$</div>
+<ul>
+<li>For $s = 0.25$: $s^5 = 0.25^5 = 0.0009766$, so:</li>
+</ul>
+<div class="ia-math-block">$$
+P_{\text{cand}}(0.25) = 1 - (1 - 0.0009766)^{20} \approx 20 \times 0.0009766 \approx 0.0193 \text{ (1.93\% false-candidate rate)}
+$$</div>
+<ol>
+<li>Switching to $b = 10, r = 10$ raises the inflection threshold sharply to $s^* = (0.1)^{0.1} \approx 0.794$. False positives at $s = 0.25$ collapse to $\approx 10 \times 0.25^{10} \approx 9.5 \times 10^{-6}$ (essentially zero), while recall at $s = 0.80$ drops to $1 - (1 - 0.8^{10})^{10} \approx 1 - (0.8926)^{10} \approx 0.679$ (higher false negatives). Thus increasing $r$ trades recall for precision and faster verification.</li>
+</ol></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Exact Variance Decay under Model Collapse</h4></div><div class="ia-exercise-body"><p>In the 1D recursive Gaussian resampling model with sample size $M = 100$ per generation and initial variance $\sigma_0^2 = 1.0$:</p>
+<ol>
+<li>Compute the exact expected variance $\mathbb{E}[\hat{\sigma}_n^2]$ after $n = 50$ and $n = 200$ generations of pure synthetic replacement.</li>
+<li>Compute the variance of the drifting mean $\operatorname{Var}(\hat{\mu}_n)$ at $n = 200$.</li>
+<li>How many generations $n_{1/2}$ does it take for the expected variance to lose half of its original spread?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Using $\mathbb{E}[\hat{\sigma}_n^2] = \left(\frac{M-1}{M}\right)^n \sigma_0^2 = (0.99)^n$:</li>
+</ol>
+<ul>
+<li>At $n = 50$: $\mathbb{E}[\hat{\sigma}_{50}^2] = (0.99)^{50} \approx 0.6050$.</li>
+<li>At $n = 200$: $\mathbb{E}[\hat{\sigma}_{200}^2] = (0.99)^{200} \approx 0.1340$ (losing $86.6\%$ of the distribution's original variance!).</li>
+</ul>
+<ol>
+<li>The variance of the drifting generation mean at $n = 200$ is:</li>
+</ol>
+<div class="ia-math-block">$$
+\operatorname{Var}(\hat{\mu}_{200}) = \sigma_0^2 \left[1 - (0.99)^{200}\right] \approx 1.0 \times (1 - 0.1340) = 0.8660
+$$</div>
+<p>The individual model has collapsed to a narrow spike ($\hat{\sigma}_{200}^2 \approx 0.134$) centered at a random location drifted far from $\mu_0 = 0$.</p>
+<ol>
+<li>Solving $(0.99)^{n_{1/2}} = 0.5$:</li>
+</ol>
+<div class="ia-math-block">$$
+n_{1/2} = \frac{\ln(0.5)}{\ln(0.99)} \approx \frac{-0.69315}{-0.01005} \approx 69 \text{ generations}
+$$</div>
+<p>More generally, for large $M$, $n_{1/2} \approx M \ln 2 \approx 0.693 M$.</p></div></details></div>
 <hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
-<ul>
-<li><strong>AI Alignment and Safety:</strong> Methods such as RLHF that steer model responses toward helpfulness and truthfulness after pretraining.</li>
-<li><strong>Fine-Tuning and LoRA:</strong> Adapting general-purpose models to specific tasks with small batches of highly specialized data.</li>
-<li><strong>Evaluation and Benchmarks:</strong> Objective measurements to verify whether cleaner data translates into stronger reasoning performance.</li>
-<li><strong>Ethics, Privacy, and Regulation:</strong> Global rules governing copyright, personal data protection, and algorithmic transparency.</li>
-</ul>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li><strong>Broder, A. Z. (1997).</strong> <em>On the Resemblance and Containment of Documents.</em> Proceedings of Compression and Complexity of SEQUENCES 1997, IEEE, pp. 21–29.</li>
+<li><strong>Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., &amp; Amodei, D. (2020).</strong> <em>Scaling Laws for Neural Language Models.</em> <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener noreferrer">arXiv:2001.08361</a>.</li>
+<li><strong>Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., &amp; Carlini, N. (2022).</strong> <em>Deduplicating Training Data Makes Language Models Better.</em> Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL), Vol. 1, pp. 8424–8445.</li>
+<li><strong>Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., Casas, D. d. L., Hendricks, L. A., Welbl, J., Clark, A., Hennigan, T., Noland, E., Millican, K., van den Driessche, G., Damoc, B., Guy, A., Osindero, S., Simonyan, K., Elsen, E., Rae, J. W., Vinyals, O., &amp; Sifre, L. (2022).</strong> <em>Training Compute-Optimal Large Language Models (Chinchilla).</em> Advances in Neural Information Processing Systems (NeurIPS), 35, <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener noreferrer">arXiv:2203.15556</a>.</li>
+<li><strong>Muennighoff, N., Rush, A. M., Barak, B., Le Scao, T., Tazi, N., Piktus, A., Pyysalo, S., Wolf, T., &amp; Raffel, C. (2023).</strong> <em>Scaling Data-Constrained Language Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 36.</li>
+<li><strong>Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., &amp; Gal, Y. (2024).</strong> <em>AI Models Collapse When Trained on Recursively Generated Data.</em> Nature, 631, pp. 755–759.</li>
+<li><strong>Penedo, G., Kydlíček, H., Ben Allal, L., Lozhkov, A., Mitchell, M., Raffel, C., von Werra, L., &amp; Wolf, T. (2024).</strong> <em>The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale.</em> Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track.</li>
+<li><strong>Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Korbak, T., Sleight, H., Agrawal, R., Hughes, J., Pai, D. B., Gromov, A., Roberts, D., Yang, D., Donoho, D. L., &amp; Koyejo, S. (2024).</strong> <em>Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data.</em> Conference on Language Modeling (COLM).</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_training_data_quality,
+  author       = {{Ruichis Lab}},
+  title        = {{Training Data Quality &amp; Synthetic Data}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/training-data-quality.html)},
+  note         = {Graduate Monograph RL-336D}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Training Data Quality &amp; Synthetic Data [Course Monograph RL-336D]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/training-data-quality.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/machine-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="11" rx="0.5"/><rect x="15" y="10" width="3" height="8" rx="0.5"/></svg></span>
-          <div><strong>Machine Learning: How Machines Learn</strong><span>Essential - 7 min</span></div>
+          <div><strong>Machine Learning: How Machines Learn</strong><span>RL-229 - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-evaluation-benchmarks.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg></span>
-          <div><strong>AI Evaluation &amp; Benchmarks</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>AI Evaluation &amp; Benchmarks</strong><span>RL-324E - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-ethics-privacy-regulation.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6.5 20.5h11"/><path d="M4.5 7.5h15"/><path d="M6 7.5l-2.5 6h5L6 7.5Z"/><path d="M18 7.5l-2.5 6h5L18 7.5Z"/></svg></span>
-          <div><strong>AI Ethics, Privacy &amp; Regulation (EU AI Act)</strong><span>Essential - 7 min</span></div>
+          <div><strong>AI Ethics, Privacy &amp; Regulation (EU AI Act)</strong><span>RL-HAI-1 - 13–16 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -340,12 +622,16 @@ def filter_document(text: str, min_words: int = 50) -&gt; dict | None:
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -357,7 +643,28 @@ def filter_document(text: str, min_words: int = 50) -&gt; dict | None:
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

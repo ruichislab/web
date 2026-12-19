@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Embeddings y Búsqueda por Significado | Ruichis Lab</title>
   <meta name="description" content="Cómo la IA convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Embeddings y Búsqueda por Significado | Ruichis Lab">
   <meta name="twitter:description" content="Cómo la IA convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "Cómo la IA convierte palabras, frases o fotos en coordenadas numéricas para encontrar ideas parecidas aunque no usen las mismas palabras.",
       "inLanguage": "es",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
-      "wordCount": 987,
-      "timeRequired": "PT6M",
+      "wordCount": 3767,
+      "timeRequired": "PT13M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Embeddings, Vectores, Similitud Coseno, HNSW, Búsqueda",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/embeddings-vector-spaces.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
           <a href="/enciclopedia/embeddings-espacios-vectoriales.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Modo Papel</span>
+          <span id="theme-toggle-label">Modo Claro</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/enciclopedia/">Enciclopedia IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Embeddings y Búsqueda por Significado</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/enciclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Monografías</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermedio</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 6 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg> Agentes, RAG &amp; Prompts</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,113 +187,312 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Metadatos académicos de la monografía">
+            <span class="ia-course-code">RL-224V</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> LLMs y Transformers (CS224N)</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~3,767 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/enciclopedia/machine-learning.html" class="ia-prereq-chip"><span>RL-229</span> Machine Learning: Cómo Aprenden las Máquinas</a>
+                <a href="/enciclopedia/transformers-atencion.html" class="ia-prereq-chip"><span>RL-224N</span> Arquitectura Transformer y Auto-Atención</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
               <div class="ia-toc-title">CONTENIDO</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</a></li>
-              <li class="toc-main"><a href="#2-como-funciona-por-dentro">2. Cómo funciona por dentro</a></li>
-              <li class="toc-sub"><a href="#similitud-del-coseno">Similitud del coseno</a></li>
-              <li class="toc-sub"><a href="#entrenamiento-contrastivo">Entrenamiento contrastivo</a></li>
-              <li class="toc-sub"><a href="#busqueda-rapida-con-hnsw">Búsqueda rápida con HNSW</a></li>
-              <li class="toc-main"><a href="#3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</a></li>
-              <li class="toc-main"><a href="#4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</a></li>
-              <li class="toc-sub"><a href="#limitaciones-y-riesgos-principales">Limitaciones y riesgos principales</a></li>
-              <li class="toc-main"><a href="#5-temas-relacionados">5. Temas relacionados</a></li>
+                <li class="toc-main"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub"><a href="#equivalencia-metrica-hiperesferica-coseno-producto-interno-y-ell-2">Equivalencia Métrica Hiperesférica: Coseno, Producto Interno y $\ell_2$</a></li>
+              <li class="toc-sub"><a href="#perdida-contrastiva-infonce-informacion-mutua-y-alineamiento-uniformidad">Pérdida Contrastiva InfoNCE, Información Mutua y Alineamiento-Uniformidad</a></li>
+              <li class="toc-sub"><a href="#representaciones-matryoshka-e-interaccion-tardia-colbert">Representaciones Matryoshka e Interacción Tardía (ColBERT)</a></li>
+              <li class="toc-sub"><a href="#teoria-de-ann-sublineal-hnsw-y-cuantizacion-por-producto-pq">Teoría de ANN Sublineal: HNSW y Cuantización por Producto (PQ)</a></li>
+              <li class="toc-sub"><a href="#complejidad-asintotica">Complejidad Asintótica</a></li>
+              <li class="toc-main"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-main"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-main"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main"><a href="#6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="embeddings-espacios-vectoriales" data-canonical-id="embeddings-espacios-vectoriales" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="embeddings-y-espacios-vectoriales-el-mapa-matematico-del-significado">Embeddings y Espacios Vectoriales: El Mapa Matemático del Significado</h1>
-<p>Las computadoras no comprenden el significado de las palabras ni de las imágenes; para un procesador, todo se reduce a cadenas de ceros y unos. Si queremos que una máquina entienda que &quot;médico&quot; y &quot;doctor&quot; expresan la misma idea, o que buscar &quot;reparar un grifo&quot; se vincula con &quot;fontanería&quot;, debemos traducir esos conceptos a coordenadas numéricas comparables. A esa representación se le denomina incrustación o <em>embedding</em>.</p>
-<blockquote><strong>En pocas palabras:</strong> Un embedding es una lista de números que resume el significado de un dato, situándolo en un mapa matemático donde los conceptos parecidos quedan juntos y los diferentes se distancian.</blockquote>
+                <h1 id="embeddings-espacios-vectoriales-contrastivos-y-busqueda-aproximada-de-vecinos-mas-cercanos">Embeddings, Espacios Vectoriales Contrastivos y Búsqueda Aproximada de Vecinos Más Cercanos</h1>
+<p>Los <em>embeddings</em> vectoriales densos proyectan objetos discretos y no estructurados —pasajes de lenguaje natural, código fuente, imágenes, clips de audio y grafos moleculares— en variedades continuas de baja dimensión donde la proximidad geométrica codifica directamente la equivalencia semántica. En lugar de depender de coincidencias léxicas rígidas, los bicodificadores neuronales aprenden espacios métricos mediante maximización contrastiva de información mutua, acercando entradas semánticamente equivalentes sobre la hiperesfera unitaria $\mathbb{S}^{d-1}$ y dispersando uniformemente los elementos no relacionados. A escala productiva —de decenas de millones a miles de millones de vectores— convertir estas representaciones continuas en motores de recuperación de latencia milisegundo requiere estructuras de Búsqueda Aproximada de Vecinos Más Cercanos (ANN) que combinen grafos de proximidad navegables (HNSW, Vamana) con compresión por subespacios (Cuantización por Producto y Cuantización Binaria).</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>La recuperación semántica moderna desacopla el aprendizaje de representaciones de la geometría de búsqueda en dos problemas acoplados: el <strong>aprendizaje métrico contrastivo</strong> moldea una variedad hiperesférica isotrópica maximizando alineamiento y uniformidad, mientras la <strong>indexación ANN sublineal</strong> intercambia una pérdida mínima y acotada de <em>recall</em> por ganancias de varios órdenes de magnitud en ancho de banda de memoria y latencia.</p></div></div>
 <hr>
-<h2 id="1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</h2>
-<p>Antes de los embeddings modernos, la informática trataba las palabras como etiquetas aisladas mediante la codificación <em>one-hot</em>. Si un vocabulario tenía 50.000 palabras, cada término se guardaba en una lista de 50.000 casillas llena de ceros, con un único &quot;1&quot; en la posición de ese vocablo. Con esa técnica, la distancia matemática entre &quot;perro&quot; y &quot;gato&quot; era idéntica a la que había entre &quot;perro&quot; y &quot;submarino&quot;: cero coincidencia computable.</p>
-<p>Para resolver este límite, los investigadores recurrieron al principio del lingüista británico John Rupert Firth en 1957: <em>&quot;Conocerás a una palabra por las compañías que frecuenta&quot;</em>. En cualquier texto, términos como &quot;perro&quot;, &quot;cachorro&quot; y &quot;mascota&quot; conviven junto a palabras similares (&quot;ladrar&quot;, &quot;pasear&quot;, &quot;veterinario&quot;). El contexto compartido define el significado.</p>
-<p>Una analogía sencilla es un club de lectura. Si en vez de registrar a los socios por su nombre los evalúas con notas del 1 al 10 en tres temas —ciencia ficción, cocina e historia—, cada socio ocupa una posición física en una sala tridimensional. Dos amantes de la cocina y la historia conversarán cerca, mientras que un lector exclusivo de ciencia ficción se situará en el extremo opuesto.</p>
-<p>En inteligencia artificial ocurre lo mismo, pero en lugar de 3 ejes, el espacio suele tener entre 256 y 1.536 dimensiones abstractas.</p>
-<p>En 2013, Tomáš Mikolov y su equipo en Google publicaron Word2Vec, demostrando que estos vectores resolvían analogías mediante álgebra básica:</p>
-<p>vector(&quot;rey&quot;) - vector(&quot;hombre&quot;) + vector(&quot;mujer&quot;) ≈ vector(&quot;reina&quot;)</p>
-<p>Con la llegada de la arquitectura Transformer en 2017 y modelos como BERT en 2018, los embeddings pasaron de ser estáticos a ser contextuales: la palabra &quot;banco&quot; recibe coordenadas distintas si acompaña a &quot;dinero&quot; o a &quot;parque&quot;.</p>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La semántica en espacios vectoriales nació con la hipótesis distribucional (Harris, 1954; Firth, 1957) —las palabras que aparecen en contextos similares comparten significado— operacionalizada en el Análisis Semántico Latente (Deerwester et al., 1990) mediante Descomposición en Valores Singulares truncada de matrices término-documento. Mikolov et al. (2013) y Pennington et al. (2014) sustituyeron las factorizaciones globales dispersas por incrustaciones neuronales densas (Word2Vec <em>Skip-gram</em> con muestreo negativo y GloVe), revelando estructura analógica lineal en $\mathbb{R}^d$.</p>
+<p>Los vectores estáticos colapsaban palabras polisémicas en un solo punto. Los codificadores Transformer contextuales (BERT, RoBERTa) resolvieron la ambigüedad, y Reimers &amp; Gurevych (2019) junto con Karpukhin et al. (2020, DPR) demostraron que agrupar representaciones Transformer bajo entrenamiento contrastivo de doble codificador supera a BM25 en recuperación semántica de dominio abierto. Avances posteriores unificaron texto e imagen en espacios hiperesféricos compartidos (CLIP, Radford et al., 2021), introdujeron interacción tardía a nivel de token (ColBERT, Khattab &amp; Zaharia, 2020) y habilitaron el truncamiento elástico de dimensiones mediante <em>Matryoshka Representation Learning</em> (Kusupati et al., 2022). Paralelamente, la indexación vectorial superó el colapso de los árboles espaciales en alta dimensión mediante Cuantización por Producto (Jégou et al., 2011), grafos <em>Hierarchical Navigable Small World</em> (Malkov &amp; Yashunin, 2020) y grafos Vamana optimizados para SSD (DiskANN).</p>
+<p>Formalmente, dado un espacio de entradas $\mathcal{X}$ y un corpus $\mathcal{C} = \{x_1, \dots, x_N\} \subset \mathcal{X}$, el problema de representación y recuperación consiste en:</p>
+<ol>
+<li>Aprender un codificador $f_\theta: \mathcal{X} \to \mathbb{S}^{d-1}$ (o codificadores duales $f_{\theta_q}, f_{\theta_d}$) tal que los pares relevantes $(q, d^+)$ maximicen la similitud $s(f_{\theta_q}(q), f_{\theta_d}(d^+))$ respecto a pares no relevantes $(q, d^-)$.</li>
+<li>Construir un índice $\mathcal{I}(\mathcal{C})$ que, para cualquier consulta $\mathbf{q} \in \mathbb{R}^d$, aproxime el conjunto exacto de los $k$ vecinos más cercanos $\mathcal{R}_k^*(\mathbf{q}) = \operatorname{arg\,top\text{-}}k_{i \in \{1,\dots,N\}} s(\mathbf{q}, \mathbf{v}_i)$ en tiempo sublineal $o(N d)$ maximizando $\text{Recall@}k = \frac{|\hat{\mathcal{R}}_k(\mathbf{q}) \cap \mathcal{R}_k^*(\mathbf{q})|}{k}$.</li>
+</ol>
 <hr>
-<h2 id="2-como-funciona-por-dentro">2. Cómo funciona por dentro</h2>
-<p>El sistema articula tres componentes: cálculo de cercanía, optimización del mapa y búsqueda acelerada.</p>
-<h3 id="similitud-del-coseno">Similitud del coseno</h3>
-<p>Medir distancias en línea recta suele fallar en textos, pues un documento largo acumula valores mayores solo por su extensión. Por ello se emplea la <strong>similitud del coseno</strong>, que calcula el ángulo entre dos vectores desde el origen:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">                  A · B                ∑ (A[i] × B[i])
-similitud = ----------------- = -----------------------------
-            ||A||₂ × ||B||₂     √(∑ (A[i])²) × √(∑ (B[i])²)</code></pre></div>
-<p>Si dos flechas apuntan en idéntica dirección, el ángulo es 0° y su coseno es 1 (afinidad total). Si son perpendiculares, el resultado es 0. Al normalizar los vectores a longitud unitaria, la similitud equivale al producto escalar directo.</p>
-<h3 id="entrenamiento-contrastivo">Entrenamiento contrastivo</h3>
-<p>Los modelos se entrenan enfrentando ejemplos positivos y negativos con funciones como InfoNCE (Aaron van den Oord, 2018). Ante una pregunta, el algoritmo ajusta sus parámetros para acercar la respuesta correcta y repeler pasajes no relacionados, estructurando el espacio semántico.</p>
-<h3 id="busqueda-rapida-con-hnsw">Búsqueda rápida con HNSW</h3>
-<p>Comparar una consulta contra millones de vectores uno a uno colapsaría el servicio. Por ello se emplea <strong>HNSW</strong> (<em>Hierarchical Navigable Small World</em>, Malkov y Yashunin, 2016), una estructura multicapa inspirada en las redes de transporte:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Capa 2 (Autopistas veloces):   [A] ------------------------&gt; [B]
-                                │                             │
-Capa 1 (Vías comarcales):      [A] ---------&gt; [C] ----------&gt; [B]
-                                │              │              │
-Capa 0 (Calles locales):       [A]──[D]──[E]──[C]──[F]───────[B]──[G]</code></pre></div>
-<p>La búsqueda inicia en la capa superior con saltos amplios y desciende hacia capas más densas hasta hallar los vecinos más cercanos en milisegundos.</p>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$f_\theta(x)$</td><td>$\mathbb{R}^d$ o $\mathbb{S}^{d-1}$</td><td>Función neuronal de incrustación que proyecta $x$ a dimensión $d$</td></tr><tr><td>$\mathbf{q}, \mathbf{k}^+, \mathbf{k}_j^-$</td><td>$\mathbb{S}^{d-1}$</td><td>Vectores unitarios de consulta, clave positiva y $j$-ésima clave negativa</td></tr><tr><td>$\tau$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Hiperparámetro de temperatura en el softmax contrastivo</td></tr><tr><td>$B$</td><td>$\mathbb{Z}_{&gt;1}$</td><td>Tamaño de lote contrastivo ($1$ positivo y $B-1$ negativos)</td></tr><tr><td>$N, d$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Cardinalidad del corpus y dimensionalidad del <em>embedding</em></td></tr><tr><td>$M, ef_{\text{search}}$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Máximo de aristas por nodo en HNSW y ancho de haz de búsqueda</td></tr><tr><td>$M_{\text{pq}}, K^*$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Número de subespacios PQ y centroides por subespacio ($2^b$)</td></tr><tr><td>$\mathbf{c}_{m, k}$</td><td>$\mathbb{R}^{d / M_{\text{pq}}}$</td><td>$k$-ésimo centroide del $m$-ésimo subespacio de Cuantización por Producto</td></tr><tr><td>$S_{\text{MaxSim}}(Q, D)$</td><td>$\mathbb{R}$</td><td>Puntuación de relevancia por interacción tardía multivector (ColBERT)</td></tr></tbody></table></div>
+<h3 id="equivalencia-metrica-hiperesferica-coseno-producto-interno-y-ell-2">Equivalencia Métrica Hiperesférica: Coseno, Producto Interno y $\ell_2$</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p>Para vectores no nulos $\mathbf{u}, \mathbf{v} \in \mathbb{R}^d$, la <strong>similitud coseno</strong> es $\cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u}^\top \mathbf{v}}{\|\mathbf{u}\|_2 \|\mathbf{v}\|_2}$. Proyectar todos los vectores sobre la hiperesfera unitaria $\mathbb{S}^{d-1} = \{\mathbf{z} \in \mathbb{R}^d : \|\mathbf{z}\|_2 = 1\}$ mediante $\hat{\mathbf{u}} = \mathbf{u}/\|\mathbf{u}\|_2$ induce una equivalencia monótona exacta entre Similitud Coseno, Producto Interno y Distancia Euclidiana al Cuadrado:</p>
+<div class="ia-math-block">$$
+\|\hat{\mathbf{u}} - \hat{\mathbf{v}}\|_2^2 = \|\hat{\mathbf{u}}\|_2^2 + \|\hat{\mathbf{v}}\|_2^2 - 2\hat{\mathbf{u}}^\top \hat{\mathbf{v}} = 2\big(1 - \cos(\mathbf{u}, \mathbf{v})\big)
+$$</div></div></div>
+<p>Cuando los vectores <strong>no</strong> están normalizados, la Búsqueda de Máximo Producto Interno (MIPS, $\arg\max_i \mathbf{q}^\top \mathbf{v}_i$) difiere esencialmente de la búsqueda euclidiana: el producto interno no constituye una métrica (viola la desigualdad triangular y la automaximalidad, pues $\|\mathbf{v}\|_2 &gt; \|\mathbf{q}\|_2$ permite $\mathbf{q}^\top \mathbf{v} &gt; \mathbf{q}^\top \mathbf{q}$). En sistemas de recomendación las normas codifican deliberadamente popularidad; en recuperación semántica textual, normalizar sobre $\mathbb{S}^{d-1}$ elimina sesgos espurios de longitud y reduce la similitud coseno a productos punto SIMD ultrarrápidos.</p>
+<h3 id="perdida-contrastiva-infonce-informacion-mutua-y-alineamiento-uniformidad">Pérdida Contrastiva InfoNCE, Información Mutua y Alineamiento-Uniformidad</h3>
+<p>Los modelos modernos de <em>embeddings</em> (E5, BGE, OpenAI text-embedding, CLIP) se entrenan mediante la pérdida <strong>InfoNCE</strong> sobre un lote de $B$ pares positivos $\{(\mathbf{q}_i, \mathbf{k}_i^+)\}_{i=1}^B$ complementados con negativos del lote y negativos difíciles minados:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{InfoNCE}} = -\frac{1}{B} \sum_{i=1}^{B} \log \frac{\exp\!\big(\mathbf{q}_i^\top \mathbf{k}_i^+ / \tau\big)}{\exp\!\big(\mathbf{q}_i^\top \mathbf{k}_i^+ / \tau\big) + \sum_{j \ne i} \exp\!\big(\mathbf{q}_i^\top \mathbf{k}_j^+ / \tau\big)}
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema (Cota de Información Mutua de InfoNCE y Descomposición Hiperesférica)</div><div class="ia-callout-body"><p>Sean $(Q, K)$ variables aleatorias conjuntas con $B - 1$ negativos independientes muestreados de la marginal $p(K)$. Entonces InfoNCE acota inferiormente la información mutua $I(Q; K)$:</p>
+<div class="ia-math-block">$$
+I(Q; K) \ge \log(B) - \mathcal{L}_{\text{InfoNCE}}
+$$</div>
+<p>Además, Wang e Isola (2020) demostraron que en el límite asintótico $B \to \infty$, $\mathcal{L}_{\text{InfoNCE}} - \log B$ se descompone en dos propiedades geométricas sobre $\mathbb{S}^{d-1}$:</p>
+<div class="ia-math-block">$$
+\lim_{B \to \infty} \big(\mathcal{L}_{\text{InfoNCE}} - \log B\big) = \underbrace{-\frac{1}{\tau}\,\mathbb{E}_{(q, k^+)} \big[\mathbf{q}^\top \mathbf{k}^+\big]}_{\text{Alineamiento}} + \underbrace{\mathbb{E}_{q}\left[\log \mathbb{E}_{k^-} \!\left[\exp\!\left(\frac{\mathbf{q}^\top \mathbf{k}^-}{\tau}\right)\right]\right]}_{\text{Uniformidad}}
+$$</div></div></div>
+<p><em>Interpretación.</em> El alineamiento junta los pares positivos para lograr invarianza frente a paráfrasis o cambios de modalidad; la uniformidad empuja los vectores hacia una distribución uniforme sobre $\mathbb{S}^{d-1}$ (maximizando la entropía diferencial) para prevenir el colapso dimensional. La temperatura $\tau$ regula la dureza de los negativos: valores bajos ($\tau \in [0.02, 0.07]$) concentran el gradiente casi exclusivamente en los falsos positivos más cercanos a la frontera de decisión.</p>
+<h3 id="representaciones-matryoshka-e-interaccion-tardia-colbert">Representaciones Matryoshka e Interacción Tardía (ColBERT)</h3>
+<p>Los <em>embeddings</em> densos convencionales fijan una dimensión rígida $d$. <strong>Matryoshka Representation Learning (MRL)</strong> optimiza una suma anidada de pérdidas contrastivas sobre prefijos dimensionales $m \in \mathcal{M} = \{64, 128, 256, 512, 1024\}$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{MRL}}(\theta) = \sum_{m \in \mathcal{M}} c_m \, \mathcal{L}_{\text{InfoNCE}}\!\left(\frac{f_\theta(\cdot)_{1:m}}{\|f_\theta(\cdot)_{1:m}\|_2}\right)
+$$</div>
+<p>Esto concentra la semántica de grano grueso en las primeras coordenadas, permitiendo truncar vectores $4\times$–$8\times$ en producción con mínima pérdida de <em>recall</em>. En el extremo opuesto, cuando un solo vector de dimensión $d$ resulta insuficiente para documentos multifacéticos, <strong>ColBERT</strong> conserva un vector normalizado por token ($\mathbf{Q} \in \mathbb{R}^{|Q| \times d_{\text{tok}}}$, $\mathbf{D} \in \mathbb{R}^{|D| \times d_{\text{tok}}}$) y evalúa relevancia mediante <strong>interacción tardía MaxSim</strong>:</p>
+<div class="ia-math-block">$$
+S_{\text{MaxSim}}(Q, D) = \sum_{i=1}^{|Q|} \max_{j=1}^{|D|} \; \mathbf{q}_i^\top \mathbf{d}_j
+$$</div>
+<h3 id="teoria-de-ann-sublineal-hnsw-y-cuantizacion-por-producto-pq">Teoría de ANN Sublineal: HNSW y Cuantización por Producto (PQ)</h3>
+<p><strong>1. Grafos Hierarchical Navigable Small World (HNSW):</strong> HNSW construye una jerarquía multicapa de grafos de proximidad que generaliza las <em>skip lists</em> probabilísticas unidimensionales. Al insertar un vector $\mathbf{v}$, su capa máxima $\ell$ se muestrea de una distribución geométrica exponencialmente decreciente:</p>
+<div class="ia-math-block">$$
+\ell = \left\lfloor -\ln\big(\operatorname{unif}(0, 1)\big) \cdot m_L \right\rfloor, \qquad m_L = \frac{1}{\ln(M)}
+$$</div>
+<p>Las capas superiores dispersas contienen enlaces de largo alcance (&quot;autopistas&quot; para enrutamiento grueso); la capa $0$ aloja los $N$ vectores con hasta $2M$ vecinos cercanos elegidos mediante una heurística de diversidad angular. La búsqueda desciende vorazmente hasta la capa $1$ con haz $1$, y ejecuta búsqueda <em>best-first</em> en la capa $0$ manteniendo $ef_{\text{search}}$ candidatos activos.</p>
+<p><strong>2. Cuantización por Producto (PQ) y Cálculo Asimétrico de Distancias (ADC):</strong> PQ particiona $\mathbf{x} \in \mathbb{R}^d$ en $M_{\text{pq}}$ subvectores disjuntos $\mathbf{x}^{(m)} \in \mathbb{R}^{d/M_{\text{pq}}}$, entrenando un diccionario $k$-medias $\mathcal{C}_m = \{\mathbf{c}_{m, 1}, \dots, \mathbf{c}_{m, K^*}\}$ independiente por subespacio (habitualmente $K^* = 256 = 2^8$, codificado en 1 byte). Cada vector del corpus se comprime a una tupla de $M_{\text{pq}}$ bytes $(i_1, \dots, i_{M_{\text{pq}}})$, reduciendo la memoria FP32 en un factor $\frac{4d}{M_{\text{pq}}}$. Dada una consulta <em>sin cuantizar</em> $\mathbf{q}$, <strong>ADC</strong> precalcula una pequeña tabla de consulta $T[m, k] = \|\mathbf{q}^{(m)} - \mathbf{c}_{m, k}\|_2^2$ en $O(K^* d)$ y aproxima la distancia a cualquier vector comprimido $\tilde{\mathbf{x}}$ con solo $M_{\text{pq}}$ sumas en tabla:</p>
+<div class="ia-math-block">$$
+\|\mathbf{q} - \tilde{\mathbf{x}}\|_2^2 \approx \sum_{m=1}^{M_{\text{pq}}} T\big[m,\, i_m(\mathbf{x})\big]
+$$</div>
+<h3 id="complejidad-asintotica">Complejidad Asintótica</h3>
+<ul>
+<li><strong>Barrido Plano Exacto:</strong> Tiempo de consulta $O(N d)$, memoria $4 N d$ bytes (FP32).</li>
+<li><strong>IVF-Flat ($n_{\text{list}} \approx \sqrt{N}$ clústeres de Voronoi, sondeando $n_{\text{probe}}$):</strong> Tiempo $O(n_{\text{list}} d + \frac{n_{\text{probe}}}{n_{\text{list}}} N d)$, memoria $4 N d$ bytes.</li>
+<li><strong>IVF-PQ ($M_{\text{pq}}$ subdiccionarios de tamaño $K^*$):</strong> Tiempo $O(n_{\text{list}} d + K^* d + \frac{n_{\text{probe}}}{n_{\text{list}}} N M_{\text{pq}})$, memoria $N M_{\text{pq}}$ bytes (compresión típica de $32\times$–$64\times$).</li>
+<li><strong>HNSW:</strong> Complejidad esperada de búsqueda $O(ef_{\text{search}} \cdot M \cdot d \cdot \log N)$ bajo condiciones de mundo pequeño navegable; memoria $O(N(b_{\text{vec}} d + 8 M))$ bytes incluyendo listas de adyacencia (la capa 0 almacena hasta $2M$ identificadores uint32).</li>
+</ul>
+<hr>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Los motores de búsqueda vectorial en producción (FAISS, Qdrant, Milvus, Vespa, pgvectorscale) están fundamentalmente <strong>limitados por el ancho de banda de memoria</strong> y no por cómputo aritmético: leer 10 millones de vectores FP32 de dimensión 1024 exige transferir 40 GB por consulta. Por ello, las arquitecturas productivas implementan un <strong>embudo en dos etapas</strong>: (1) recorrer en RAM un grafo HNSW o DiskANN usando vectores fuertemente comprimidos (cuantización escalar INT8, PQ o cuantización binaria de 1 bit evaluada con instrucciones SIMD <code class="ia-inline-code">VPOPCNTDQ</code> de distancia de Hamming) recuperando $R \cdot k$ candidatos ($R \in [4, 20]$), y (2) reevaluar esos $R \cdot k$ candidatos con vectores FP16/FP32 exactos leídos desde NVMe SSD o archivos mapeados en memoria.</p>
+<p>A continuación se presenta una implementación de referencia en PyTorch y NumPy para entrenamiento contrastivo Matryoshka InfoNCE y un cuantizador por producto con búsqueda ADC vectorizada.</p>
 <div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import numpy as np
+import torch
+import torch.nn.functional as F
+from typing import Sequence, Tuple
 
-def buscar(consulta, documentos, top_k=2):
-    q = consulta / np.linalg.norm(consulta)
-    docs = documentos / np.linalg.norm(documentos, axis=1, keepdims=True)
-    puntuaciones = np.dot(docs, q)
-    mejores = np.argsort(puntuaciones)[::-1][:top_k]
-    return [(idx, puntuaciones[idx]) for idx in mejores]
 
-corpus = np.array([
-    [0.85, 0.12, 0.44, 0.20],  # Doc 0: Redes neuronales
-    [0.80, 0.15, 0.50, 0.18],  # Doc 1: Aprendizaje automático
-    [0.05, 0.95, 0.10, 0.88],  # Doc 2: Recetas de cocina
-])
-query = np.array([0.88, 0.11, 0.45, 0.19])  # &quot;Inteligencia artificial&quot;
+def matryoshka_infonce_loss(
+    queries: torch.Tensor,          # [B, D] embeddings de consulta sin normalizar
+    positives: torch.Tensor,        # [B, D] embeddings de claves positivas sin normalizar
+    dims: Sequence[int] = (64, 128, 256, 512),
+    tau: float = 0.05,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Pérdida simétrica Matryoshka InfoNCE sobre prefijos dimensionales anidados.&quot;&quot;&quot;
+    B, D = queries.shape
+    labels = torch.arange(B, device=queries.device)  # [B] coincidencias en diagonal
+    total_loss = queries.new_tensor(0.0)
 
-for doc_id, puntaje in buscar(query, corpus):
-    print(f&quot;Doc {doc_id} -&gt; Afinidad: {puntaje:.4f}&quot;)</code></pre></div>
-<hr>
-<h2 id="3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</h2>
+    for m in dims:
+        assert m &lt;= D, f&quot;Dimensión Matryoshka {m} excede dimensión {D}&quot;
+        q_m = F.normalize(queries[:, :m].float(), p=2, dim=-1)    # [B, m] en S^{m-1}
+        k_m = F.normalize(positives[:, :m].float(), p=2, dim=-1)  # [B, m] en S^{m-1}
+
+        logits = (q_m @ k_m.T) / tau                              # [B, B]
+        loss_q2k = F.cross_entropy(logits, labels)
+        loss_k2q = F.cross_entropy(logits.T, labels)
+        total_loss = total_loss + 0.5 * (loss_q2k + loss_k2q)
+
+    return total_loss / len(dims)
+
+
+class ProductQuantizerADC:
+    &quot;&quot;&quot;Cuantización por Producto con tablas de consulta ADC (Asymmetric Distance).&quot;&quot;&quot;
+
+    def __init__(self, centroids: np.ndarray):
+        # centroids: [M_pq, K, d_sub] float32 aprendidos con k-medias por subespacio
+        self.centroids = centroids.astype(np.float32)
+        self.M_pq, self.K, self.d_sub = centroids.shape
+        self.d = self.M_pq * self.d_sub
+
+    def encode(self, vectors: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;Comprime vectores [N, d] float32 a códigos [N, M_pq] uint8.&quot;&quot;&quot;
+        N = vectors.shape[0]
+        sub = vectors.reshape(N, self.M_pq, self.d_sub)           # [N, M_pq, d_sub]
+        codes = np.empty((N, self.M_pq), dtype=np.uint8)
+        for m in range(self.M_pq):
+            # Distancias L2 al cuadrado entre [N, d_sub] y [K, d_sub]
+            x = sub[:, m, :]                                      # [N, d_sub]
+            c = self.centroids[m]                                 # [K, d_sub]
+            dists = (
+                np.sum(x * x, axis=1, keepdims=True)
+                + np.sum(c * c, axis=1, keepdims=True).T
+                - 2.0 * (x @ c.T)
+            )                                                     # [N, K]
+            codes[:, m] = np.argmin(dists, axis=1).astype(np.uint8)
+        return codes                                              # [N, M_pq]
+
+    def search_adc(
+        self,
+        query: np.ndarray,          # [d] float32 consulta exacta sin cuantizar
+        codes: np.ndarray,          # [N, M_pq] códigos uint8 de la base de datos
+        top_k: int = 10,
+    ) -&gt; Tuple[np.ndarray, np.ndarray]:
+        &quot;&quot;&quot;Puntúa N vectores comprimidos mediante O(M_pq) lecturas en tabla por ítem.&quot;&quot;&quot;
+        q_sub = query.reshape(self.M_pq, self.d_sub)              # [M_pq, d_sub]
+        # Precalcular tabla de consulta [M_pq, K] de distancias cuadráticas
+        diff = self.centroids - q_sub[:, None, :]                 # [M_pq, K, d_sub]
+        lut = np.sum(diff * diff, axis=-1)                        # [M_pq, K]
+
+        # Sumar M_pq distancias para los N ítems sin descomprimir vectores
+        subspace_idx = np.arange(self.M_pq)[None, :]              # [1, M_pq]
+        approx_dists = lut[subspace_idx, codes].sum(axis=1)       # [N]
+
+        idx = np.argpartition(approx_dists, top_k)[:top_k]        # Selección parcial O(N)
+        order = idx[np.argsort(approx_dists[idx])]
+        return order, approx_dists[order]</code></pre></div>
+<p><strong>Notas de Ingeniería en Producción:</strong></p>
 <ul>
-<li><strong>Generación Aumentada por Recuperación (RAG):</strong> Los asistentes corporativos convierten manuales y políticas en embeddings para recuperar el fragmento idóneo antes de contestar, reduciendo alucinaciones.</li>
-<li><strong>Comercio electrónico:</strong> Al buscar &quot;zapatillas impermeables&quot;, el sistema localiza calzado de montaña aunque la ficha comercial no use esas palabras exactas.</li>
-<li><strong>Sistemas de recomendación:</strong> Spotify o Netflix sitúan usuarios y contenidos en el mismo mapa para sugerir canciones o películas según su cercanía vectorial.</li>
-<li><strong>Búsqueda multimodal:</strong> Con modelos como CLIP (OpenAI, 2021), fotos y textos conviven en un espacio compartido, permitiendo buscar imágenes mediante lenguaje natural.</li>
-<li><strong>Prevención de fraudes:</strong> Operaciones inusuales con tarjeta generan vectores apartados del patrón habitual del cliente, activando alertas preventivas.</li>
+<li><strong>Normalización y Logits en FP32:</strong> Ejecute siempre <code class="ia-inline-code">F.normalize</code> y la matriz de similitud <code class="ia-inline-code">q @ k.T / tau</code> en FP32. Con $\tau = 0.02$, los logits abarcan $[-50, 50]$, induciendo desbordamiento o ruido de cuantización grave en FP16.</li>
+<li><strong>Recolección Distribuida de Negativos:</strong> Dado que la cota de información mutua de InfoNCE crece como $\log B$, el entrenamiento multi-GPU utiliza <code class="ia-inline-code">all_gather</code> con preservación de gradiente (<code class="ia-inline-code">GradCache</code> o <code class="ia-inline-code">torch.distributed.nn.all_gather</code>) para ampliar los negativos del lote de $B$ a $W \cdot B$ en $W$ GPUs.</li>
+<li><strong>Cuantización Binaria + Reevaluación:</strong> Sustituir FP32 por $\operatorname{sign}(\mathbf{v}) \in \{0, 1\}^d$ reduce vectores de 1024 dimensiones de 4.096 bytes a 128 bytes ($32\times$). Combinada con sobremuestreo $10\times$ y reevaluación exacta en FP16, alcanza habitualmente Recall@10 superior al 95% en modelos isotrópicos de alta dimensión ($d \ge 1024$).</li>
 </ul>
 <hr>
-<h2 id="4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Método</th><th>Principio operativo</th><th>Velocidad</th><th>Precisión (<em>Recall</em>)</th><th>Memoria RAM</th><th>Escala recomendada</th></tr></thead><tbody><tr><td><strong>Exacto (Flat)</strong></td><td>Compara la consulta con todos los vectores</td><td>Lenta</td><td>100%</td><td>Mínima</td><td>Menos de 100.000</td></tr><tr><td><strong>IVF</strong></td><td>Agrupa en celdas y revisa solo las más próximas</td><td>Rápida</td><td>Media-Alta (85%-95%)</td><td>Bajo</td><td>De 100.000 a 10 millones</td></tr><tr><td><strong>HNSW</strong></td><td>Grafos jerárquicos de largo y corto alcance</td><td>Ultrarrápida</td><td>Muy alta (95%-99%)</td><td>Alto (grafo en RAM)</td><td>De 1 a 50 millones</td></tr><tr><td><strong>PQ</strong></td><td>Comprime vectores dividiéndolos en subvectores</td><td>Ultrarrápida</td><td>Moderada (75%-90%)</td><td>Muy bajo (ahorro 90%)</td><td>Cientos de millones</td></tr></tbody></table></div>
-<h3 id="limitaciones-y-riesgos-principales">Limitaciones y riesgos principales</h3>
-<ul>
-<li><strong>Efecto cono (anisotropía):</strong> En varios modelos, los vectores se concentran en un cono estrecho, arrojando similitudes altas entre frases inconexas.</li>
-<li><strong>Maldición de la dimensión:</strong> En espacios de cientos de dimensiones, las distancias entre puntos tienden a uniformarse, exigiendo calibraciones finas.</li>
-<li><strong>Costes de infraestructura:</strong> Mantener grafos HNSW en memoria RAM encarece los servidores a medida que el catálogo crece a decenas de millones.</li>
-<li><strong>Propagación de sesgos:</strong> Al alimentarse de la web, los embeddings pueden heredar y amplificar prejuicios sociales y laborales.</li>
-</ul>
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Arquitectura de Índice</th><th>RAM para 10M × 1024-d</th><th>Complejidad de Consulta</th><th>Recall@10 Típico</th><th>Inserciones / Borrados</th><th>Régimen Óptimo en Producción</th></tr></thead><tbody><tr><td><strong>Flat (FP32 Exacto)</strong></td><td>~41.0 GB</td><td>$O(N d)$</td><td>100.0%</td><td>Instantáneos</td><td>Corpus pequeños ($N &lt; 10^5$) o evaluación exacta</td></tr><tr><td><strong>IVF-Flat (FP16)</strong></td><td>~20.5 GB</td><td>$O(n_{\text{list}} d + \frac{n_{\text{probe}}}{n_{\text{list}}} N d)$</td><td>95–99%</td><td>Sencillos (añadir a clúster)</td><td>Escala media con consumo de memoria predecible</td></tr><tr><td><strong>IVF-PQ ($M_{\text{pq}}=128$, 8 bits)</strong></td><td>~1.3 GB</td><td>$O(n_{\text{list}} d + K^* d + \frac{n_{\text{probe}}}{n_{\text{list}}} N M_{\text{pq}})$</td><td>80–92% (96%+ con rescore)</td><td>Exige reagrupación periódica</td><td>Escala de miles de millones con RAM acotada</td></tr><tr><td><strong>HNSW (FP16 / SQ8)</strong></td><td>~23 GB (FP16) / ~13 GB (SQ8)</td><td>$O(ef \cdot M \cdot d \cdot \log N)$</td><td>96–99.5%</td><td>Inserción rápida; borrado lógico</td><td>RAG productivo de baja latencia (&lt;5 ms p99) y alto <em>recall</em></td></tr><tr><td><strong>DiskANN (Vamana + PQ)</strong></td><td>~1.5 GB RAM + ~22 GB NVMe</td><td>$O(L_{\text{beam}} \cdot R \cdot \text{E/S SSD})$</td><td>95–98%</td><td>Soportados (FreshDiskANN)</td><td>Corpus de 100M–1B vectores rentables sobre SSD NVMe</td></tr><tr><td><strong>HNSW Binario + Rescore</strong></td><td>~3.0 GB RAM (+ FP16 en SSD)</td><td>$O(ef \cdot M \cdot \frac{d}{64} \log N)$</td><td>94–97% (sobremuestreo $10\times$)</td><td>Igual que HNSW</td><td>Plataformas SaaS multi-inquilino con $d \ge 1024$</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Anisotropía y Efecto de Cono Representacional.</strong> Ethayarajh (2019) demostró que los estados ocultos crudos de modelos de lenguaje autorregresivos o enmascarados no llenan $\mathbb{S}^{d-1}$ de forma isotrópica, sino que colapsan en un cono estrecho donde oraciones no relacionadas exhiben similitud coseno $&gt; 0.8$. Indexar directamente <em>embeddings</em> de LLMs sin adaptación contrastiva destruye el <em>recall</em> de ANN. El ajuste con InfoNCE (presión de uniformidad) o blanqueamiento posentrenamiento restaura la isotropía.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Fenómeno de <em>Hubness</em> en Alta Dimensión.** Conforme crece $d$, la distribución del número de veces que un punto aparece entre los $k$ vecinos más cercanos de otros vectores se vuelve fuertemente asimétrica hacia la derecha (Radovanović et al., 2010). Una fracción diminuta de vectores &quot;concentradores&quot; (<em>hubs</em>) —usualmente pasajes genéricos cercanos al centroide de la variedad— contaminan los resultados top-$k$ de consultas no relacionadas. El escalado local de similitud cruzada (CSLS) penaliza estos concentradores restando la similitud media de cada vector con su propio vecindario de tamaño $K$: $\operatorname{CSLS}(\mathbf{q}, \mathbf{v}) = 2\cos(\mathbf{q}, \mathbf{v}) - r_T(\mathbf{q}) - r_S(\mathbf{v})$.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Desconexión de Grafos HNSW bajo Filtros de Metadatos.</strong> Las consultas productivas combinan búsqueda vectorial con predicados estructurados (p. ej., <code class="ia-inline-code">tenant_id = 42 AND fecha &gt;= '2026-01-01'</code>). El posfiltrado falla drásticamente cuando la selectividad es baja (un 0.5% de filas válidas deja vacíos los 100 primeros candidatos sin filtrar). Por el contrario, el prefiltrado ingenuo durante el recorrido de HNSW fragmenta la conectividad del grafo atrapando la búsqueda voraz en callejones sin salida. Los motores productivos lo resuelven con <strong>planificadores conscientes de cardinalidad</strong>: conmutan a barrido filtrado sobre índice invertido bajo un umbral de selectividad (&lt;1–2%), particionan subgrafos por inquilino o emplean recorridos de dos saltos conscientes de predicados (ACORN).</p></div></div>
+<p><strong>Fronteras Abiertas de Investigación:</strong> La investigación actual examina <strong>cotas teóricas de expresividad de vectores únicos</strong> (mostrando que el producto interno de dimensión fija $d$ no puede representar combinaciones arbitrarias de intersecciones multidocumento más allá de rango $d$), <strong>recuperación visual multivector de documentos</strong> (ColPali / ColQwen aplicando MaxSim de ColBERT directamente sobre parches de páginas PDF sin OCR frágil) e <strong>índices unificados disperso-densos</strong> que fusionan expansión léxica neuronal (SPLADE) con vectores Matryoshka.</p>
 <hr>
-<h2 id="5-temas-relacionados">5. Temas relacionados</h2>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Ponderación del Gradiente por Temperatura en Negativos Difíciles de InfoNCE</h4></div><div class="ia-exercise-body"><p>Considere una consulta $\mathbf{q} \in \mathbb{S}^{d-1}$ con clave positiva $\mathbf{k}^+$ y $B - 1$ claves negativas $\{\mathbf{k}_j^-\}_{j=1}^{B-1}$, todas sobre $\mathbb{S}^{d-1}$. Sean $s^+ = \mathbf{q}^\top \mathbf{k}^+$, $s_j^- = \mathbf{q}^\top \mathbf{k}_j^-$ y las probabilidades softmax:</p>
+<div class="ia-math-block">$$
+p^+ = \frac{\exp(s^+ / \tau)}{Z}, \qquad p_j^- = \frac{\exp(s_j^- / \tau)}{Z}, \qquad Z = \exp(s^+ / \tau) + \sum_{j=1}^{B-1} \exp(s_j^- / \tau)
+$$</div>
+<p>Calcule el gradiente exacto $\nabla_{\mathbf{q}} \mathcal{L}_{\text{InfoNCE}}$ (antes de proyectar al espacio tangente de $\mathbb{S}^{d-1}$) y explique cuantitativamente cómo reducir $\tau \to 0^+$ concentra la optimización sobre los negativos difíciles.</p></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><p>Escribimos la pérdida para una consulta como $\mathcal{L} = -\frac{s^+}{\tau} + \log Z$. Diferenciando respecto a $\mathbf{q}$ por la regla de la cadena ($\nabla_{\mathbf{q}} s^+ = \mathbf{k}^+$ y $\nabla_{\mathbf{q}} s_j^- = \mathbf{k}_j^-$):</p>
+<div class="ia-math-block">$$
+\begin{aligned}
+\nabla_{\mathbf{q}} \mathcal{L} &amp;= -\frac{1}{\tau}\,\mathbf{k}^+ + \frac{1}{Z} \left( \frac{1}{\tau}\exp(s^+/\tau)\,\mathbf{k}^+ + \sum_{j=1}^{B-1} \frac{1}{\tau}\exp(s_j^-/\tau)\,\mathbf{k}_j^- \right) \\
+&amp;= -\frac{1}{\tau}(1 - p^+)\,\mathbf{k}^+ + \frac{1}{\tau}\sum_{j=1}^{B-1} p_j^- \,\mathbf{k}_j^-
+\end{aligned}
+$$</div>
+<p>Obsérvese que $\sum_{j=1}^{B-1} p_j^- = 1 - p^+$. Así, el gradiente repulsivo aleja $\mathbf{q}$ de una combinación convexa de los negativos ponderada por sus pesos softmax relativos $w_j = \frac{p_j^-}{\sum_r p_r^-} = \frac{\exp(s_j^- / \tau)}{\sum_r \exp(s_r^- / \tau)}$. Conforme $\tau \to 0^+$, $w_j$ converge a una delta de Dirac concentrada en $j^* = \arg\max_j s_j^-$ (el negativo más difícil). Aunque esto afila la separación fina, elegir $\tau$ demasiado pequeño desestabiliza el entrenamiento ante cualquier falso negativo en el lote, ya que un solo negativo mal etiquetado domina todo el gradiente repulsivo.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Ingeniería de Memoria para 100 Millones de Embeddings de Dimensión 1536</h4></div><div class="ia-exercise-body"><p>Un motor de búsqueda en producción debe indexar $N = 10^8$ vectores unitarios de dimensión $d = 1536$. Calcule la huella exacta de memoria bruta (en GB, usando $1\text{ GB} = 10^9\text{ bytes}$) para:</p>
+<ol>
+<li>Almacenamiento exacto Flat en FP32.</li>
+<li>Grafo HNSW en memoria con vectores FP16 y $M = 16$ (asumiendo que la capa 0 guarda $2M = 32$ IDs uint32 de 4 bytes por nodo y las capas superiores añaden un overhead $\approx 1/(M-1)$).</li>
+<li>Cuantización por Producto con $M_{\text{pq}} = 96$ subespacios y $K^* = 256$ centroides por subespacio (códigos de 8 bits), más el tamaño del propio diccionario de centroides.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Flat FP32 exacto (4 bytes/flotante):</strong></li>
+</ol>
+<div class="ia-math-block">$$
+   \text{RAM}_{\text{Flat}} = 10^8 \times 1536 \times 4\text{ bytes} = 6.144 \times 10^{11}\text{ bytes} = 614.4\text{ GB}
+$$</div>
+<ol>
+<li><strong>HNSW (vectores FP16 + listas de adyacencia, $M = 16$):</strong></li>
+</ol>
 <ul>
-<li><strong>Generación Aumentada por Recuperación (RAG):</strong> Enlace de bases vectoriales con modelos de lenguaje para asegurar respuestas verídicas.</li>
-<li><strong>Modelos de Lenguaje Grande (LLMs) y Atención:</strong> Redes profundas que extraen embeddings dinámicos según el contexto.</li>
-<li><strong>Reducción de Dimensionalidad (t-SNE, UMAP, PCA):</strong> Métodos matemáticos para proyectar vectores a planos 2D o 3D y visualizarlos.</li>
-<li><strong>Bases de Datos Vectoriales:</strong> Motores especializados (Milvus, Qdrant, Chroma, pgvector) para indexar y consultar embeddings a escala.</li>
+<li>Vectores FP16 (2 bytes/flotante): $10^8 \times 1536 \times 2 = 307.2\text{ GB}$.</li>
+<li>Enlaces de capa 0 ($2M = 32$ IDs uint32 $\times 4\text{ bytes} = 128\text{ bytes/nodo}$): $10^8 \times 128 = 12.8\text{ GB}$.</li>
+<li>Sobrecarga de capas superiores ($\approx \frac{M \times 4}{M - 1} \approx 4.27\text{ bytes/nodo}$): $\approx 0.43\text{ GB}$.</li>
+<li><strong>Total HNSW-FP16:</strong> $\approx 320.4\text{ GB}$ (requiriendo un clúster distribuido de RAM).</li>
 </ul>
+<ol>
+<li><strong>Cuantización por Producto ($M_{\text{pq}} = 96$, $K^* = 256$, $d_{\text{sub}} = 1536 / 96 = 16$):</strong></li>
+</ol>
+<ul>
+<li>Códigos comprimidos ($1\text{ byte/subespacio} \implies 96\text{ bytes/vector}$):</li>
+</ul>
+<div class="ia-math-block">$$
+     10^8 \times 96\text{ bytes} = 9.6\text{ GB}
+$$</div>
+<ul>
+<li>Almacenamiento del diccionario ($M_{\text{pq}} \times K^* \times d_{\text{sub}}$ flotantes FP32):</li>
+</ul>
+<div class="ia-math-block">$$
+     96 \times 256 \times 16 \times 4\text{ bytes} = 1{,}572{,}864\text{ bytes} \approx 1.57\text{ MB}
+$$</div>
+<ul>
+<li><strong>Total PQ:</strong> $\approx 9.60\text{ GB}$ — una <strong>compresión de $64\times$</strong> frente a Flat FP32, capaz de residir en un único servidor estándar combinado con reevaluación exacta en NVMe.</li>
+</ul></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Concentración de Productos Internos en la Hiperesfera de Alta Dimensión</h4></div><div class="ia-exercise-body"><p>Suponga que dos vectores $\mathbf{u}, \mathbf{v}$ se muestrean independiente y uniformemente de la hiperesfera unitaria $\mathbb{S}^{d-1}$.</p>
+<ol>
+<li>Calcule exactamente $\mathbb{E}[\mathbf{u}^\top \mathbf{v}]$ y $\operatorname{Var}(\mathbf{u}^\top \mathbf{v})$.</li>
+<li>Usando este resultado, compare la desviación estándar de la similitud coseno aleatoria en $d = 64$ frente a $d = 1536$, y explique por qué los umbrales fijos de similitud coseno (p. ej., &quot;aceptar si $\cos &gt; 0.75$&quot;) no son transferibles entre modelos ni dimensiones.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Media y Varianza:</strong></li>
+</ol>
+<p>Por invarianza rotacional de la medida uniforme en $\mathbb{S}^{d-1}$, fijamos sin pérdida de generalidad $\mathbf{u} = \mathbf{e}_1 = (1, 0, \dots, 0)^\top$. Entonces $\mathbf{u}^\top \mathbf{v} = v_1$.</p>
+<ul>
+<li>Por simetría ($v_1 \stackrel{d}{=} -v_1$), $\mathbb{E}[v_1] = 0$.</li>
+<li>Como $\|\mathbf{v}\|_2^2 = \sum_{i=1}^d v_i^2 = 1$ idénticamente y todas las coordenadas $v_1, \dots, v_d$ son idénticamente distribuidas por simetría permutacional:</li>
+</ul>
+<div class="ia-math-block">$$
+     1 = \mathbb{E}\!\left[\sum_{i=1}^d v_i^2\right] = d\,\mathbb{E}[v_1^2] \implies \operatorname{Var}(\mathbf{u}^\top \mathbf{v}) = \mathbb{E}[v_1^2] = \frac{1}{d}
+$$</div>
+<ol>
+<li><strong>Comparación e implicación práctica:</strong></li>
+</ol>
+<ul>
+<li>Para $d = 64$: $\sigma = 1/\sqrt{64} = 0.125$.</li>
+<li>Para $d = 1536$: $\sigma = 1/\sqrt{1536} \approx 0.0255$.</li>
+</ul>
+<p>En alta dimensión, los pares aleatorios se concentran estrechamente cerca de la ortogonalidad ($0 \pm 2/\sqrt{d}$), reduciendo el piso de ruido casi $5\times$ al pasar de $d=64$ a $d=1536$. Además, cada modelo posee un grado propio de anisotropía y calibración de temperatura que desplaza su media base lejos de $0$. Por ello, los umbrales de corte en producción deben calibrarse empíricamente por modelo mediante curvas precisión-exhaustividad de validación (o normalización $z$), nunca codificarse como constantes universales.</p></div></details></div>
+<hr>
+<h2 id="6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</h2>
+<ol class="ia-references-list">
+<li><strong>Jégou, H., Douze, M., &amp; Schmid, C.</strong> (2011). Product quantization for nearest neighbor search. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 33(1), 117–128.</li>
+<li><strong>Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., &amp; Dean, J.</strong> (2013). Distributed representations of words and phrases and their compositionality. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 26, 3111–3119.</li>
+<li><strong>Oord, A. v. d., Li, Y., &amp; Vinyals, O.</strong> (2018). Representation learning with contrastive predictive coding. <a href="https://arxiv.org/abs/1807.03748" target="_blank" rel="noopener noreferrer">arXiv:1807.03748</a>.</li>
+<li><strong>Malkov, Y. A., &amp; Yashunin, D. A.</strong> (2020). Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</em>, 42(4), 824–836.</li>
+<li><strong>Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., &amp; Yih, W.-t.</strong> (2020). Dense passage retrieval for open-domain question answering. <em>Empirical Methods in Natural Language Processing (EMNLP)</em>, 6769–6781. <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener noreferrer">arXiv:2004.04906</a>.</li>
+<li><strong>Wang, T., &amp; Isola, P.</strong> (2020). Understanding contrastive representation learning through alignment and uniformity on the hypersphere. <em>International Conference on Machine Learning (ICML)</em>, PMLR 119, 9929–9939.</li>
+<li><strong>Khattab, O., &amp; Zaharia, M.</strong> (2020). ColBERT: Efficient and effective passage search via contextualized late interaction over BERT. <em>Proceedings of the 43rd International ACM SIGIR Conference</em>, 39–48.</li>
+<li><strong>Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., ... &amp; Farhadi, A.</strong> (2022). Matryoshka representation learning. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 30233–30249.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta monografía">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Monografía</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_embeddings_espacios_vectoriales,
+  author       = {{Ruichis Lab}},
+  title        = {{Embeddings y Búsqueda por Significado}},
+  year         = {2026},
+  howpublished = {Enciclopedia Universal de IA Ruichis Lab (https://ruichislab.com/enciclopedia/embeddings-espacios-vectoriales.html)},
+  note         = {Monografía de Posgrado RL-224V}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Embeddings y Búsqueda por Significado [Monografía RL-224V]. Enciclopedia Universal de IA Ruichis Lab. https://ruichislab.com/enciclopedia/embeddings-espacios-vectoriales.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Conceptos Relacionados</h3><div class="ia-related-grid"><a href="/enciclopedia/rag-generacion-aumentada.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg></span>
-          <div><strong>RAG: Conectar la IA a Tus Documentos</strong><span>Intermedio - 7 min</span></div>
+          <div><strong>RAG: Conectar la IA a Tus Documentos</strong><span>RL-224R - 14–17 min</span></div>
         </a>
                 <a href="/enciclopedia/llms-modelos-lenguaje.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg></span>
-          <div><strong>Grandes Modelos de Lenguaje (LLMs)</strong><span>Intermedio - 8 min</span></div>
+          <div><strong>Grandes Modelos de Lenguaje (LLMs)</strong><span>RL-224L - 14–18 min</span></div>
         </a>
                 <a href="/enciclopedia/ia-multimodal.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
-          <div><strong>IA Multimodal: Texto, Imagen, Audio y Acción</strong><span>Intermedio - 7 min</span></div>
+          <div><strong>IA Multimodal: Texto, Imagen, Audio y Acción</strong><span>RL-231M - 14–17 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -346,12 +550,16 @@ for doc_id, puntaje in buscar(query, corpus):
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/es/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
       </div>
 
       <div class="footer-bottom">
@@ -363,7 +571,28 @@ for doc_id, puntaje in buscar(query, corpus):
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

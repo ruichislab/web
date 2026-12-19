@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Visión Computacional: De CNNs a ViT y YOLO | Ruichis Lab</title>
   <meta name="description" content="Cómo las máquinas reconocen objetos, rostros y escenas médicas usando convoluciones, Vision Transformers, detección en vivo (YOLO) y segmentación.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Visión Computacional: De CNNs a ViT y YOLO | Ruichis Lab">
   <meta name="twitter:description" content="Cómo las máquinas reconocen objetos, rostros y escenas médicas usando convoluciones, Vision Transformers, detección en vivo (YOLO) y segmentación.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "Cómo las máquinas reconocen objetos, rostros y escenas médicas usando convoluciones, Vision Transformers, detección en vivo (YOLO) y segmentación.",
       "inLanguage": "es",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
-      "wordCount": 1033,
-      "timeRequired": "PT7M",
+      "wordCount": 4201,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "CNN, ViT, YOLO, Segmentación, Imágenes",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/computer-vision.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
           <a href="/enciclopedia/vision-computacional.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Modo Papel</span>
+          <span id="theme-toggle-label">Modo Claro</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/enciclopedia/">Enciclopedia IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Visión Computacional: De CNNs a ViT y YOLO</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/enciclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Monografías</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermedio</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg> Visión, Voz &amp; Video</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,103 +187,358 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Metadatos académicos de la monografía">
+            <span class="ia-course-code">RL-231N</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Multimodal y Corpórea (CS231N)</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~4,201 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/enciclopedia/redes-neuronales.html" class="ia-prereq-chip"><span>RL-230</span> Redes Neuronales y Backpropagation</a>
+                <a href="/enciclopedia/transformers-atencion.html" class="ia-prereq-chip"><span>RL-224N</span> Arquitectura Transformer y Auto-Atención</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
               <div class="ia-toc-title">CONTENIDO</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</a></li>
-              <li class="toc-main"><a href="#2-como-funciona-por-dentro">2. Cómo funciona por dentro</a></li>
-              <li class="toc-sub"><a href="#redes-neuronales-convolucionales-cnn">Redes Neuronales Convolucionales (CNN)</a></li>
-              <li class="toc-sub"><a href="#resnet-y-las-conexiones-de-atajo-2015">ResNet y las conexiones de atajo (2015)</a></li>
-              <li class="toc-sub"><a href="#vision-transformers-o-vit-2020">Vision Transformers o ViT (2020)</a></li>
-              <li class="toc-sub"><a href="#yolo-deteccion-en-una-sola-pasada-2015-2016">YOLO: detección en una sola pasada (2015-2016)</a></li>
-              <li class="toc-sub"><a href="#sam-segmentar-cualquier-objeto-2023">SAM: segmentar cualquier objeto (2023)</a></li>
-              <li class="toc-main"><a href="#3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</a></li>
-              <li class="toc-main"><a href="#4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</a></li>
-              <li class="toc-sub"><a href="#riesgos-y-consideraciones-criticas">Riesgos y consideraciones críticas</a></li>
-              <li class="toc-main"><a href="#5-temas-relacionados">5. Temas relacionados</a></li>
+                <li class="toc-main"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub"><a href="#convolucion-discreta-2d-equivariancia-y-campos-receptivos">Convolución Discreta 2D, Equivariancia y Campos Receptivos</a></li>
+              <li class="toc-sub"><a href="#proyeccion-de-parches-y-autoatencion-en-vision-transformers-vit">Proyección de Parches y Autoatención en Vision Transformers (ViT)</a></li>
+              <li class="toc-sub"><a href="#perdidas-de-deteccion-de-objetos-emparejamiento-bipartito-y-metricas">Pérdidas de Detección de Objetos, Emparejamiento Bipartito y Métricas</a></li>
+              <li class="toc-sub"><a href="#complejidad-asintotica">Complejidad Asintótica</a></li>
+              <li class="toc-main"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-main"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-main"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main"><a href="#6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="vision-computacional" data-canonical-id="vision-computacional" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="vision-computacional-como-las-maquinas-aprenden-a-ver">Visión computacional: cómo las máquinas aprenden a ver</h1>
-<p>Para una persona, reconocer una taza de café sobre una mesa es instantáneo. Los ojos captan la luz y el cerebro reconstruye formas, distancias y colores al momento. Para una computadora, una foto es solo una cuadrícula de números: miles o millones de píxeles con valores de color entre 0 y 255. La visión computacional es la rama de la inteligencia artificial que enseña a las máquinas a interpretar esos números para identificar qué objetos hay en una escena, dónde están y hacia dónde se mueven.</p>
-<blockquote><strong>En pocas palabras:</strong> La visión computacional transforma matrices de números en percepción visual, permitiendo a las computadoras reconocer objetos, personas y movimientos en tiempo real.</blockquote>
-<h2 id="1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</h2>
-<p>Pensemos en cómo aprende a mirar un niño. No analiza a un perro con una regla; primero detecta contrastes de luz y sombra, luego bordes y curvas, más adelante texturas como el pelaje, y finalmente la silueta completa.</p>
-<p>Durante décadas, se intentó programar esa visión a mano usando algoritmos como SIFT (<em>Scale-Invariant Feature Transform</em>, David Lowe, 1999) o HOG (<em>Histogram of Oriented Gradients</em>, Navneet Dalal y Bill Triggs, 2005). Aunque detectaban esquinas en laboratorio, fallaban si cambiaba la luz o si el objeto giraba levemente.</p>
-<p>La solución provino de la neurociencia. Entre 1959 y 1962, David Hubel y Torsten Wiesel descubrieron que las neuronas visuales de los mamíferos procesan la información en cascada jerárquica: células simples detectan líneas orientadas y células complejas combinan esas respuestas para abstraer contornos. Esta jerarquía inspiró el Neocognitron de Kunihiko Fukushima (1980) y la red LeNet-5 de Yann LeCun (1998) para leer números en cheques postales.</p>
-<p>El cambio definitivo ocurrió en 2012. En la competencia ImageNet, Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton presentaron AlexNet. En vez de diseñar reglas a mano, entrenaron una red profunda con más de un millón de fotos usando procesadores gráficos (GPU). El algoritmo aprendió por sí solo qué rasgos buscar, redujo el error a casi la mitad y desató la era moderna del aprendizaje profundo.</p>
-<h2 id="2-como-funciona-por-dentro">2. Cómo funciona por dentro</h2>
-<p>La visión moderna resuelve tareas complejas mediante cinco innovaciones clave:</p>
-<h3 id="redes-neuronales-convolucionales-cnn">Redes Neuronales Convolucionales (CNN)</h3>
-<p>Una red convolucional pasa un filtro matemático deslizante (<em>kernel</em>), habitualmente de 3×3 píxeles, por toda la imagen. Como una lupa que barre un lienzo, multiplica sus valores por los píxeles que cubre para resaltar patrones: bordes en las primeras capas, texturas en las intermedias y partes complejas en las finales. El tamaño de salida se calcula así:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Salida = piso((Entrada - Filtro + 2 × Relleno) / Avance) + 1</code></pre></div>
-<p>Donde el relleno (<em>padding</em>) añade ceros en los bordes y el avance (<em>stride</em>) define cuántos píxeles salta el filtro.</p>
-<h3 id="resnet-y-las-conexiones-de-atajo-2015">ResNet y las conexiones de atajo (2015)</h3>
-<p>Al apilar muchas capas surgía el desvanecimiento del gradiente: el error matemático se diluía al retroceder durante el entrenamiento. Kaiming He y Microsoft Research lo resolvieron con ResNet (<em>Residual Networks</em>), sumando la entrada original a la salida de cada bloque (<code class="ia-inline-code">y = F(x) + x</code>):</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import torch
+                <h1 id="vision-computacional-de-redes-convolucionales-a-vision-transformers-y-deteccion-en-tiempo-real">Visión Computacional: De Redes Convolucionales a Vision Transformers y Detección en Tiempo Real</h1>
+<p>La visión computacional formaliza la percepción visual como un problema inverso de inferencia en alta dimensión: recuperar representaciones semánticas, geométricas y físicas estructuradas a partir de matrices brutas de intensidad fotónica capturadas por sensores ópticos. Dado que las imágenes naturales residen en variedades de baja dimensión inmersas en $\mathbb{R}^{C \times H \times W}$ pero exhiben variaciones severas de iluminación, pose, escala y oclusión, los sesgos inductivos arquitectónicos determinan tanto la eficiencia muestral como el techo asintótico de desempeño. Durante la última década, el campo evolucionó de descriptores locales diseñados manualmente a Redes Neuronales Convolucionales (CNNs) jerárquicamente equivariantes, <em>Vision Transformers</em> (ViTs) con atención global, detectores de una sola etapa sin anclas (YOLO), transformadores de predicción de conjuntos (DETR) y modelos fundacionales de segmentación interactiva (SAM).</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>El eje arquitectónico central de la visión computacional moderna es el compromiso entre el <strong>sesgo inductivo geométrico incorporado</strong> (localidad espacial y equivariancia traslacional en convoluciones, óptimas en regímenes de datos pequeños o medios) y el <strong>enrutamiento global dependiente del contenido</strong> (autoatención sobre parches de imagen, que escala de forma superior con grandes volúmenes de preentrenamiento y alineamiento multimodal).</p></div></div>
+<hr>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La visión computacional clásica se sustentaba en histogramas manuales de bordes y gradientes multiescala como SIFT (Lowe, 2004) y HOG (Dalal &amp; Triggs, 2005) acoplados a máquinas de vectores de soporte lineales. Inspirados por el descubrimiento de Hubel y Wiesel (1959) de células simples y complejas selectivas a la orientación en la corteza visual de mamíferos, el Neocognitrón de Fukushima (1980) y LeNet-5 de LeCun et al. (1998) introdujeron filtros convolucionales con pesos compartidos entrenados de extremo a extremo mediante retropropagación.</p>
+<p>El punto de inflexión del aprendizaje profundo llegó cuando Krizhevsky et al. (2012) entrenaron AlexNet en GPUs sobre el benchmark ImageNet (1,2 millones de imágenes etiquetadas en 1.000 clases), reduciendo el error top-5 en más de 10 puntos porcentuales. Las conexiones residuales de ResNet (He et al., 2016) resolvieron la degradación de optimización en redes ultraprofundas habilitando autopistas de gradiente sin obstáculos a través de cientos de capas. En paralelo, la detección de objetos migró de propuestas de regiones en múltiples etapas (familia R-CNN) a regresión densa en una pasada con YOLO (Redmon et al., 2016) y emparejamiento bipartito de conjuntos en DETR (Carion et al., 2020). Posteriormente, Dosovitskiy et al. (2021) demostraron que los <em>Vision Transformers</em> (ViTs) puros sobre parches de $16 \times 16$ superan a las CNNs cuando se preentrenan a escala, unificando la arquitectura visual con los grandes modelos de lenguaje e impulsando modelos fundacionales autosupervisados como DINOv2 y segmentación guiada por prompts como SAM (Kirillov et al., 2023).</p>
+<p>Formalmente, dado un tensor de imagen de entrada $I \in \mathbb{R}^{C \times H \times W}$, las tareas canónicas de inferencia visual se especifican como:</p>
+<ol>
+<li><strong>Clasificación de Imágenes:</strong> Aprender $f_\theta: \mathbb{R}^{C \times H \times W} \to \Delta(\{1, \dots, K\})$ minimizando la entropía cruzada sobre probabilidades posteriores de clase.</li>
+<li><strong>Detección de Objetos:</strong> Predecir un conjunto de cardinalidad variable $\hat{\mathcal{Y}} = \{(\hat{\mathbf{b}}_m, \hat{c}_m, \hat{s}_m)\}_{m=1}^M$, donde $\hat{\mathbf{b}}_m = (x_c, y_c, w, h) \in [0, 1]^4$ parametriza una caja delimitadora alineada a los ejes, $\hat{c}_m$ es la categoría semántica y $\hat{s}_m \in [0, 1]$ es la puntuación de confianza.</li>
+<li><strong>Segmentación Densa:</strong> Generar un mapa de etiquetas por píxel $M \in \{1, \dots, K\}^{H \times W}$ (segmentación semántica) o un conjunto de máscaras binarias por instancia $\{M_m \in \{0, 1\}^{H \times W}\}_{m=1}^M$ (segmentación de instancias y panóptica).</li>
+</ol>
+<hr>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$I$</td><td>$\mathbb{R}^{C_{\text{in}} \times H \times W}$</td><td>Imagen de entrada o mapa de características espaciales</td></tr><tr><td>$K$</td><td>$\mathbb{R}^{C_{\text{out}} \times C_{\text{in}} \times k_h \times k_w}$</td><td>Banco de filtros convolucionales 2D</td></tr><tr><td>$s, p, d$</td><td>$\mathbb{Z}_{\ge 0}$</td><td>Paso (<em>stride</em>), relleno con ceros (<em>padding</em>) y dilatación</td></tr><tr><td>$H_{\text{out}}, W_{\text{out}}$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Altura y anchura espacial de salida tras convolución</td></tr><tr><td>$P$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Lado del parche cuadrado en ViT (p. ej., $P \in \{14, 16\}$)</td></tr><tr><td>$N$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Número de tokens visuales de parche, $N = HW / P^2$</td></tr><tr><td>$D$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Dimensión de incrustación del flujo residual del Transformer</td></tr><tr><td>$\mathbf{E}, \mathbf{E}_{\text{pos}}$</td><td>$\mathbb{R}^{(P^2 C) \times D},\, \mathbb{R}^{(N+1) \times D}$</td><td>Matrices de proyección lineal de parches y codificación posicional</td></tr><tr><td>$B, B^*$</td><td>$[0, W] \times [0, H]$</td><td>Regiones de caja delimitadora predicha y verdadera</td></tr><tr><td>$\text{IoU}(B, B^*)$</td><td>$[0, 1]$</td><td>Razón geométrica de Intersección sobre Unión</td></tr></tbody></table></div>
+<h3 id="convolucion-discreta-2d-equivariancia-y-campos-receptivos">Convolución Discreta 2D, Equivariancia y Campos Receptivos</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p>Dado un tensor de características $I \in \mathbb{R}^{C_{\text{in}} \times H \times W}$ y un tensor de filtros $K \in \mathbb{R}^{C_{\text{out}} \times C_{\text{in}} \times k_h \times k_w}$ con paso $s$, relleno $p$ y dilatación $d$, la <strong>correlación cruzada discreta 2D</strong> (denominada convolución en bibliotecas de aprendizaje profundo) produce $Y = I * K \in \mathbb{R}^{C_{\text{out}} \times H_{\text{out}} \times W_{\text{out}}}$:</p>
+<div class="ia-math-block">$$
+Y[c_{\text{out}}, i, j] = b_{c_{\text{out}}} + \sum_{c=0}^{C_{\text{in}}-1} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K[c_{\text{out}}, c, u, v] \, I\big[c,\; s\cdot i + d\cdot u - p,\; s\cdot j + d\cdot v - p\big]
+$$</div>
+<p>con dimensiones espaciales de salida exactas:</p>
+<div class="ia-math-block">$$
+H_{\text{out}} = \left\lfloor \frac{H + 2p - d(k_h - 1) - 1}{s} \right\rfloor + 1, \qquad W_{\text{out}} = \left\lfloor \frac{W + 2p - d(k_w - 1) - 1}{s} \right\rfloor + 1
+$$</div></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema (Equivariancia Traslacional y Crecimiento del Campo Receptivo)</div><div class="ia-callout-body"><p>Sea $(T_{\Delta} I)[c, y, x] = I[c, y - \Delta_y, x - \Delta_x]$ el operador de traslación espacial por $\Delta = (\Delta_y, \Delta_x) \in \mathbb{Z}^2$ sobre una malla discreta ilimitada. Para paso unitario ($s = 1$), la convolución 2D es estrictamente equivariante a traslaciones:</p>
+<div class="ia-math-block">$$
+(T_{\Delta} I) * K = T_{\Delta}(I * K)
+$$</div>
+<p>Adicionalmente, apilar $L$ capas convolucionales con tamaños de filtro $k_l$ y pasos $s_l$ induce un campo receptivo teórico $r_L$ regido por la recurrencia exacta:</p>
+<div class="ia-math-block">$$
+r_l = r_{l-1} + (k_l - 1) \prod_{m=1}^{l-1} s_m, \qquad r_0 = 1
+$$</div></div></div>
+<p><em>Derivación.</em> Sustituyendo $(T_{\Delta} I)$ en la suma de convolución de paso unitario obtenemos:</p>
+<div class="ia-math-block">$$
+((T_{\Delta} I) * K)[c_{\text{out}}, i, j] = b_{c_{\text{out}}} + \sum_{c, u, v} K[c_{\text{out}}, c, u, v] \, I[c, (i - \Delta_y) + d u, (j - \Delta_x) + d v] = (I * K)[c_{\text{out}}, i - \Delta_y, j - \Delta_x]
+$$</div>
+<p>que coincide exactamente con $T_{\Delta}(I * K)$. Nótese que un paso $s &gt; 1$ reduce la equivariancia completa al subretículo $s\mathbb{Z}^2$, mientras que el relleno finito con ceros introduce efectos de frontera que permiten a las CNNs profundas codificar posición absoluta implícita.</p>
+<h3 id="proyeccion-de-parches-y-autoatencion-en-vision-transformers-vit">Proyección de Parches y Autoatención en Vision Transformers (ViT)</h3>
+<p>Un <em>Vision Transformer</em> prescinde de filtros locales convolucionales en favor de interacciones globales por pares. Primero, una imagen $I \in \mathbb{R}^{C \times H \times W}$ se particiona en $N = HW / P^2$ parches disjuntos $\mathbf{x}_p^n \in \mathbb{R}^{P^2 C}$ para $n = 1, \dots, N$. Una proyección lineal $\mathbf{E} \in \mathbb{R}^{(P^2 C) \times D}$ (implementada equivalentemente como una convolución 2D de núcleo $P$ y paso $P$) proyecta cada parche al ancho $D$ del Transformer, antepone un token aprendible de clase $\mathbf{x}_{\text{cls}} \in \mathbb{R}^{1 \times D}$ e inyecta información posicional $\mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}$:</p>
+<div class="ia-math-block">$$
+\mathbf{Z}_0 = \big[\, \mathbf{x}_{\text{cls}};\; \mathbf{x}_p^1 \mathbf{E};\; \mathbf{x}_p^2 \mathbf{E};\; \dots;\; \mathbf{x}_p^N \mathbf{E} \,\big] + \mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}
+$$</div>
+<p>Cada uno de los $L$ bloques Transformer Pre-Norm actualiza $\mathbf{Z}_{\ell-1}$ mediante Autoatención Multicabeza (MHSA) con $h$ cabezas ($d_h = D/h$) y un MLP puntual con activación GELU:</p>
+<div class="ia-math-block">$$
+\mathbf{Z}'_\ell = \mathbf{Z}_{\ell-1} + \operatorname{MHSA}\big(\operatorname{LN}(\mathbf{Z}_{\ell-1})\big), \qquad \mathbf{Z}_\ell = \mathbf{Z}'_\ell + \operatorname{MLP}\big(\operatorname{LN}(\mathbf{Z}'_\ell)\big)
+$$</div>
+<div class="ia-math-block">$$
+\operatorname{Attn}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_h}}\right)\mathbf{V}
+$$</div>
+<p>Al atender cada token directamente sobre los $N$ tokens restantes desde la capa $\ell = 1$, el ViT posee un campo receptivo global inmediato. Los ViTs contemporáneos reemplazan las incrustaciones posicionales 1D fijas por <strong>Codificaciones Posicionales Rotatorias 2D (2D-RoPE)</strong>, permitiendo extrapolar limpiamente a relaciones de aspecto y resoluciones arbitrarias durante la inferencia.</p>
+<h3 id="perdidas-de-deteccion-de-objetos-emparejamiento-bipartito-y-metricas">Pérdidas de Detección de Objetos, Emparejamiento Bipartito y Métricas</h3>
+<p>Los detectores densos de objetos optimizan una pérdida compuesta que acopla geometría de cajas delimitadoras con clasificación bajo desequilibrio extremo de clases:</p>
+<ol>
+<li><strong>Pérdida de Regresión Complete IoU (CIoU):</strong> Las pérdidas estándar $\ell_1/\ell_2$ sobre coordenadas dependen de la escala y están desacopladas del solapamiento espacial. Dadas una caja predicha $B = (x_c, y_c, w, h)$ y una referencia $B^* = (x_c^*, y_c^*, w^*, h^*)$, definimos $\text{IoU}(B, B^*) = \frac{|B \cap B^*|}{|B \cup B^*|}$. CIoU extiende $1 - \text{IoU}$ con penalizaciones normalizadas por distancia entre centros y consistencia de relación de aspecto:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{CIoU}}(B, B^*) = 1 - \text{IoU}(B, B^*) + \frac{\rho^2(\mathbf{c}, \mathbf{c}^*)}{c_{\text{diag}}^2} + \alpha v
+$$</div>
+<p>donde $\rho(\mathbf{c}, \mathbf{c}^*)$ es la distancia euclidiana entre centros, $c_{\text{diag}}$ es la diagonal de la menor caja envolvente que cubre $B \cup B^*$, $v = \frac{4}{\pi^2}\big(\arctan\frac{w^*}{h^*} - \arctan\frac{w}{h}\big)^2$ y $\alpha = \frac{v}{(1 - \text{IoU}) + v}$ (tratado como coeficiente de ponderación no diferenciado).</p>
+<ol>
+<li>**Pérdida Focal (<em>Focal Loss</em>):** Los detectores de una etapa evalúan $10^4$–$10^5$ ubicaciones espaciales por imagen, casi todas de fondo. La Pérdida Focal atenúa los negativos fáciles mediante el factor modulador $(1 - p_t)^\gamma$ ($\gamma \ge 0$):</li>
+</ol>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{FL}}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t), \qquad p_t = \begin{cases} p &amp; \text{si } y = 1 \\ 1 - p &amp; \text{si } y = 0 \end{cases}
+$$</div>
+<ol>
+<li><strong>Emparejamiento Bipartito Húngaro (DETR):</strong> Para suprimir anclas manuales y la Supresión No Máxima (NMS) voraz, DETR predice un conjunto fijo de $M$ ranuras y halla la permutación óptima $\hat{\sigma} \in \mathfrak{S}_M$ entre etiquetas verdaderas $y$ (rellenadas con $\varnothing$ &quot;sin objeto&quot;) y predicciones $\hat{y}$ mediante el algoritmo húngaro en tiempo $O(M^3)$:</li>
+</ol>
+<div class="ia-math-block">$$
+\hat{\sigma} = \arg\min_{\sigma \in \mathfrak{S}_M} \sum_{i=1}^{M} \mathcal{L}_{\text{match}}\big(y_i, \hat{y}_{\sigma(i)}\big)
+$$</div>
+<ol>
+<li><strong>Precisión Media Promedio (mAP):</strong> Para cada clase $c$ y umbral IoU $\tau$, las predicciones ordenadas por confianza trazan la curva Precisión $P(r)$ frente a Exhaustividad (<em>Recall</em>) $r \in [0, 1]$. La Precisión Promedio integra la envolvente monótona interpolada $\text{AP}_c(\tau) = \int_0^1 \max_{r' \ge r} P(r') \, dr$. La métrica estándar COCO promedia sobre todas las clases y 10 umbrales $\tau \in \{0.50, 0.55, \dots, 0.95\}$:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{mAP}_{@[.50:.95]} = \frac{1}{10 \, |\mathcal{C}|} \sum_{c \in \mathcal{C}} \sum_{\tau \in \{0.50, \dots, 0.95\}} \text{AP}_c(\tau)
+$$</div>
+<h3 id="complejidad-asintotica">Complejidad Asintótica</h3>
+<ul>
+<li><strong>Convolución 2D Estándar:</strong> $O(H_{\text{out}} W_{\text{out}} C_{\text{in}} C_{\text{out}} k_h k_w)$ operaciones MAC (multiplicar-acumular) y $O(C_{\text{in}} C_{\text{out}} k_h k_w)$ parámetros. La <strong>convolución separable en profundidad</strong> (MobileNet/ConvNeXt) factoriza la mezcla espacial y por canal en $O(H_{\text{out}} W_{\text{out}} C_{\text{in}} (k_h k_w + C_{\text{out}}))$, reduciendo FLOPs por un factor $\frac{1}{C_{\text{out}}} + \frac{1}{k_h k_w}$.</li>
+<li><strong>Bloque Vision Transformer:</strong> Las proyecciones y el MLP cuestan $O(N D^2)$, mientras la autoatención cuesta $O(N^2 D)$ con $N = HW / P^2$. Por ello, la atención global escala cuadráticamente con el área en píxeles, $O((HW)^2 D / P^4)$. Las arquitecturas jerárquicas por ventanas (Swin Transformer) restringen la atención a ventanas locales $W_s \times W_s$, restaurando escalado lineal $O(N W_s^2 D)$ respecto al número de píxeles.</li>
+</ul>
+<hr>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>El despliegue visual de alto rendimiento explota el diseño de memoria y la fusión de núcleos en hardware. Las bibliotecas GPU modernas (cuDNN, TensorRT) ejecutan convoluciones mediante <strong>GEMM implícito (<code class="ia-inline-code">im2col</code>)</strong> para saturar Tensor Cores o <strong>filtrado mínimo de Winograd</strong> $F(2\times 2, 3\times 3)$, que reduce en $2.25\times$ las multiplicaciones en núcleos $3 \times 3$ a costa de una leve sensibilidad numérica en FP16. Cambiar el orden en memoria de NCHW a <strong>NHWC (<code class="ia-inline-code">torch.channels_last</code>)</strong> asegura canales contiguos para cargas vectorizadas. En ViTs, FlashAttention fusiona $\mathbf{Q}\mathbf{K}^\top$ y softmax en SRAM para evitar materializar la matriz de atención $O(B h N^2)$ en HBM.</p>
+<p>A continuación se presenta una implementación de referencia en PyTorch de un bloque codificador Vision Transformer junto con la función de pérdida CIoU vectorizada utilizada en detectores sin anclas.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import math
+import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
-class BloqueResidual(nn.Module):
-    def __init__(self, canales: int):
+
+class ViTEncoderBlock(nn.Module):
+    &quot;&quot;&quot;Bloque Vision Transformer Pre-Norm acelerado con FlashAttention vía SDPA.&quot;&quot;&quot;
+
+    def __init__(self, embed_dim: int = 768, num_heads: int = 12, mlp_ratio: float = 4.0):
         super().__init__()
-        self.conv = nn.Sequential(
-            nn.Conv2d(canales, canales, 3, padding=1, bias=False),
-            nn.BatchNorm2d(canales),
-            nn.ReLU(inplace=True),
-            nn.Conv2d(canales, canales, 3, padding=1, bias=False),
-            nn.BatchNorm2d(canales)
+        assert embed_dim % num_heads == 0
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+
+        self.norm1 = nn.LayerNorm(embed_dim)
+        self.qkv = nn.Linear(embed_dim, 3 * embed_dim, bias=True)
+        self.proj = nn.Linear(embed_dim, embed_dim)
+
+        self.norm2 = nn.LayerNorm(embed_dim)
+        hidden = int(embed_dim * mlp_ratio)
+        self.mlp = nn.Sequential(
+            nn.Linear(embed_dim, hidden),
+            nn.GELU(),
+            nn.Linear(hidden, embed_dim),
         )
-        self.relu = nn.ReLU(inplace=True)
 
     def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
-        return self.relu(self.conv(x) + x)</code></pre></div>
-<p>Si una capa no aporta nada, la red fija sus pesos en cero y deja pasar la señal intacta, lo que permitió entrenar redes estables de más de 100 capas.</p>
-<h3 id="vision-transformers-o-vit-2020">Vision Transformers o ViT (2020)</h3>
-<p>Adaptados por Alexey Dosovitskiy y Google Research, los ViT dividen la imagen en parches cuadrados (ej. 16×16 píxeles) y los tratan como palabras mediante autoatención global:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Atención(Q, K, V) = softmax((Q × Kᵀ) / √d) × V</code></pre></div>
-<p>Cada parche calcula atención con todos los demás a la vez, captando relaciones lejanas sin limitarse a píxeles vecinos.</p>
-<h3 id="yolo-deteccion-en-una-sola-pasada-2015-2016">YOLO: detección en una sola pasada (2015-2016)</h3>
-<p>Antes de YOLO (<em>You Only Look Once</em>, Joseph Redmon et al.), ubicar objetos exigía evaluar cientos de regiones por separado. YOLO predice cajas delimitadoras y clases en una sola pasada, superando los 45 cuadros por segundo en video en vivo.</p>
-<h3 id="sam-segmentar-cualquier-objeto-2023">SAM: segmentar cualquier objeto (2023)</h3>
-<p>Presentado por Meta AI en 2023, SAM (<em>Segment Anything Model</em>) divide el recorte visual en dos: un codificador pesado que analiza la imagen una sola vez y un decodificador interactivo muy rápido que delimita cualquier silueta píxel por píxel en menos de 50 milisegundos tras recibir un clic o recuadro.</p>
-<h2 id="3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</h2>
+        # x: [B, N, D]
+        B, N, D = x.shape
+        qkv = self.qkv(self.norm1(x))                                # [B, N, 3*D]
+        qkv = qkv.reshape(B, N, 3, self.num_heads, self.head_dim)    # [B, N, 3, H, d_h]
+        q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(dim=0)           # cada uno [B, H, N, d_h]
+
+        attn_out = F.scaled_dot_product_attention(q, k, v)           # [B, H, N, d_h]
+        attn_out = attn_out.transpose(1, 2).reshape(B, N, D)         # [B, N, D]
+        x = x + self.proj(attn_out)
+        x = x + self.mlp(self.norm2(x))
+        return x
+
+
+class PatchEmbed(nn.Module):
+    &quot;&quot;&quot;Convierte tensores [B, C, H, W] en secuencias de tokens [B, N + 1, D].&quot;&quot;&quot;
+
+    def __init__(self, img_size: int = 224, patch_size: int = 16, in_chans: int = 3, embed_dim: int = 768):
+        super().__init__()
+        assert img_size % patch_size == 0
+        num_patches = (img_size // patch_size) ** 2
+        self.proj = nn.Conv2d(in_chans, embed_dim, kernel_size=patch_size, stride=patch_size)
+        self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+        self.pos_embed = nn.Parameter(torch.randn(1, num_patches + 1, embed_dim) * 0.02)
+
+    def forward(self, img: torch.Tensor) -&gt; torch.Tensor:
+        # img: [B, C, H, W]
+        tokens = self.proj(img).flatten(2).transpose(1, 2)           # [B, N, D]
+        cls = self.cls_token.expand(img.shape[0], -1, -1)            # [B, 1, D]
+        return torch.cat([cls, tokens], dim=1) + self.pos_embed      # [B, N + 1, D]
+
+
+def ciou_loss(
+    pred_xyxy: torch.Tensor,    # [M, 4] (x1, y1, x2, y2)
+    target_xyxy: torch.Tensor,  # [M, 4] (x1, y1, x2, y2)
+    eps: float = 1e-7,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Pérdida vectorizada Complete IoU (CIoU) para regresión de cajas.&quot;&quot;&quot;
+    px1, py1, px2, py2 = pred_xyxy.unbind(dim=-1)
+    tx1, ty1, tx2, ty2 = target_xyxy.unbind(dim=-1)
+
+    inter_w = (torch.minimum(px2, tx2) - torch.maximum(px1, tx1)).clamp_min(0.0)
+    inter_h = (torch.minimum(py2, ty2) - torch.maximum(py1, ty1)).clamp_min(0.0)
+    inter = inter_w * inter_h                                        # [M]
+
+    pw, ph = (px2 - px1).clamp_min(eps), (py2 - py1).clamp_min(eps)
+    tw, th = (tx2 - tx1).clamp_min(eps), (ty2 - ty1).clamp_min(eps)
+    union = pw * ph + tw * th - inter + eps
+    iou = inter / union                                              # [M]
+
+    # Diagonal al cuadrado de la caja envolvente mínima
+    cw = (torch.maximum(px2, tx2) - torch.minimum(px1, tx1)).clamp_min(eps)
+    ch = (torch.maximum(py2, ty2) - torch.minimum(py1, ty1)).clamp_min(eps)
+    c2 = cw.pow(2) + ch.pow(2) + eps
+
+    # Distancia euclidiana al cuadrado entre centros
+    rho2 = ((px1 + px2 - tx1 - tx2).pow(2) + (py1 + py2 - ty1 - ty2).pow(2)) * 0.25
+
+    # Término de consistencia de relación de aspecto
+    v = (4.0 / (math.pi ** 2)) * (torch.atan(tw / th) - torch.atan(pw / ph)).pow(2)
+    with torch.no_grad():
+        alpha = v / ((1.0 - iou) + v + eps)
+
+    return (1.0 - iou + rho2 / c2 + alpha * v).mean()</code></pre></div>
+<p><strong>Notas de Sistemas y Estabilidad Numérica:</strong></p>
 <ul>
-<li><strong>Medicina asistida:</strong> Detección de retinopatía en fondos de ojo, localización de nódulos y delimitación de tumores en biopsias.</li>
-<li><strong>Vehículos autónomos:</strong> Cámaras con YOLO para rastrear peatones, ciclistas y carriles a más de 60 cuadros por segundo.</li>
-<li><strong>Inspección industrial:</strong> Control de calidad en fábricas para detectar fallas micrométricas en circuitos y envases.</li>
-<li><strong>Agricultura de precisión:</strong> Drones con Vision Transformers para identificar malezas y optimizar fertilizantes en cultivos.</li>
+<li><strong>Desacoplamiento del Gradiente de $\alpha$ en CIoU:</strong> Obsérvese <code class="ia-inline-code">with torch.no_grad(): alpha = ...</code>. Tratar $\alpha$ como peso prioritario constante evita explosiones de gradientes de segundo orden sobre la relación de aspecto cuando una caja predicha está casi degenerada ($w \to 0$ o $h \to 0$).</li>
+<li><strong>Cuantización en el Borde (INT8):</strong> Las CNNs se cuantizan limpiamente a INT8 mediante calibración posentrenamiento porque BatchNorm se pliega algebraicamente en los pesos de la convolución ($W' = \frac{\gamma}{\sqrt{\sigma^2 + \epsilon}} W$). En cambio, los ViTs suelen presentar canales con valores atípicos de gran magnitud en activaciones de LayerNorm/MLP, requiriendo escalado por canal o entrenamiento consciente de cuantización (QAT).</li>
 </ul>
-<h2 id="4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Enfoque / Modelo</th><th>Lo que hace bien</th><th>Dónde falla</th><th>Aplicación ideal</th></tr></thead><tbody><tr><td><strong>CNN tradicionales</strong></td><td>Eficientes con pocas fotos y bajo cómputo.</td><td>Campo visual limitado a su entorno inmediato.</td><td>Sensores y móviles sencillos.</td></tr><tr><td><strong>ResNet</strong></td><td>Entrena redes muy profundas sin inestabilidad.</td><td>Alto consumo de memoria en entrenamiento.</td><td>Columna vertebral (<em>backbone</em>) general.</td></tr><tr><td><strong>Vision Transformers</strong></td><td>Captura relaciones globales entre zonas distantes.</td><td>Costo cuadrático; exige muchos datos.</td><td>Modelos fundacionales y multimodalidad.</td></tr><tr><td><strong>YOLO</strong></td><td>Inferencia ultrarrápida en tiempo real en una pasada.</td><td>Puede omitir objetos diminutos o agrupados.</td><td>Cámaras viales, drones y robótica.</td></tr><tr><td><strong>SAM</strong></td><td>Recorta cualquier objeto de forma interactiva.</td><td>Codificador inicial pesado; no clasifica clases.</td><td>Anotación de datos y edición fotográfica.</td></tr></tbody></table></div>
-<h3 id="riesgos-y-consideraciones-criticas">Riesgos y consideraciones críticas</h3>
+<hr>
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Familia Arquitectónica</th><th>Mezcla Espacial</th><th>Campo Receptivo</th><th>Complejidad (Resolución $H\times W$)</th><th>Latencia Típica (T4/A100)</th><th>Fortaleza Principal</th><th>Limitación Central</th></tr></thead><tbody><tr><td><strong>ResNet-50 / ConvNeXt</strong></td><td>Convolución $3\times 3$ / $7\times 7$</td><td>Local, crece con profundidad</td><td>$O(HW)$</td><td>Muy rápida (1–3 ms)</td><td>Gran eficiencia con pocos datos; despliegue INT8 trivial</td><td>Contexto de largo alcance limitado sin fuerte submuestreo</td></tr><tr><td><strong>ViT (B/16, L/14)</strong></td><td>MHSA global</td><td>Global desde Capa 1</td><td>$O((HW)^2 / P^4)$</td><td>Media (escala cuadrática)</td><td>Leyes de escalamiento superiores; fusión multimodal nativa</td><td>Exige gran volumen de preentrenamiento; pierde objetos diminutos</td></tr><tr><td><strong>Swin Transformer</strong></td><td>MHSA en ventanas desplazadas</td><td>Pirámide jerárquica</td><td>$O(HW \cdot W_s^2)$</td><td>Rápida-Media</td><td>Backbone multiescala directo para detección/segmentación densa</td><td>Indexación de ventanas desplazadas compleja en NPUs de borde</td></tr><tr><td><strong>YOLO (v8 / v11)</strong></td><td>CSPDarknet + FPN sin anclas</td><td>FPN multiescala</td><td>$O(HW)$</td><td>Ultrarrápida (&gt;100 FPS)</td><td>Detección en tiempo real con excelente razón mAP/latencia</td><td>Depende de NMS (salvo variantes dual-head); sufre en oclusión extrema</td></tr><tr><td><strong>DETR / RT-DETR</strong></td><td>Híbrido CNN + Decoder Transformer</td><td>Global + atención cruzada</td><td>$O(N^2 + M N)$</td><td>Rápida (RT-DETR &gt;70 FPS)</td><td>Emparejamiento húngaro fin a fin; elimina heurísticas NMS</td><td>Convergencia más lenta sin atención deformable y consultas con ruido</td></tr><tr><td><strong>SAM (ViT-H + Mask Dec.)</strong></td><td>ViT alta res. + atención cruzada</td><td>Global + decodificador fino</td><td>Codificador pesado, decodificador ligero</td><td>Codificador ~50 ms; decodificador &lt;5 ms</td><td>Segmentación <em>zero-shot</em> guiada por prompts en cualquier dominio</td><td>Codificador costoso; bordes ambiguos requieren múltiples máscaras</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Sesgo hacia Texturas y Fragilidad Adversarial.</strong> Geirhos et al. (2019) demostraron que las CNNs entrenadas en ImageNet priorizan la textura local de alta frecuencia sobre la silueta global del objeto (clasificando una silueta de gato rellena con textura de piel de elefante como un elefante). De forma estrechamente relacionada, los clasificadores neuronales son vulnerables a perturbaciones adversariales imperceptibles acotadas en norma $\delta$ ($\|\delta\|_\infty \le 8/255$) generadas mediante Descenso de Gradiente Proyectado (PGD), que explotan direcciones no robustas de alta frecuencia alineadas con las fronteras de clase. Los ViTs exhiben un sesgo hacia la forma sensiblemente mayor que las CNNs, pero aún requieren entrenamiento adversarial o suavizado aleatorio para obtener robustez certificada.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Aliasing y Ruptura de Invariancia ante Desplazamientos.</strong> Aunque la convolución continua es equivariante a traslaciones, las convoluciones con paso $s = 2$ y el <em>max-pooling</em> violan el teorema de muestreo de Nyquist-Shannon siempre que los mapas de características contienen frecuencias espaciales superiores a la mitad de la tasa de muestreo. Zhang (2019) probó que desplazar una imagen de entrada un único píxel puede alterar la predicción top-1 de una ResNet estándar hasta en un 10% de los casos. Insertar filtros paso bajo <em>BlurPool</em> antes de submuestrear restaura la consistencia frente a traslaciones.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Cuello de Botella de Resolución en Parches para Objetos Pequeños.</strong> En un ViT estándar con $P = 16$, un objeto de $12 \times 12$ píxeles dentro de una imagen aérea o médica de $1024 \times 1024$ colapsa en una fracción de un único token de parche, destruyendo la localización fina. Los sistemas productivos de visión-lenguaje y diagnóstico médico mitigan esto mediante teselado dinámico de alta resolución (dividiendo la imagen en recortes superpuestos más una miniatura global) o tallos convolucionales híbridos que alimentan Redes Piramidales de Características (FPNs).</p></div></div>
+<p><strong>Fronteras Abiertas de Investigación:</strong> La vanguardia en visión computacional converge en <strong>representaciones autosupervisadas del mundo</strong> (DINOv2, I-JEPA) que aprenden geometría y semántica densas sin supervisión textual, <strong>arquitecturas de resolución nativa</strong> (NaViT con 2D-RoPE) que eliminan redimensionamientos destructivos y distorsiones de relación de aspecto, y <strong>reconstrucción espacial 3D en una sola pasada</strong> (unificando <em>3D Gaussian Splatting</em> con estimación de profundidad y pose por transformadores) para conectar la percepción 2D con la robótica física.</p>
+<hr>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Campo Receptivo y Eficiencia Computacional de Núcleos Pequeños Apilados</h4></div><div class="ia-exercise-body"><p>Compare una única convolución 2D estándar de $5 \times 5$ frente a dos convoluciones 2D estándar apiladas de $3 \times 3$ (ambas con paso $s = 1$, dilatación $d = 1$, relleno preservando dimensión y $C_{\text{in}} = C_{\text{out}} = C$ canales):</p>
+<ol>
+<li>Verifique mediante la recurrencia del campo receptivo que ambas alcanzan exactamente el mismo campo receptivo espacial.</li>
+<li>Calcule la razón exacta de parámetros y FLOPs entre ambos diseños.</li>
+<li>Si las dos capas $3 \times 3$ se reemplazan por bloques separables en profundidad $3 \times 3$ para $C = 256$, ¿qué fracción de los parámetros de la convolución $5 \times 5$ original permanece?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Verificación del campo receptivo:</strong></li>
+</ol>
 <ul>
-<li><strong>Ataques adversarios:</strong> Pequeñas alteraciones en píxeles específicos pueden engañar a una red para que confunda una señal de alto con una de velocidad.</li>
-<li><strong>Sesgos demográficos:</strong> Entrenar sistemas faciales con datos poco diversos genera mayores errores en personas de piel oscura y en mujeres.</li>
-<li><strong>Vigilancia biométrica:</strong> El rastreo facial sin consentimiento en espacios públicos amenaza la privacidad; por ello, el Reglamento Europeo de Inteligencia Artificial (2024) prohíbe su uso biométrico indiscriminado en tiempo real en lugares públicos.</li>
+<li>Una capa $5 \times 5$ ($k_1 = 5, s_1 = 1$): $r_1 = 1 + (5 - 1) \cdot 1 = 5$.</li>
+<li>Dos capas $3 \times 3$ apiladas ($k_1 = k_2 = 3, s_1 = s_2 = 1$):</li>
 </ul>
-<h2 id="5-temas-relacionados">5. Temas relacionados</h2>
+<div class="ia-math-block">$$
+     r_1 = 1 + (3 - 1) \cdot 1 = 3, \qquad r_2 = 3 + (3 - 1) \cdot 1 = 5
+$$</div>
+<p>Ambas obtienen exactamente un campo receptivo de $5 \times 5$, mientras que la versión apilada introduce una no linealidad adicional entre capas.</p>
+<ol>
+<li><strong>Razón de parámetros y FLOPs:</strong></li>
+</ol>
+<p>Ignorando sesgos, una capa $5 \times 5$ tiene $25 C^2$ parámetros y $25 H W C^2$ MACs. Dos capas $3 \times 3$ tienen $2 \times 9 C^2 = 18 C^2$ parámetros y $18 H W C^2$ MACs. La razón es:</p>
+<div class="ia-math-block">$$
+   \frac{18 C^2}{25 C^2} = 0.72
+$$</div>
+<p>Apilar dos núcleos $3 \times 3$ reduce en <strong>28%</strong> tanto el número de parámetros como el cómputo, aumentando además la expresividad representacional.</p>
+<ol>
+<li><strong>Reducción separable en profundidad para $C = 256$:</strong></li>
+</ol>
+<p>Cada bloque separable $3 \times 3$ requiere $9 C$ (espacial por canal) $+ C^2$ (puntual $1 \times 1$) parámetros. Dos bloques exigen $2(9C + C^2)$ parámetros. Respecto a $25 C^2$:</p>
+<div class="ia-math-block">$$
+   \frac{2(9 C + C^2)}{25 C^2} = \frac{2}{25}\left(\frac{9}{256} + 1\right) \approx 0.0828
+$$</div>
+<p>Solo permanece el <strong>8.28%</strong> del presupuesto de parámetros original del filtro $5 \times 5$, una compresión superior a $12\times$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Escalado Cuadrático por Resolución en Vision Transformers</h4></div><div class="ia-exercise-body"><p>Considere un codificador ViT-Base ($D = 768$, tamaño de parche $P = 16$, ignorando el token <code class="ia-inline-code">[CLS]</code> por simplicidad) que procesa una imagen cuya altura y anchura se duplican de $224 \times 224$ a $448 \times 448$.</p>
+<ol>
+<li>¿Por qué factor crece el número de tokens $N$?</li>
+<li>Calcule el factor de escalado para (a) los FLOPs de proyecciones lineales y MLP ($O(N D^2)$) y (b) los FLOPs de la matriz de puntajes de atención $\mathbf{Q}\mathbf{K}^\top$ ($O(N^2 D)$).</li>
+<li>Calcule la memoria exacta de la matriz de atención (en MB, precisión FP16, lote $B = 1$, $h = 12$ cabezas) si se materializa ingenuamente sin FlashAttention a $448 \times 448$ frente a $1024 \times 1024$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Escalado del conteo de tokens:</strong></li>
+</ol>
+<p>A $224 \times 224$: $N_1 = (224 / 16)^2 = 14^2 = 196$.</p>
+<p>A $448 \times 448$: $N_2 = (448 / 16)^2 = 28^2 = 784$.</p>
+<p>Duplicar ambas dimensiones espaciales multiplica $N$ por un factor de $4\times$.</p>
+<ol>
+<li><strong>Escalado de FLOPs:</strong></li>
+</ol>
 <ul>
-<li><strong>Modelos Multimodales (VLM):</strong> Redes como GPT-4o o Gemini que unen visión y lenguaje para razonar sobre imágenes.</li>
-<li><strong>Modelos de Difusión:</strong> Algoritmos generativos (Stable Diffusion, Midjourney) que producen imágenes a partir de texto.</li>
-<li><strong>Aprendizaje Autosupervisado (DINO, MAE):</strong> Métodos que entrenan redes ocultando partes de la imagen para que las reconstruyan sin etiquetas humanas.</li>
-<li><strong>Segmentación Semántica e Instanciada:</strong> Técnicas para clasificar escenas píxel por píxel o distinguir cada objeto individual.</li>
+<li>Las proyecciones lineales y el MLP escalan linealmente en $N$: <strong>incremento de $4\times$</strong>.</li>
+<li>La autoatención por pares ($\mathbf{Q}\mathbf{K}^\top$ y $\mathbf{A}\mathbf{V}$) escala como $N^2$: <strong>incremento de $4^2 = 16\times$</strong>.</li>
 </ul>
+<ol>
+<li><strong>Memoria de la matriz de atención ingenua (FP16 = 2 bytes/elemento):</strong></li>
+</ol>
+<p>El tensor materializado de atención tiene forma $[B, h, N, N]$, ocupando $2 B h N^2$ bytes.</p>
+<ul>
+<li>A $448 \times 448$ ($N = 784$): $2 \times 1 \times 12 \times 784^2 \approx 1.475 \times 10^7\text{ bytes} \approx 14.07\text{ MB}$ por capa.</li>
+<li>A $1024 \times 1024$ ($N = 64^2 = 4096$): $2 \times 1 \times 12 \times 4096^2 = 4.0265 \times 10^8\text{ bytes} \approx 384.0\text{ MB}$ por capa (más de $4.6\text{ GB}$ a través de 12 capas solo con $B = 1$). Esto explica por qué FlashAttention teselado consciente de E/S (que reduce la memoria de atención de $O(N^2)$ a $O(N)$) es indispensable en ViTs de alta resolución.</li>
+</ul></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Gradientes Nulos de la Pérdida IoU Simple sobre Cajas Disjuntas</h4></div><div class="ia-exercise-body"><p>Considere una caja predicha $B = [0, 0, 2, 2]$ y una caja verdadera $B^* = [4, 0, 6, 2]$ (en coordenadas $(x_1, y_1, x_2, y_2)$).</p>
+<ol>
+<li>Calcule $\mathcal{L}_{\text{IoU}}(B, B^*) = 1 - \text{IoU}(B, B^*)$ y su gradiente $\nabla_B \mathcal{L}_{\text{IoU}}$. ¿Por qué se estanca la optimización?</li>
+<li>Calcule el valor exacto de $\mathcal{L}_{\text{CIoU}}(B, B^*)$ y muestre explícitamente por qué genera un gradiente restaurador no nulo que desplaza $B$ hacia $B^*$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Pérdida IoU simple:</strong></li>
+</ol>
+<p>Como $x_2 = 2 &lt; x_1^* = 4$, la intersección es $|B \cap B^*| = 0$, por lo que $\text{IoU}(B, B^*) = 0$ y $\mathcal{L}_{\text{IoU}} = 1$. Más aún, para cualquier perturbación infinitesimal de $B$ que permanezca disjunta de $B^*$, la intersección sigue siendo idénticamente nula, produciendo:</p>
+<div class="ia-math-block">$$
+   \nabla_B \mathcal{L}_{\text{IoU}} = \mathbf{0}
+$$</div>
+<p>Por ello, la pérdida IoU simple no entrega señal direccional cuando las cajas no se solapan, paralizando la localización en etapas tempranas.</p>
+<ol>
+<li><strong>Pérdida CIoU:</strong></li>
+</ol>
+<ul>
+<li>Centros: $\mathbf{c} = (1, 1)$ y $\mathbf{c}^* = (5, 1)$, luego $\rho^2(\mathbf{c}, \mathbf{c}^*) = (5 - 1)^2 + (1 - 1)^2 = 16$.</li>
+<li>Caja envolvente mínima: $[0, 0, 6, 2]$, con ancho $c_w = 6$ y alto $c_h = 2$, luego $c_{\text{diag}}^2 = 6^2 + 2^2 = 40$.</li>
+<li>Relaciones de aspecto: ambas cajas son cuadrados $2 \times 2$, así que $w/h = w^*/h^* = 1 \implies v = 0$ y $\alpha v = 0$.</li>
+<li>En consecuencia:</li>
+</ul>
+<div class="ia-math-block">$$
+     \mathcal{L}_{\text{CIoU}}(B, B^*) = 1 - 0 + \frac{16}{40} + 0 = 1.4
+$$</div>
+<p>Diferenciar el cociente de distancias $\frac{\rho^2(\mathbf{c}, \mathbf{c}^*)}{c_{\text{diag}}^2}$ respecto a $x_c$ produce una derivada estrictamente negativa $\frac{\partial \mathcal{L}_{\text{CIoU}}}{\partial x_c} &lt; 0$, de modo que el descenso por gradiente desplaza inmediatamente $B$ hacia la derecha hasta lograr solapamiento con $B^*$.</p></div></details></div>
+<hr>
+<h2 id="6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</h2>
+<ol class="ia-references-list">
+<li><strong>LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P.</strong> (1998). Gradient-based learning applied to document recognition. <em>Proceedings of the IEEE</em>, 86(11), 2278–2324.</li>
+<li><strong>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E.</strong> (2012). ImageNet classification with deep convolutional neural networks. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 25, 1097–1105.</li>
+<li><strong>He, K., Zhang, X., Ren, S., &amp; Sun, J.</strong> (2016). Deep residual learning for image recognition. <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 770–778. <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">arXiv:1512.03385</a>.</li>
+<li><strong>Redmon, J., Divvala, S., Girshick, R., &amp; Farhadi, A.</strong> (2016). You only look once: Unified, real-time object detection. <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, 779–788.</li>
+<li><strong>Lin, T.-Y., Goyal, P., Girshick, R., He, K., &amp; Dollár, P.</strong> (2017). Focal loss for dense object detection. <em>IEEE/CVF International Conference on Computer Vision (ICCV)</em>, 2980–2988.</li>
+<li><strong>Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., &amp; Zagoruyko, S.</strong> (2020). End-to-end object detection with transformers. <em>European Conference on Computer Vision (ECCV)</em>, 213–229.</li>
+<li><strong>Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., ... &amp; Houlsby, N.</strong> (2021). An image is worth 16x16 words: Transformers for image recognition at scale. <em>International Conference on Learning Representations (ICLR)</em>. <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener noreferrer">arXiv:2010.11929</a>.</li>
+<li><strong>Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., ... &amp; Girshick, R.</strong> (2023). Segment anything. <em>IEEE/CVF International Conference on Computer Vision (ICCV)</em>, 4015–4026.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta monografía">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Monografía</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_vision_computacional,
+  author       = {{Ruichis Lab}},
+  title        = {{Visión Computacional: De CNNs a ViT y YOLO}},
+  year         = {2026},
+  howpublished = {Enciclopedia Universal de IA Ruichis Lab (https://ruichislab.com/enciclopedia/vision-computacional.html)},
+  note         = {Monografía de Posgrado RL-231N}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Visión Computacional: De CNNs a ViT y YOLO [Monografía RL-231N]. Enciclopedia Universal de IA Ruichis Lab. https://ruichislab.com/enciclopedia/vision-computacional.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Conceptos Relacionados</h3><div class="ia-related-grid"><a href="/enciclopedia/modelos-difusion.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3Z"/><path d="M19 15l.7 2.2L22 18l-2.3.8L19 21l-.7-2.2L16 18l2.3-.8L19 15Z"/></svg></span>
-          <div><strong>Modelos de Difusión y Creación de Imágenes</strong><span>Avanzado - 8 min</span></div>
+          <div><strong>Modelos de Difusión y Creación de Imágenes</strong><span>RL-236 - 15–19 min</span></div>
         </a>
                 <a href="/enciclopedia/ia-multimodal.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
-          <div><strong>IA Multimodal: Texto, Imagen, Audio y Acción</strong><span>Intermedio - 7 min</span></div>
+          <div><strong>IA Multimodal: Texto, Imagen, Audio y Acción</strong><span>RL-231M - 14–17 min</span></div>
         </a>
                 <a href="/enciclopedia/ia-en-medicina-salud.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M3 12h3.5l2.4-6.5 4.2 13 2.4-6.5H21"/></svg></span>
-          <div><strong>IA en Medicina, Diagnóstico y Fármacos</strong><span>Esencial - 7 min</span></div>
+          <div><strong>IA en Medicina, Diagnóstico y Fármacos</strong><span>RL-271M - 14–17 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -336,12 +596,16 @@ class BloqueResidual(nn.Module):
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/es/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
       </div>
 
       <div class="footer-bottom">
@@ -353,7 +617,28 @@ class BloqueResidual(nn.Module):
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

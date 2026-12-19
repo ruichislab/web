@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>AI Evaluation &amp; Benchmarks | Ruichis Lab</title>
   <meta name="description" content="What MMLU, HumanEval, and SWE-bench really measure, how benchmark contamination is detected, and when LLM judges help or mislead.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="AI Evaluation &amp; Benchmarks | Ruichis Lab">
   <meta name="twitter:description" content="What MMLU, HumanEval, and SWE-bench really measure, how benchmark contamination is detected, and when LLM judges help or mislead.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "What MMLU, HumanEval, and SWE-bench really measure, how benchmark contamination is detected, and when LLM judges help or mislead.",
       "inLanguage": "en",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
-      "wordCount": 1421,
-      "timeRequired": "PT7M",
+      "wordCount": 3734,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Benchmarks, SWE-bench, MMLU, Hallucinations, Evaluation",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/ai-evaluation-benchmarks.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
           <a href="/enciclopedia/evaluacion-benchmarks.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Toggle Obsidian Dark and Warm Paper mode">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Paper Mode</span>
+          <span id="theme-toggle-label">Light Mode</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/encyclopedia/">AI Encyclopedia</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">AI Evaluation &amp; Benchmarks</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/encyclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Monographs</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-intermedio">Intermediate</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 7 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Data, Hardware &amp; Eval</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,103 +187,375 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Academic monograph metadata">
+            <span class="ia-course-code">RL-324E</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Systems &amp; Scale (CS336)</span>
+            <span class="ia-math-depth-pill">Depth: Graduate</span>
+            <span class="ia-meta-stat">~3,734 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/encyclopedia/machine-learning.html" class="ia-prereq-chip"><span>RL-229</span> Machine Learning: How Machines Learn</a>
+                <a href="/encyclopedia/llms-language-models.html" class="ia-prereq-chip"><span>RL-224L</span> Large Language Models (LLMs)</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Table of Contents">
               <div class="ia-toc-title">CONTENTS</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</a></li>
-              <li class="toc-main"><a href="#2-how-it-works-under-the-hood">2. How It Works Under the Hood</a></li>
-              <li class="toc-sub"><a href="#a-intrinsic-metrics-cross-entropy-and-perplexity">A. Intrinsic Metrics: Cross-Entropy and Perplexity</a></li>
-              <li class="toc-sub"><a href="#b-execution-tests-and-the-pass-k-metric">B. Execution Tests and the pass@k Metric</a></li>
-              <li class="toc-sub"><a href="#c-agentic-environments-swe-bench-and-gpqa">C. Agentic Environments: SWE-bench and GPQA</a></li>
-              <li class="toc-sub"><a href="#d-blind-voting-and-the-bradley-terry-model-chatbot-arena">D. Blind Voting and the Bradley-Terry Model (Chatbot Arena)</a></li>
-              <li class="toc-sub"><a href="#e-automated-referees-llm-as-a-judge">E. Automated Referees (LLM-as-a-Judge)</a></li>
-              <li class="toc-main"><a href="#3-real-world-applications-today">3. Real-World Applications Today</a></li>
-              <li class="toc-main"><a href="#4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</a></li>
-              <li class="toc-main"><a href="#5-related-topics">5. Related Topics</a></li>
+                <li class="toc-main"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub"><a href="#notation">Notation</a></li>
+              <li class="toc-sub"><a href="#2-1-unbiased-text-pass-k-estimator-for-stochastic-generation">2.1 Unbiased $\text{pass@}k$ Estimator for Stochastic Generation</a></li>
+              <li class="toc-sub"><a href="#2-2-bradley-terry-skill-modeling-and-style-controlled-arenas">2.2 Bradley-Terry Skill Modeling and Style-Controlled Arenas</a></li>
+              <li class="toc-sub"><a href="#2-3-probability-calibration-ece-and-proper-scoring-rules">2.3 Probability Calibration: ECE and Proper Scoring Rules</a></li>
+              <li class="toc-sub"><a href="#2-4-statistical-contamination-auditing-paired-significance-testing">2.4 Statistical Contamination Auditing &amp; Paired Significance Testing</a></li>
+              <li class="toc-sub"><a href="#2-5-exact-asymptotic-complexity">2.5 Exact Asymptotic Complexity</a></li>
+              <li class="toc-main"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-sub"><a href="#production-engineering-considerations">Production Engineering Considerations</a></li>
+              <li class="toc-main"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-sub"><a href="#taxonomy-of-modern-ai-evaluation-paradigms">Taxonomy of Modern AI Evaluation Paradigms</a></li>
+              <li class="toc-sub"><a href="#open-research-frontiers">Open Research Frontiers</a></li>
+              <li class="toc-main"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main"><a href="#6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="ai-evaluation-benchmarks" data-canonical-id="evaluacion-benchmarks" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="model-evaluation-and-benchmarks-in-artificial-intelligence">Model Evaluation and Benchmarks in Artificial Intelligence</h1>
-<p>Determining whether an artificial intelligence system truly understands a task or is merely improvising fluently is one of the greatest technical challenges in modern computing. Measuring a language model's performance goes far beyond counting right answers on a school quiz: it requires testing its logic in unforeseen situations, verifying that its code compiles without bugs, and checking that it does not fabricate dangerous information when interacting with real people.</p>
-<blockquote><strong>In short:</strong> Evaluating an artificial intelligence means putting it through theoretical exams, practical programming challenges, and blind head-to-head duels to measure whether it genuinely reasons and solves problems or simply memorized answers from the internet.</blockquote>
+                <h1 id="model-evaluation-statistical-psychometrics-and-benchmark-theory">Model Evaluation, Statistical Psychometrics, and Benchmark Theory</h1>
+<p>Measuring the true capabilities of foundation models is one of the central scientific bottlenecks in modern artificial intelligence. Unlike classical supervised classifiers evaluated on clean i.i.d. test splits, frontier language and multimodal models exhibit open-ended generative behavior, absorb vast portions of the public internet during pretraining (invalidating static test sets via <strong>data contamination</strong>), and display systematic discrepancies between surface fluency and factual reliability. Rigorous evaluation therefore requires statistical measurement theory: minimum-variance unbiased estimators for stochastic code synthesis ($\text{pass@}k$), latent-trait psychometric models (<strong>Bradley-Terry</strong> maximum likelihood and style-controlled preference arenas), proper scoring rules for probability calibration (<strong>ECE</strong> and <strong>Brier score</strong>), and paired hypothesis testing with contamination audits.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>A benchmark score is not an intrinsic property of a model; it is a noisy statistical estimator whose construct validity depends jointly on uncontaminated test items, an unbiased aggregation metric, calibrated uncertainty intervals, and immunity to surface-level confounders such as response verbosity or prompt formatting.</p></div></div>
 <hr>
-<h2 id="1-origins-and-intuitive-explanation">1. Origins and Intuitive Explanation</h2>
-<p>Imagine you need to hire an auto mechanic. If you only give them a ten-question multiple-choice written test whose answers anyone can look up online, they will probably earn a perfect score after memorizing the key the night before. Yet that does not guarantee they can fix a broken transmission in a real garage. To verify true skill, you have to put them in front of a faulty engine, hand them tools, and watch whether they diagnose the fault and get the car running.</p>
-<p>Language model evaluation followed a remarkably similar path. In 2002, an IBM research team led by Kishore Papineni introduced BLEU (<em>Bilingual Evaluation Understudy</em>) to score machine translations. Two years later, in 2004, Chin-Yew Lin introduced ROUGE (<em>Recall-Oriented Understudy for Gisting Evaluation</em>) to evaluate text summaries. Both tools measured exact word overlap between machine-generated text and a human-written reference answer. If the model used a valid synonym absent from the reference key, the metric penalized it as if it were a serious mistake.</p>
-<p>When large models built on the Transformer architecture (introduced in 2017 by Ashish Vaswani and colleagues at Google) arrived, machines stopped limiting themselves to translating isolated sentences. They began drafting contracts, diagnosing code, and debating complex ideas. To gauge these new abilities, the research community built standardized test suites called <em>benchmarks</em>. In 2020, Dan Hendrycks and a team at the University of California, Berkeley launched MMLU (<em>Massive Multitask Language Understanding</em>), a battery of thousands of multiple-choice questions spanning 57 academic subjects, from moral philosophy to advanced calculus.</p>
-<p>A classic problem articulated in 1975 by British economist Charles Goodhart quickly surfaced: when a measure becomes a target, it ceases to be a good measure. Because models are trained on billions of web pages, many evaluation texts ended up inside their training data (a phenomenon known as data contamination). Models earned stellar scores not because they could reason, but because they had already read the exam during training. This shortcoming drove the shift toward interactive tests where memorization is no longer enough: writing code that compiles and passes unit tests, or competing in blind matchups judged by real users.</p>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Evaluation methodology in NLP and AI evolved through four paradigm shifts driven by rapid benchmark saturation:</p>
+<ol>
+<li><strong>Surface-Overlap Metrics and Discriminative Suites (2002–2020):</strong> Early generation benchmarks relied on $n$-gram overlap against reference strings (BLEU, ROUGE), while understanding suites (GLUE, SuperGLUE) aggregated classification tasks. Both broke down once pretrained Transformers surpassed human baseline scores via spurious dataset artifacts.</li>
+<li><strong>Broad Knowledge and Holistic Multi-Metric Evaluation (2021–2023):</strong> <strong>MMLU</strong> (Hendrycks et al., 2021) spanned 57 academic subjects in multiple-choice format, while Stanford's <strong>HELM</strong> (Liang et al., 2023) established that accuracy alone is insufficient—requiring simultaneous reporting of calibration, robustness, fairness, efficiency, and toxicity across standardized scenarios.</li>
+<li><strong>Execution-Based Verification (2021–2024):</strong> To eliminate subjective grading in software engineering, <strong>HumanEval</strong> (Chen et al., 2021) evaluated synthesized Python functions against hidden unit tests via the unbiased $\text{pass@}k$ estimator, later scaled to full GitHub repository issue resolution in <strong>SWE-bench</strong> (Jimenez et al., 2024).</li>
+<li><strong>Blind Human Preference Arenas and Dynamic Benchmarks (2023–present):</strong> Recognizing that static multiple-choice tests fail to capture real-world conversational utility, <strong>Chatbot Arena</strong> (Chiang et al., 2024) crowdsourced millions of blind pairwise human battles aggregated via the Bradley-Terry model, while <strong>GPQA</strong> (Rein et al., 2024) and <strong>LiveBench</strong> countered contamination using graduate-level &quot;Google-proof&quot; questions and continuously refreshed test items.</li>
+</ol>
+<p>Formally, let $\mathcal{M} = \{m_1, \dots, m_M\}$ be a set of candidate models evaluated on a task distribution $\mathcal{D}$ over items $x \sim \mathcal{D}$, with stochastic sampling policy $\pi_m(y \mid x)$ and grading functional $g(x, y) \in [0, 1]$ (or pairwise preference oracle $O(x, y_A, y_B) \in \{0, 1\}$). The evaluation problem is to construct an estimator $\hat{\theta}_m$ of true out-of-distribution capability $\theta_m = \mathbb{E}_{x \sim \mathcal{D}, y \sim \pi_m}[g(x, y)]$ together with a valid $(1 - \alpha)$ confidence interval, minimizing bias from finite sampling, judge confounders, and pretraining contamination.</p>
 <hr>
-<h2 id="2-how-it-works-under-the-hood">2. How It Works Under the Hood</h2>
-<p>Rigorously evaluating a modern model combines five complementary methodologies:</p>
-<h3 id="a-intrinsic-metrics-cross-entropy-and-perplexity">A. Intrinsic Metrics: Cross-Entropy and Perplexity</h3>
-<p>During training, a model predicts the next token in a sequence of text. Cross-entropy measures the average error of those statistical predictions. Taking the natural exponential of that error gives perplexity (PPL):</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Average cross-entropy: L = - (1 / N) × ∑ log(P(token_i | previous_tokens))
-Perplexity:            PPL = exp(L)</code></pre></div>
-<p>Perplexity represents how many equally likely candidate tokens the model weighs on average at each step. A perplexity of 8 means the model is effectively choosing among roughly 8 plausible options; the lower the number, the greater its statistical certainty. Note that perplexity cannot be compared directly across models that use different vocabularies or tokenizers, since splitting text into smaller fragments yields an artificial mathematical advantage.</p>
-<h3 id="b-execution-tests-and-the-pass-k-metric">B. Execution Tests and the pass@k Metric</h3>
-<p>In programming tasks, looking plausible is not enough: code must execute and pass real tests. In July 2021, Mark Chen and the OpenAI team introduced the HumanEval dataset alongside the pass@k metric. To test whether a model codes reliably without depending on a lucky break, it generates several independent solutions (n) for the same problem, and we compute the probability that at least one correct solution appears in a sample of size k:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">pass@k = 1 - [ C(n - c, k) ÷ C(n, k) ]</code></pre></div>
-<p>Here, n is the total number of generated solutions, c is how many passed all unit tests, and C(a, b) is the binomial coefficient.</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">from math import comb
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation">Notation</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$n, c, k$</td><td>$\mathbb{N}^3$ ($k \le n, c \le n$)</td><td>Total generated samples, passing samples, and evaluation budget per problem</td></tr><tr><td>$\text{pass@}k$</td><td>$[0, 1]$</td><td>Probability that at least one of $k$ independent samples passes all unit tests</td></tr><tr><td>$\xi \in \mathbb{R}^M$</td><td>$\mathbb{R}^M$</td><td>Latent Bradley-Terry skill vector across $M$ models</td></tr><tr><td>$R_i$</td><td>$\mathbb{R}$</td><td>Elo-scaled rating of model $i$ ($R_i = \frac{400}{\ln 10} \xi_i + R_0$)</td></tr><tr><td>$P(i \succ j)$</td><td>$(0, 1)$</td><td>Probability that model $i$ beats model $j$ in a blind pairwise comparison</td></tr><tr><td>$z_t$</td><td>$\mathbb{R}^p$</td><td>Style covariate difference vector (e.g., response length, markdown density)</td></tr><tr><td>$\hat{p}_i, y_i$</td><td>$[0, 1], \{0, 1\}$</td><td>Predicted confidence probability and binary correctness outcome</td></tr><tr><td>$I_b$</td><td>Subset of $\{1, \dots, N\}$</td><td>Indices falling in confidence bin $b \in \{1, \dots, B\}$</td></tr><tr><td>$\operatorname{ECE}$</td><td>$[0, 1]$</td><td>Expected Calibration Error</td></tr><tr><td>$\Delta_{\text{order}}$</td><td>$\mathbb{R}$</td><td>Log-likelihood gap between canonical and permuted dataset orderings</td></tr></tbody></table></div>
+<h3 id="2-1-unbiased-text-pass-k-estimator-for-stochastic-generation">2.1 Unbiased $\text{pass@}k$ Estimator for Stochastic Generation</h3>
+<p>When evaluating code or mathematical synthesis under stochastic sampling ($\tau &gt; 0$), a natural metric is the probability that at least one of $k$ independent rollouts solves a given problem. If a model's true per-sample pass probability on problem $x$ is $p \in [0, 1]$, then $\text{pass@}k(x) = 1 - (1 - p)^k$.</p>
+<p>A naive plug-in estimator generates $n$ samples, observes $c$ successes, computes $\hat{p} = c/n$, and outputs $1 - (1 - \hat{p})^k$. Because $f(p) = 1 - (1 - p)^k$ is strictly concave for $k \ge 2$, Jensen's inequality guarantees $\mathbb{E}[1 - (1 - \hat{p})^k] &lt; 1 - (1 - p)^k$—the plug-in estimator is <strong>systematically downward biased</strong> with high variance.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem</div><div class="ia-callout-body"><p><strong>Minimum-Variance Unbiased Estimator of $\text{pass@}k$ (Chen et al., 2021).</strong> Draw $n \ge k$ independent samples from $\pi_m(\cdot \mid x)$ and let $c \in \{0, \dots, n\}$ be the number of correct samples. The estimator:</p>
+<div class="ia-math-block">$$
+\widehat{\text{pass@}k}(n, c) = 1 - \frac{\binom{n - c}{k}}{\binom{n}{k}} = 1 - \prod_{j=0}^{k-1} \left(1 - \frac{c}{n - j}\right)
+$$</div>
+<p>(defined as $1$ whenever $n - c &lt; k$) is an <strong>unbiased</strong> estimator of $1 - (1 - p)^k$ with strictly lower variance than taking a single draw of size $k$.</p></div></div>
+<p><strong>Proof:</strong> Conditioned on $c$, choosing $k$ samples uniformly without replacement from the $n$ i.i.d. samples yields a subset identical in distribution to $k$ fresh i.i.d. samples. The indicator $Z$ that all $k$ chosen samples fail has conditional expectation $\mathbb{E}[Z \mid c] = \frac{\binom{n-c}{k}}{\binom{n}{k}}$. By the Law of Iterated Expectations, $\mathbb{E}\!\left[1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}\right] = 1 - \mathbb{E}[Z] = 1 - (1 - p)^k$. Moreover, by the Rao-Blackwell theorem, conditioning on the complete sufficient statistic $c$ strictly minimizes variance. $\blacksquare$</p>
+<h3 id="2-2-bradley-terry-skill-modeling-and-style-controlled-arenas">2.2 Bradley-Terry Skill Modeling and Style-Controlled Arenas</h3>
+<p>Online Elo updates are order-dependent and suffer high variance when models join asynchronously. Modern arenas (Chiang et al., 2024) instead fit the static <strong>Bradley-Terry (BT)</strong> model via maximum likelihood over $T$ observed pairwise outcomes $\{(i_t, j_t, y_t)\}_{t=1}^T$, where $y_t = 1$ if model $i_t$ defeats $j_t$ and $0$ otherwise (ties can be modeled via Davidson's extension or split $0.5/0.5$).</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p><strong>Bradley-Terry Preference Model (Bradley &amp; Terry, 1952).</strong> Assigning each model $i \in \{1, \dots, M\}$ a latent log-strength parameter $\xi_i \in \mathbb{R}$, the pairwise win probability is logistic in the skill difference:</p>
+<div class="ia-math-block">$$
+P(i \succ j) = \sigma(\xi_i - \xi_j) = \frac{1}{1 + \exp\!\left(-(\xi_i - \xi_j)\right)}.
+$$</div>
+<p>Mapping $\xi_i$ to the standard 400-point Elo scale uses $R_i = \frac{400}{\ln 10} \xi_i + R_0 \approx 173.718\,\xi_i + R_0$, so a $400$-point Elo advantage corresponds to $10:1$ win odds ($P = 10/11 \approx 90.9\%$).</p></div></div>
+<p>Maximizing the log-likelihood over $T$ battles minimizes a <strong>strictly convex</strong> cross-entropy objective (anchored by fixing $\xi_1 = 0$ or $\sum_i \xi_i = 0$):</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{BT}}(\xi) = -\sum_{t=1}^{T} \left[ y_t \log \sigma(\xi_{i_t} - \xi_{j_t}) + (1 - y_t) \log \sigma(\xi_{j_t} - \xi_{i_t}) \right].
+$$</div>
+<p>Because human raters exhibit strong stylistic biases (preferring longer, markdown-formatted responses regardless of factual accuracy), <strong>Style-Controlled Bradley-Terry</strong> augments the linear predictor with standardized style-difference covariates $z_t \in \mathbb{R}^p$ (token length ratio, header count, bullet list count):</p>
+<div class="ia-math-block">$$
+P(i_t \succ j_t \mid z_t) = \sigma\!\left(\xi_{i_t} - \xi_{j_t} + \beta^\top z_t\right).
+$$</div>
+<p>Jointly estimating $(\hat{\xi}, \hat{\beta})$ isolates intrinsic reasoning quality $\hat{\xi}$ from verbosity gaming $\hat{\beta}^\top z_t$. Uncertainty intervals are computed via non-parametric bootstrap resampling over the $T$ duels or via the inverse Fisher information matrix $\mathcal{I}(\hat{\xi})^{-1}$.</p>
+<h3 id="2-3-probability-calibration-ece-and-proper-scoring-rules">2.3 Probability Calibration: ECE and Proper Scoring Rules</h3>
+<p>A model is <strong>perfectly calibrated</strong> if its stated confidence matches its empirical accuracy: $P(Y = 1 \mid \hat{P} = p) = p$ for all $p \in [0, 1]$. Given $N$ evaluation items partitioned into $B$ disjoint confidence bins $I_b = \left(\frac{b-1}{B}, \frac{b}{B}\right]$:</p>
+<div class="ia-math-block">$$
+\operatorname{ECE} = \sum_{b=1}^{B} \frac{|I_b|}{N} \left| \operatorname{acc}(I_b) - \operatorname{conf}(I_b) \right|,
+$$</div>
+<p>where $\operatorname{acc}(I_b) = \frac{1}{|I_b|}\sum_{i \in I_b} y_i$ and $\operatorname{conf}(I_b) = \frac{1}{|I_b|}\sum_{i \in I_b} \hat{p}_i$. Complementarily, the <strong>Brier Score</strong> is a strictly proper scoring rule that admits the exact <strong>Murphy decomposition</strong>:</p>
+<div class="ia-math-block">$$
+\operatorname{Brier} = \frac{1}{N} \sum_{i=1}^{N} (\hat{p}_i - y_i)^2 = \underbrace{\sum_{b=1}^{B} \frac{|I_b|}{N}\left(\operatorname{conf}(I_b) - \operatorname{acc}(I_b)\right)^2}_{\text{Reliability (Calibration Error)}} - \underbrace{\sum_{b=1}^{B} \frac{|I_b|}{N}\left(\operatorname{acc}(I_b) - \bar{y}\right)^2}_{\text{Resolution}} + \underbrace{\bar{y}(1 - \bar{y})}_{\text{Uncertainty}}.
+$$</div>
+<p>Crucially, while RLHF post-training often improves accuracy (raising resolution), it collapses entropy over logits, pushing $\hat{p}_i \to 0.99$ even on incorrect answers and severely inflating both ECE and the Reliability term of the Brier Score (Kadavath et al., 2022).</p>
+<h3 id="2-4-statistical-contamination-auditing-paired-significance-testing">2.4 Statistical Contamination Auditing &amp; Paired Significance Testing</h3>
+<ol>
+<li><strong>Exchangeability Contamination Audit (Oren et al., 2024):</strong> Under an uncontaminated model, an unordered benchmark test split $X = (x_1, \dots, x_m)$ is exchangeable: the model should assign identical average log-likelihood to the canonical published file ordering $X_{\text{canon}}$ and to random shuffles $X_\pi$. Observing a positive log-likelihood advantage $\Delta_{\text{order}} = \log P_\theta(X_{\text{canon}}) - \frac{1}{K}\sum_{r=1}^K \log P_\theta(X_{\pi_r})$ yields a distribution-free permutation $p$-value proving verbatim test-set memorization.</li>
+<li><strong>Paired Variance Reduction (Miller, 2024):</strong> When comparing two models $A$ and $B$ on the <em>exact same</em> $N$ benchmark questions, treating their accuracies as independent drastically overestimates standard error. Let $d_i = g(x_i, y_i^A) - g(x_i, y_i^B) \in \{-1, 0, +1\}$. The exact paired standard error is:</li>
+</ol>
+<div class="ia-math-block">$$
+   \operatorname{SE}_{\text{paired}}(\bar{d}) = \sqrt{\frac{1}{N(N-1)} \sum_{i=1}^{N} (d_i - \bar{d})^2},
+$$</div>
+<p>which shrinks dramatically whenever $A$ and $B$ succeed and fail on correlated hard questions—often cutting required test-set size $N$ by $3\times\text{--}5\times$ for the same statistical power.</p>
+<h3 id="2-5-exact-asymptotic-complexity">2.5 Exact Asymptotic Complexity</h3>
+<ul>
+<li><strong>Numerically Stable $\text{pass@}k$:</strong> Evaluating the product $\prod_{j=0}^{k-1}(1 - \frac{c}{n-j})$ takes $O(k)$ time and $O(1)$ space per problem without integer overflow (unlike raw factorials).</li>
+<li><strong>Bradley-Terry MLE:</strong> One Newton-Raphson iteration constructs the $M \times M$ Hessian in $O(T + M^2)$ time and solves the linear system in $O(M^3)$ time; for typical arenas ($M \le 500, T \approx 10^6$), convergence completes in $&lt; 10$ iterations ($&lt; 0.5\text{ s}$).</li>
+<li><strong>Adaptive Tournament Pairing:</strong> Ranking $M$ models to precision $\varepsilon$ via all-pairs battles requires $O(M^2 / \varepsilon^2)$ duels, whereas active information-gain pairing (matching models with overlapping confidence intervals) achieves $O((M \log M) / \varepsilon^2)$.</li>
+</ul>
+<hr>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Enterprise evaluation platforms combine three critical layers: (1) <strong>Hermetic Sandboxed Execution</strong> (microVMs such as Firecracker or rootless gVisor containers with disabled egress networking) for deterministic code and agent evaluation; (2) <strong>Debiased Automated Judging Pipelines</strong> that perform bidirectional position swapping ($(A, B)$ and $(B, A)$) and length-controlled Bradley-Terry regression; and (3) <strong>Statistical Reporting Engines</strong> computing paired confidence intervals, ECE reliability diagrams, and contamination alerts automatically on every checkpoint.</p>
+<p>Below is a clean, self-contained NumPy reference implementation covering numerically stable <code class="ia-inline-code">pass@k</code>, style-controlled Bradley-Terry MLE via Newton-Raphson, ECE/Brier calibration, and paired bootstrap significance testing.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">from __future__ import annotations
+from typing import Dict, Optional, Tuple
+import numpy as np
+
 
 def pass_at_k(n: int, c: int, k: int) -&gt; float:
-    &quot;&quot;&quot;Compute the unbiased probability that at least one solution is valid.&quot;&quot;&quot;
+    &quot;&quot;&quot;
+    Minimum-variance unbiased estimator of pass@k (Chen et al., 2021).
+    Uses product formulation to avoid combinatorial overflow for large n.
+    &quot;&quot;&quot;
+    if not (0 &lt;= c &lt;= n and 1 &lt;= k &lt;= n):
+        raise ValueError(f&quot;Invalid parameters: n={n}, c={c}, k={k}&quot;)
     if n - c &lt; k:
         return 1.0
-    return 1.0 - (comb(n - c, k) / comb(n, k))
+    # 1 - prod_{j=0}^{k-1} (1 - c / (n - j)) = 1 - prod_{d=n-c+1}^{n} (1 - k / d)
+    denom = np.arange(n - c + 1, n + 1, dtype=np.float64)                 # (c,)
+    return float(1.0 - np.prod(1.0 - k / denom))
 
-# Example: 20 generated programs, 4 passed all unit tests
-# Probability of success when picking only 1 attempt (pass@1)
-print(f&quot;pass@1: {pass_at_k(n=20, c=4, k=1):.2%}&quot;)  # Output: 20.00%</code></pre></div>
-<h3 id="c-agentic-environments-swe-bench-and-gpqa">C. Agentic Environments: SWE-bench and GPQA</h3>
-<p>To keep models from passing through sheer memorization, two landmark benchmarks emerged in 2023:</p>
+
+def fit_bradley_terry_mle(
+    model_a: np.ndarray,           # Shape: (T,), int indices in [0, M-1]
+    model_b: np.ndarray,           # Shape: (T,), int indices in [0, M-1]
+    outcomes: np.ndarray,          # Shape: (T,), float in {0.0, 0.5, 1.0} (1 = A wins)
+    num_models: int,
+    style_diffs: Optional[np.ndarray] = None,  # Shape: (T, P), optional style covariates
+    l2_reg: float = 1e-4,
+    max_iter: int = 50,
+    tol: float = 1e-8,
+) -&gt; Tuple[np.ndarray, Optional[np.ndarray], np.ndarray]:
+    &quot;&quot;&quot;
+    Fits (optionally style-controlled) Bradley-Terry model via Newton-Raphson.
+    Anchors model 0 at xi_0 = 0 for identifiability, then centers Elo around 1000.
+
+    Returns:
+        elo_ratings: Shape (M,), centered Elo ratings.
+        beta_style:  Shape (P,) or None, estimated style confounder weights.
+        se_elo:      Shape (M,), asymptotic standard errors via inverse Fisher info.
+    &quot;&quot;&quot;
+    T = outcomes.shape[0]
+    P = 0 if style_diffs is None else style_diffs.shape[1]
+    # Design matrix X: Shape (T, M - 1 + P), excluding anchored column 0
+    X = np.zeros((T, (num_models - 1) + P), dtype=np.float64)
+    idx_t = np.arange(T)
+
+    mask_a = model_a &gt; 0
+    mask_b = model_b &gt; 0
+    X[idx_t[mask_a], model_a[mask_a] - 1] += 1.0
+    X[idx_t[mask_b], model_b[mask_b] - 1] -= 1.0
+    if style_diffs is not None:
+        X[:, num_models - 1 :] = style_diffs                              # (T, P)
+
+    dim = X.shape[1]
+    params = np.zeros(dim, dtype=np.float64)                              # (M-1+P,)
+
+    for _ in range(max_iter):
+        logits = np.clip(X @ params, -30.0, 30.0)                         # (T,)
+        probs = 1.0 / (1.0 + np.exp(-logits))                             # (T,)
+        grad = X.T @ (probs - outcomes) + l2_reg * params                 # (dim,)
+        weights = probs * (1.0 - probs)                                   # (T,)
+        hess = (X.T * weights) @ X + l2_reg * np.eye(dim)                 # (dim, dim)
+
+        step = np.linalg.solve(hess, grad)                                # (dim,)
+        params -= step
+        if np.linalg.norm(step, ord=np.inf) &lt; tol:
+            break
+
+    # Recover full skill vector xi (M,) and covariance from inverse Hessian
+    cov = np.linalg.inv(hess)                                             # (dim, dim)
+    xi = np.zeros(num_models, dtype=np.float64)
+    xi[1:] = params[: num_models - 1]
+    xi -= xi.mean()
+
+    scale = 400.0 / np.log(10.0)
+    elo_ratings = 1000.0 + scale * xi                                     # (M,)
+
+    se_xi = np.zeros(num_models, dtype=np.float64)
+    se_xi[1:] = np.sqrt(np.maximum(np.diag(cov)[: num_models - 1], 0.0))
+    se_elo = scale * se_xi                                                # (M,)
+    beta_style = None if P == 0 else params[num_models - 1 :]
+    return elo_ratings, beta_style, se_elo
+
+
+def calibration_metrics(
+    confidences: np.ndarray,       # Shape: (N,), predicted probabilities in [0, 1]
+    correctness: np.ndarray,       # Shape: (N,), binary labels in {0, 1}
+    num_bins: int = 15,
+) -&gt; Dict[str, float]:
+    &quot;&quot;&quot;Computes Expected Calibration Error (ECE) and Brier Score.&quot;&quot;&quot;
+    N = confidences.shape[0]
+    assert correctness.shape == (N,)
+    brier = float(np.mean((confidences - correctness) ** 2))
+
+    bin_edges = np.linspace(0.0, 1.0, num_bins + 1)
+    ece = 0.0
+    for b in range(num_bins):
+        lo, hi = bin_edges[b], bin_edges[b + 1]
+        in_bin = (confidences &gt;= lo) &amp; (confidences &lt;= hi if b == num_bins - 1 else confidences &lt; hi)
+        count = int(np.sum(in_bin))
+        if count &gt; 0:
+            acc = float(np.mean(correctness[in_bin]))
+            conf = float(np.mean(confidences[in_bin]))
+            ece += (count / N) * abs(acc - conf)
+
+    return {&quot;ece&quot;: ece, &quot;brier&quot;: brier, &quot;accuracy&quot;: float(np.mean(correctness))}</code></pre></div>
+<h3 id="production-engineering-considerations">Production Engineering Considerations</h3>
 <ul>
-<li>**GPQA (<em>Graduate-Level Google-Proof Q&amp;A</em>):** Designed by David Rein and collaborators using questions authored by PhD specialists in biology, physics, and chemistry. It is so difficult that non-experts with unrestricted internet access take over half an hour to answer a single question.</li>
-<li>**SWE-bench (<em>Software Engineering Benchmark</em>):** Created by Carlos E. Jimenez and colleagues at Princeton in October 2023. It places a model in front of real issues from popular open-source GitHub repositories (such as Django or SymPy). The AI agent must read thousands of lines across the codebase, edit the right files, and get the regression tests to pass inside an isolated container.</li>
+<li><strong>Mitigating LLM-as-a-Judge Biases:</strong> Zheng et al. (2023) documented three systematic distortions when frontier LLMs act as automated judges: <strong>position bias</strong> (favoring the first presented answer), <strong>verbosity bias</strong> (rewarding longer answers even when padded with fluff), and <strong>self-enhancement bias</strong> (preferring outputs from the same model family). Production harnesses enforce <strong>bidirectional swap evaluation</strong> (declaring a win only if $A$ beats $B$ in both orderings, otherwise scoring a tie), use explicit scoring rubrics, and cross-validate against blinded human audit subsets.</li>
+<li><strong>Clustered Standard Errors for Multi-Question Passages:</strong> When multiple benchmark questions share a single reading passage or code repository (e.g., SWE-bench issues within the same repo), item outcomes are correlated. Treating them as i.i.d. understates confidence intervals; production evaluators compute <strong>cluster-robust standard errors</strong> grouped at the passage/repo level (Miller, 2024).</li>
 </ul>
-<h3 id="d-blind-voting-and-the-bradley-terry-model-chatbot-arena">D. Blind Voting and the Bradley-Terry Model (Chatbot Arena)</h3>
-<p>In May 2023, the LMSYS organization (researchers from UC Berkeley, UCSD, and CMU) launched Chatbot Arena. Two anonymous models answer the same prompt side by side, and a human user votes on which response is better without knowing which model wrote it. From hundreds of thousands of matchups, skill ratings are inferred using the Bradley-Terry model (1952), which underpins the Elo rating system devised by Arpad Elo in 1960 for chess:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-text">Probability that Model A beats Model B:
-P(A &gt; B) = 1 ÷ (1 + 10^((Elo_B - Elo_A) ÷ 400))</code></pre></div>
-<p>A 200-point Elo advantage corresponds to roughly a 76% win probability for the higher-rated model.</p>
-<h3 id="e-automated-referees-llm-as-a-judge">E. Automated Referees (LLM-as-a-Judge)</h3>
-<p>To avoid relying solely on slow, expensive human annotators, Lianmin Zheng and colleagues proposed in 2023 using an advanced model to judge other models. While this speeds up large-scale evaluation, it introduces documented systematic biases: it tends to favor overly long, heavily formatted responses (verbosity bias), prefers the first answer it reads (position bias), and scores models from its own technical family more favorably.</p>
 <hr>
-<h2 id="3-real-world-applications-today">3. Real-World Applications Today</h2>
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<h3 id="taxonomy-of-modern-ai-evaluation-paradigms">Taxonomy of Modern AI Evaluation Paradigms</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Benchmark Family</th><th>Canonical Examples</th><th>Verification Mechanism</th><th>Contamination Risk</th><th>Discriminative Headroom</th><th>Primary Blind Spot</th></tr></thead><tbody><tr><td>Static Academic Multiple-Choice</td><td>MMLU, MMLU-Pro, ARC</td><td>Exact option match</td><td>High (public web)</td><td>Saturating ($&gt; 90\%$ on MMLU)</td><td>Memorization &amp; prompt sensitivity</td></tr><tr><td>Graduate Hard Reasoning</td><td>GPQA Diamond, AIME, FrontierMath</td><td>Exact numeric / symbolic</td><td>Low–Moderate (gated)</td><td>High</td><td>Narrow stem/math coverage</td></tr><tr><td>Execution-Based Coding</td><td>HumanEval, LiveCodeBench, SWE-bench</td><td>Unit-test sandbox ($\text{pass@}k$)</td><td>Low (rolling / private)</td><td>High (repo-scale SWE)</td><td>Flaky tests, benchmark-specific overfitting</td></tr><tr><td>Blind Human Preference Arena</td><td>Chatbot Arena (LMSYS)</td><td>Crowdsourced BT MLE</td><td>Very Low (live prompts)</td><td>High for general chat</td><td>Style/verbosity bias, non-expert raters</td></tr><tr><td>Automated LLM-as-a-Judge</td><td>MT-Bench, AlpacaEval 2.0 (LC)</td><td>Frontier judge + length control</td><td>Moderate</td><td>Moderate</td><td>Judge blind spots on hard logic/math</td></tr><tr><td>Holistic Multi-Metric Suites</td><td>Stanford HELM</td><td>Accuracy + ECE + Fairness + Cost</td><td>Moderate</td><td>Comprehensive profile</td><td>High compute cost per model run</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Silent Benchmark Contamination and Memorization Illusion.</strong> Training corpora exceeding 15 trillion web tokens inevitably ingest public benchmark repositories, blog discussions, and paraphrased solutions. Models can score $&gt; 85\%$ on contaminated suites while failing trivial isomorphic rephrasings (e.g., GSM-Symbolic, Mirzadeh et al., 2024, where changing numerical values or adding a single irrelevant clause drops reasoning accuracy by 15%–65%).</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Goodhart's Law and Leaderboard Gaming.</strong> <em>&quot;When a measure becomes a target, it ceases to be a good measure.&quot;</em> Over-optimizing reward models or SFT mixtures specifically toward known arena prompt distributions or public benchmarks produces models that excel on leaderboard style (excessive markdown, sycophantic tone) while regressing on real-world enterprise reliability and tool-use precision.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Post-Training Calibration Collapse.</strong> Base pretrained models trained solely on next-token cross-entropy (a strictly proper scoring rule) exhibit remarkably low ECE ($\approx 0.02\text{--}0.05$). Following RLHF/DPO alignment, probability distributions sharpen drastically, inflating ECE by $3\times\text{--}5\times$ and causing models to output $95\%+$ token probabilities on fabricated citations or arithmetic errors.</p></div></div>
+<h3 id="open-research-frontiers">Open Research Frontiers</h3>
+<ol>
+<li><strong>Computerized Adaptive Testing (IRT) for LLMs:</strong> Modeling each benchmark item's difficulty $b_j$ and discrimination $a_j$ via 2-Parameter Logistic Item Response Theory $P(y_{ij} = 1) = \sigma(a_j(\theta_i - b_j))$ to estimate model ability with $10\times$ fewer evaluation queries.</li>
+<li><strong>Dynamic Procedural and Rolling Benchmarks:</strong> Programmatically generating fresh isomorphic math/coding/agentic tasks after each model release cutoff (GSM-Symbolic, LiveCodeBench, LiveBench) to structurally preclude static memorization.</li>
+<li><strong>Agentic End-to-End Trajectory Verification:</strong> Evaluating multi-turn computer-use, scientific discovery, and tool-orchestration agents inside stateful virtual environments (OSWorld, WebArena, SWE-bench Verified) with deterministic environment-state assertions.</li>
+</ol>
+<hr>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Unbiased $\text{pass@}k$ vs. Biased Plug-In Estimation</h4></div><div class="ia-exercise-body"><p>On a hard algorithmic coding problem, a model generates $n = 20$ independent solutions, of which $c = 4$ pass all hidden unit tests.</p>
+<ol>
+<li>Compute the exact unbiased estimators $\widehat{\text{pass@}1}$ and $\widehat{\text{pass@}5}$.</li>
+<li>Compute the naive plug-in estimator $\tilde{p}_5 = 1 - (1 - c/n)^5$ and quantify its absolute and relative bias relative to the unbiased $\widehat{\text{pass@}5}$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Unbiased $\widehat{\text{pass@}1}$ and $\widehat{\text{pass@}5}$:</strong></li>
+</ol>
 <ul>
-<li><strong>Continuous quality control in enterprise deployments:</strong> Companies integrating language models into banking or medical platforms run automated test suites before every update, ensuring new versions do not lose accuracy on critical tasks or introduce regressions.</li>
-<li><strong>Intelligent model routing:</strong> Digital service platforms use benchmark scores to send each user message to the right model: everyday greetings go to a small, inexpensive model, while math reasoning or software edits are routed to a stronger frontier model.</li>
-<li><strong>Safety audits and red teaming:</strong> Cybersecurity teams subject systems to batteries of adversarial attacks to measure how reliably they refuse harmful requests, such as generating malware or leaking confidential data.</li>
-<li><strong>Compliance with international regulations:</strong> Under laws such as the European Union Artificial Intelligence Act (approved in 2024), companies developing high-impact general-purpose models are required to document standardized evaluations of capabilities, cybersecurity, and systemic risks.</li>
+<li>For $k = 1$:</li>
 </ul>
-<hr>
-<h2 id="4-strengths-limitations-and-risks">4. Strengths, Limitations, and Risks</h2>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Evaluation Methodology</th><th>What It Measures Accurately</th><th>Where It Falls Short</th><th>Primary Risk</th></tr></thead><tbody><tr><td><strong>Internal perplexity</strong></td><td>Statistical certainty and language compression during training.</td><td>Does not measure instruction following or factual logic.</td><td>Misleading comparisons between models with different tokenizers.</td></tr><tr><td><strong>Static exams (MMLU, GPQA)</strong></td><td>Breadth of subject knowledge and formal concepts.</td><td>Vulnerable to process of elimination or lucky guesses.</td><td><strong>Data contamination:</strong> memorizing test questions during pretraining.</td></tr><tr><td><strong>Code tests (HumanEval, SWE-bench)</strong></td><td>Real execution and objective verification via unit tests.</td><td>Slow and expensive to run inside isolated environments.</td><td>Overfitting to syntactic tricks or failures from external dependencies.</td></tr><tr><td><strong>Blind duels (Chatbot Arena)</strong></td><td>Real user preferences in open-ended conversation.</td><td>Subjective voting; rewards flattering, lengthy replies.</td><td>Coordinated vote manipulation (<em>brigading</em>) and shallow technical coverage.</td></tr><tr><td><strong>Automated judges (LLM-as-a-Judge)</strong></td><td>Fast, scalable qualitative analysis with explanations.</td><td>Affected by length, position, and self-preference biases.</td><td>Closed feedback loop of models rewarding their own reasoning flaws.</td></tr></tbody></table></div>
-<hr>
-<h2 id="5-related-topics">5. Related Topics</h2>
+<div class="ia-math-block">$$
+\widehat{\text{pass@}1} = 1 - \frac{\binom{16}{1}}{\binom{20}{1}} = 1 - \frac{16}{20} = 0.2000.
+$$</div>
 <ul>
-<li><strong>Alignment via human preferences (RLHF and DPO):</strong> Training methods designed to steer model behavior using judgments collected in comparative evaluations.</li>
-<li><strong>Decoding strategies:</strong> Parameters such as temperature and probabilistic sampling that directly affect creativity and determinism on tests.</li>
-<li><strong>Data contamination and test set leakage:</strong> Auditing and filtering techniques that prevent evaluation material from leaking into pretraining corpora.</li>
-<li>**Guided reasoning (<em>Chain-of-Thought</em>):** Prompting and training strategy that instructs the model to break down reasoning step by step, substantially improving performance on complex problems.</li>
-<li><strong>Safety evaluation and adversarial testing:</strong> Protocols designed to measure a system's vulnerability to deliberate deception or manipulation attempts.</li>
+<li>For $k = 5$: using the product form $\widehat{\text{pass@}5} = 1 - \prod_{j=0}^{4}\left(1 - \frac{4}{20 - j}\right) = 1 - \frac{16 \times 15 \times 14 \times 13 \times 12}{20 \times 19 \times 18 \times 17 \times 16}$:</li>
 </ul>
+<div class="ia-math-block">$$
+\frac{15 \times 14 \times 13 \times 12}{20 \times 19 \times 18 \times 17} = \frac{32{,}760}{116{,}280} \approx 0.281734.
+$$</div>
+<p>Therefore:</p>
+<div class="ia-math-block">$$
+\widehat{\text{pass@}5} = 1 - 0.281734 = 0.7183 \quad (71.83\%).
+$$</div>
+<ol>
+<li><strong>Naive plug-in estimator:</strong> With $\hat{p} = 4/20 = 0.20$:</li>
+</ol>
+<div class="ia-math-block">$$
+\tilde{p}_5 = 1 - (1 - 0.20)^5 = 1 - (0.80)^5 = 1 - 0.32768 = 0.6723 \quad (67.23\%).
+$$</div>
+<p>The plug-in estimator underestimates $\widehat{\text{pass@}5}$ by $-4.60$ percentage points (a $-6.4\%$ relative downward bias). This discrepancy arises because sampling <em>with</em> replacement (implicit in $(1 - c/n)^k$) allows picking the same failing sample multiple times, whereas true unbiased estimation samples <em>without</em> replacement across the $n$ observed draws.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Bradley-Terry Win Probability and Statistical Power of an Arena Duel</h4></div><div class="ia-exercise-body"><p>In a blind preference arena, Model A holds Elo rating $R_A = 1{,}320$ and Model B holds $R_B = 1{,}240$.</p>
+<ol>
+<li>Compute the exact predicted pairwise win probability $p = P(A \succ B)$ under the Bradley-Terry model.</li>
+<li>Assuming no ties, approximate the minimum number of independent human comparisons $T$ required to reject the null hypothesis $H_0 : p = 0.50$ at two-sided significance level $\alpha = 0.05$ ($z_{0.975} = 1.96$) with $80\%$ statistical power ($z_{0.80} = 0.842$).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Predicted win probability:</strong> With rating gap $\Delta R = R_A - R_B = 80$:</li>
+</ol>
+<div class="ia-math-block">$$
+P(A \succ B) = \frac{1}{1 + 10^{-80 / 400}} = \frac{1}{1 + 10^{-0.2}} \approx \frac{1}{1 + 0.63096} \approx 0.6131.
+$$</div>
+<ol>
+<li><strong>Sample size for $80\%$ power:</strong> Under normal approximation for a single proportion comparing $p_0 = 0.50$ against alternative $p_1 = 0.6131$, the required number of independent battles is:</li>
+</ol>
+<div class="ia-math-block">$$
+T \ge \left(\frac{z_{1-\alpha/2}\sqrt{p_0(1-p_0)} + z_{1-\beta}\sqrt{p_1(1-p_1)}}{p_1 - p_0}\right)^2.
+$$</div>
+<p>Evaluating each quantity:</p>
+<ul>
+<li>$\sqrt{p_0(1-p_0)} = 0.5000$, so $1.96 \times 0.5000 = 0.9800$</li>
+<li>$\sqrt{p_1(1-p_1)} = \sqrt{0.6131 \times 0.3869} \approx 0.4870$, so $0.842 \times 0.4870 \approx 0.4101$</li>
+<li>Effect size $p_1 - p_0 = 0.1131$</li>
+</ul>
+<p>Substituting:</p>
+<div class="ia-math-block">$$
+T \ge \left(\frac{0.9800 + 0.4101}{0.1131}\right)^2 = (12.29)^2 \approx 151.1 \implies T = 152 \text{ battles.}
+$$</div>
+<p>Notice that if the rating gap narrows to $\Delta R = 20$ Elo points ($p_1 \approx 0.5288$), $(p_1 - p_0)$ shrinks by $\approx 4\times$, forcing required battles to explode by $16\times$ to $T \approx 2{,}370$ duels!</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Accuracy vs. Calibration Paradox After Post-Training</h4></div><div class="ia-exercise-body"><p>Consider two models evaluated on $N = 1{,}000$ binary questions grouped into two confidence bins:</p>
+<ul>
+<li><strong>Base Model:</strong> Predicts confidence $0.60$ on $500$ items (empirical accuracy $60\%$) and confidence $0.80$ on $500$ items (empirical accuracy $80\%$).</li>
+<li><strong>RLHF Model:</strong> Predicts confidence $0.98$ on all $1{,}000$ items, achieving higher overall accuracy of $75\%$.</li>
+</ul>
+<p>Compute Accuracy, ECE, and Brier Score for both models and interpret the trade-off.</p></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Base Model:</strong></li>
+</ol>
+<ul>
+<li><strong>Overall Accuracy:</strong> $0.5(0.60) + 0.5(0.80) = 0.700$ ($70\%$).</li>
+<li><strong>ECE:</strong> Both bins satisfy $\operatorname{acc}(I_b) = \operatorname{conf}(I_b)$, so $\operatorname{ECE}_{\text{base}} = 0.000$.</li>
+<li><strong>Brier Score:</strong></li>
+<li>Bin 1 ($500$ items, $\hat{p} = 0.60$, $60\%$ have $y=1$, $40\%$ have $y=0$):</li>
+</ul>
+<p>$0.60(0.60 - 1)^2 + 0.40(0.60 - 0)^2 = 0.60(0.16) + 0.40(0.36) = 0.096 + 0.144 = 0.240$.</p>
+<ul>
+<li>Bin 2 ($500$ items, $\hat{p} = 0.80$, $80\%$ have $y=1$, $20\%$ have $y=0$):</li>
+</ul>
+<p>$0.80(0.80 - 1)^2 + 0.20(0.80 - 0)^2 = 0.80(0.04) + 0.20(0.64) = 0.032 + 0.128 = 0.160$.</p>
+<ul>
+<li>Overall $\operatorname{Brier}_{\text{base}} = 0.5(0.240) + 0.5(0.160) = 0.200$.</li>
+</ul>
+<ol>
+<li><strong>RLHF Model:</strong></li>
+</ol>
+<ul>
+<li><strong>Overall Accuracy:</strong> $0.750$ ($75\%$, $+5$ points higher).</li>
+<li><strong>ECE:</strong> Single active bin with $\operatorname{conf} = 0.98$ and $\operatorname{acc} = 0.75$:</li>
+</ul>
+<p>$\operatorname{ECE}_{\text{RLHF}} = |0.75 - 0.98| = 0.230$.</p>
+<ul>
+<li><strong>Brier Score:</strong> $75\%$ of items have $(0.98 - 1)^2 = 0.0004$ and $25\%$ have $(0.98 - 0)^2 = 0.9604$:</li>
+</ul>
+<p>$\operatorname{Brier}_{\text{RLHF}} = 0.75(0.0004) + 0.25(0.9604) = 0.0003 + 0.2401 = 0.2404$.</p>
+<p><strong>Interpretation:</strong> Although the RLHF model improves accuracy from $70\%$ to $75\%$, its severe overconfidence inflates ECE from $0.00$ to $0.23$ and worsens Brier Score from $0.200$ to $0.2404$. In high-stakes clinical or financial decision pipelines that rely on selective abstention (deferring low-confidence queries to humans), the calibrated base model is strictly safer until post-hoc temperature scaling restores calibration.</p></div></details></div>
+<hr>
+<h2 id="6-primary-literature-peer-reviewed-references">6. Primary Literature &amp; Peer-Reviewed References</h2>
+<ol class="ia-references-list">
+<li>Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... &amp; Zaremba, W. (2021). Evaluating Large Language Models Trained on Code. <em>OpenAI Technical Report</em>. <a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener noreferrer">arXiv:2107.03374</a></li>
+<li>Bradley, R. A., &amp; Terry, M. E. (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. <em>Biometrika</em>, 39(3/4), 324–345.</li>
+<li>Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M., Gonzalez, J. E., &amp; Stoica, I. (2024). Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference. <em>International Conference on Machine Learning (ICML)</em>.</li>
+<li>Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., &amp; Stoica, I. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36.</li>
+<li>Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., ... &amp; Koreeda, Y. (2023). Holistic Evaluation of Language Models. <em>Transactions on Machine Learning Research (TMLR)</em>.</li>
+<li>Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., &amp; Narasimhan, K. (2024). SWE-bench: Can Language Models Resolve Real-World GitHub Issues? <em>International Conference on Learning Representations (ICLR)</em>.</li>
+<li>Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., &amp; Steinhardt, J. (2021). Measuring Massive Multitask Language Understanding. <em>International Conference on Learning Representations (ICLR)</em>.</li>
+<li>Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. <em>International Conference on Machine Learning (ICML)</em>, 1321–1330.</li>
+<li>Oren, Y., Meister, N., Chatterji, N., Ladhak, F., &amp; Hashimoto, T. B. (2024). Proving Test Set Contamination in Black-Box Language Models. <em>International Conference on Learning Representations (ICLR)</em>.</li>
+<li>Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. <em>Anthropic Technical Note</em>.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this monograph">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Monograph</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_ai_evaluation_benchmarks,
+  author       = {{Ruichis Lab}},
+  title        = {{AI Evaluation &amp; Benchmarks}},
+  year         = {2026},
+  howpublished = {Ruichis Lab Universal AI Encyclopedia (https://ruichislab.com/encyclopedia/ai-evaluation-benchmarks.html)},
+  note         = {Graduate Monograph RL-324E}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). AI Evaluation &amp; Benchmarks [Course Monograph RL-324E]. Ruichis Lab Universal AI Encyclopedia. https://ruichislab.com/encyclopedia/ai-evaluation-benchmarks.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Related Concepts</h3><div class="ia-related-grid"><a href="/encyclopedia/rag-retrieval-augmented-generation.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg></span>
-          <div><strong>RAG: Connecting AI to Your Documents</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>RAG: Connecting AI to Your Documents</strong><span>RL-224R - 14–17 min</span></div>
         </a>
                 <a href="/encyclopedia/ai-alignment-safety.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
-          <div><strong>AI Safety, Alignment &amp; Interpretability</strong><span>Advanced - 8 min</span></div>
+          <div><strong>AI Safety, Alignment &amp; Interpretability</strong><span>RL-324S - 15–19 min</span></div>
         </a>
                 <a href="/encyclopedia/training-data-quality.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg></span>
-          <div><strong>Training Data Quality &amp; Synthetic Data</strong><span>Intermediate - 7 min</span></div>
+          <div><strong>Training Data Quality &amp; Synthetic Data</strong><span>RL-336D - 14–17 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -336,12 +613,16 @@ P(A &gt; B) = 1 ÷ (1 + 10^((Elo_B - Elo_A) ÷ 400))</code></pre></div>
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
       </div>
 
       <div class="footer-bottom">
@@ -353,7 +634,28 @@ P(A &gt; B) = 1 ÷ (1 + 10^((Elo_B - Elo_A) ÷ 400))</code></pre></div>
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>

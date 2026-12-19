@@ -1,94 +1,364 @@
-# Guía de Ingeniería de Prompts y Razonamiento en Inferencia
+# Ingeniería de Prompts y Razonamiento en Tiempo de Inferencia
 
-La ingeniería de prompts y el razonamiento en inferencia agrupan las técnicas que permiten obtener el máximo rendimiento de un modelo de lenguaje sin reentrenarlo ni modificar sus pesos internos. En lugar de alterar la red neuronal, estas metodologías estructuran cómo se presenta la información y le otorgan tiempo y espacio para calcular antes de dar una respuesta definitiva.
+La ingeniería de prompts y el razonamiento en tiempo de inferencia constituyen la disciplina dedicada a dirigir modelos de lenguaje autorregresivos preentrenados sin modificar sus parámetros $\theta$. En lugar de depender de actualizaciones por gradiente sobre conjuntos de datos curados, estos métodos moldean la distribución condicionada $P_\theta(y \mid x)$ mediante demostraciones estructuradas en contexto, trayectorias latentes de razonamiento (*Chain-of-Thought*), gramáticas formales restringidas y búsqueda guiada por verificadores bajo un presupuesto de cómputo en inferencia. Avances teóricos y empíricos recientes demuestran que asignar cómputo de forma dinámica durante la decodificación modifica tanto la complejidad de circuitos efectiva de las arquitecturas Transformer como la frontera óptima entre el tamaño del modelo y la profundidad del razonamiento.
 
-> **En pocas palabras:** La ingeniería de prompts diseña instrucciones claras y pasos intermedios de trabajo para que la inteligencia artificial resuelva problemas complejos sin necesidad de reprogramarla.
-
----
-
-## 1. De dónde viene y cómo se entiende fácil
-
-Imagina a un estudiante hábil pero sometido a un examen oral exigente. Si le pides que calcule mentalmente y en un segundo el producto de 73 × 48, es muy probable que se equivoque por las prisas. En cambio, si le entregas un lápiz y un papel para desglosar la cuenta en partes (70 × 40, 70 × 8, etc.), hallará el resultado correcto sin dificultad.
-
-Los modelos de lenguaje operan bajo una restricción parecida: por defecto dedican una cantidad fija de operaciones matemáticas a cada palabra que generan. Pedirles una conclusión directa a un problema enrevesado los obliga a comprimir todo el razonamiento en una única pasada, lo que dispara las equivocaciones. Darles margen para redactar un borrador previo convierte el texto generado en una memoria de trabajo.
-
-Hasta 2020, adaptar una red a una tarea exigía ajuste fino (*fine-tuning*), un proceso costoso que recalibra millones de conexiones numéricas. Ese panorama cambió cuando el equipo de Tom Brown en OpenAI presentó GPT-3 y popularizó el aprendizaje en contexto (*In-Context Learning*): bastaba incluir un par de ejemplos en el texto de entrada para que el modelo captara la pauta de inmediato sin actualizar un solo gradiente.
-
-En 2022, un equipo de Google encabezado por Jason Wei introdujo la cadena de pensamiento (*Chain-of-Thought* o CoT). Demostraron que pedirle al modelo que explique sus deducciones antes de emitir la respuesta final disparaba su precisión matemática y analítica. Poco después, en mayo de 2022, Takeshi Kojima comprobó que la simple indicación "pensemos paso a paso" bastaba para activar este comportamiento sin ejemplos previos. Finalmente, en 2024, con el auge del escalado en inferencia (*test-time compute*), la investigación comprobó formalmente que invertir más cómputo en dejar pensar al modelo durante la respuesta ofrece mejoras tan drásticas como construir redes mucho más gigantescas.
+> **Idea clave:** Un Transformer de profundidad fija asigna una cantidad constante de cómputo secuencial por cada token emitido. Generar tokens explícitos de razonamiento intermedio externaliza la memoria de trabajo hacia la caché de claves y valores (KV cache), elevando redes neuronales de profundidad acotada desde circuitos de umbral de profundidad constante ($\mathsf{TC}^0$) hasta cómputo secuencial polinomialmente acotado.
 
 ---
 
-## 2. Cómo funciona por dentro
+## 1. Contexto Histórico y Formulación del Problema
 
-Un modelo autorregresivo genera texto prediciendo la siguiente palabra o fragmento (*token*) a partir de la probabilidad condicionada por el texto previo:
+Antes de 2020, adaptar una representación lingüística preentrenada a una tarea específica exigía ajuste fino basado en gradientes sobre todo o parte del vector de parámetros $\theta \in \mathbb{R}^P$. Este paradigma cambió cuando Brown et al. (2020) observaron que los Transformers autorregresivos suficientemente grandes exhiben **Aprendizaje en Contexto (*In-Context Learning*, ICL)**: condicionar la generación sobre una secuencia de $k$ ejemplos entrada-salida $S_k = \{(x_i, y_i)\}_{i=1}^k$ seguida de una consulta $x_{\text{query}}$ induce adaptación a la tarea únicamente a través de la dinámica de activaciones en la pasada hacia adelante.
 
-```
-P(palabra_actual | contexto_recibido, palabras_ya_generadas)
-```
+Sin embargo, el prompting estándar de cero o pocos disparos (*zero-shot* y *few-shot*) se estancaba drásticamente en aritmética multipaso, manipulación simbólica y planificación algorítmica. Wei et al. (2022) demostraron que anteponer demostraciones con derivaciones intermedias en lenguaje natural —**Cadena de Pensamiento (*Chain-of-Thought*, CoT)**— producía saltos notables de precisión en tareas de razonamiento complejo, un efecto que Kojima et al. (2022) lograron activar en modo *zero-shot* mediante prefijos de elicitación simples. Investigaciones posteriores reformularon el prompting desde la redacción estática de instrucciones hacia la **búsqueda en inferencia y la marginalización probabilística**: Wang et al. (2023) introdujeron la **Autoconsistencia (*Self-Consistency*)** para marginalizar sobre múltiples trayectorias muestreadas; Yao et al. (2023) generalizaron los trazos lineales en un **Árbol de Pensamientos (*Tree of Thoughts*, ToT)** con retroceso (*backtracking*); Lightman et al. (2023) establecieron que los **Modelos de Recompensa de Procesos (PRM)** entrenados para evaluar pasos intermedios superan a los verificadores de resultado final; y Snell et al. (2024) formalizaron las **leyes de escalado del cómputo en inferencia**, probando que la asignación óptima de cómputo durante la decodificación puede igualar o superar a modelos más de un orden de magnitud mayores en parámetros.
 
-Las distintas técnicas de prompting y razonamiento deliberado actúan sobre este flujo probabilístico:
+Formalmente, sea $\mathcal{V}$ un vocabulario finito de tokens, $x \in \mathcal{V}^n$ la especificación de un problema y $y \in \mathcal{Y}$ el espacio de respuestas objetivo. Dada una política congelada $\pi_\theta(w_t \mid w_{<t})$ y un presupuesto de cómputo en inferencia $C_{\text{test}}$ (medido en FLOPs o tokens generados), el problema del razonamiento en inferencia consiste en diseñar un operador de condicionamiento $\Phi$, un procedimiento de decodificación/búsqueda $\mathcal{A}$ y un verificador opcional $V_\phi$ que maximicen la utilidad esperada:
 
-### Cadena de pensamiento y memoria temporal
-Cuando el usuario solicita solo el resultado (*Zero-Shot*), el modelo debe saltar directamente de la pregunta a la respuesta. Si se le pide redactar los pasos intermedios (CoT), cada fragmento de razonamiento generado se almacena en la memoria temporal rápida llamada caché de claves y valores (*KV cache*). Esa memoria funciona como un cuaderno de notas: el modelo relee sus propias deducciones para calcular la siguiente frase, reduciendo fallos en cadena.
+$$
+\max_{\Phi, \mathcal{A}} \; \mathbb{E}_{(x, y^*) \sim \mathcal{D}} \left[ \mathbb{I}\!\left(\mathcal{A}\!\left(\pi_\theta, \Phi(x), V_\phi; C_{\text{test}}\right) = y^*\right) \right]
+$$
 
-```
-P(Respuesta | Entrada) = ∑ [ P(Pasos_intermedios | Entrada) × P(Respuesta | Entrada, Pasos_intermedios) ]
-```
-
-### Autoconsistencia y exploración en árbol
-Para evitar que un error puntual en un paso descarrile todo el proceso, Xuezhi Wang y su equipo en Google crearon en marzo de 2022 la **Autoconsistencia** (*Self-Consistency*). El sistema genera varias soluciones independientes (por ejemplo, 5 o 10 caminos distintos con cierta creatividad en el muestreo) y elige la respuesta más repetida por votación mayoritaria.
-
-Para tareas más complejas, como la planificación de rutas o problemas combinatorios, Shunyu Yao y sus colaboradores presentaron en mayo de 2023 el **Árbol de Pensamientos** (*Tree of Thoughts* o ToT). Este método ramifica varias ideas tentativas, evalúa cada una con una puntuación de 0 a 1 y permite retroceder (*backtracking*) si una rama conduce a un callejón sin salida:
-
-```
-           [ Pregunta Inicial ]
-             /        |        \
-        [ Idea A ] [ Idea B ] [ Idea C ]
-         Nota: 0.9  Nota: 0.2  Nota: 0.7
-         /    \       x (descarte)
-    [ Paso A1 ] [ Paso A2 ]
-```
-
-### Salidas estructuradas y verificación paso a paso
-En aplicaciones con bases de datos o APIs, las respuestas no pueden contener texto libre impredecible. La decodificación guiada (*constrained decoding*) aplica una máscara sobre el vocabulario en cada paso: solo permite emitir caracteres que cumplan una gramática formal (como un esquema JSON), garantizando una estructura 100% válida.
-
-Por otro lado, los **Modelos de Recompensa de Procesos** (*Process Reward Models* o PRM, documentados por Hunter Lightman en OpenAI en mayo de 2023) van más allá de evaluar la respuesta final: un clasificador secundario califica individualmente cada línea de la deducción. Si detecta un paso falso, detiene esa rama de inmediato y explora una alternativa válida.
+sujeto a la restricción de invarianza paramétrica $\Delta\theta = \mathbf{0}$ y al presupuesto computacional $\operatorname{FLOPs}(\mathcal{A}) \le C_{\text{test}}$.
 
 ---
 
-## 3. Dónde se usa hoy en la vida real
+## 2. Fundamentos Matemáticos y Formalismo
 
-- **Generación y depuración autónoma de código:** Asistentes de desarrollo que no solo escriben código, sino que ejecutan pruebas unitarias en entornos protegidos, leen los errores de compilación y corrigen los fallos de forma autónoma.
-- **Agentes orientados a la acción (ReAct):** Sistemas corporativos que entrelazan deducciones lógicas con consultas a bases de datos SQL, inventarios y herramientas de búsqueda web en tiempo real.
-- **Extracción de datos sin fallos sintácticos:** Procesamiento automatizado de facturas, historiales clínicos o contratos legales para convertirlos en registros JSON validados que alimentan sistemas bancarios y hospitalarios.
-- **Resolución de problemas matemáticos y científicos:** Competiciones académicas y verificación formal de teoremas donde cualquier salto erróneo invalida la solución entera.
+### Notación
+
+| Símbolo | Espacio / Forma | Interpretación |
+| :--- | :--- | :--- |
+| $\mathcal{V}$ | Conjunto finito, $\lvert\mathcal{V}\rvert = V$ | Vocabulario de tokens |
+| $\theta$ | $\mathbb{R}^P$ | Parámetros congelados del Transformer |
+| $x, y$ | $\mathcal{V}^n, \mathcal{V}^m$ | Prompt de entrada y secuencia de respuesta final |
+| $z = (z_1, \dots, z_T)$ | $\mathcal{V}^T$ | Traza latente de razonamiento (*Chain-of-Thought*) |
+| $S_k$ | $(\mathcal{X} \times \mathcal{Y})^k$ | Conjunto de $k$ demostraciones en contexto |
+| $c$ | $\mathcal{C}$ | Concepto latente de tarea que rige la distribución de datos |
+| $\ell_t$ | $\mathbb{R}^V$ | Logits crudos previos a softmax en el paso $t$ |
+| $\tau$ | $\mathbb{R}_{>0}$ | Temperatura de muestreo |
+| $M_t$ | $\{0, -\infty\}^V$ | Máscara aditiva de gramática en el paso $t$ |
+| $r_\phi(x, z_{\le j})$ | $[0, 1]$ | Puntuación del Modelo de Recompensa de Procesos en el paso $j$ |
+| $L, d$ | $\mathbb{N}^2$ | Número de capas del Transformer y dimensión oculta |
+| $C_{\text{test}}$ | $\mathbb{R}_{>0}$ | Presupuesto de cómputo en inferencia (FLOPs) |
+
+### 2.1 Formulación Bayesiana del Aprendizaje en Contexto
+
+Una explicación teórica fundamental propuesta por Xie et al. (2022) modela los corpus de preentrenamiento como una mezcla de conceptos latentes $c \in \mathcal{C}$ (por ejemplo, dominios de razonamiento, formatos documentales o procesos ocultos de Markov). Bajo este modelo generativo, un Transformer autorregresivo que minimiza la pérdida de entropía cruzada aprende la distribución predictiva marginal sobre secuencias.
+
+> **Definición:** **Aprendizaje en Contexto Bayesiano.** Dado un prompt de demostración $S_k = (x_1, y_1, \dots, x_k, y_k)$ muestreado desde un concepto objetivo $c^* \in \mathcal{C}$ y una consulta $x$, la distribución predictiva óptima de Bayes marginaliza sobre la creencia a posteriori respecto a los conceptos latentes:
+> $$
+> P(y \mid S_k, x) = \int_{\mathcal{C}} P(y \mid x, c) \, P(c \mid S_k, x) \, dc.
+> $$
+
+Aplicando la regla de Bayes a la distribución a posteriori del concepto se obtiene:
+
+$$
+P(c \mid S_k) = \frac{P(S_k \mid c) \, P(c)}{\int_{\mathcal{C}} P(S_k \mid c') \, P(c') \, dc'} \propto P(c) \exp\!\left( \sum_{i=1}^{k} \log P(x_i, y_i \mid S_{i-1}, c) \right).
+$$
+
+Asumiendo independencia condicional de los ejemplos dado $c$ y comparando cualquier concepto rival $c \neq c^*$ frente al concepto verdadero $c^*$, la razón logarítmica de momios escala linealmente con el número de demostraciones $k$:
+
+$$
+\log \frac{P(c \mid S_k)}{P(c^* \mid S_k)} = \log \frac{P(c)}{P(c^*)} - k \cdot \frac{1}{k}\sum_{i=1}^{k} \log \frac{P(x_i, y_i \mid c^*)}{P(x_i, y_i \mid c)}.
+$$
+
+Por la Ley Fuerte de los Grandes Números, el promedio empírico converge casi seguramente a la divergencia de Kullback-Leibler $D_{\mathrm{KL}}\!\left(P(\cdot \mid c^*) \,\|\, P(\cdot \mid c)\right) > 0$ siempre que $c$ sea distinguible de $c^*$. En consecuencia, cuando $k \to \infty$, la distribución a posteriori $P(c \mid S_k)$ se concentra exponencialmente rápido en $c^*$, explicando cómo el ICL recupera predicciones específicas de tarea sin actualizaciones de gradiente. De manera complementaria, en Transformers con atención lineal, Akyürek et al. (2023) y von Oswald et al. (2023) probaron que una cabeza de atención implementa implícitamente un paso de descenso de gradiente sobre un objetivo de mínimos cuadrados en contexto:
+
+$$
+\Delta W_{\text{eff}} = -\eta \sum_{i=1}^{k} \left(W_0 x_i - y_i\right) x_i^\top,
+$$
+
+estableciendo una dualidad exacta entre la agregación de contexto por atención y la mesa-optimización.
+
+### 2.2 Expresividad de la Decodificación con Cadena de Pensamiento
+
+Sin tokens intermedios, un Transformer de profundidad fija calcula $y$ en una sola pasada hacia adelante de profundidad $L$. Los análisis de complejidad de circuitos (Merrill & Sabharwal, 2023; Feng et al., 2023) fijan cotas estrictas sobre las funciones que estas redes pueden representar.
+
+> **Teorema:** **Expresividad de la Cadena de Pensamiento (Feng et al., 2023; Merrill & Sabharwal, 2024).** Sea $\mathcal{T}_{L, d}$ una familia de Transformers de precisión logarítmica y profundidad constante $L = O(1)$. Sin pasos intermedios de decodificación, todo lenguaje decidido por $\mathcal{T}_{L, d}$ pertenece a la clase de circuitos de umbral de profundidad constante $\mathsf{TC}^0$ (la cual, bajo las conjeturas estándar $\mathsf{TC}^0 \subsetneq \mathsf{NC}^1 \subseteq \mathsf{P}$, no puede evaluar fórmulas booleanas arbitrarias, resolver alcanzabilidad en grafos generales ni ejecutar programación dinámica). Con $T(n)$ pasos autorregresivos de Cadena de Pensamiento, $\mathcal{T}_{L, d}$ simula cualquier máquina de Turing determinista en tiempo $T(n)$, ampliando la expresividad hasta $\mathsf{DTIME}(T(n))$ (y hasta $\mathsf{P}$ cuando $T(n) = \operatorname{poly}(n)$).
+
+Probabilísticamente, introducir una traza explícita de razonamiento $z = (z_1, \dots, z_T)$ sustituye la estimación directa $P_\theta(y \mid x)$ por la marginalización sobre trayectorias latentes:
+
+$$
+P_\theta(y \mid x) = \sum_{z \in \mathcal{Z}} P_\theta(z \mid x) \, P_\theta(y \mid x, z) = \sum_{z \in \mathcal{Z}} \left( \prod_{t=1}^{T} P_\theta(z_t \mid x, z_{<t}) \right) P_\theta(y \mid x, z).
+$$
+
+La suma exacta sobre $\mathcal{Z} = \mathcal{V}^T$ es intratable pues $|\mathcal{Z}| = V^T$. La **Autoconsistencia** (Wang et al., 2023) aproxima esta marginal mediante muestreo de Monte Carlo de $K$ trayectorias independientes $z^{(1)}, \dots, z^{(K)} \stackrel{\text{i.i.d.}}{\sim} P_\theta(z \mid x; \tau)$ y extracción de sus respuestas finales $y^{(i)} = \operatorname{Extract}(z^{(i)})$:
+
+$$
+\hat{y}_{\text{SC}} = \arg\max_{y \in \mathcal{Y}} \sum_{i=1}^{K} \mathbb{I}\!\left(y^{(i)} = y\right).
+$$
+
+Cuando un Modelo de Recompensa de Procesos $r_\phi(x, z_{\le j}) \in [0, 1]$ evalúa cada paso lógico $z_j$ ($j = 1, \dots, m$), las trayectorias se puntúan mediante agregación por producto o mínimo:
+
+$$
+s_{\text{PRM}}^{\text{prod}}(z) = \prod_{j=1}^{m} r_\phi(x, z_{\le j}), \qquad s_{\text{PRM}}^{\text{min}}(z) = \min_{1 \le j \le m} r_\phi(x, z_{\le j}),
+$$
+
+dando lugar a la **Autoconsistencia Ponderada por Verificador**:
+
+$$
+\hat{y}_{\text{VW}} = \arg\max_{y \in \mathcal{Y}} \sum_{i=1}^{K} s_{\text{PRM}}\!\left(z^{(i)}\right) \cdot \mathbb{I}\!\left(y^{(i)} = y\right).
+$$
+
+### 2.3 Políticas de Decodificación y Enmascaramiento Gramatical
+
+En el paso $t$, dados los logits $\ell_t \in \mathbb{R}^V$, la temperatura $\tau > 0$, el umbral núcleo (*top-p*) $p \in (0, 1]$ y el estado $q_t$ de un autómata finito determinista (DFA) o de pila que reconoce una gramática formal $\mathcal{G}$ (como un esquema JSON o una gramática libre de contexto de SQL), la decodificación restringida define una máscara aditiva:
+
+$$
+M_t(v) = \begin{cases} 0 & \text{si } \delta(q_t, v) \text{ admite una continuación válida en } \mathcal{G}, \\ -\infty & \text{en caso contrario.} \end{cases}
+$$
+
+La distribución enmascarada y escalada por temperatura resulta:
+
+$$
+\tilde{P}_t(v) = \frac{\exp\!\left((\ell_t(v) + M_t(v)) / \tau\right)}{\sum_{u \in \mathcal{V}} \exp\!\left((\ell_t(u) + M_t(u)) / \tau\right)}.
+$$
+
+El muestreo núcleo (*top-p*) restringe el soporte al subconjunto mínimo $\mathcal{V}_t^{(p)} \subseteq \mathcal{V}$ que cumple $\sum_{v \in \mathcal{V}_t^{(p)}} \tilde{P}_t(v) \ge p$, renormalizando las probabilidades sobre $\mathcal{V}_t^{(p)}$.
+
+### 2.4 Optimización de Cómputo en Inferencia y Complejidad Asintótica
+
+Siguiendo a Snell et al. (2024), sea $C_{\text{test}}$ el total de FLOPs en inferencia. Para un Transformer decodificador con $L$ capas, dimensión oculta $d$, longitud de prompt $n$ y longitud de razonamiento $T$:
+
+1. **Fase de Prefill:** Procesar $n$ tokens del prompt cuesta $O\!\left(L(n d^2 + n^2 d)\right)$ FLOPs y llena una caché KV de tamaño $O(L n d_{\text{kv}})$ elementos.
+2. **Traza Autorregresiva Única (CoT):** Generar $T$ tokens secuencialmente con caché KV cuesta:
+   $$
+   \mathcal{C}_{\text{rollout}}(n, T) = O\!\left(L \left( T d^2 + (n T + T^2) d \right)\right)
+   $$
+   FLOPs, con memoria pico de caché KV $O(L (n + T) d_{\text{kv}})$.
+3. **Autoconsistencia Paralela ($K$ trayectorias):** Compartir la caché KV del prefill mediante caché de prefijos (*RadixAttention* / *PagedAttention*) amortiza el prefill a $O(1)$ entre ramas, obteniendo un costo total $O\!\left(L(n d^2 + n^2 d) + K L (T d^2 + (n T + T^2) d)\right)$ y una memoria pico $O\!\left(L(n + K T) d_{\text{kv}}\right)$.
+4. **Búsqueda por Haz Guiada por PRM (ancho $B$, factor de ramificación $M$, $m$ pasos):** Mantiene $B$ ramas KV activas, expande $B \cdot M$ candidatos por paso y poda mediante $r_\phi$, requiriendo $O(B \cdot M \cdot m)$ evaluaciones de paso con memoria activa acotada por $O(B L (n + T) d_{\text{kv}})$.
 
 ---
 
-## 4. Qué hace bien, qué falla y qué riesgos tiene
+## 3. Arquitectura de Sistemas e Implementación en Producción
 
-### Comparativa de métodos
+Los sistemas de razonamiento en producción desacoplan tres subsistemas ortogonales: (1) un **Motor de Caché KV con Prefijo Compartido** que evita recalcular el estado del prompt entre ramas paralelas; (2) un **Compilador de Máscaras Gramaticales** que precalcula transiciones del DFA en mapas de bits sobre $\mathcal{V}$ añadiendo $< 50\,\mu\text{s}$ por token; y (3) un **Orquestador de Búsqueda y Verificación** que coordina rollouts paralelos, puntuación paso a paso con PRM y detención temprana cuando el consenso supera un umbral estadístico.
 
-| Técnica | Coste de cómputo | Transparencia | Rigor lógico | Caso de uso ideal |
-| :--- | :--- | :--- | :--- | :--- |
-| **Directa (*Zero-Shot*)** | Mínimo (1×) | Nula (caja negra) | Bajo en lógica compleja | Resúmenes y traducción rápida |
-| **Cadena de Pensamiento (*CoT*)** | Moderado (2× a 4×) | Alta (pasos legibles) | Medio-alto en deducciones | Problemas de varios pasos |
-| **Autoconsistencia** | Alto (5× a 10×) | Alta (consenso modal) | Alto en respuestas cerradas | Matemáticas y tests cerrados |
-| **Árbol de Pensamientos (*ToT*)** | Muy alto (exploración múltiple) | Muy alta (árbol auditable) | Muy alto con rectificación | Planificación y juegos lógicos |
-| **Salidas Estructuradas** | Mínimo (1×) | Media (formato estricto) | Sintaxis garantizada al 100% | Conexión con APIs y SQL |
-| **Verificación por Pasos (*PRM*)** | Crítico (evaluación continua) | Máxima (nota por línea) | Óptimo para pruebas formales | Demostraciones y código crítico |
+A continuación se presenta una implementación de referencia en PyTorch que ejecuta muestreo núcleo con enmascaramiento gramatical y Autoconsistencia Ponderada por PRM con formas tensoriales explícitas.
 
-### Puntos débiles y precauciones
+```python
+from __future__ import annotations
+from collections import defaultdict
+from typing import Dict, List, Tuple
+import torch
+import torch.nn.functional as F
 
-1. **Racionalización engañosa (*unfaithful reasoning*):** El modelo puede llegar a una conclusión equivocada por un sesgo interno y luego inventar pasos intermedios aparentemente impecables para justificarla. La explicación no siempre refleja el cálculo real de la red.
-2. **Latencia y sobrecoste económico:** Multiplicar las ramas de pensamiento y verificar cada paso incrementa el tiempo de espera de milisegundos a decenas de segundos, multiplicando el consumo de servidores.
-3. **Inyecciones de prompt (*Prompt Injection*):** Si se incorporan datos externos no confiables (correos o páginas web), instrucciones ocultas pueden alterar el comportamiento del sistema. Las salidas estructuradas aseguran el formato, pero no impiden engaños en el significado.
+
+def constrained_nucleus_sample(
+    logits: torch.Tensor,          # Forma: (B, V)
+    valid_token_mask: torch.Tensor, # Forma: (B, V), bool (True = permitido por gramática)
+    temperature: float = 0.7,
+    top_p: float = 0.9,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Aplica enmascaramiento gramatical, escalado por temperatura y muestreo núcleo (top-p).
+
+    Retorna:
+        next_tokens: Forma (B, 1), IDs de tokens muestreados.
+        log_probs:   Forma (B, 1), log-probabilidades bajo la política restringida.
+    """
+    assert logits.ndim == 2 and valid_token_mask.shape == logits.shape
+    if temperature <= 0.0:
+        raise ValueError("La temperatura debe ser estrictamente positiva para muestreo estocástico.")
+
+    # 1. Aplicar máscara aditiva gramatical: tokens inválidos -> -inf
+    masked_logits = logits.masked_fill(~valid_token_mask, float("-inf"))  # (B, V)
+
+    # Verificar que ningún estado gramatical quede sin tokens válidos
+    has_valid = valid_token_mask.any(dim=-1, keepdim=True)                # (B, 1)
+    if not bool(has_valid.all()):
+        raise RuntimeError("Conjunto vacío de tokens válidos en decodificación restringida.")
+
+    scaled_logits = masked_logits / temperature                           # (B, V)
+    probs = F.softmax(scaled_logits, dim=-1)                              # (B, V)
+
+    # 2. Ordenar probabilidades descendentemente para truncamiento núcleo
+    sorted_probs, sorted_indices = torch.sort(probs, dim=-1, descending=True)  # (B, V)
+    cumulative_probs = torch.cumsum(sorted_probs, dim=-1)                      # (B, V)
+
+    # Retener tokens hasta incluir el primer token que cruza top_p
+    remove_mask = cumulative_probs > top_p                                # (B, V)
+    remove_mask[:, 1:] = remove_mask[:, :-1].clone()
+    remove_mask[:, 0] = False                                             # Conservar siempre el top-1
+
+    filtered_probs = sorted_probs.masked_fill(remove_mask, 0.0)           # (B, V)
+    filtered_probs = filtered_probs / filtered_probs.sum(dim=-1, keepdim=True)
+
+    # 3. Muestrear de la distribución truncada y mapear a índices del vocabulario
+    sampled_rank = torch.multinomial(filtered_probs, num_samples=1)       # (B, 1)
+    next_tokens = torch.gather(sorted_indices, dim=-1, index=sampled_rank)  # (B, 1)
+
+    log_probs_full = F.log_softmax(scaled_logits, dim=-1)                 # (B, V)
+    selected_log_probs = torch.gather(log_probs_full, dim=-1, index=next_tokens)  # (B, 1)
+    return next_tokens, selected_log_probs
+
+
+def prm_weighted_self_consistency(
+    step_rewards: torch.Tensor,    # Forma: (K, M), probabilidades PRM en (0, 1]
+    step_valid_mask: torch.Tensor, # Forma: (K, M), bool (True = paso activo, False = relleno)
+    extracted_answers: List[str],  # Longitud K
+    aggregation: str = "min",      # "min" o "prod"
+) -> Tuple[str, Dict[str, float]]:
+    """
+    Agrega K trayectorias Chain-of-Thought usando puntuaciones de un Modelo de Recompensa de Procesos.
+    Calcula la masa de probabilidad marginal ponderada por verificador para cada respuesta candidata.
+    """
+    K, M = step_rewards.shape
+    assert step_valid_mask.shape == (K, M)
+    assert len(extracted_answers) == K
+
+    eps = 1e-8
+    clamped = step_rewards.clamp(min=eps, max=1.0)                        # (K, M)
+
+    if aggregation == "min":
+        # Sustituir posiciones de relleno por +inf antes de tomar el mínimo por fila
+        masked_scores = clamped.masked_fill(~step_valid_mask, float("inf"))
+        trace_weights = masked_scores.min(dim=-1).values                  # (K,)
+    elif aggregation == "prod":
+        # Producto en espacio logarítmico para estabilidad numérica en trazas largas
+        log_scores = torch.log(clamped).masked_fill(~step_valid_mask, 0.0)
+        trace_weights = torch.exp(log_scores.sum(dim=-1))                 # (K,)
+    else:
+        raise ValueError(f"Modo de agregación no soportado: {aggregation}")
+
+    answer_scores: Dict[str, float] = defaultdict(float)
+    for ans, weight in zip(extracted_answers, trace_weights.tolist()):
+        answer_scores[ans] += weight
+
+    best_answer = max(answer_scores.items(), key=lambda kv: kv[1])[0]
+    total_mass = sum(answer_scores.values()) + eps
+    normalized_dist = {ans: sc / total_mass for ans, sc in answer_scores.items()}
+    return best_answer, normalized_dist
+```
+
+### Consideraciones de Ingeniería en Producción
+
+- **Caché de Prefijos y Memoria KV en Árbol:** Al ejecutar Autoconsistencia ($K \in [8, 64]$) o Árbol de Pensamientos, el empaquetado ingenuo duplica el prompt de sistema y los ejemplos *few-shot* $K$ veces en HBM. Motores como vLLM (*Automatic Prefix Caching*) y SGLang (*RadixAttention*) indexan los bloques KV en un árbol de prefijos, compartiendo páginas físicas entre ramas y reduciendo el consumo de memoria entre un 40% y un 80%.
+- **Compilación Gramatical de Latencia Nula:** Evaluar expresiones regulares o gramáticas libres de contexto sobre $V \approx 128{,}000$ tokens en cada paso genera un cuello de botella severo en CPU. Herramientas como Outlines y XGrammar precompilan los estados en máscaras de bits por vocabulario, solapando la consulta de máscara con la pasada en GPU.
+- **Detención Temprana Adaptativa:** Muestrear un $K=64$ fijo desperdicia cómputo en consultas fáciles donde los primeros 5 caminos coinciden por unanimidad. La consistencia adaptativa actualiza una distribución de Dirichlet a posteriori sobre las respuestas candidatas y detiene la generación en cuanto la probabilidad de que el líder sea la verdadera mayoría supera $1 - \alpha$ (p. ej., $99\%$), recortando el gasto promedio de tokens entre 3x y 5x sin degradar precisión.
 
 ---
 
-## 5. Temas relacionados
+## 4. Benchmarks Empíricos, Compromisos y Modos de Fallo
 
-- **Escalado en inferencia (*Test-Time Scaling*):** Modelos que usan aprendizaje por refuerzo para dedicar más tokens de razonamiento a resolver problemas difíciles.
-- **Arquitectura ReAct (*Reasoning + Acting*):** Fusión de cadenas de pensamiento con llamadas a herramientas externas.
-- **Modelos de Recompensa (ORM y PRM):** Redes evaluadoras que califican la veracidad de respuestas completas o de pasos individuales.
-- **Ajuste Fino (*Fine-Tuning*) vs. Aprendizaje en Contexto:** Comparación entre reentrenar conexiones neuronales o guiar la red mediante el texto de entrada.
+### Comparación de Paradigmas de Razonamiento en Inferencia
+
+| Método | Multiplicador de Cómputo (vs. Zero-Shot) | Memoria KV Pico | Requiere Verificador | Mejora Empírica (MATH / GSM8K / Planificación) | Régimen Óptimo |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Zero-Shot Directo | $1\times$ | $O(n)$ | No | Línea base | Clasificación, síntesis de recuperación |
+| Few-Shot ICL ($k=4\text{--}8$) | $1.2\times\text{--}2\times$ (prefill) | $O(n + k\bar{l})$ | No | Mejora moderada en formato y dominio | Adaptación estilística/esquema con pocos datos |
+| CoT Estándar | $3\times\text{--}10\times$ (decode) | $O(n + T)$ | No | Salto drástico en aritmética y lógica | Razonamiento multipaso general |
+| Autoconsistencia ($K=16\text{--}64$) | $K\times$ CoT | $O(n + K T)$ | No | $+5\text{ a }+18$ pts sobre CoT simple | Respuestas cerradas verificables |
+| Tree of Thoughts (BFS/DFS) | $10\times\text{--}100\times$ | $O(n + B T)$ | Autoeval. / Heurística | Resuelve acertijos con anticipación (Game of 24) | Búsqueda combinatoria y planificación |
+| Beam Search Guiado por PRM | $8\times\text{--}64\times$ | $O(n + B T)$ | Sí (PRM) | Supera modelos $14\times$ mayores en MATH | Matemáticas/código con verificadores de paso |
+| CoT Largo Entrenado por RL (o1/R1) | $10\times\text{--}100\times$ (secuencial) | $O(n + T_{\text{long}})$ | Integrado en política | Frontera en AIME, Olimpiadas y SWE | Autocorrección profunda en flujo único |
+
+> **Modo de fallo:** **Cadena de Pensamiento Infiel y Racionalización Post-Hoc.** Turpin et al. (2023) demostraron que los modelos de lenguaje producen con frecuencia trazas CoT fluidas y aparentemente coherentes que omiten deliberadamente sesgos presentes en el prompt (como el orden de las opciones o sugerencias sutiles del usuario). Por tanto, la traza emitida $z$ no garantiza fidelidad causal respecto al cómputo interno en el flujo residual; puede actuar como racionalización post-hoc y no como registro auditable.
+
+> **Modo de fallo:** **Distorsión Distribucional por Decodificación Estrictamente Restringida.** Tam et al. (2024) mostraron que imponer máscaras rígidas de esquema JSON *durante* la fase de razonamiento degrada la precisión analítica en benchmarks multipaso. Al restringir la sintaxis y suprimir espacio de borrador, la máscara distorsiona el proceso inferencial; en producción conviene separar el razonamiento libre ($z$) de una pasada final de extracción restringida ($y$).
+
+> **Modo de fallo:** **Fragilidad ante el Prompt y Sobre-Razonamiento (*Overthinking*).** La precisión del aprendizaje en contexto puede oscilar entre 10 y 30 puntos porcentuales ante perturbaciones semánticamente invariantes como el orden de los ejemplos, los delimitadores o las etiquetas (Zhao et al., 2021). En el extremo opuesto, asignar presupuestos excesivos de tokens a problemas sencillos induce *sobre-razonamiento*, donde el modelo duda de una derivación correcta inicial e introduce una contradicción espuria.
+
+### Fronteras Abiertas de Investigación
+
+1. **Razonamiento en Espacio Latente Continuo:** En lugar de proyectar cada paso intermedio hacia tokens discretos del vocabulario (lo cual impone un cuello de botella de $\log_2 V \approx 17$ bits por token), las arquitecturas emergentes retroalimentan estados ocultos continuos de la última capa directamente como embeddings de entrada durante múltiples ciclos recurrentes.
+2. **Enrutamiento Óptimo según Dificultad:** Estimar dinámicamente la dificultad $d(x)$ antes de generar para asignar la proporción óptima entre revisión secuencial y búsqueda paralela (Snell et al., 2024).
+3. **Integración con Verificadores Formales:** Acoplar generadores neuronales de CoT con demostradores automáticos de teoremas (Lean 4, Coq) y solucionadores SMT (Z3) para obtener recompensas de paso $r(x, z_{\le j}) \in \{0, 1\}$ matemáticamente sólidas en vez de heurísticas aprendidas.
+
+---
+
+## 5. Autoevaluación de Nivel Posgrado
+
+:::exercise Probabilidad de Votación Mayoritaria en Autoconsistencia y Cota de Hoeffding
+Suponga que un modelo de lenguaje genera trayectorias Chain-of-Thought independientes para un problema matemático de verificación binaria, donde cada trayectoria alcanza la respuesta correcta con probabilidad $p = 0.65$ y, en caso de error, produce una única respuesta incorrecta competidora con probabilidad $1 - p = 0.35$ (escenario de peor caso con error concentrado).
+1. Bajo este escenario de dos respuestas, calcule la probabilidad exacta de que la Autoconsistencia con $K = 5$ muestras seleccione la respuesta correcta.
+2. Usando la desigualdad de Hoeffding, derive una cota superior para la probabilidad de fallo en función de $K$ y $p > 0.5$, y halle el $K$ mínimo que garantiza una probabilidad de fallo $\le 0.01$ cuando $p = 0.65$.
+:::solution
+1. Sea $X \sim \operatorname{Binomial}(K, p)$ el número de trayectorias correctas en $K = 5$ muestras con $p = 0.65$ y $q = 1 - p = 0.35$. La votación mayoritaria acierta si y solo si $X \ge 3$:
+$$
+P(X \ge 3) = \binom{5}{3} p^3 q^2 + \binom{5}{4} p^4 q + \binom{5}{5} p^5.
+$$
+Evaluando cada término:
+- $\binom{5}{3} (0.65)^3 (0.35)^2 = 10 \times 0.274625 \times 0.1225 = 0.336415625$
+- $\binom{5}{4} (0.65)^4 (0.35)^1 = 5 \times 0.17850625 \times 0.35 = 0.3123859375$
+- $\binom{5}{5} (0.65)^5 = 1 \times 0.1160290625 = 0.1160290625$
+
+Sumando se obtiene $P(X \ge 3) \approx 0.7648$ (una ganancia de $+11.48$ puntos porcentuales frente a una sola muestra). Si los errores se dispersan entre múltiples respuestas incorrectas distintas, la precisión real es estrictamente mayor porque la respuesta correcta solo necesita pluralidad.
+
+2. La votación mayoritaria falla cuando $\bar{X}_K = \frac{1}{K}\sum_{i=1}^K X_i \le \frac{1}{2}$, equivalente a $\mathbb{E}[\bar{X}_K] - \bar{X}_K \ge p - \frac{1}{2}$. Como $X_i \in [0, 1]$, la desigualdad de Hoeffding establece:
+$$
+P\!\left(\bar{X}_K \le \frac{1}{2}\right) \le \exp\!\left(-2 K \left(p - \frac{1}{2}\right)^2\right).
+$$
+Exigiendo que la cota sea $\le \delta = 0.01$ con $p - 0.5 = 0.15$:
+$$
+-2 K (0.15)^2 \le \ln(0.01) \implies K \ge \frac{\ln(100)}{2 \times 0.0225} = \frac{4.6052}{0.045} \approx 102.34.
+$$
+Por tanto, $K = 103$ trayectorias garantizan una probabilidad de fallo inferior al $1\%$ bajo la cota conservadora de Hoeffding (la inversión binomial exacta requiere menos muestras, $K \approx 57$, pues Hoeffding no explota que la varianza $p(1-p)$ es menor que $1/4$).
+:::
+
+:::exercise Tasa de Concentración A Posteriori en el Aprendizaje en Contexto Bayesiano
+En el marco bayesiano de Xie et al. (2022), suponga dos conceptos latentes equiprobables $c_1, c_2$ con distribución a priori uniforme $P(c_1) = P(c_2) = 0.5$. Bajo el concepto verdadero $c_1$, las etiquetas binarias satisfacen $P(y=1 \mid x, c_1) = 0.8$; bajo el distractor $c_2$, $P(y=1 \mid x, c_2) = 0.4$ (asuma igual marginal $P(x \mid c)$).
+1. Calcule la razón logarítmica a posteriori esperada por ejemplo, $D_{\mathrm{KL}}(P(\cdot \mid c_1) \| P(\cdot \mid c_2))$.
+2. ¿Aproximadamente cuántas demostraciones i.i.d. $k$ se requieren en esperanza para que la probabilidad a posteriori $P(c_1 \mid S_k)$ supere $0.99$?
+:::solution
+1. Como $P(x \mid c_1) = P(x \mid c_2)$, la divergencia KL se reduce a la divergencia entre dos distribuciones de Bernoulli con parámetros $p_1 = 0.8$ y $p_2 = 0.4$:
+$$
+D_{\mathrm{KL}}(p_1 \,\|\, p_2) = 0.8 \ln\!\left(\frac{0.8}{0.4}\right) + 0.2 \ln\!\left(\frac{0.2}{0.6}\right) = 0.8 \ln(2) - 0.2 \ln(3).
+$$
+Usando $\ln(2) \approx 0.6931$ y $\ln(3) \approx 1.0986$:
+$$
+D_{\mathrm{KL}}(p_1 \,\|\, p_2) \approx 0.5545 - 0.2197 = 0.3348 \text{ nats por ejemplo.}
+$$
+2. Exigir $P(c_1 \mid S_k) \ge 0.99$ equivale a requerir una razón logarítmica de momios a posteriori:
+$$
+\log \frac{P(c_1 \mid S_k)}{P(c_2 \mid S_k)} \ge \ln\!\left(\frac{0.99}{0.01}\right) = \ln(99) \approx 4.5951 \text{ nats.}
+$$
+Dado que los log-momios a priori son $\ln(0.5/0.5) = 0$ y la razón logarítmica de verosimilitud esperada crece como $k \cdot D_{\mathrm{KL}}$, necesitamos:
+$$
+k \ge \frac{4.5951}{0.3348} \approx 13.72 \implies k = 14 \text{ demostraciones.}
+$$
+Obsérvese que si el modelo tiene una creencia a priori descalibrada (p. ej., $P(c_1) = 10^{-4}$ para un formato de tarea inusual), el $k$ necesario aumenta aditivamente en $\frac{\ln((1 - P(c_1))/P(c_1))}{D_{\mathrm{KL}}} \approx 27.5$, explicando por qué las tareas atípicas requieren sustancialmente más ejemplos en contexto.
+:::
+
+:::exercise Escalado de Memoria de Caché KV en Búsqueda en Árbol de Pensamientos
+Considere un Transformer de 70B parámetros con Atención de Consultas Agrupadas (GQA), $L = 80$ capas, $n_{\text{kv}} = 8$ cabezas clave-valor y dimensión por cabeza $d_h = 128$, almacenado en BF16 (2 bytes por elemento). Un prompt tiene $n = 2{,}048$ tokens y una búsqueda por haz guiada por PRM mantiene $B = 16$ ramas activas de razonamiento, cada una de longitud $T = 1{,}024$ tokens generados.
+1. Calcule la memoria total de caché KV en gigabytes (GB, base $10^9$ bytes) **sin** compartición de prefijo.
+2. Calcule la memoria **con** caché KV de prefijo compartido (almacenando una sola vez los $n = 2{,}048$ tokens del prompt) y determine el porcentaje de memoria ahorrado.
+:::solution
+Primero calculamos el costo de caché KV por token a través de todas las capas (factor 2 para tensores Key y Value, y 2 bytes por elemento en BF16):
+$$
+\text{Bytes/token} = 2 \times L \times n_{\text{kv}} \times d_h \times 2 = 2 \times 80 \times 8 \times 128 \times 2 = 327{,}680 \text{ bytes} \approx 0.3277 \text{ MB/token.}
+$$
+1. **Sin compartición de prefijo:** Cada una de las $B = 16$ ramas almacena $n + T = 2{,}048 + 1{,}024 = 3{,}072$ tokens:
+$$
+\text{Mem}_{\text{ingenua}} = 16 \times 3{,}072 \times 327{,}680 \text{ bytes} = 16{,}106{,}127{,}360 \text{ bytes} \approx 16.11 \text{ GB.}
+$$
+2. **Con caché KV de prefijo compartido:** El prompt ($2{,}048$ tokens) se almacena una sola vez y cada rama almacena únicamente sus $T = 1{,}024$ tokens divergentes:
+$$
+\text{Total de tokens} = 2{,}048 + 16 \times 1{,}024 = 18{,}432 \text{ tokens.}
+$$
+$$
+\text{Mem}_{\text{compartida}} = 18{,}432 \times 327{,}680 \text{ bytes} = 6{,}039{,}797{,}760 \text{ bytes} \approx 6.04 \text{ GB.}
+$$
+La reducción de memoria es:
+$$
+1 - \frac{18{,}432}{49{,}152} = 1 - 0.375 = 62.5\%.
+$$
+Compartir el prefijo libera más de 10 GB de HBM en una sola consulta, ampliando directamente el ancho de haz $B$ viable en aceleradores con memoria restringida.
+:::
+
+---
+
+## 6. Literatura Primaria y Referencias
+
+1. Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei, D. (2020). Language Models are Few-Shot Learners. *Advances in Neural Information Processing Systems (NeurIPS)*, 33, 1877–1901. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)
+2. Xie, S. M., Raghunathan, A., Liang, P., & Ma, T. (2022). An Explanation of In-context Learning as Implicit Bayesian Inference. *International Conference on Learning Representations (ICLR)*.
+3. Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 24824–24837. [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
+4. Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2022). Large Language Models are Zero-Shot Reasoners. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 22199–22213.
+5. Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., & Zhou, D. (2023). Self-Consistency Improves Chain of Thought Reasoning in Language Models. *International Conference on Learning Representations (ICLR)*.
+6. Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., & Narasimhan, K. (2023). Tree of Thoughts: Deliberate Problem Solving with Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 36. [arXiv:2305.10601](https://arxiv.org/abs/2305.10601)
+7. Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., & Cobbe, K. (2024). Let's Verify Step by Step. *International Conference on Learning Representations (ICLR)*.
+8. Feng, G., Zhang, B., Gu, Y., Ye, H., He, D., & Wang, L. (2023). Towards Revealing the Mystery behind Chain of Thought: A Theoretical Perspective. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
+9. Snell, C., Lee, J., Xu, K., & Kumar, A. (2024). Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters. *Preprint / ICLR 2025*.
+10. Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.

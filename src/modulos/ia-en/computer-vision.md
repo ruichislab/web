@@ -1,97 +1,338 @@
-# Computer Vision: How Machines Learn to See
+# Computer Vision: From Convolutional Networks to Vision Transformers and Real-Time Detection
 
-For a person, recognizing a coffee mug on a table is instantaneous. The eyes capture light, and the brain reconstructs shapes, distances, and colors immediately. For a computer, a photo is just a grid of numbers: thousands or millions of pixels with color values between 0 and 255. Computer vision is the branch of artificial intelligence that teaches machines to interpret those numbers so they can identify which objects are in a scene, where they are located, and where they are moving.
+Computer vision formalizes visual perception as a high-dimensional inverse inference problem: recovering structured semantic, geometric, and physical representations from raw photon-intensity arrays captured by optical sensors. Because natural images live on low-dimensional manifolds embedded within $\mathbb{R}^{C \times H \times W}$ while exhibiting severe nuisance variability across illumination, pose, scale, and occlusion, architectural inductive biases govern both sample efficiency and asymptotic performance. Over the past decade, the field has progressed from hand-engineered local descriptors to hierarchically equivariant Convolutional Neural Networks (CNNs), globally attentive Vision Transformers (ViTs), anchor-free single-stage detectors (YOLO), set-prediction transformers (DETR), and promptable foundation segmentation models (SAM).
 
-> **In short:** Computer vision turns matrices of numbers into visual perception, enabling computers to recognize objects, people, and motion in real time.
+> **Key Insight:** The central architectural axis in modern computer vision is the trade-off between **built-in geometric inductive bias** (spatial locality and translation equivariance in convolutions, optimal in low-to-medium data regimes) and **content-adaptive global routing** (self-attention over image patches, which scales superiorly with massive pretraining datasets and multimodal alignment).
 
-## 1. Where It Comes From and How to Understand It Easily
+---
 
-Think about how a child learns to see. A child does not measure a dog with a ruler; first comes contrast between light and shadow, then edges and curves, later textures such as fur, and finally the full silhouette.
+## 1. Historical Context & Formal Problem Statement
 
-For decades, engineers tried to program vision by hand using algorithms like SIFT (*Scale-Invariant Feature Transform*, David Lowe, 1999) or HOG (*Histogram of Oriented Gradients*, Navneet Dalal and Bill Triggs, 2005). Although they could detect corners under laboratory conditions, they failed whenever lighting shifted or an object rotated slightly.
+Early computational vision relied on hand-crafted multi-scale edge and gradient histograms such as SIFT (Lowe, 2004) and HOG (Dalal & Triggs, 2005) paired with linear support vector machines. Inspired by Hubel and Wiesel's (1959) discovery of simple and complex orientation-selective cells in the mammalian visual cortex, Fukushima's Neocognitron (1980) and LeCun et al.'s LeNet-5 (1998) introduced weight-shared convolutional filters trained end-to-end via backpropagation.
 
-The breakthrough came from neuroscience. Between 1959 and 1962, David Hubel and Torsten Wiesel discovered that mammalian visual neurons process information in a hierarchical cascade: simple cells detect oriented lines, and complex cells combine those responses to abstract contours. This hierarchy inspired Kunihiko Fukushima's Neocognitron (1980) and Yann LeCun's LeNet-5 network (1998) for reading digits on postal checks.
+The deep learning inflection arrived when Krizhevsky et al. (2012) trained AlexNet on GPUs over the ImageNet benchmark (1.2 million labeled images across 1,000 classes), cutting top-5 error by over 10 percentage points. Residual connections in ResNet (He et al., 2016) resolved optimization degradation in ultra-deep networks by enabling unobstructed gradient highways across hundreds of layers. In parallel, object detection shifted from multi-stage region proposals (R-CNN family) to single-pass dense regression in YOLO (Redmon et al., 2016) and end-to-end bipartite set matching in DETR (Carion et al., 2020). Dosovitskiy et al. (2021) then demonstrated that pure Vision Transformers (ViTs) operating on $16 \times 16$ image patches outperform CNNs when pretrained at scale, unifying vision backbones with large language models and enabling self-supervised foundation models such as DINOv2 and promptable segmentation models such as SAM (Kirillov et al., 2023).
 
-The decisive shift happened in 2012. At the ImageNet competition, Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton presented AlexNet. Instead of designing hand-crafted rules, they trained a deep neural network on over a million photos using graphics processing units (GPUs). The algorithm learned on its own which features to look for, cut the error rate nearly in half, and sparked the modern deep learning era.
+Formally, given an input image tensor $I \in \mathbb{R}^{C \times H \times W}$, core visual inference tasks are specified as:
 
-## 2. How It Works Under the Hood
+1. **Image Classification:** Learn $f_\theta: \mathbb{R}^{C \times H \times W} \to \Delta(\{1, \dots, K\})$ minimizing cross-entropy over class posteriors.
+2. **Object Detection:** Predict a variable-cardinality set $\hat{\mathcal{Y}} = \{(\hat{\mathbf{b}}_m, \hat{c}_m, \hat{s}_m)\}_{m=1}^M$, where $\hat{\mathbf{b}}_m = (x_c, y_c, w, h) \in [0, 1]^4$ parameterizes an axis-aligned bounding box, $\hat{c}_m$ is the semantic category, and $\hat{s}_m \in [0, 1]$ is the confidence score.
+3. **Dense Segmentation:** Produce a per-pixel label map $M \in \{1, \dots, K\}^{H \times W}$ (semantic segmentation) or a set of binary instance masks $\{M_m \in \{0, 1\}^{H \times W}\}_{m=1}^M$ (instance and panoptic segmentation).
 
-Modern computer vision solves complex tasks through five key innovations:
+---
 
-### Convolutional Neural Networks (CNNs)
-A convolutional network slides a mathematical filter (*kernel*), commonly 3×3 pixels, across the entire image. Like a magnifying glass sweeping over a canvas, it multiplies its values by the pixels it covers to highlight patterns: edges in early layers, textures in middle layers, and complex object parts in deeper layers. The output size is computed as:
+## 2. Mathematical Foundations & Formalism
 
-```text
-Output = floor((Input - Kernel + 2 × Padding) / Stride) + 1
-```
+### Notation Table
 
-Where *padding* adds zeros around the borders and *stride* defines how many pixels the filter jumps at each step.
+| Symbol | Space / Shape | Interpretation |
+| :--- | :--- | :--- |
+| $I$ | $\mathbb{R}^{C_{\text{in}} \times H \times W}$ | Input image or intermediate spatial feature map |
+| $K$ | $\mathbb{R}^{C_{\text{out}} \times C_{\text{in}} \times k_h \times k_w}$ | 2D convolutional filter bank |
+| $s, p, d$ | $\mathbb{Z}_{\ge 0}$ | Stride, zero-padding, and dilation rate |
+| $H_{\text{out}}, W_{\text{out}}$ | $\mathbb{Z}_{>0}$ | Output spatial height and width after convolution |
+| $P$ | $\mathbb{Z}_{>0}$ | Square patch side length in ViT (e.g., $P \in \{14, 16\}$) |
+| $N$ | $\mathbb{Z}_{>0}$ | Number of visual patch tokens, $N = HW / P^2$ |
+| $D$ | $\mathbb{Z}_{>0}$ | Embedding width of Transformer residual stream |
+| $\mathbf{E}, \mathbf{E}_{\text{pos}}$ | $\mathbb{R}^{(P^2 C) \times D},\, \mathbb{R}^{(N+1) \times D}$ | Patch linear projection and positional encoding matrices |
+| $B, B^*$ | $[0, W] \times [0, H]$ | Predicted and ground-truth bounding box regions |
+| $\text{IoU}(B, B^*)$ | $[0, 1]$ | Intersection-over-Union geometric overlap ratio |
 
-### ResNet and Skip Connections (2015)
-Stacking many layers caused vanishing gradients: the mathematical error signal weakened as it flowed backward during training. Kaiming He and Microsoft Research solved this with ResNet (*Residual Networks*), adding the original input to the output of each block (`y = F(x) + x`):
+### 2D Discrete Convolution, Equivariance, and Receptive Fields
+
+> **Definition:** Given an input feature tensor $I \in \mathbb{R}^{C_{\text{in}} \times H \times W}$ and kernel tensor $K \in \mathbb{R}^{C_{\text{out}} \times C_{\text{in}} \times k_h \times k_w}$ with stride $s$, padding $p$, and dilation $d$, the **2D discrete cross-correlation** (termed convolution in deep learning libraries) produces $Y = I * K \in \mathbb{R}^{C_{\text{out}} \times H_{\text{out}} \times W_{\text{out}}}$:
+> $$
+> Y[c_{\text{out}}, i, j] = b_{c_{\text{out}}} + \sum_{c=0}^{C_{\text{in}}-1} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K[c_{\text{out}}, c, u, v] \, I\big[c,\; s\cdot i + d\cdot u - p,\; s\cdot j + d\cdot v - p\big]
+> $$
+> with output spatial dimensions:
+> $$
+> H_{\text{out}} = \left\lfloor \frac{H + 2p - d(k_h - 1) - 1}{s} \right\rfloor + 1, \qquad W_{\text{out}} = \left\lfloor \frac{W + 2p - d(k_w - 1) - 1}{s} \right\rfloor + 1
+> $$
+
+> **Theorem (Translation Equivariance and Receptive Field Growth):** Let $(T_{\Delta} I)[c, y, x] = I[c, y - \Delta_y, x - \Delta_x]$ denote spatial translation by $\Delta = (\Delta_y, \Delta_x) \in \mathbb{Z}^2$ on an unbounded discrete grid. For unit stride ($s = 1$), 2D convolution is strictly translation-equivariant:
+> $$
+> (T_{\Delta} I) * K = T_{\Delta}(I * K)
+> $$
+> Furthermore, stacking $L$ convolutional layers with kernel sizes $k_l$ and strides $s_l$ yields a theoretical receptive field $r_L$ obeying the exact recurrence:
+> $$
+> r_l = r_{l-1} + (k_l - 1) \prod_{m=1}^{l-1} s_m, \qquad r_0 = 1
+> $$
+
+*Derivation.* Substituting $(T_{\Delta} I)$ into the unit-stride convolution sum gives:
+
+$$
+((T_{\Delta} I) * K)[c_{\text{out}}, i, j] = b_{c_{\text{out}}} + \sum_{c, u, v} K[c_{\text{out}}, c, u, v] \, I[c, (i - \Delta_y) + d u, (j - \Delta_x) + d v] = (I * K)[c_{\text{out}}, i - \Delta_y, j - \Delta_x]
+$$
+
+which equals $T_{\Delta}(I * K)$. Note that stride $s > 1$ breaks full integer equivariance down to a sub-lattice subgroup $s\mathbb{Z}^2$, while finite zero-padding introduces boundary artifacts that let deep CNNs encode implicit absolute position.
+
+### Vision Transformer (ViT) Patch Projection and Self-Attention
+
+A Vision Transformer dispenses with local convolutional kernels in favor of global pairwise interactions. First, an image $I \in \mathbb{R}^{C \times H \times W}$ is partitioned into $N = HW / P^2$ non-overlapping patches $\mathbf{x}_p^n \in \mathbb{R}^{P^2 C}$ for $n = 1, \dots, N$. A single linear projection $\mathbf{E} \in \mathbb{R}^{(P^2 C) \times D}$ (equivalently implemented as a 2D convolution with kernel size $P$ and stride $P$) maps each patch into the Transformer width $D$, prepends a learnable class token $\mathbf{x}_{\text{cls}} \in \mathbb{R}^{1 \times D}$, and injects positional structure $\mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}$:
+
+$$
+\mathbf{Z}_0 = \big[\, \mathbf{x}_{\text{cls}};\; \mathbf{x}_p^1 \mathbf{E};\; \mathbf{x}_p^2 \mathbf{E};\; \dots;\; \mathbf{x}_p^N \mathbf{E} \,\big] + \mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}
+$$
+
+Each of the $L$ Pre-Norm Transformer blocks updates $\mathbf{Z}_{\ell-1}$ via Multi-Head Self-Attention (MHSA) with $h$ heads ($d_h = D/h$) and a pointwise GELU MLP:
+
+$$
+\mathbf{Z}'_\ell = \mathbf{Z}_{\ell-1} + \operatorname{MHSA}\big(\operatorname{LN}(\mathbf{Z}_{\ell-1})\big), \qquad \mathbf{Z}_\ell = \mathbf{Z}'_\ell + \operatorname{MLP}\big(\operatorname{LN}(\mathbf{Z}'_\ell)\big)
+$$
+
+$$
+\operatorname{Attn}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_h}}\right)\mathbf{V}
+$$
+
+Because every token attends directly to all $N$ other tokens from layer $\ell = 1$, ViTs achieve a global receptive field immediately. Modern ViTs replace fixed learned 1D positional embeddings with **2D Rotary Position Embeddings (2D-RoPE)**, enabling graceful extrapolation to arbitrary aspect ratios and resolutions at inference time.
+
+### Object Detection Losses, Bipartite Matching, and Evaluation Metrics
+
+Dense object detectors optimize a composite loss combining bounding-box geometry and extreme class-imbalance classification:
+
+1. **Complete IoU (CIoU) Regression Loss:** Standard $\ell_1/\ell_2$ coordinate losses are scale-sensitive and decoupled from spatial overlap. Given predicted box $B = (x_c, y_c, w, h)$ and target $B^* = (x_c^*, y_c^*, w^*, h^*)$, define Intersection-over-Union $\text{IoU}(B, B^*) = \frac{|B \cap B^*|}{|B \cup B^*|}$. CIoU augments $1 - \text{IoU}$ with normalized center-distance and aspect-ratio consistency penalties:
+
+$$
+\mathcal{L}_{\text{CIoU}}(B, B^*) = 1 - \text{IoU}(B, B^*) + \frac{\rho^2(\mathbf{c}, \mathbf{c}^*)}{c_{\text{diag}}^2} + \alpha v
+$$
+
+where $\rho(\mathbf{c}, \mathbf{c}^*)$ is the Euclidean distance between box centers, $c_{\text{diag}}$ is the diagonal length of the smallest enclosing box covering $B \cup B^*$, $v = \frac{4}{\pi^2}\big(\arctan\frac{w^*}{h^*} - \arctan\frac{w}{h}\big)^2$, and $\alpha = \frac{v}{(1 - \text{IoU}) + v}$ (treated as a non-differentiated weighting coefficient).
+
+2. **Focal Loss:** Single-stage detectors evaluate $10^4$–$10^5$ spatial locations per image, nearly all background. Focal Loss down-weights easy negatives with a modulating factor $(1 - p_t)^\gamma$ ($\gamma \ge 0$):
+
+$$
+\mathcal{L}_{\text{FL}}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t), \qquad p_t = \begin{cases} p & \text{if } y = 1 \\ 1 - p & \text{if } y = 0 \end{cases}
+$$
+
+3. **Hungarian Bipartite Matching (DETR):** To eliminate hand-crafted anchors and greedy Non-Maximum Suppression (NMS), DETR predicts a fixed set of $M$ slots and finds the optimal permutation $\hat{\sigma} \in \mathfrak{S}_M$ aligning ground truth $y$ (padded with $\varnothing$ "no object") to predictions $\hat{y}$ via the Hungarian algorithm in $O(M^3)$ time:
+
+$$
+\hat{\sigma} = \arg\min_{\sigma \in \mathfrak{S}_M} \sum_{i=1}^{M} \mathcal{L}_{\text{match}}\big(y_i, \hat{y}_{\sigma(i)}\big)
+$$
+
+4. **Mean Average Precision (mAP):** For class $c$ and IoU threshold $\tau$, predictions are sorted by confidence to trace Precision $P(r)$ against Recall $r \in [0, 1]$. Average Precision integrates the monotonically interpolated precision envelope $\text{AP}_c(\tau) = \int_0^1 \max_{r' \ge r} P(r') \, dr$. Standard COCO evaluation averages across all classes and 10 IoU thresholds $\tau \in \{0.50, 0.55, \dots, 0.95\}$:
+
+$$
+\text{mAP}_{@[.50:.95]} = \frac{1}{10 \, |\mathcal{C}|} \sum_{c \in \mathcal{C}} \sum_{\tau \in \{0.50, \dots, 0.95\}} \text{AP}_c(\tau)
+$$
+
+### Asymptotic Complexity
+
+* **Standard 2D Convolution:** $O(H_{\text{out}} W_{\text{out}} C_{\text{in}} C_{\text{out}} k_h k_w)$ MACs (multiply-accumulate operations) and $O(C_{\text{in}} C_{\text{out}} k_h k_w)$ parameters. **Depthwise-separable convolution** (MobileNet/ConvNeXt) factorizes spatial and channel mixing into $O(H_{\text{out}} W_{\text{out}} C_{\text{in}} (k_h k_w + C_{\text{out}}))$, slashing FLOPs by a factor of $\frac{1}{C_{\text{out}}} + \frac{1}{k_h k_w}$.
+* **Vision Transformer Block:** Projections and MLP cost $O(N D^2)$, while self-attention costs $O(N^2 D)$ with $N = HW / P^2$. Consequently, global attention scales quadratically in image pixel area, i.e., $O((HW)^2 D / P^4)$. Hierarchical windowed architectures (Swin Transformer) restrict attention to local $W_s \times W_s$ windows, restoring linear scaling $O(N W_s^2 D)$ in pixel count.
+
+---
+
+## 3. Systems Architecture & Production Implementation
+
+High-throughput vision deployment exploits hardware-level data layout and kernel fusion. Modern GPU libraries (cuDNN, TensorRT) transform convolutions via either **implicit GEMM (`im2col`)** to saturate Tensor Cores or **Winograd minimal filtering** $F(2\times 2, 3\times 3)$, which reduces multiplications for $3 \times 3$ kernels by $2.25\times$ at the cost of slight numerical precision loss in FP16. Switching tensor memory layout from NCHW to **NHWC (`torch.channels_last`)** ensures contiguous channel vectors for vectorized loads. For ViTs, FlashAttention fuses $\mathbf{Q}\mathbf{K}^\top$ and softmax in SRAM to avoid materializing the $O(B h N^2)$ attention matrix in HBM.
+
+Below is a production-grade PyTorch implementation of a Vision Transformer patch encoder block alongside vectorized CIoU and Focal Loss modules used in anchor-free detectors.
 
 ```python
+import math
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
-class ResidualBlock(nn.Module):
-    def __init__(self, channels: int):
+
+class ViTEncoderBlock(nn.Module):
+    """Pre-Norm Vision Transformer block leveraging FlashAttention via SDPA."""
+
+    def __init__(self, embed_dim: int = 768, num_heads: int = 12, mlp_ratio: float = 4.0):
         super().__init__()
-        self.conv = nn.Sequential(
-            nn.Conv2d(channels, channels, 3, padding=1, bias=False),
-            nn.BatchNorm2d(channels),
-            nn.ReLU(inplace=True),
-            nn.Conv2d(channels, channels, 3, padding=1, bias=False),
-            nn.BatchNorm2d(channels)
+        assert embed_dim % num_heads == 0
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+
+        self.norm1 = nn.LayerNorm(embed_dim)
+        self.qkv = nn.Linear(embed_dim, 3 * embed_dim, bias=True)
+        self.proj = nn.Linear(embed_dim, embed_dim)
+
+        self.norm2 = nn.LayerNorm(embed_dim)
+        hidden = int(embed_dim * mlp_ratio)
+        self.mlp = nn.Sequential(
+            nn.Linear(embed_dim, hidden),
+            nn.GELU(),
+            nn.Linear(hidden, embed_dim),
         )
-        self.relu = nn.ReLU(inplace=True)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.relu(self.conv(x) + x)
+        # x: [B, N, D]
+        B, N, D = x.shape
+        qkv = self.qkv(self.norm1(x))                                # [B, N, 3*D]
+        qkv = qkv.reshape(B, N, 3, self.num_heads, self.head_dim)    # [B, N, 3, H, d_h]
+        q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(dim=0)           # each [B, H, N, d_h]
+
+        attn_out = F.scaled_dot_product_attention(q, k, v)           # [B, H, N, d_h]
+        attn_out = attn_out.transpose(1, 2).reshape(B, N, D)         # [B, N, D]
+        x = x + self.proj(attn_out)
+        x = x + self.mlp(self.norm2(x))
+        return x
+
+
+class PatchEmbed(nn.Module):
+    """Convert [B, C, H, W] image tensors into [B, N + 1, D] patch tokens."""
+
+    def __init__(self, img_size: int = 224, patch_size: int = 16, in_chans: int = 3, embed_dim: int = 768):
+        super().__init__()
+        assert img_size % patch_size == 0
+        num_patches = (img_size // patch_size) ** 2
+        self.proj = nn.Conv2d(in_chans, embed_dim, kernel_size=patch_size, stride=patch_size)
+        self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+        self.pos_embed = nn.Parameter(torch.randn(1, num_patches + 1, embed_dim) * 0.02)
+
+    def forward(self, img: torch.Tensor) -> torch.Tensor:
+        # img: [B, C, H, W]
+        tokens = self.proj(img).flatten(2).transpose(1, 2)           # [B, N, D]
+        cls = self.cls_token.expand(img.shape[0], -1, -1)            # [B, 1, D]
+        return torch.cat([cls, tokens], dim=1) + self.pos_embed      # [B, N + 1, D]
+
+
+def ciou_loss(
+    pred_xyxy: torch.Tensor,    # [M, 4] (x1, y1, x2, y2)
+    target_xyxy: torch.Tensor,  # [M, 4] (x1, y1, x2, y2)
+    eps: float = 1e-7,
+) -> torch.Tensor:
+    """Vectorized Complete IoU (CIoU) bounding-box regression loss."""
+    px1, py1, px2, py2 = pred_xyxy.unbind(dim=-1)
+    tx1, ty1, tx2, ty2 = target_xyxy.unbind(dim=-1)
+
+    inter_w = (torch.minimum(px2, tx2) - torch.maximum(px1, tx1)).clamp_min(0.0)
+    inter_h = (torch.minimum(py2, ty2) - torch.maximum(py1, ty1)).clamp_min(0.0)
+    inter = inter_w * inter_h                                        # [M]
+
+    pw, ph = (px2 - px1).clamp_min(eps), (py2 - py1).clamp_min(eps)
+    tw, th = (tx2 - tx1).clamp_min(eps), (ty2 - ty1).clamp_min(eps)
+    union = pw * ph + tw * th - inter + eps
+    iou = inter / union                                              # [M]
+
+    # Smallest enclosing box diagonal squared
+    cw = (torch.maximum(px2, tx2) - torch.minimum(px1, tx1)).clamp_min(eps)
+    ch = (torch.maximum(py2, ty2) - torch.minimum(py1, ty1)).clamp_min(eps)
+    c2 = cw.pow(2) + ch.pow(2) + eps
+
+    # Center distance squared
+    rho2 = ((px1 + px2 - tx1 - tx2).pow(2) + (py1 + py2 - ty1 - ty2).pow(2)) * 0.25
+
+    # Aspect-ratio consistency term
+    v = (4.0 / (math.pi ** 2)) * (torch.atan(tw / th) - torch.atan(pw / ph)).pow(2)
+    with torch.no_grad():
+        alpha = v / ((1.0 - iou) + v + eps)
+
+    return (1.0 - iou + rho2 / c2 + alpha * v).mean()
 ```
 
-If a layer adds no useful transformation, the network drives its weights toward zero and passes the signal through intact, making it possible to train stable networks with more than 100 layers.
+**Systems & Numerical Stability Notes:**
+* **Gradient Detachment of $\alpha$ in CIoU:** Notice `with torch.no_grad(): alpha = ...`. Treating $\alpha$ as a constant priority weight prevents explosive second-order aspect-ratio gradients when predicted boxes are nearly degenerate ($w \to 0$ or $h \to 0$).
+* **Edge Quantization (INT8):** ConvNets quantize cleanly to INT8 via post-training calibration because BatchNorm folds algebraically into convolution weights ($W' = \frac{\gamma}{\sqrt{\sigma^2 + \epsilon}} W$). ViTs often exhibit high-magnitude outlier channels in LayerNorm/MLP activations, requiring per-channel activation scaling or quantization-aware training (QAT).
 
-### Vision Transformers, or ViT (2020)
-Adapted by Alexey Dosovitskiy and Google Research, ViTs split an image into square patches (e.g., 16×16 pixels) and treat them like words using global self-attention:
+---
 
-```text
-Attention(Q, K, V) = softmax((Q × Kᵀ) / √d) × V
-```
+## 4. Empirical Benchmarks, Trade-offs & Failure Modes
 
-Every patch attends to every other patch simultaneously, capturing long-range relationships rather than being limited to neighboring pixels.
+| Architecture Family | Spatial Mixing | Receptive Field | Complexity (Resolution $H\times W$) | Typical Latency (T4/A100) | Primary Strength | Core Limitation |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **ResNet-50 / ConvNeXt** | $3\times 3$ / $7\times 7$ Conv | Local, grows with depth | $O(HW)$ | Very fast (1–3 ms) | Strong small-data sample efficiency; easy INT8 deployment | Limited long-range context without deep downsampling |
+| **ViT (B/16, L/14)** | Global MHSA | Global from Layer 1 | $O((HW)^2 / P^4)$ | Medium (scales quadratically) | Unmatched scaling laws; native multimodal fusion (CLIP, VLM) | Data-hungry; misses tiny objects under coarse patch sizes |
+| **Swin Transformer** | Shifted-window MHSA | Hierarchical pyramid | $O(HW \cdot W_s^2)$ | Fast-Medium | Drop-in multi-scale backbone for dense detection/segmentation | Complex shifted-window indexing kernels on edge NPUs |
+| **YOLO (v8 / v11)** | CSPDarknet + FPN + Anchor-free | Multi-scale FPN | $O(HW)$ | Ultra-fast (>100 FPS) | Real-time edge object detection with high mAP/latency ratio | Relies on NMS (except NMS-free dual-head variants); struggles on extreme occlusion |
+| **DETR / RT-DETR** | CNN/Hybrid + Transformer Decoder | Global + cross-attention | $O(N^2 + M N)$ | Fast (RT-DETR >70 FPS) | End-to-end Hungarian matching; eliminates NMS heuristics | Slower convergence without deformable attention & denoising queries |
+| **SAM (ViT-H + Mask Dec.)** | High-res ViT + prompt cross-attn | Global + fine mask head | Heavy encoder, lightweight decoder | Encoder ~50 ms; decoder <5 ms | Zero-shot promptable segmentation across arbitrary domains | Heavy image encoder; ambiguous boundaries require multi-mask disambiguation |
 
-### YOLO: Single-Pass Detection (2015-2016)
-Before YOLO (*You Only Look Once*, Joseph Redmon et al.), locating objects required evaluating hundreds of regions separately. YOLO predicts bounding boxes and class labels in a single pass, exceeding 45 frames per second on live video.
+> **Failure Mode:** **Texture Bias and Adversarial Fragility.** Geirhos et al. (2019) showed that ImageNet-trained CNNs heavily prioritize local high-frequency texture over global object silhouette (classifying a cat silhouette filled with elephant skin texture as an elephant). Closely related, neural classifiers remain vulnerable to imperceptible norm-bounded adversarial perturbations $\delta$ ($\|\delta\|_\infty \le 8/255$) constructed via Projected Gradient Descent (PGD), exploiting non-robust high-frequency directions aligned with class boundaries. ViTs exhibit measurably stronger shape bias than CNNs, yet still require adversarial training or randomized smoothing for formal certified robustness.
 
-### SAM: Segment Anything (2023)
-Introduced by Meta AI in 2023, SAM (*Segment Anything Model*) splits visual segmentation in two: a heavy encoder that analyzes the image once, and a fast interactive decoder that traces any silhouette pixel by pixel in under 50 milliseconds after receiving a click or bounding box.
+> **Failure Mode:** **Aliasing and Broken Shift Invariance.** Although continuous convolution is translation-equivariant, strided convolutions and max-pooling ($s = 2$) violate the Nyquist-Shannon sampling theorem whenever feature maps contain spatial frequencies above half the sampling rate. Zhang (2019) demonstrated that shifting an input image by a single pixel can flip the top-1 class prediction in standard ResNets up to 10% of the time. Inserting anti-aliasing low-pass BlurPool kernels prior to downsampling restores shift consistency.
 
-## 3. Where It Is Used Today in the Real World
+> **Failure Mode:** **Patchification Resolution Bottleneck for Small Objects.** In a standard ViT with $P = 16$, an object occupying $12 \times 12$ pixels in a $1024 \times 1024$ aerial or medical image collapses into a fraction of a single patch token, destroying fine-grained localization. Production vision-language and medical pipelines mitigate this via dynamic high-resolution tiling (splitting images into overlapping crops plus a global thumbnail) or hybrid convolutional stems feeding multi-scale Feature Pyramid Networks (FPNs).
 
-- **Assisted medicine:** Detecting retinopathy in retinal scans, locating nodules, and outlining tumors in biopsies.
-- **Autonomous vehicles:** Cameras running YOLO to track pedestrians, cyclists, and traffic lanes at over 60 frames per second.
-- **Industrial inspection:** Factory quality control to detect microscopic defects in circuit boards and packaging.
-- **Precision agriculture:** Drones equipped with Vision Transformers to spot weeds and optimize fertilizer use across crops.
+**Open Research Frontiers:** The frontier of computer vision is converging around **self-supervised world representations** (DINOv2, I-JEPA) that learn dense geometric and semantic features without text supervision, **native-resolution architectures** (NaViT with 2D-RoPE) that eliminate destructive resizing and aspect-ratio distortion, and **feed-forward 3D spatial reconstruction** (unifying 3D Gaussian Splatting and transformer depth/pose estimation) to bridge 2D perception with embodied physical interaction.
 
-## 4. What It Does Well, Where It Fails, and What Risks It Poses
+---
 
-| Approach / Model | What it does well | Where it fails | Ideal application |
-| :--- | :--- | :--- | :--- |
-| **Traditional CNNs** | Efficient with few photos and low compute. | Receptive field limited to local neighborhoods. | Sensors and lightweight mobile devices. |
-| **ResNet** | Trains very deep networks without instability. | High memory usage during training. | General-purpose visual backbone. |
-| **Vision Transformers** | Captures global relationships across distant regions. | Quadratic cost; demands large datasets. | Foundation models and multimodal systems. |
-| **YOLO** | Ultra-fast real-time inference in a single pass. | Can miss tiny or tightly clustered objects. | Traffic cameras, drones, and robotics. |
-| **SAM** | Interactively segments any object. | Heavy initial encoder; does not classify categories. | Data annotation and photo editing. |
+## 5. Graduate Seminar Self-Check
 
-### Risks and Critical Considerations
-- **Adversarial attacks:** Subtle perturbations to specific pixels can trick a network into mistaking a stop sign for a speed-limit sign.
-- **Demographic bias:** Training facial systems on unrepresentative datasets produces higher error rates for darker-skinned individuals and women.
-- **Biometric surveillance:** Unconsented facial tracking in public spaces threatens privacy; accordingly, the European Union AI Act (2024) prohibits indiscriminate real-time biometric identification in public areas.
+:::exercise Receptive Field and Compute Efficiency of Stacked Small Kernels
+Compare a single $5 \times 5$ standard 2D convolution against two stacked $3 \times 3$ standard 2D convolutions (both with stride $s = 1$, dilation $d = 1$, same-padding, and $C_{\text{in}} = C_{\text{out}} = C$ channels):
+1. Verify using the receptive field recurrence that both achieve the exact same spatial receptive field.
+2. Compute the exact ratio of parameters and FLOPs between the two designs.
+3. If the two $3 \times 3$ layers are replaced by depthwise-separable $3 \times 3$ blocks for $C = 256$, what fraction of the single $5 \times 5$ convolution's parameters remain?
+:::solution
+1. **Receptive field verification:**
+   * Single $5 \times 5$ layer ($k_1 = 5, s_1 = 1$): $r_1 = 1 + (5 - 1) \cdot 1 = 5$.
+   * Two stacked $3 \times 3$ layers ($k_1 = k_2 = 3, s_1 = s_2 = 1$):
+     $$
+     r_1 = 1 + (3 - 1) \cdot 1 = 3, \qquad r_2 = 3 + (3 - 1) \cdot (1) = 5
+     $$
+   Both attain an identical $5 \times 5$ spatial receptive field, while the stacked version injects an extra nonlinearity between layers.
 
-## 5. Related Topics
+2. **Parameter and FLOPs ratio:**
+   Ignoring biases, a single $5 \times 5$ layer has $25 C^2$ parameters and $25 H W C^2$ MACs. Two $3 \times 3$ layers have $2 \times 9 C^2 = 18 C^2$ parameters and $18 H W C^2$ MACs. The ratio is:
+   $$
+   \frac{18 C^2}{25 C^2} = 0.72
+   $$
+   Stacking two $3 \times 3$ kernels reduces both parameter count and compute by **28%** while increasing representational expressivity.
 
-- **Vision-Language Models (VLMs):** Networks such as GPT-4o and Gemini that combine vision and language to reason over images.
-- **Diffusion Models:** Generative algorithms (Stable Diffusion, Midjourney) that produce images from text.
-- **Self-Supervised Learning (DINO, MAE):** Methods that train networks by masking parts of an image and asking the model to reconstruct them without human labels.
-- **Semantic and Instance Segmentation:** Techniques for classifying scenes pixel by pixel or distinguishing each individual object.
+3. **Depthwise-separable reduction at $C = 256$:**
+   Each depthwise-separable $3 \times 3$ block requires $9 C$ (depthwise) $+ C^2$ (pointwise $1 \times 1$) parameters. Two blocks require $2(9C + C^2)$ parameters. Relative to $25 C^2$:
+   $$
+   \frac{2(9 C + C^2)}{25 C^2} = \frac{2}{25}\left(\frac{9}{256} + 1\right) \approx 0.0828
+   $$
+   Only **8.28%** of the original $5 \times 5$ parameter budget remains—an over $12\times$ reduction.
+:::
+
+:::exercise Quadratic Resolution Scaling in Vision Transformers
+Consider a ViT-Base encoder ($D = 768$, patch size $P = 16$, ignoring the single `[CLS]` token for simplicity) processing an image whose height and width are doubled from $224 \times 224$ to $448 \times 448$.
+1. By what factor does the token count $N$ increase?
+2. Compute the scaling factor for (a) the linear projection/MLP FLOPs ($O(N D^2)$) and (b) the attention score matrix $\mathbf{Q}\mathbf{K}^\top$ FLOPs ($O(N^2 D)$).
+3. Calculate the exact attention-matrix memory footprint (in MB, FP16, batch size $B = 1$, $h = 12$ heads) if materialized naively without FlashAttention at $448 \times 448$ versus $1024 \times 1024$.
+:::solution
+1. **Token count scaling:**
+   At $224 \times 224$: $N_1 = (224 / 16)^2 = 14^2 = 196$.
+   At $448 \times 448$: $N_2 = (448 / 16)^2 = 28^2 = 784$.
+   Doubling both spatial dimensions increases $N$ by a factor of $4\times$.
+
+2. **FLOPs scaling:**
+   * Linear/MLP projections scale linearly in $N$: **$4\times$ increase**.
+   * Pairwise self-attention ($\mathbf{Q}\mathbf{K}^\top$ and $\mathbf{A}\mathbf{V}$) scales as $N^2$: **$4^2 = 16\times$ increase**.
+
+3. **Naive attention matrix memory (FP16 = 2 bytes/element):**
+   The materialized attention tensor has shape $[B, h, N, N]$, occupying $2 B h N^2$ bytes.
+   * At $448 \times 448$ ($N = 784$): $2 \times 1 \times 12 \times 784^2 \approx 1.475 \times 10^7\text{ bytes} \approx 14.07\text{ MB}$ per layer.
+   * At $1024 \times 1024$ ($N = 64^2 = 4096$): $2 \times 1 \times 12 \times 4096^2 = 4.0265 \times 10^8\text{ bytes} \approx 384.0\text{ MB}$ per layer (over $4.6\text{ GB}$ across 12 layers for $B = 1$ alone). This illustrates why IO-aware tiled FlashAttention (which reduces attention memory from $O(N^2)$ to $O(N)$) is mandatory for high-resolution ViTs.
+:::
+
+:::exercise Vanishing Gradients of Plain IoU Loss on Disjoint Boxes
+Consider a predicted bounding box $B = [0, 0, 2, 2]$ and ground-truth box $B^* = [4, 0, 6, 2]$ (given in $(x_1, y_1, x_2, y_2)$ coordinates).
+1. Compute $\mathcal{L}_{\text{IoU}}(B, B^*) = 1 - \text{IoU}(B, B^*)$ and its gradient $\nabla_B \mathcal{L}_{\text{IoU}}$. Why does optimization stall?
+2. Compute the exact value of $\mathcal{L}_{\text{CIoU}}(B, B^*)$ and show explicitly why it produces a non-zero restorative gradient pulling $B$ toward $B^*$.
+:::solution
+1. **Plain IoU Loss:**
+   Because $x_2 = 2 < x_1^* = 4$, the intersection $|B \cap B^*| = 0$, so $\text{IoU}(B, B^*) = 0$ and $\mathcal{L}_{\text{IoU}} = 1$. Moreover, for any infinitesimal perturbation of $B$ that remains disjoint from $B^*$, the intersection stays identically zero, yielding:
+   $$
+   \nabla_B \mathcal{L}_{\text{IoU}} = \mathbf{0}
+   $$
+   Thus, standard IoU loss gives zero directional signal whenever boxes do not overlap, stalling localization of early-stage predictions.
+
+2. **CIoU Loss:**
+   * Centers: $\mathbf{c} = (1, 1)$ and $\mathbf{c}^* = (5, 1)$, so $\rho^2(\mathbf{c}, \mathbf{c}^*) = (5 - 1)^2 + (1 - 1)^2 = 16$.
+   * Smallest enclosing box: $[0, 0, 6, 2]$, with width $c_w = 6$ and height $c_h = 2$, so $c_{\text{diag}}^2 = 6^2 + 2^2 = 40$.
+   * Aspect ratios: both boxes are $2 \times 2$ squares, so $w/h = w^*/h^* = 1 \implies v = 0$ and $\alpha v = 0$.
+   * Therefore:
+     $$
+     \mathcal{L}_{\text{CIoU}}(B, B^*) = 1 - 0 + \frac{16}{40} + 0 = 1.4
+     $$
+   Differentiating the distance ratio $\frac{\rho^2(\mathbf{c}, \mathbf{c}^*)}{c_{\text{diag}}^2}$ with respect to $x_c$ (holding $c_{\text{diag}}$ or including its variation as $B$ moves right) produces a strictly negative derivative $\frac{\partial \mathcal{L}_{\text{CIoU}}}{\partial x_c} < 0$, so gradient descent immediately shifts $B$ rightward toward $B^*$ until overlap is established.
+:::
+
+---
+
+## 6. Primary Literature & Peer-Reviewed References
+
+1. **LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P.** (1998). Gradient-based learning applied to document recognition. *Proceedings of the IEEE*, 86(11), 2278–2324.
+2. **Krizhevsky, A., Sutskever, I., & Hinton, G. E.** (2012). ImageNet classification with deep convolutional neural networks. *Advances in Neural Information Processing Systems (NeurIPS)*, 25, 1097–1105.
+3. **He, K., Zhang, X., Ren, S., & Sun, J.** (2016). Deep residual learning for image recognition. *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 770–778. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385).
+4. **Redmon, J., Divvala, S., Girshick, R., & Farhadi, A.** (2016). You only look once: Unified, real-time object detection. *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 779–788.
+5. **Lin, T.-Y., Goyal, P., Girshick, R., He, K., & Dollár, P.** (2017). Focal loss for dense object detection. *IEEE/CVF International Conference on Computer Vision (ICCV)*, 2980–2988.
+6. **Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., & Zagoruyko, S.** (2020). End-to-end object detection with transformers. *European Conference on Computer Vision (ECCV)*, 213–229.
+7. **Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., ... & Houlsby, N.** (2021). An image is worth 16x16 words: Transformers for image recognition at scale. *International Conference on Learning Representations (ICLR)*. [arXiv:2010.11929](https://arxiv.org/abs/2010.11929).
+8. **Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., ... & Girshick, R.** (2023). Segment anything. *IEEE/CVF International Conference on Computer Vision (ICCV)*, 4015–4026.

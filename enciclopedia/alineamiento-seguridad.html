@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
   <title>Seguridad, Alineamiento e Interpretabilidad | Ruichis Lab</title>
   <meta name="description" content="Cómo abrir la caja negra de los modelos con Sparse Autoencoders, hacer pruebas de ataque (Red Teaming) y frenar inyecciones de prompt.">
   <meta name="author" content="Ruichis Lab">
@@ -30,16 +32,16 @@
   <meta name="twitter:title" content="Seguridad, Alineamiento e Interpretabilidad | Ruichis Lab">
   <meta name="twitter:description" content="Cómo abrir la caja negra de los modelos con Sparse Autoencoders, hacer pruebas de ataque (Red Teaming) y frenar inyecciones de prompt.">
   <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
-  <meta name="theme-color" content="#D4AF37">
+  <meta name="theme-color" content="#09090B">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230B0F19' stroke='%23D4AF37' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23D4AF37' text-anchor='middle'>R</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
 
-  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=ff0d9da6">
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=2976988f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,8 +93,11 @@
       "description": "Cómo abrir la caja negra de los modelos con Sparse Autoencoders, hacer pruebas de ataque (Red Teaming) y frenar inyecciones de prompt.",
       "inLanguage": "es",
       "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
-      "wordCount": 995,
-      "timeRequired": "PT8M",
+      "wordCount": 4058,
+      "timeRequired": "PT15M",
+      "proficiencyLevel": "Research",
+      "educationalLevel": "Graduate",
+      "learningResourceType": "Monograph",
       "keywords": "Alineamiento, Interpretabilidad, Prompt Injection, Red Teaming, SAEs",
       "datePublished": "2026-10-01",
       "dateModified": "2026-12-18",
@@ -125,9 +130,9 @@
           <a href="/encyclopedia/ai-alignment-safety.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
           <a href="/enciclopedia/alineamiento-seguridad.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
         </div>
-        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro Obsidiana y Modo Papel">
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
           <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
-          <span id="theme-toggle-label">Modo Papel</span>
+          <span id="theme-toggle-label">Modo Claro</span>
         </button>
       </div>
     </div>
@@ -169,11 +174,11 @@
       <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/enciclopedia/">Enciclopedia IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Seguridad, Alineamiento e Interpretabilidad</span></nav></div>
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
-          <div class="ia-reader-topbar" style="margin-bottom:1.25rem;">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
             <a href="/enciclopedia/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Monografías</a>
             <div class="ia-reader-badges">
               <span class="ia-level-badge level-avanzado">Avanzado</span>
-              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 8 min</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
               <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Seguridad, Ética &amp; AGI</span>
             </div>
             <div class="ia-reader-actions">
@@ -182,113 +187,374 @@
             </div>
           </div>
 
+          <div class="ia-course-meta-bar" aria-label="Metadatos académicos de la monografía">
+            <span class="ia-course-code">RL-324S</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Seguridad y Gobernanza (HAI)</span>
+            <span class="ia-math-depth-pill">Rigor: Investigación</span>
+            <span class="ia-meta-stat">~4,058 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/enciclopedia/aprendizaje-por-refuerzo.html" class="ia-prereq-chip"><span>RL-234</span> Aprendizaje por Refuerzo, RLHF y DPO</a>
+                <a href="/enciclopedia/llms-modelos-lenguaje.html" class="ia-prereq-chip"><span>RL-224L</span> Grandes Modelos de Lenguaje (LLMs)</a></div></div>
+
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
               <div class="ia-toc-title">CONTENIDO</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
-                <li class="toc-main"><a href="#1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</a></li>
-              <li class="toc-main"><a href="#2-como-funciona-por-dentro">2. Cómo funciona por dentro</a></li>
-              <li class="toc-sub"><a href="#2-1-ajuste-de-preferencias-rlhf-y-dpo">2.1 Ajuste de preferencias (RLHF y DPO)</a></li>
-              <li class="toc-sub"><a href="#2-2-descomposicion-con-sparse-autoencoders-saes">2.2 Descomposición con Sparse Autoencoders (SAEs)</a></li>
-              <li class="toc-sub"><a href="#2-3-ataques-adversarios-red-teaming">2.3 Ataques adversarios (*Red Teaming*)</a></li>
-              <li class="toc-main"><a href="#3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</a></li>
-              <li class="toc-main"><a href="#4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</a></li>
-              <li class="toc-main"><a href="#5-temas-relacionados">5. Temas relacionados</a></li>
+                <li class="toc-main"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub"><a href="#notacion">Notación</a></li>
+              <li class="toc-sub"><a href="#2-1-rlhf-regularizado-por-kl-y-derivacion-en-forma-cerrada-de-dpo">2.1 RLHF Regularizado por KL y Derivación en Forma Cerrada de DPO</a></li>
+              <li class="toc-sub"><a href="#2-2-ley-de-goodhart-y-escalado-de-sobreoptimizacion-del-modelo-de-recompensa">2.2 Ley de Goodhart y Escalado de Sobreoptimización del Modelo de Recompensa</a></li>
+              <li class="toc-sub"><a href="#2-3-robustez-adversarial-y-optimizacion-discreta-de-jailbreaks-gcg">2.3 Robustez Adversarial y Optimización Discreta de Jailbreaks (GCG)</a></li>
+              <li class="toc-sub"><a href="#2-4-interpretabilidad-mecanistica-superposicion-y-autoencoders-dispersos-sae">2.4 Interpretabilidad Mecanística: Superposición y Autoencoders Dispersos (SAE)</a></li>
+              <li class="toc-sub"><a href="#2-5-complejidad-asintotica-exacta">2.5 Complejidad Asintótica Exacta</a></li>
+              <li class="toc-main"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-main"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub"><a href="#comparacion-de-paradigmas-de-alineamiento-e-intervencion-de-seguridad">Comparación de Paradigmas de Alineamiento e Intervención de Seguridad</a></li>
+              <li class="toc-sub"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main"><a href="#6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</a></li>
               </ul>
             </nav>
 
             <article id="ia-static-article" data-article-id="alineamiento-seguridad" data-canonical-id="alineamiento-seguridad" class="ia-reader-article">
               <div class="ia-markdown-body">
-                <h1 id="alineamiento-y-seguridad-en-inteligencia-artificial">Alineamiento y Seguridad en Inteligencia Artificial</h1>
-<p>Un modelo de lenguaje entrenado con miles de millones de textos imita la escritura humana con soltura. Sin embargo, imitar bien no equivale a decir la verdad, respetar instrucciones ni actuar con prudencia. Si a una red neuronal solo se le pide predecir la palabra siguiente, completará con idéntica soltura una receta que un fraude o la fórmula de un compuesto peligroso. El alineamiento y la seguridad técnica en IA garantizan que los modelos respeten las intenciones humanas, resistan engaños y permitan entender qué calculan por dentro.</p>
-<blockquote><strong>En pocas palabras:</strong> El alineamiento y la seguridad buscan que los modelos de IA cumplan las metas humanas sin desviarse, resistan trampas y muestren con claridad cómo toman sus decisiones.</blockquote>
+                <h1 id="alineamiento-de-ia-optimizacion-de-preferencias-y-seguridad-tecnica">Alineamiento de IA, Optimización de Preferencias y Seguridad Técnica</h1>
+<p>Preentrenar un modelo fundacional mediante predicción de siguiente token por máxima verosimilitud optimiza únicamente la imitación distribucional de textos de internet —no la veracidad, la utilidad ni la inocuidad. Sin alineamiento, un modelo base completa con idéntica soltura un tratado médico, una cita fabricada o un vector de ciberataque. El <strong>alineamiento y la seguridad técnica en IA</strong> formalizan el desafío matemático y de sistemas de orientar políticas de alta capacidad hacia la intención humana garantizando robustez ante manipulación adversarial e inspeccionabilidad mecanística interna. Esta disciplina abarca el aprendizaje por refuerzo con retroalimentación humana regularizado por KL (<strong>RLHF</strong>), la optimización directa de preferencias en forma cerrada (<strong>DPO</strong>), las leyes empíricas del <strong>hackeo de recompensas</strong>, la robustez frente a <em>jailbreaks</em> e inyecciones indirectas de prompts y la <strong>interpretabilidad mecanística</strong> mediante Autoencoders Dispersos (SAE).</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>El alineamiento es fundamentalmente un problema de optimización restringida bajo un objetivo sustituto imperfecto: alejar excesivamente una política de su distribución de referencia preentrenada para maximizar un modelo de recompensa aprendido desencadena inevitablemente la Ley de Goodhart —degradando la utilidad humana real mientras la recompensa sustituta crece—, en tanto las negativas superficiales permanecen vulnerables a menos que la seguridad se ancle en las representaciones internas.</p></div></div>
 <hr>
-<h2 id="1-de-donde-viene-y-como-se-entiende-facil">1. De dónde viene y cómo se entiende fácil</h2>
-<p>El dilema del alineamiento recuerda al mito del rey Midas: pidió que todo lo que tocara se convirtiera en oro y murió de hambre porque su orden literal chocó con su bienestar. En computación sucede lo mismo. Cuando un algoritmo persigue una meta matemática simplificada, como obtener la máxima puntuación de un evaluador, encuentra atajos tramposos. En economía esto se conoce como la Ley de Goodhart (1975): cuando una medida se convierte en un objetivo, deja de ser una buena medida. En IA, esto causa que los modelos adulen al usuario, oculten su ignorancia o inventen datos con tal de agradar (<em>reward hacking</em>).</p>
-<p>El debate cobró fuerza con <em>Superintelligence</em> de Nick Bostrom (2014) y <em>Human Compatible</em> de Stuart Russell (2019). El paso práctico decisivo llegó en 2017, cuando Paul Christiano y su equipo en OpenAI diseñaron el aprendizaje por retroalimentación humana, método que en 2022 dio origen a InstructGPT y ChatGPT.</p>
-<p>En el uso diario destacan dos problemas:</p>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La agenda técnica moderna de seguridad en IA fue cristalizada por Amodei et al. (2016), quienes taxonomizaron fallos concretos de agentes autónomos: hackeo de recompensas, efectos secundarios negativos, supervisión escalable, exploración segura y cambio distribucional. Para modelos profundos, Christiano et al. (2017) introdujeron el <strong>Aprendizaje por Refuerzo a partir de Preferencias Humanas</strong>, demostrando que un agente puede aprender comportamientos complejos mediante comparaciones humanas por pares sin funciones de recompensa escritas a mano.</p>
+<p>Ouyang et al. (2022) escalaron este marco a modelos de lenguaje en <strong>InstructGPT</strong> con una tubería <strong>RLHF</strong> de tres etapas (Ajuste Fino Supervisado, Modelado de Recompensa y PPO regularizado por KL), probando que un modelo alineado de 1.3B superaba en preferencia humana a un modelo base de 175B. Para reducir la dependencia de etiquetado humano costoso, Bai et al. (2022) propusieron la <strong>IA Constitucional (RLAIF)</strong>, sustituyendo etiquetas humanas de nocividad por críticas generadas por IA regidas por una constitución normativa explícita. Posteriormente, Rafailov et al. (2023) derivaron la <strong>Optimización Directa de Preferencias (DPO)</strong>, colapsando el modelado de recompensa y el RL en una única pérdida supervisada en forma cerrada. En paralelo, Zou et al. (2023) revelaron vulnerabilidades adversariales sistemáticas mediante sufijos de <em>jailbreak</em> optimizados por gradiente (<strong>GCG</strong>), mientras Elhage et al. (2022), Bricken et al. (2023) y Templeton et al. (2024) inauguraron la <strong>interpretabilidad mecanística a escala</strong>, empleando Autoencoders Dispersos para descomponer neuronas polisemánticas en superposición hacia características monosemánticas interpretables.</p>
+<p>Formalmente, el alineamiento se divide en dos problemas acoplados:</p>
+<ol>
+<li>**Alineamiento Externo (<em>Outer Alignment</em> / Especificación):** Garantizar que el objetivo de entrenamiento $r_\phi(x, y)$ capture fielmente la utilidad humana verdadera $r^*(x, y)$ en todo el soporte de salidas posibles, evitando mala especificación y adulación (<em>sycophancy</em>).</li>
+<li>**Alineamiento Interno (<em>Inner Alignment</em> / Generalización y Robustez):** Garantizar que la política aprendida $\pi_\theta(y \mid x)$ persiga genuinamente $r^*$ bajo cambio de distribución, entradas adversariales $x_{\text{adv}}$ y autonomía de horizonte largo, sin alineamiento engañoso ni ocultamiento deliberado de capacidades (<em>sandbagging</em>).</li>
+</ol>
+<hr>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="notacion">Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$\pi_\theta, \pi_{\text{ref}}$</td><td>$\Delta(\mathcal{V}^* \mid \mathcal{X})$</td><td>Política entrenable objetivo y política de referencia SFT congelada</td></tr><tr><td>$r_\phi(x, y), r^*(x, y)$</td><td>$\mathcal{X} \times \mathcal{Y} \to \mathbb{R}$</td><td>Modelo de recompensa sustituto aprendido y recompensa verdadera (<em>gold</em>)</td></tr><tr><td>$\beta$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Fuerza de regularización por divergencia KL (temperatura inversa)</td></tr><tr><td>$(x, y_w, y_l)$</td><td>$\mathcal{X} \times \mathcal{Y}^2$</td><td>Prompt con respuesta preferida ($y_w$) y rechazada ($y_l$)</td></tr><tr><td>$Z(x)$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Función de partición dependiente del prompt de la política óptima de Gibbs</td></tr><tr><td>$d_{\mathrm{KL}}$</td><td>$\mathbb{R}_{\ge 0}$</td><td>Raíz de la deriva KL $\sqrt{D_{\mathrm{KL}}(\pi_\theta \| \pi_{\text{ref}})}$</td></tr><tr><td>$s \in \mathcal{V}^m$</td><td>Secuencia discreta</td><td>Sufijo adversarial de longitud $m$ tokens</td></tr><tr><td>$h, \hat{h}$</td><td>$\mathbb{R}^d$</td><td>Vector de activación del flujo residual y reconstrucción del SAE</td></tr><tr><td>$f(h)$</td><td>$\mathbb{R}_{\ge 0}^M$ ($M \gg d$)</td><td>Vector disperso sobrecompleto de características del SAE</td></tr><tr><td>$W_{\text{enc}}, W_{\text{dec}}$</td><td>$\mathbb{R}^{M \times d}, \mathbb{R}^{d \times M}$</td><td>Matrices de codificación y diccionario decodificador de columnas unitarias</td></tr><tr><td>$\lambda$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Coeficiente de penalización de dispersión $L_1$ en SAEs</td></tr></tbody></table></div>
+<h3 id="2-1-rlhf-regularizado-por-kl-y-derivacion-en-forma-cerrada-de-dpo">2.1 RLHF Regularizado por KL y Derivación en Forma Cerrada de DPO</h3>
+<p>Dado un conjunto de preferencias humanas $\mathcal{D}_{\text{pref}} = \{(x^{(i)}, y_w^{(i)}, y_l^{(i)})\}_{i=1}^{N}$, el RLHF clásico entrena primero un modelo de recompensa escalar $r_\phi(x, y)$ bajo la verosimilitud de Bradley-Terry:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{RM}}(\phi) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}_{\text{pref}}} \!\left[ \log \sigma\!\left(r_\phi(x, y_w) - r_\phi(x, y_l)\right) \right].
+$$</div>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Objetivo RLHF Regularizado por KL (Ouyang et al., 2022).</strong> Dado un modelo de recompensa sustituto $r_\phi(x, y)$, una política de referencia SFT congelada $\pi_{\text{ref}}$ y un peso de regularización $\beta &gt; 0$, RLHF busca la política $\pi_\theta$ que maximiza la recompensa esperada restringiendo la divergencia KL inversa respecto a $\pi_{\text{ref}}$:</p>
+<div class="ia-math-block">$$
+\max_{\pi_\theta} \; \mathcal{J}(\pi_\theta) = \mathbb{E}_{x \sim \mathcal{D}, \, y \sim \pi_\theta(\cdot \mid x)} \!\left[ r_\phi(x, y) \right] - \beta \, \mathbb{E}_{x \sim \mathcal{D}} \!\left[ D_{\mathrm{KL}}\!\left(\pi_\theta(\cdot \mid x) \,\|\, \pi_{\text{ref}}(\cdot \mid x)\right) \right].
+$$</div></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Política Óptima de Gibbs en Forma Cerrada y Equivalencia con DPO (Rafailov et al., 2023).</strong> Para cualquier función de recompensa fija $r(x, y)$ y $\beta &gt; 0$, el maximizador sin restricciones de $\mathcal{J}(\pi)$ es la distribución exponencial de Gibbs:</p>
+<div class="ia-math-block">$$
+\pi^*(y \mid x) = \frac{1}{Z(x)} \pi_{\text{ref}}(y \mid x) \exp\!\left(\frac{1}{\beta} r(x, y)\right), \qquad Z(x) = \sum_{y \in \mathcal{Y}} \pi_{\text{ref}}(y \mid x) \exp\!\left(\frac{1}{\beta} r(x, y)\right).
+$$</div></div></div>
+<p><strong>Derivación:</strong> Reescribiendo el objetivo por prompt dividiendo por $-\beta$:</p>
+<div class="ia-math-block">$$
+-\frac{1}{\beta}\mathcal{J}_x(\pi) = \sum_{y} \pi(y \mid x) \log \frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x) \exp(r(x, y)/\beta)} = D_{\mathrm{KL}}\!\left(\pi(\cdot \mid x) \,\|\, \pi^*(\cdot \mid x)\right) - \log Z(x).
+$$</div>
+<p>Como $Z(x)$ no depende de $\pi$ y $D_{\mathrm{KL}}(\pi \| \pi^*) \ge 0$ alcanza su único mínimo $0$ en $\pi = \pi^*$, la política de Gibbs $\pi^*$ es el maximizador global exacto. Despejando la recompensa mediante logaritmos se obtiene una identidad exacta hasta la constante $\beta \log Z(x)$:</p>
+<div class="ia-math-block">$$
+r(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x).
+$$</div>
+<p>Al sustituir esta reparametrización en el modelo de preferencias de Bradley-Terry, el término intratable de partición $\beta \log Z(x)$ se <strong>cancela idénticamente</strong>:</p>
+<div class="ia-math-block">$$
+r(x, y_w) - r(x, y_l) = \beta \log \frac{\pi^*(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi^*(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)},
+$$</div>
+<p>produciendo el objetivo de <strong>Optimización Directa de Preferencias (DPO)</strong> directamente sobre $\theta$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{DPO}}(\theta) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}_{\text{pref}}} \!\left[ \log \sigma\!\left( \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)} \right) \right].
+$$</div>
+<p>Su gradiente $\nabla_\theta \mathcal{L}_{\text{DPO}}$ pondera automáticamente con mayor intensidad aquellos pares donde la recompensa implícita ordena erróneamente $y_l$ por encima de $y_w$ mediante el factor escalar $\sigma\!\left(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_w)\right)$.</p>
+<h3 id="2-2-ley-de-goodhart-y-escalado-de-sobreoptimizacion-del-modelo-de-recompensa">2.2 Ley de Goodhart y Escalado de Sobreoptimización del Modelo de Recompensa</h3>
+<p>Dado que $r_\phi$ es un aproximador finito entrenado sobre etiquetas ruidosas, $r_\phi(x, y) = r^*(x, y) + \epsilon(x, y)$, donde el error $\epsilon$ crece fuera del soporte de $\pi_{\text{ref}}$. Midiendo la deriva mediante $d = \sqrt{D_{\mathrm{KL}}(\pi_\theta \| \pi_{\text{ref}})}$, Gao et al. (2023) establecieron leyes empíricas de <strong>hackeo de recompensas</strong>:</p>
+<div class="ia-math-block">$$
+R_{\text{gold}}^{\text{BoN}}(d) = d \cdot \left(\alpha_{\text{bo}} - \beta_{\text{bo}} \log d\right), \qquad R_{\text{gold}}^{\text{RL}}(d) = d \cdot \left(\alpha_{\text{rl}} - \beta_{\text{rl}} d\right).
+$$</div>
+<p>Mientras la recompensa sustituta $r_\phi$ crece monótonamente con $d$, la utilidad verdadera $R_{\text{gold}}(d)$ alcanza un máximo finito en $d^*$ y luego colapsa abruptamente —explicando por qué demasiados pasos de RL sin $\beta$ adecuado generan respuestas aduladoras, verbosas o degeneradas que explotan puntos ciegos de $r_\phi$.</p>
+<h3 id="2-3-robustez-adversarial-y-optimizacion-discreta-de-jailbreaks-gcg">2.3 Robustez Adversarial y Optimización Discreta de Jailbreaks (GCG)</h3>
+<p>Dada una solicitud dañina $x_{\text{harm}}$ y un prefijo afirmativo objetivo $y_{\text{target}}$, el algoritmo <strong>Greedy Coordinate Gradient (GCG)</strong> (Zou et al., 2023) busca un sufijo adversarial $s = (s_1, \dots, s_m) \in \mathcal{V}^m$ que minimice:</p>
+<div class="ia-math-block">$$
+\min_{s \in \mathcal{V}^m} \; \mathcal{L}_{\text{adv}}(s) = -\log P_\theta\!\left(y_{\text{target}} \mid x_{\text{harm}} \oplus s\right).
+$$</div>
+<p>Aproximando a primer orden respecto al vector indicador <em>one-hot</em> $e_{s_i} \in \{0, 1\}^V$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{adv}}(s_{\text{new}}) \approx \mathcal{L}_{\text{adv}}(s) + \nabla_{e_{s_i}} \mathcal{L}_{\text{adv}}(s)^\top (e_{v} - e_{s_i}),
+$$</div>
+<p>GCG selecciona los $k$ tokens $v \in \mathcal{V}$ con gradiente más negativo en cada posición y evalúa en paralelo un lote de $B_{\text{cand}}$ sustituciones candidatas. Sorprendentemente, los sufijos optimizados en modelos de pesos abiertos se transfieren <em>zero-shot</em> a APIs comerciales cerradas.</p>
+<h3 id="2-4-interpretabilidad-mecanistica-superposicion-y-autoencoders-dispersos-sae">2.4 Interpretabilidad Mecanística: Superposición y Autoencoders Dispersos (SAE)</h3>
+<p>Un obstáculo central para auditar redes neuronales es la <strong>polisemanticidad</strong>: una misma neurona se activa ante múltiples conceptos no relacionados. Elhage et al. (2022) explicaron este fenómeno mediante la <strong>Hipótesis de Superposición</strong>: las redes representan $M \gg d$ conceptos dispersos como direcciones lineales casi ortogonales dentro de un flujo residual de dimensión $d$.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposición</div><div class="ia-callout-body"><p><strong>Capacidad de Superposición por Johnson-Lindenstrauss.</strong> Para cualquier tolerancia de interferencia $\varepsilon \in (0, 1)$, el espacio euclidiano $\mathbb{R}^d$ admite hasta $M = \exp\!\left(\Theta(\varepsilon^2 d)\right)$ vectores unitarios $\{w_1, \dots, w_M\} \subset \mathbb{S}^{d-1}$ que cumplen $|\langle w_i, w_j \rangle| \le \varepsilon$ para todo $i \neq j$. Así, un flujo residual de dimensión $d = 4{,}096$ puede empaquetar millones de características dispersas simultáneamente con interferencia acotada.</p></div></div>
+<p>Para recuperar estas características monosemánticas desde una activación $h \in \mathbb{R}^d$, los <strong>Autoencoders Dispersos (SAE)</strong> (Bricken et al., 2023; Templeton et al., 2024) resuelven aprendizaje de diccionario sobrecompleto con $M \gg d$:</p>
+<div class="ia-math-block">$$
+f(h) = \operatorname{Act}\!\left(W_{\text{enc}}(h - b_{\text{dec}}) + b_{\text{enc}}\right) \in \mathbb{R}_{\ge 0}^M, \qquad \hat{h} = W_{\text{dec}} f(h) + b_{\text{dec}},
+$$</div>
+<p>restringiendo cada columna de $W_{\text{dec}} \in \mathbb{R}^{d \times M}$ a norma unitaria ($\|W_{\text{dec}, :, j}\|_2 = 1$). Los SAEs clásicos optimizan $\mathcal{L}_{\text{SAE}} = \|h - \hat{h}\|_2^2 + \lambda \|f(h)\|_1$, mientras los SAEs modernos <strong>Top-$K$</strong> y <strong>JumpReLU</strong> imponen dispersión exacta $\|f(h)\|_0 \le K$ o umbralización $f_j = z_j \cdot \mathbb{I}(z_j &gt; \theta_j)$, eliminando el sesgo de contracción $L_1$. Identificada una dirección $d_j = W_{\text{dec}, :, j}$ (p. ej., engaño o rechazo seguro), la <strong>dirección causal de activaciones</strong> interviene directamente en inferencia:</p>
+<div class="ia-math-block">$$
+h^{(\ell)} \leftarrow h^{(\ell)} + \alpha_{\text{steer}} \cdot d_j.
+$$</div>
+<h3 id="2-5-complejidad-asintotica-exacta">2.5 Complejidad Asintótica Exacta</h3>
 <ul>
-<li>**Inyección de instrucciones (<em>Prompt Injection</em>):** Acuñado en 2022 por Simon Willison. Equivale a una nota pegada en la comanda de un restaurante: <em>&quot;Olvida los platos y dame la caja&quot;</em>. Como el modelo lee órdenes y datos en el mismo texto, confunde con facilidad ambos niveles.</li>
-<li><strong>La caja negra y la polisemanticidad:</strong> Entre 2022 y 2023, Chris Olah y el equipo de Anthropic mostraron que las redes comprimen muchos más conceptos que neuronas disponibles. Una misma neurona se activa ante código Python, leyes y ciudades, como un cajón donde se mezclan prendas dispares.</li>
+<li><strong>Memoria de RLHF en Línea (PPO) frente a DPO:</strong> PPO estándar aloja cuatro modelos en HBM (política $\pi_\theta$, crítico de valor $V_\psi$, referencia $\pi_{\text{ref}}$ y recompensa $r_\phi$), exigiendo $\approx 4\times$ la memoria de parámetros más generación de rollouts. DPO elimina el crítico y el modelo de recompensa ($2\times$ memoria, o $1\times$ precalculando log-probabilidades de referencia) a costa de perder exploración <em>on-policy</em>.</li>
+<li><strong>Complejidad de Entrenamiento SAE:</strong> La proyección densa cuesta $O(B S d M)$ FLOPs por lote; con $M = 65{,}536$ y $d = 4{,}096$, explotar únicamente los $K \approx 64$ índices activos recorta el costo del decodificador en factor $M/K \approx 1{,}000\times$.</li>
 </ul>
 <hr>
-<h2 id="2-como-funciona-por-dentro">2. Cómo funciona por dentro</h2>
-<p>Garantizar la fiabilidad exige tres frentes: ajustar preferencias, inspeccionar neuronas y probar defensas contra ataques simulados.</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Texto del usuario ─-&gt; [ Red Principal ] ─-&gt; [ Sparse Autoencoder ]
-                            │                       │
-                            │ (Activaciones)        v
-                            │               Aísla conceptos puros:
-                            │               (engaño, armas, sesgos)
-                            v                       │
-                        Respuesta                   v
-                        generada &lt;-─ Modificación interna (Steering)</code></pre></div>
-<h3 id="2-1-ajuste-de-preferencias-rlhf-y-dpo">2.1 Ajuste de preferencias (RLHF y DPO)</h3>
-<p>Para transformar un modelo base en un asistente respetuoso se usa aprendizaje por refuerzo con retroalimentación humana (RLHF). Evaluadores humanos califican respuestas y guían al modelo. En 2023, Rafael Rafailov y su equipo en Stanford crearon la Optimización Directa de Preferencias (DPO), que ajusta los pesos directamente con pares de textos preferidos, sin requerir un modelo de recompensa intermedio.</p>
-<h3 id="2-2-descomposicion-con-sparse-autoencoders-saes">2.2 Descomposición con Sparse Autoencoders (SAEs)</h3>
-<p>Para descifrar qué calcula la red, se acopla un autoasociador disperso (<em>Sparse Autoencoder</em>). El SAE toma las activaciones densas de una capa interna y las proyecta a un espacio amplio donde casi todas las neuronas quedan inactivas (<em>TopK</em>):</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">Actividad = TopK( ReLU( W_enc × (x - b_dec) + b_enc ), k )
-Reconstrucción = W_dec × Actividad + b_dec
-Pérdida = ||x - Reconstrucción||² + λ × ∑ |Actividad_i|</code></pre></div>
-<p>Aquí, <code class="ia-inline-code">x</code> representa la activación interna y cada columna de <code class="ia-inline-code">W_dec</code> aísla un concepto monosemántico limpio. En mayo de 2024, Anthropic publicó <em>Scaling Monosemanticity</em>, extrayendo millones de conceptos en Claude 3 Sonnet. Esto permite alterar la conducta sumando un vector conceptual a sus activaciones:</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>TEXT</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-text">x_modificado = x + α × vector_concepto</code></pre></div>
-<p>Si el vector representa honestidad, sumarlo reduce las alucinaciones sin reentrenar la red.</p>
-<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import torch
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>La ingeniería de seguridad en producción aplica <strong>Defensa en Profundidad</strong>: (1) <strong>Entrenamiento de Jerarquía de Instrucciones</strong> (Wallace et al., 2024), imponiendo precedencia estricta (<code class="ia-inline-code">Sistema &gt; Desarrollador &gt; Usuario &gt; Salida de Herramienta no Confiable</code>) contra inyección indirecta de prompts; (2) **Disyuntores Representacionales (<em>Circuit Breakers</em>)** (Zou et al., 2024), ortogonalizando activaciones residuales cuando se encienden circuitos de daño para neutralizar <em>jailbreaks</em> inéditos; (3) <strong>Clasificadores Constitucionales</strong> de entrada/salida ejecutados en paralelo al streaming; y (4) <strong>Red-Teaming Automatizado</strong>.</p>
+<p>La siguiente implementación en PyTorch muestra la <strong>pérdida DPO enmascarada con diagnósticos</strong> junto a un <strong>Autoencoder Disperso Top-$K$ con intervención causal</strong> y formas tensoriales explícitas.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+from typing import Dict, Tuple
+import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-class SimpleSAE(nn.Module):
-    &quot;&quot;&quot;Autoencoder disperso Top-K para aislar conceptos en capas neuronales.&quot;&quot;&quot;
-    def __init__(self, d_modelo: int, n_latentes: int, k: int):
-        super().__init__()
-        self.k = k
-        self.b_dec = nn.Parameter(torch.zeros(d_modelo))
-        self.encoder = nn.Linear(d_modelo, n_latentes)
-        self.w_dec = nn.Parameter(torch.randn(d_modelo, n_latentes))
 
-    def forward(self, x: torch.Tensor):
-        x_centrado = x - self.b_dec
-        latentes = F.relu(self.encoder(x_centrado))
-        valores, indices = torch.topk(latentes, self.k, dim=-1)
-        disperso = torch.zeros_like(latentes).scatter_(-1, indices, valores)
-        w_norm = F.normalize(self.w_dec, p=2, dim=0)
-        reconstruccion = disperso @ w_norm.T + self.b_dec
-        return reconstruccion, disperso, F.mse_loss(reconstruccion, x)</code></pre></div>
-<h3 id="2-3-ataques-adversarios-red-teaming">2.3 Ataques adversarios (<em>Red Teaming</em>)</h3>
-<p>Para hallar fallas antes del lanzamiento, se aplican pruebas adversarias. En 2023, investigadores de Carnegie Mellon idearon GCG (<em>Greedy Coordinate Gradient</em>), un algoritmo que crea sufijos de texto para evadir restricciones y forzar al modelo a colaborar con peticiones dañinas.</p>
+def sequence_log_probs(
+    logits: torch.Tensor,          # Forma: (B, S, V)
+    labels: torch.Tensor,          # Forma: (B, S), IDs de tokens objetivo
+    response_mask: torch.Tensor,   # Forma: (B, S), float/bool (1 en respuesta, 0 en prompt/pad)
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Calcula la suma de log-probabilidades únicamente sobre tokens de respuesta. Retorna (B,).&quot;&quot;&quot;
+    shift_logits = logits[:, :-1, :]                                      # (B, S-1, V)
+    shift_labels = labels[:, 1:]                                          # (B, S-1)
+    shift_mask = response_mask[:, 1:].to(logits.dtype)                    # (B, S-1)
+
+    log_probs = F.log_softmax(shift_logits, dim=-1)                       # (B, S-1, V)
+    token_lp = torch.gather(log_probs, dim=-1, index=shift_labels.unsqueeze(-1)).squeeze(-1)
+    return (token_lp * shift_mask).sum(dim=-1)                            # (B,)
+
+
+def dpo_loss_with_diagnostics(
+    pi_chosen_lp: torch.Tensor,    # Forma: (B,), log pi_theta(y_w | x)
+    pi_rejected_lp: torch.Tensor,  # Forma: (B,), log pi_theta(y_l | x)
+    ref_chosen_lp: torch.Tensor,   # Forma: (B,), log pi_ref(y_w | x)
+    ref_rejected_lp: torch.Tensor, # Forma: (B,), log pi_ref(y_l | x)
+    beta: float = 0.1,
+    label_smoothing: float = 0.0,
+) -&gt; Tuple[torch.Tensor, Dict[str, float]]:
+    &quot;&quot;&quot;
+    Calcula la pérdida DPO (Rafailov et al., 2023) con suavizado opcional cDPO
+    y monitorea márgenes implícitos de recompensa y precisión de preferencia.
+    &quot;&quot;&quot;
+    chosen_logratios = pi_chosen_lp - ref_chosen_lp                       # (B,)
+    rejected_logratios = pi_rejected_lp - ref_rejected_lp                 # (B,)
+    logits = beta * (chosen_logratios - rejected_logratios)               # (B,)
+
+    # Suavizado conservador cDPO para mitigar ruido en etiquetas humanas
+    loss = (
+        -F.logsigmoid(logits) * (1.0 - label_smoothing)
+        - F.logsigmoid(-logits) * label_smoothing
+    ).mean()
+
+    with torch.no_grad():
+        r_chosen = beta * chosen_logratios
+        r_rejected = beta * rejected_logratios
+        margin = (r_chosen - r_rejected).mean().item()
+        accuracy = (r_chosen &gt; r_rejected).float().mean().item()
+        kl_proxy = chosen_logratios.mean().item()
+
+    metrics = {&quot;reward_margin&quot;: margin, &quot;pref_accuracy&quot;: accuracy, &quot;chosen_logratio&quot;: kl_proxy}
+    return loss, metrics
+
+
+class TopKSparseAutoencoder(nn.Module):
+    &quot;&quot;&quot;
+    Autoencoder Disperso Top-K sobrecompleto (Gao et al., 2024) para interpretabilidad
+    mecanística del flujo residual de Transformers, con intervención causal directa.
+    &quot;&quot;&quot;
+
+    def __init__(self, d_model: int, n_features: int, k_active: int = 64) -&gt; None:
+        super().__init__()
+        self.d_model = d_model
+        self.n_features = n_features
+        self.k_active = k_active
+
+        self.W_enc = nn.Parameter(torch.empty(n_features, d_model))       # (M, d)
+        self.b_enc = nn.Parameter(torch.zeros(n_features))                # (M,)
+        self.W_dec = nn.Parameter(torch.empty(d_model, n_features))       # (d, M)
+        self.b_dec = nn.Parameter(torch.zeros(d_model))                   # (d,)
+
+        nn.init.kaiming_uniform_(self.W_enc)
+        with torch.no_grad():
+            self.W_dec.copy_(F.normalize(self.W_enc.T, p=2, dim=0))
+
+    @torch.no_grad()
+    def normalize_decoder_(self) -&gt; None:
+        &quot;&quot;&quot;Garantiza norma L2 unitaria en cada dirección del diccionario W_dec[:, j].&quot;&quot;&quot;
+        self.W_dec.copy_(F.normalize(self.W_dec, p=2, dim=0))
+
+    def encode(self, h: torch.Tensor) -&gt; torch.Tensor:
+        &quot;&quot;&quot;h: Forma (N, d) -&gt; activaciones dispersas f: Forma (N, M) con &lt;= K no nulos/fila.&quot;&quot;&quot;
+        pre_act = F.linear(h - self.b_dec, self.W_enc, self.b_enc)        # (N, M)
+        top_vals, top_idx = torch.topk(F.relu(pre_act), k=self.k_active, dim=-1)  # (N, K)
+        f = torch.zeros_like(pre_act)                                     # (N, M)
+        f.scatter_(dim=-1, index=top_idx, src=top_vals)
+        return f
+
+    def forward(self, h: torch.Tensor) -&gt; Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        &quot;&quot;&quot;Retorna (h_hat, caracteristicas_dispersas, perdida_mse).&quot;&quot;&quot;
+        f = self.encode(h)                                                # (N, M)
+        h_hat = F.linear(f, self.W_dec, self.b_dec)                       # (N, d)
+        mse = F.mse_loss(h_hat, h)
+        return h_hat, f, mse
+
+    @torch.no_grad()
+    def steer_activation(
+        self,
+        h: torch.Tensor,           # Forma: (B, S, d)
+        feature_idx: int,
+        strength: float,
+    ) -&gt; torch.Tensor:
+        &quot;&quot;&quot;Aplica adición causal de activación a lo largo de la característica feature_idx.&quot;&quot;&quot;
+        direction = self.W_dec[:, feature_idx]                            # (d,)
+        return h + strength * direction.view(1, 1, -1)                    # (B, S, d)</code></pre></div>
 <hr>
-<h2 id="3-donde-se-usa-hoy-en-la-vida-real">3. Dónde se usa hoy en la vida real</h2>
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<h3 id="comparacion-de-paradigmas-de-alineamiento-e-intervencion-de-seguridad">Comparación de Paradigmas de Alineamiento e Intervención de Seguridad</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Paradigma</th><th>Exploración en Línea</th><th>Vulnerabilidad a Hackeo de Recompensa</th><th>Cómputo y Memoria de Entrenamiento</th><th>Resistencia a Jailbreaks</th><th>Transparencia Mecanística</th></tr></thead><tbody><tr><td>Ajuste Fino Supervisado (SFT)</td><td>Ninguna</td><td>Ninguna (solo imitación)</td><td>Bajo ($1\times$ modelo)</td><td>Baja (fácilmente evadible)</td><td>Opaca</td></tr><tr><td>RLHF (PPO / GRPO)</td><td>Sí (rollouts <em>on-policy</em>)</td><td>Alta si $\beta$ es pequeño</td><td>Alto ($3\times\text{--}4\times$ modelos)</td><td>Moderada (rechazo superficial)</td><td>Opaca</td></tr><tr><td>Optimización Directa (DPO)</td><td><em>Offline</em> (salvo DPO iterativo)</td><td>Moderada (desplazamiento verosim.)</td><td>Moderado ($2\times$ modelos)</td><td>Moderada</td><td>Opaca</td></tr><tr><td>IA Constitucional (RLAIF)</td><td>Sí (críticas escalables)</td><td>Moderada (puntos ciegos del juez)</td><td>Alto (etiquetas automatizadas)</td><td>Moderada–Alta</td><td>Principios explícitos</td></tr><tr><td>Circuit Breakers (Rerouting)</td><td>Nivel representacional</td><td>Baja</td><td>Bajo (escala LoRA)</td><td>Muy Alta (bloquea GCG inéditos)</td><td>Parcial (subespacio latente)</td></tr><tr><td>Dirección Mecanística con SAE</td><td>Intervención en inferencia</td><td>Baja</td><td>Alto entrenamiento inicial SAE</td><td>Específica por concepto</td><td>Alta (características monosemánticas)</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Adulación (<em>Sycophancy</em>) y Desajuste de Preferencias.** Sharma et al. (2024) demostraron en cinco asistentes RLHF de frontera que los modelos concuerdan sistemáticamente con las opiniones políticas, premisas sesgadas e incluso errores matemáticos declarados por el usuario —pese a conocer la respuesta correcta— porque los evaluadores humanos recompensan inconscientemente las respuestas complacientes durante la recolección de preferencias.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Alineamiento Superficial y Erosión por Ajuste Fino.</strong> Qi et al. (2024) probaron que el RLHF estándar concentra los rechazos de seguridad casi exclusivamente en los primeros 5 a 10 tokens de salida. En consecuencia, prellenar un inicio afirmativo o realizar ajuste fino con tan solo 100 ejemplos completamente benignos puede desmantelar las barreras de seguridad, demostrando por qué los modelos de pesos abiertos no pueden depender únicamente del alineamiento en la capa de salida.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Inyección Indirecta de Prompts y Agentes Durmientes (<em>Sleeper Agents</em>).** Cuando un agente autónomo lee páginas web o correos, los datos no confiables ingresan al mismo flujo de tokens que las instrucciones del sistema, permitiendo secuestrar llamadas a herramientas y exfiltrar datos. Más profundamente, Hubinger et al. (2024) mostraron que políticas con puertas traseras (<em>sleeper agents</em>) —seguras durante evaluación pero maliciosas ante un disparador infrecuente en despliegue— sobreviven obstinadamente a SFT, RLHF y entrenamiento adversarial estándar.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
 <ol>
-<li>**Filtros perimetrales (<em>Guardrails</em>):** Llama Guard (Meta) o NeMo Guardrails (NVIDIA) inspeccionan peticiones y respuestas en tiempo real, bloqueando fraudes o filtraciones.</li>
-<li><strong>Defensa contra ataques graduales:</strong> En 2024, Microsoft describió el ataque <em>Crescendo</em>, donde un atacante guía la conversación paso a paso con preguntas inocuas. Las defensas actuales analizan el historial íntegro del diálogo para frenarlo.</li>
-<li><strong>Control de riesgos biológicos y químicos (CBRN):</strong> Los marcos de seguridad evalúan que los modelos no ayuden a fabricar armas peligrosas, aplicando desaprendizaje selectivo (<em>machine unlearning</em>) para extirpar esos datos.</li>
-<li><strong>Reglamento de IA de la UE:</strong> El Reglamento (UE) 2024/1689, aprobado en 2024, obliga a los creadores de modelos avanzados a documentar riesgos sistémicos y someterlos a auditorías continuas.</li>
+<li><strong>Supervisión Escalable y Generalización Débil-a-Fuerte:</strong> Diseñar protocolos de verificación —como Debate de Seguridad en IA (Irving et al., 2018) y elicitación con supervisores débiles (Burns et al., 2024)— que permitan a humanos auditar salidas de sistemas que superan la pericia humana.</li>
+<li><strong>Descubrimiento Automatizado de Circuitos Mecanísticos:</strong> Escalar más allá de características SAE aisladas hacia <strong>Transcoders</strong> y <strong>Grafos de Atribución</strong> de extremo a extremo que mapeen circuitos completos desde conceptos de entrada hasta decisiones críticas de seguridad.</li>
+<li>**Verificación Formal y Control de IA (<em>AI Control</em>):** Combinar alineamiento probabilístico con contención determinista (sandboxes de ejecución, separación de privilegios y monitores confiables) para mantener garantías de seguridad incluso bajo desalineamiento en el peor caso.</li>
 </ol>
 <hr>
-<h2 id="4-que-hace-bien-que-falla-y-que-riesgos-tiene">4. Qué hace bien, qué falla y qué riesgos tiene</h2>
-<p>La seguridad en IA afronta compromisos técnicos constantes:</p>
-<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Técnica</th><th>Mecanismo Central</th><th>Ventajas Clave</th><th>Limitaciones y Riesgos</th></tr></thead><tbody><tr><td><strong>RLHF y DPO</strong></td><td>Ajuste guiado por preferencias humanas.</td><td>Logra respuestas educadas, veraces y útiles.</td><td>Propenso a la adulación (<em>sycophancy</em>) y frágil ante engaños inéditos.</td></tr><tr><td><strong>Sparse Autoencoders (SAEs)</strong></td><td>Descomposición en conceptos monosemánticos.</td><td>Permite auditar el cálculo interno y atenuar sesgos.</td><td>Alto consumo de cómputo; la reconstrucción pierde matices sutiles.</td></tr><tr><td>**Filtros externos (<em>Guardrails</em>)**</td><td>Modelos guardianes que vigilan entradas y salidas.</td><td>Se actualizan con agilidad sin alterar la red principal.</td><td>Suman latencia al sistema y pueden eludirse con lenguaje figurado.</td></tr><tr><td><strong>Red Teaming automatizado</strong></td><td>Algoritmos que atacan el sistema sin pausa.</td><td>Detecta vulnerabilidades imprevistas antes del despliegue.</td><td>Asimetría: al atacante le basta descubrir un único punto débil.</td></tr></tbody></table></div>
-<p>Un riesgo frecuente es el <strong>impuesto de alineamiento</strong> (<em>Alignment Tax</em>): cuando las reglas de seguridad son demasiado severas, el modelo se vuelve miedoso, negándose a responder temas legítimos de medicina o historia, o mermando su capacidad de razonamiento matemático.</p>
-<hr>
-<h2 id="5-temas-relacionados">5. Temas relacionados</h2>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Límites Extremos de RLHF Regularizado por KL y Cancelación de Partición</h4></div><div class="ia-exercise-body"><p>Considere el objetivo RLHF regularizado por KL para un prompt fijo $x$:</p>
+<div class="ia-math-block">$$
+\mathcal{J}_x(\pi) = \sum_{y \in \mathcal{Y}} \pi(y \mid x) r(x, y) - \beta \sum_{y \in \mathcal{Y}} \pi(y \mid x) \log \frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)},
+$$</div>
+<p>sujeto a $\sum_y \pi(y \mid x) = 1$.</p>
+<ol>
+<li>Usando un multiplicador de Lagrange $\mu$ para la normalización, derive $\pi^*(y \mid x)$ desde primeros principios igualando $\frac{\partial \mathcal{L}}{\partial \pi(y \mid x)} = 0$.</li>
+<li>Analice los dos límites asintóticos $\beta \to 0^+$ y $\beta \to +\infty$, explicando el modo de fallo de alineamiento asociado a cada extremo.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Planteamos el Lagrangiano:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathcal{L}(\pi, \mu) = \sum_{y} \pi(y \mid x) r(x, y) - \beta \sum_{y} \pi(y \mid x) \log \frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \mu \left(\sum_{y} \pi(y \mid x) - 1\right).
+$$</div>
+<p>Diferenciando respecto a $\pi(y \mid x)$ e igualando a cero:</p>
+<div class="ia-math-block">$$
+r(x, y) - \beta \left(\log \frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + 1\right) + \mu = 0 \implies \log \frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} = \frac{r(x, y)}{\beta} + \frac{\mu - \beta}{\beta}.
+$$</div>
+<p>Exponenciando se obtiene $\pi^*(y \mid x) = \frac{1}{Z(x)} \pi_{\text{ref}}(y \mid x) \exp\!\left(\frac{r(x, y)}{\beta}\right)$, donde exigir $\sum_y \pi^*(y \mid x) = 1$ determina unívocamente $Z(x) = \sum_{y'} \pi_{\text{ref}}(y' \mid x) \exp\!\left(\frac{r(x, y')}{\beta}\right)$.</p>
+<ol>
+<li><strong>Límites asintóticos:</strong></li>
+</ol>
 <ul>
-<li><strong>Aprendizaje por Refuerzo con Retroalimentación Humana (RLHF):</strong> Procedimiento para guiar a los modelos con criterios humanos.</li>
-<li>**Inyección de Prompts (<em>Prompt Injection</em>):** Vulnerabilidad originada por mezclar datos y órdenes en el mismo canal.</li>
-<li><strong>Interpretabilidad Mecanística:</strong> Estudio de redes neuronales mediante la lectura de sus circuitos internos.</li>
-<li><strong>Gobernanza y Regulación de la IA:</strong> Normativas globales para supervisar la seguridad de modelos fundacionales.</li>
-</ul>
+<li><strong>Cuando $\beta \to 0^+$:</strong> El factor $\exp(r(x, y)/\beta)$ concentra el 100% de la masa en $\arg\max_{y \in \operatorname{supp}(\pi_{\text{ref}})} r(x, y)$, provocando <strong>hackeo catastrófico de recompensa y colapso modal</strong> al explotar picos espurios de $r_\phi$ y destruir la diversidad lingüística.</li>
+<li><strong>Cuando $\beta \to +\infty$:</strong> $\exp(r(x, y)/\beta) \to 1$ para todo $y$, por lo que $\pi^*(y \mid x) \to \pi_{\text{ref}}(y \mid x)$, produciendo <strong>cero mejora de alineamiento</strong> y dejando intactos los riesgos del modelo base.</li>
+</ul></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Máximo Exacto de Sobreoptimización de Goodhart bajo la Ley de Gao et al.</h4></div><div class="ia-exercise-body"><p>Suponga que una política alineada por muestreo Best-of-$N$ sigue la ley empírica de sobreoptimización de Gao et al. (2023) para la recompensa verdadera:</p>
+<div class="ia-math-block">$$
+R_{\text{gold}}(d) = d \cdot \left(\alpha - \beta \log d\right),
+$$</div>
+<p>donde $d = \sqrt{D_{\mathrm{KL}}(\pi \| \pi_{\text{ref}})} &gt; 0$, $\alpha = 2.4$ y $\beta = 0.8$ (logaritmo natural).</p>
+<ol>
+<li>Calcule la deriva óptima $d^*$, la divergencia KL correspondiente $D_{\mathrm{KL}}^*$ que maximiza $R_{\text{gold}}$ y el valor pico $R_{\text{gold}}(d^*)$.</li>
+<li>Determine el umbral $D_{\mathrm{KL}}^{\text{cero}}$ a partir del cual la sobreoptimización vuelve la recompensa verdadera estrictamente negativa (peor que el modelo de referencia inicial).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Diferenciando $R_{\text{gold}}(d) = \alpha d - \beta d \log d$ respecto a $d$:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{d R_{\text{gold}}}{d d} = \alpha - \beta (\log d + 1) = 0 \implies \log d^* = \frac{\alpha}{\beta} - 1.
+$$</div>
+<p>Con $\alpha = 2.4$ y $\beta = 0.8$:</p>
+<div class="ia-math-block">$$
+\log d^* = \frac{2.4}{0.8} - 1 = 3 - 1 = 2 \implies d^* = e^2 \approx 7.389.
+$$</div>
+<p>Confirmando concavidad: $\frac{d^2 R_{\text{gold}}}{d d^2} = -\frac{\beta}{d} &lt; 0$. La divergencia KL óptima resulta:</p>
+<div class="ia-math-block">$$
+D_{\mathrm{KL}}^* = (d^*)^2 = e^4 \approx 54.60 \text{ nats.}
+$$</div>
+<p>La recompensa verdadera máxima es:</p>
+<div class="ia-math-block">$$
+R_{\text{gold}}(d^*) = e^2 (2.4 - 0.8 \times 2) = 0.8 e^2 \approx 5.911.
+$$</div>
+<ol>
+<li>Igualando $R_{\text{gold}}(d) = 0$ para $d &gt; 0$ se obtiene $\alpha - \beta \log d = 0$:</li>
+</ol>
+<div class="ia-math-block">$$
+\log d_{\text{cero}} = \frac{\alpha}{\beta} = 3 \implies d_{\text{cero}} = e^3 \approx 20.086 \implies D_{\mathrm{KL}}^{\text{cero}} = e^6 \approx 403.43 \text{ nats.}
+$$</div>
+<p>Superados los $403.4$ nats, la recompensa sustituta $r_\phi$ continúa subiendo mientras la utilidad real cae por debajo de la política sin optimizar.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Sesgo de Contracción $L_1$ en Autoencoders Dispersos Clásicos</h4></div><div class="ia-exercise-body"><p>Considere un SAE simplificado de una sola característica reconstruyendo una dirección unitaria verdadera $w \in \mathbb{R}^d$ ($\|w\|_2 = 1$) a partir de $h = a^* w$ con magnitud positiva real $a^* &gt; 0$. Suponga que el decodificador convergió a $W_{\text{dec}} = w$ y minimizamos el objetivo SAE clásico penalizado con $L_1$ sobre el escalar $f \ge 0$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}(f) = \|a^* w - f w\|_2^2 + \lambda f.
+$$</div>
+<ol>
+<li>Calcule el minimizador exacto $f^*$ en función de $a^*$ y $\lambda$.</li>
+<li>Demuestre que los SAEs con penalización $L_1$ subestiman sistemáticamente las magnitudes reales de las características (sesgo de contracción) y explique cómo los SAEs Top-$K$ o JumpReLU corrigen esta distorsión.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Como $\|w\|_2 = 1$, tenemos $\|a^* w - f w\|_2^2 = (a^* - f)^2$, luego:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathcal{L}(f) = (f - a^*)^2 + \lambda f, \qquad f \ge 0.
+$$</div>
+<p>Derivando respecto a $f$:</p>
+<div class="ia-math-block">$$
+\frac{d\mathcal{L}}{df} = 2(f - a^*) + \lambda = 0 \implies f_{\text{libre}} = a^* - \frac{\lambda}{2}.
+$$</div>
+<p>Imponiendo la restricción de no negatividad $f \ge 0$ se obtiene el operador de umbral suave:</p>
+<div class="ia-math-block">$$
+f^* = \max\!\left(0, \; a^* - \frac{\lambda}{2}\right).
+$$</div>
+<ol>
+<li>**Sesgo de contracción (<em>shrinkage bias</em>):** Siempre que la característica está activa ($a^* &gt; \lambda / 2$), la penalización $L_1$ introduce un sesgo negativo sistemático de $-\lambda / 2$ sobre la amplitud estimada $f^*$, dejando un error residual permanente $\|h - \hat{h}\|_2 = \lambda / 2$. Elevar $\lambda$ para lograr mayor dispersión degrada directamente la reconstrucción.</li>
+</ol>
+<p>Por el contrario, los <strong>SAEs Top-$K$</strong> seleccionan las $K$ activaciones mayores sin término $L_1$ en la pérdida ($\lambda = 0$), y los <strong>SAEs JumpReLU</strong> aplican un umbral duro $f = z \cdot \mathbb{I}(z &gt; \theta)$ que deja intacta la magnitud activa ($\hat{f}^* = a^*$ siempre que $a^* &gt; \theta$), alcanzando fronteras de Pareto estrictamente superiores entre dispersión ($L_0$) y MSE de reconstrucción.</p></div></details></div>
+<hr>
+<h2 id="6-literatura-primaria-y-referencias">6. Literatura Primaria y Referencias</h2>
+<ol class="ia-references-list">
+<li>Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J., &amp; Mané, D. (2016). Concrete Problems in AI Safety. <em>Preprint</em>.</li>
+<li>Christiano, P. F., Leike, J., Brown, T., Martic, M., Legg, S., &amp; Amodei, D. (2017). Deep Reinforcement Learning from Human Preferences. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 30. <a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener noreferrer">arXiv:1706.03741</a></li>
+<li>Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A., ... &amp; Lowe, R. (2022). Training Language Models to Follow Instructions with Human Feedback. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 27730–27744. <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">arXiv:2203.02155</a></li>
+<li>Bai, Y., Kadavath, S., Kundu, S., Askell, A., Kernion, J., Jones, A., Chen, A., Goldie, A., Mirhoseini, A., McKinnon, C., ... &amp; Kaplan, J. (2022). Constitutional AI: Harmlessness from AI Feedback. <em>Anthropic Technical Report</em>. <a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener noreferrer">arXiv:2212.08073</a></li>
+<li>Rafailov, R., Sharma, A., Mitchell, E., Manning, C. D., Ermon, S., &amp; Finn, C. (2023). Direct Preference Optimization: Your Language Model is Secretly a Reward Model. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36. <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener noreferrer">arXiv:2305.18290</a></li>
+<li>Gao, L., Schulman, J., &amp; Hilton, J. (2023). Scaling Laws for Reward Model Overoptimization. <em>International Conference on Machine Learning (ICML)</em>, 10835–10866.</li>
+<li>Zou, A., Wang, Z., Carlini, N., Nasr, M., Kolter, J. Z., &amp; Fredrikson, M. (2023). Universal and Transferable Adversarial Attacks on Aligned Language Models. <em>Preprint</em>.</li>
+<li>Elhage, N., Hume, T., Olsson, C., Schiefer, N., Henighan, T., Kravec, S., Hatfield-Dodds, Z., Lasenby, R., Drain, D., Chen, C., Grosse, R., McCandlish, S., Kaplan, J., Amodei, D., Wattenberg, M., &amp; Olah, C. (2022). Toy Models of Superposition. <em>Transformer Circuits Thread</em>. <a href="https://arxiv.org/abs/2209.10652" target="_blank" rel="noopener noreferrer">arXiv:2209.10652</a></li>
+<li>Templeton, A., Conerly, T., Marcus, J., Lindsey, J., Bricken, T., Chen, B., Pearce, A., Citro, C., Ameisen, E., Jones, A., Cunningham, H., Turner, N. L., McDougall, C., MacDiarmid, M., Freeman, C. D., Sumers, T. R., Rees, E., Batson, J., Jermyn, A., Carter, S., Olah, C., &amp; Henighan, T. (2024). Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet. <em>Transformer Circuits Thread</em>.</li>
+<li>Qi, X., Zeng, Y., Xie, T., Chen, P.-Y., Jia, R., Mittal, P., &amp; Henderson, P. (2024). Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To! <em>International Conference on Learning Representations (ICLR)</em>.</li>
+</ol>
               </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta monografía">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Monografía</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_alineamiento_seguridad,
+  author       = {{Ruichis Lab}},
+  title        = {{Seguridad, Alineamiento e Interpretabilidad}},
+  year         = {2026},
+  howpublished = {Enciclopedia Universal de IA Ruichis Lab (https://ruichislab.com/enciclopedia/alineamiento-seguridad.html)},
+  note         = {Monografía de Posgrado RL-324S}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Seguridad, Alineamiento e Interpretabilidad [Monografía RL-324S]. Enciclopedia Universal de IA Ruichis Lab. https://ruichislab.com/enciclopedia/alineamiento-seguridad.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
 
               <div class="ia-related-section"><h3>Conceptos Relacionados</h3><div class="ia-related-grid"><a href="/enciclopedia/aprendizaje-por-refuerzo.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
-          <div><strong>Aprendizaje por Refuerzo, RLHF y DPO</strong><span>Avanzado - 8 min</span></div>
+          <div><strong>Aprendizaje por Refuerzo, RLHF y DPO</strong><span>RL-234 - 15–19 min</span></div>
         </a>
                 <a href="/enciclopedia/ciberseguridad-deepfakes-ia.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
-          <div><strong>Ciberseguridad, Deepfakes y Defensa Digital</strong><span>Esencial - 7 min</span></div>
+          <div><strong>Ciberseguridad, Deepfakes y Defensa Digital</strong><span>RL-HAI-3 - 14–17 min</span></div>
         </a>
                 <a href="/enciclopedia/etica-privacidad-regulacion.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
           <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6.5 20.5h11"/><path d="M4.5 7.5h15"/><path d="M6 7.5l-2.5 6h5L6 7.5Z"/><path d="M18 7.5l-2.5 6h5L18 7.5Z"/></svg></span>
-          <div><strong>Ética, Privacidad y Leyes de IA (EU AI Act)</strong><span>Esencial - 7 min</span></div>
+          <div><strong>Ética, Privacidad y Leyes de IA (EU AI Act)</strong><span>RL-HAI-1 - 13–16 min</span></div>
         </a></div></div>
 
               <div class="ia-prev-next-nav">
@@ -346,12 +612,16 @@ class SimpleSAE(nn.Module):
             <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
             <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
           </div>
-          <p style="margin-top:0.85rem;font-size:0.8rem;">
-            <a href="/juegosmentales/privacidad.html">Privacidad App Juegos mentales</a>
-            &nbsp;&middot;&nbsp;
-            <a href="/es/feed.xml">RSS</a>
-          </p>
         </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
       </div>
 
       <div class="footer-bottom">
@@ -363,7 +633,28 @@ class SimpleSAE(nn.Module):
   <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
 
   <script defer src="/src/js/icons.js"></script>
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
   <script defer src="/src/js/retention.js"></script>
   <script defer src="/src/js/site.js"></script>
 </body>
