@@ -1,8 +1,42 @@
 # Qué es la Inteligencia Artificial: Conceptos, Historia y Funcionamiento
 
-La Inteligencia Artificial (IA) es el estudio formal y la ingeniería de **agentes racionales**: sistemas computacionales que perciben un entorno mediante sensores, mantienen representaciones internas sobre la incertidumbre y la dinámica del mundo, y ejecutan acciones que maximizan una medida explícita de desempeño. A lo largo de siete décadas, la disciplina ha evolucionado desde la deducción lógica determinista sobre sistemas simbólicos codificados a mano hasta el razonamiento probabilístico en grafos y el aprendizaje estadístico de representaciones en alta dimensión. Comprender la IA a nivel de posgrado exige unificar estos paradigmas bajo una misma lente de teoría de la decisión, entendiendo la búsqueda heurística, la inferencia bayesiana y la aproximación neuronal profunda como compromisos computacionales distintos para aproximar políticas óptimas intratables bajo cómputo acotado y datos finitos.
+La Inteligencia Artificial (IA) ya forma parte de tu vida cotidiana: está en la aplicación que te ayuda a evitar el tráfico, en el filtro que mantiene los correos fraudulentos fuera de tu bandeja de entrada y en los asistentes que te ayudan a escribir o aprender más rápido. Más allá del ruido mediático y las películas de ciencia ficción, la idea central detrás de la IA es sorprendentemente clara y práctica. Esta lección te lleva paso a paso desde una comprensión sencilla y cotidiana hasta los fundamentos matemáticos, algorítmicos y de investigación que se enseñan en las mejores universidades del mundo.
 
 > **Idea clave:** La IA moderna no busca imitar la consciencia humana; es la disciplina matemática de la **racionalidad acotada**: calcular acciones casi óptimas bajo observabilidad parcial, dinámicas estocásticas y restricciones estrictas de tiempo, memoria y energía.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Olvida por un momento la imagen cinematográfica de robots con sentimientos humanos. En esencia, la Inteligencia Artificial se parece mucho más a un **chef experimentado que prueba la sopa mientras cocina**, o a una **aplicación de mapas que recalcula tu camino a casa en tiempo real**.
+
+El software tradicional funciona como una receta impresa y rígida: *haz el paso 1, luego el paso 2 y luego el paso 3, pase lo que pase*. Si la sopa ya está salada, una receta rígida vuelve a agregar otra cucharada de sal porque eso dice el papel. Un sistema de IA funciona de otra manera. Tú le das una **meta** (preparar una buena sopa o llevarte a casa lo antes posible), y el sistema observa lo que está ocurriendo en el momento, aprovecha patrones aprendidos de la experiencia pasada y elige el mejor paso siguiente, incluso cuando la situación es cambiante, incompleta o totalmente nueva.
+
+Por eso la IA parece "inteligente" sin estar viva ni tener consciencia. No piensa ni siente como una persona. En realidad, es una herramienta especializada en tomar decisiones útiles: detecta patrones en enormes cantidades de ejemplos y los usa para predecir qué pasará y qué conviene hacer.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Recibe pistas del entorno:** Primero, el sistema recoge datos de entrada, como las palabras que escribes, una foto tomada con tu teléfono, un fragmento de voz o la velocidad actual de miles de vehículos en una avenida.
+2. **Evalúa opciones usando patrones aprendidos:** En lugar de seguir una lista fija de reglas escritas a mano, la IA compara esas pistas con lo que aprendió al estudiar millones de ejemplos anteriores. En términos sencillos, se pregunta: *Según todo lo que he visto antes, ¿qué es lo más probable que esté ocurriendo y qué resultado dará cada alternativa?*
+3. **Elige la mejor acción y se adapta:** Finalmente, ejecuta la decisión que mejor acerca la meta: enviar un correo sospechoso a la carpeta de spam, sugerir la siguiente palabra de una frase o desviarte por una calle despejada. Cuando recibe retroalimentación (como cuando marcas un correo como seguro o cuando cambia el tráfico), los sistemas modernos ajustan su comportamiento para hacerlo aún mejor.
+
+### Ejemplo de la Vida Real
+
+Piensa en el **filtro de spam de tu correo** y en tu **aplicación de navegación** en el celular. Nadie se sentó a escribir una regla manual para cada estafa posible: los estafadores cambian sus mensajes todos los días, así que un reglamento fijo fallaría en cuestión de horas. En su lugar, el filtro estudió millones de correos reales y aprendió señales sutiles: remitentes dudosos, pedidos urgentes de dinero, enlaces extraños y combinaciones poco habituales de palabras. Cada vez que llega un mensaje, evalúa todas esas pistas en una fracción de segundo y decide si mostrártelo o apartarlo.
+
+Tu aplicación de mapas hace algo muy parecido cuando conduces. No puede adivinar el futuro con certeza absoluta ni sabe por qué se detuvo un camión dos kilómetros más adelante. Sin embargo, al combinar velocidades en vivo, horarios habituales de congestión y el trazado de las calles, encuentra rápidamente una ruta confiable para llegar a tiempo.
+
+### Lo Que Acabas de Aprender
+
+- **La IA busca buenas decisiones, no consciencia humana:** Su verdadero propósito es elegir acciones útiles frente a la incertidumbre, no fabricar una mente artificial como en las películas.
+- **Aprender de ejemplos supera a las reglas rígidas:** El software clásico obedece instrucciones fijas al pie de la letra, mientras que la IA moderna descubre patrones en los datos para adaptarse a situaciones imprevistas.
+- **Toda IA trabaja con límites reales:** Incluso los sistemas más avanzados deciden con información incompleta y tiempo limitado, por lo que hacen apuestas informadas en lugar de ofrecer garantías infalibles.
+
+:::quickcheck ¿Regla Fija o Agente Inteligente?
+Compara dos aparatos de cocina: el Aparato A es una tostadora clásica que siempre calienta el pan exactamente durante dos minutos y salta, sin importar si el pan estaba congelado o ya tostado. El Aparato B es un horno inteligente con una pequeña cámara que observa el color de la corteza y apaga el calor justo cuando el pan alcanza un tono dorado. ¿Cuál de los dos se comporta como un sistema de IA y por qué?
+:::answer
+El Aparato B se comporta como un sistema de IA. En lugar de repetir a ciegas una regla fija de dos minutos, observa su entorno (el color real del pan), comprueba qué tan cerca está de su meta (un tostado dorado) y decide cuándo detenerse según lo que realmente está ocurriendo en ese instante.
+:::
 
 ---
 
@@ -337,13 +371,50 @@ Considere una Red Bayesiana discreta sobre $n = 30$ variables binarias ($d = 2$)
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
+
+### Obras Fundacionales y Artículos Seminales
 
 1. **Turing, A. M. (1950).** *Computing Machinery and Intelligence.* Mind, 59(236), 433–460.
+   Formula el juego de imitación para plantear la inteligencia de las máquinas mediante criterios conductuales observables en lugar de especulación filosófica sobre la conciencia. Es lectura primaria indispensable para comprender el origen conceptual de la evaluación de sistemas inteligentes y las objeciones clásicas que siguen vigentes hoy.
+
 2. **McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (1955/2006).** *A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.* AI Magazine, 27(4), 12–14.
-3. **Hart, P. E., Nilsson, N. J., & Raphael, B. (1968).** *A Formal Basis for the Heuristic Determination of Minimum Cost Paths.* IEEE Transactions on Systems Science and Cybernetics, 4(2), 100–107.
-4. **Newell, A., & Simon, H. A. (1976).** *Computer Science as Empirical Inquiry: Symbols and Search.* Communications of the ACM, 19(3), 113–126.
-5. **Pearl, J. (1988).** *Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference.* Morgan Kaufmann Publishers.
-6. **Cooper, G. F. (1990).** *The Computational Complexity of Probabilistic Inference Using Bayesian Belief Networks.* Artificial Intelligence, 42(2–3), 393–405.
-7. **LeCun, Y., Bengio, Y., & Hinton, G. (2015).** *Deep Learning.* Nature, 521(7553), 436–444.
-8. **Russell, S., & Norvig, P. (2020).** *Artificial Intelligence: A Modern Approach* (4.ª ed.). Pearson.
+   Acuña formalmente el término «inteligencia artificial» y traza la agenda fundacional del campo abarcando razonamiento simbólico, redes neuronales, lenguaje natural y automejora. Resulta esclarecedor observar cómo dos páginas anticiparon casi todas las líneas de investigación contemporáneas.
+
+3. **Rosenblatt, F. (1958).** *The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.* Psychological Review, 65(6), 386–408.
+   Introduce la primera neurona artificial entrenable con regla de actualización supervisada y garantía matemática de convergencia sobre conjuntos linealmente separables. Conecta la neurofisiología temprana con el reconocimiento estadístico de patrones y sienta las bases directas de las redes profundas modernas.
+
+4. **Hart, P. E., Nilsson, N. J., & Raphael, B. (1968).** *A Formal Basis for the Heuristic Determination of Minimum Cost Paths.* IEEE Transactions on Systems Science and Cybernetics, 4(2), 100–107.
+   Demuestra las condiciones de admisibilidad y optimalidad del algoritmo de búsqueda informada A* mediante cotas inferiores heurísticas. Sigue siendo la referencia canónica sobre cómo el conocimiento del dominio transforma búsquedas combinatorias intratables en planificación exacta.
+
+5. **Newell, A., & Simon, H. A. (1976).** *Computer Science as Empirical Inquiry: Symbols and Search.* Communications of the ACM, 19(3), 113–126.
+   Articula la Hipótesis de los Sistemas de Símbolos Físicos y la búsqueda heurística como pilares de la inteligencia artificial simbólica clásica. Su estudio es clave para contrastar el razonamiento lógico explícito con las representaciones distribuidas del aprendizaje profundo actual.
+
+### Arquitecturas Modernas, Estudios Empíricos y Sistemas
+
+6. **Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).** *Learning Representations by Back-Propagating Errors.* Nature, 323(6088), 533–536.
+   Demuestra cómo la retropropagación del error entrena redes multicapa para aprender representaciones internas útiles sin ingeniería manual de características. Supera la limitación de los modelos lineales de una capa y constituye el motor de optimización de casi toda la IA profunda moderna.
+
+7. **Cooper, G. F. (1990).** *The Computational Complexity of Probabilistic Inference Using Bayesian Belief Networks.* Artificial Intelligence, 42(2–3), 393–405.
+   Prueba que la inferencia probabilística exacta en redes bayesianas generales es NP-dura, motivando el desarrollo de algoritmos aproximados como muestreo de Monte Carlo e inferencia variacional. Es fundamental para entender por qué cuantificar la incertidumbre a gran escala impone compromisos computacionales estrictos.
+
+8. **Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012).** *ImageNet Classification with Deep Convolutional Neural Networks.* Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105.
+   Evidencia que una red convolucional profunda entrenada en GPUs sobre millones de imágenes supera drásticamente a los sistemas clásicos basados en rasgos artesanales. Marca el punto de inflexión empírico que inauguró la era contemporánea del aprendizaje profundo a gran escala.
+
+9. **Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017).** *Attention Is All You Need.* Advances in Neural Information Processing Systems (NeurIPS), 30, 5998–6008. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
+   Reemplaza la recurrencia secuencial por autoatención paralelizable, permitiendo escalar el entrenamiento sobre corpus masivos de texto y modalidades heterogéneas. Define la arquitectura estructural que sustenta a los grandes modelos de lenguaje y modelos fundacionales actuales.
+
+### Libros de Texto, Revisiones y Estándares Técnicos
+
+10. **Pearl, J. (1988).** *Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference.* Morgan Kaufmann Publishers.
+    Consolida las redes bayesianas y la propagación de creencias como el lenguaje matemático riguroso para razonar bajo incertidumbre. Es una obra de referencia imprescindible para integrar la teoría de la probabilidad con modelos gráficos causales y de decisión.
+
+11. **LeCun, Y., Bengio, Y., & Hinton, G. (2015).** *Deep Learning.* Nature, 521(7553), 436–444.
+    Ofrece una síntesis autorizada y concisa sobre aprendizaje de representaciones, redes convolucionales, modelos recurrentes e incrustaciones distribuidas redactada por tres pioneros del área. Sirve como mapa conceptual de alto rigor para entender cómo las jerarquías aprendidas sustituyeron a las reglas manuales.
+
+12. **Russell, S., & Norvig, P. (2020).** *Artificial Intelligence: A Modern Approach* (4.ª ed.). Pearson.
+    El tratado integral de referencia que unifica agentes racionales, búsqueda heurística, lógica, inferencia probabilística, aprendizaje por refuerzo y redes profundas bajo una taxonomía coherente. Todo estudiante serio debe consultarlo para conectar los paradigmas clásicos con los sistemas modernos.
+
+13. **International Organization for Standardization & International Electrotechnical Commission (ISO/IEC). (2022).** *Information Technology — Artificial Intelligence — Artificial Intelligence Concepts and Terminology (ISO/IEC 22989:2022).* ISO/IEC JTC 1/SC 42.
+    Establece definiciones técnicas armonizadas internacionalmente para sistemas de IA, ciclos de vida de aprendizaje automático, niveles de autonomía y propiedades de confiabilidad. Resulta esencial para alinear el diseño de arquitectura con estándares globales de auditoría y gobernanza.
+

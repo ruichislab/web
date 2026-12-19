@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Fundamentos de la Inteligencia Artificial | Ruichis Lab</title>
+  <meta name="description" content="Qué es realmente la IA, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre IA actual y ciencia ficción.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/que-es-ia.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/what-is-ai.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/que-es-ia.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/what-is-ai.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fundamentos de la Inteligencia Artificial | Ruichis Lab">
+  <meta property="og:description" content="Qué es realmente la IA, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre IA actual y ciencia ficción.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/que-es-ia.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Fundamentos de la Inteligencia Artificial">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fundamentos de la Inteligencia Artificial | Ruichis Lab">
+  <meta name="twitter:description" content="Qué es realmente la IA, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre IA actual y ciencia ficción.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 01: Fundamentos de la Inteligencia Artificial",
+          "item": "https://ruichislab.com/cursos/que-es-ia.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Fundamentos de la Inteligencia Artificial",
+      "name": "Fundamentos de la Inteligencia Artificial",
+      "description": "Qué es realmente la IA, cómo pasó de reglas escritas a mano a sistemas que aprenden de ejemplos y la diferencia entre IA actual y ciencia ficción.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 1,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5945,
+      "timeRequired": "PT12M",
+      "proficiencyLevel": "Foundational",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "Conceptos Básicos, Test de Turing, ANI, AGI, Historia",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/que-es-ia.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/what-is-ai.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/que-es-ia.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 01: Fundamentos de la Inteligencia Artificial</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 01 / 30</span>
+              <span class="stage-pill stage-zero">Desde Cero</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-101</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 01: De Cero a Fluidez (Sin Matemáticas)</span>
+            <span class="ia-math-depth-pill">Rigor: Base</span>
+            <span class="ia-meta-stat">~5,945 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
+          </div>
+          
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-1-agencia-racional-y-reglas-de-decision-optimas-de-bayes">2.1 Agencia Racional y Reglas de Decisión Óptimas de Bayes</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-2-busqueda-heuristica-informada-optimalidad-de-a">2.2 Búsqueda Heurística Informada (Optimalidad de A*)</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-3-modelos-graficos-probabilisticos-y-complejidad-computacional">2.3 Modelos Gráficos Probabilísticos y Complejidad Computacional</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#resumen-de-complejidad">Resumen de Complejidad</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#notas-de-ingenieria-de-sistemas">Notas de Ingeniería de Sistemas</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#arquitecturas-modernas-estudios-empiricos-y-sistemas">Arquitecturas Modernas, Estudios Empíricos y Sistemas</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-revisiones-y-estandares-tecnicos">Libros de Texto, Revisiones y Estándares Técnicos</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="que-es-ia" data-canonical-id="que-es-ia" data-lesson-num="1" data-path-id="1" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="que-es-la-inteligencia-artificial-conceptos-historia-y-funcionamiento">Qué es la Inteligencia Artificial: Conceptos, Historia y Funcionamiento</h1>
+<p>La Inteligencia Artificial (IA) ya forma parte de tu vida cotidiana: está en la aplicación que te ayuda a evitar el tráfico, en el filtro que mantiene los correos fraudulentos fuera de tu bandeja de entrada y en los asistentes que te ayudan a escribir o aprender más rápido. Más allá del ruido mediático y las películas de ciencia ficción, la idea central detrás de la IA es sorprendentemente clara y práctica. Esta lección te lleva paso a paso desde una comprensión sencilla y cotidiana hasta los fundamentos matemáticos, algorítmicos y de investigación que se enseñan en las mejores universidades del mundo.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>La IA moderna no busca imitar la consciencia humana; es la disciplina matemática de la <strong>racionalidad acotada</strong>: calcular acciones casi óptimas bajo observabilidad parcial, dinámicas estocásticas y restricciones estrictas de tiempo, memoria y energía.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Olvida por un momento la imagen cinematográfica de robots con sentimientos humanos. En esencia, la Inteligencia Artificial se parece mucho más a un <strong>chef experimentado que prueba la sopa mientras cocina</strong>, o a una <strong>aplicación de mapas que recalcula tu camino a casa en tiempo real</strong>.</p>
+<p>El software tradicional funciona como una receta impresa y rígida: <em>haz el paso 1, luego el paso 2 y luego el paso 3, pase lo que pase</em>. Si la sopa ya está salada, una receta rígida vuelve a agregar otra cucharada de sal porque eso dice el papel. Un sistema de IA funciona de otra manera. Tú le das una <strong>meta</strong> (preparar una buena sopa o llevarte a casa lo antes posible), y el sistema observa lo que está ocurriendo en el momento, aprovecha patrones aprendidos de la experiencia pasada y elige el mejor paso siguiente, incluso cuando la situación es cambiante, incompleta o totalmente nueva.</p>
+<p>Por eso la IA parece &quot;inteligente&quot; sin estar viva ni tener consciencia. No piensa ni siente como una persona. En realidad, es una herramienta especializada en tomar decisiones útiles: detecta patrones en enormes cantidades de ejemplos y los usa para predecir qué pasará y qué conviene hacer.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Recibe pistas del entorno:</strong> Primero, el sistema recoge datos de entrada, como las palabras que escribes, una foto tomada con tu teléfono, un fragmento de voz o la velocidad actual de miles de vehículos en una avenida.</li>
+<li><strong>Evalúa opciones usando patrones aprendidos:</strong> En lugar de seguir una lista fija de reglas escritas a mano, la IA compara esas pistas con lo que aprendió al estudiar millones de ejemplos anteriores. En términos sencillos, se pregunta: <em>Según todo lo que he visto antes, ¿qué es lo más probable que esté ocurriendo y qué resultado dará cada alternativa?</em></li>
+<li><strong>Elige la mejor acción y se adapta:</strong> Finalmente, ejecuta la decisión que mejor acerca la meta: enviar un correo sospechoso a la carpeta de spam, sugerir la siguiente palabra de una frase o desviarte por una calle despejada. Cuando recibe retroalimentación (como cuando marcas un correo como seguro o cuando cambia el tráfico), los sistemas modernos ajustan su comportamiento para hacerlo aún mejor.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Piensa en el <strong>filtro de spam de tu correo</strong> y en tu <strong>aplicación de navegación</strong> en el celular. Nadie se sentó a escribir una regla manual para cada estafa posible: los estafadores cambian sus mensajes todos los días, así que un reglamento fijo fallaría en cuestión de horas. En su lugar, el filtro estudió millones de correos reales y aprendió señales sutiles: remitentes dudosos, pedidos urgentes de dinero, enlaces extraños y combinaciones poco habituales de palabras. Cada vez que llega un mensaje, evalúa todas esas pistas en una fracción de segundo y decide si mostrártelo o apartarlo.</p>
+<p>Tu aplicación de mapas hace algo muy parecido cuando conduces. No puede adivinar el futuro con certeza absoluta ni sabe por qué se detuvo un camión dos kilómetros más adelante. Sin embargo, al combinar velocidades en vivo, horarios habituales de congestión y el trazado de las calles, encuentra rápidamente una ruta confiable para llegar a tiempo.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>La IA busca buenas decisiones, no consciencia humana:</strong> Su verdadero propósito es elegir acciones útiles frente a la incertidumbre, no fabricar una mente artificial como en las películas.</li>
+<li><strong>Aprender de ejemplos supera a las reglas rígidas:</strong> El software clásico obedece instrucciones fijas al pie de la letra, mientras que la IA moderna descubre patrones en los datos para adaptarse a situaciones imprevistas.</li>
+<li><strong>Toda IA trabaja con límites reales:</strong> Incluso los sistemas más avanzados deciden con información incompleta y tiempo limitado, por lo que hacen apuestas informadas en lugar de ofrecer garantías infalibles.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">¿Regla Fija o Agente Inteligente?</h4></div><div class="course-quickcheck-body"><p>Compara dos aparatos de cocina: el Aparato A es una tostadora clásica que siempre calienta el pan exactamente durante dos minutos y salta, sin importar si el pan estaba congelado o ya tostado. El Aparato B es un horno inteligente con una pequeña cámara que observa el color de la corteza y apaga el calor justo cuando el pan alcanza un tono dorado. ¿Cuál de los dos se comporta como un sistema de IA y por qué?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>El Aparato B se comporta como un sistema de IA. En lugar de repetir a ciegas una regla fija de dos minutos, observa su entorno (el color real del pan), comprueba qué tan cerca está de su meta (un tostado dorado) y decide cuándo detenerse según lo que realmente está ocurriendo en ese instante.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>Las raíces formales de la inteligencia artificial preceden al propio término. En 1950, Alan Turing reformuló la pregunta metafísica <em>&quot;¿Pueden pensar las máquinas?&quot;</em> en una prueba conductual operativa —el <strong>Juego de la Imitación</strong>— proponiendo al mismo tiempo la noción de una máquina que aprende mediante recompensas y castigos en lugar de programación manual exhaustiva. Seis años después, el Proyecto de Investigación de Verano de Dartmouth de 1956 (organizado por John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon) acuñó el término <em>inteligencia artificial</em> y formuló la hipótesis fundacional del campo: todo aspecto del aprendizaje o cualquier otra característica de la inteligencia puede describirse, en principio, con tal precisión que una máquina puede simularlo.</p>
+<p>Desde 1956 hasta la actualidad, la investigación en IA ha atravesado cuatro grandes épocas metodológicas, cada una revelando un cuello de botella computacional fundamental que impulsó a la siguiente:</p>
+<ol>
+<li><strong>La Era Simbólica (1956–1985):</strong> Fundamentada en la <em>Hipótesis de los Sistemas de Símbolos Físicos</em> de Newell y Simon (1976), sistemas pioneros como Logic Theorist, GPS y SHAKEY modelaron la inteligencia como búsqueda heurística en espacios de estados discretos y demostración de teoremas en lógica de primer orden. Aunque extraordinariamente eficaces en dominios cerrados y deterministas (ajedrez, manipulación algebraica o diagnóstico médico basado en reglas como MYCIN), los sistemas simbólicos colapsaron ante el <strong>cuello de botella de adquisición del conocimiento</strong> y el <strong>problema del marco</strong> (<em>frame problem</em>): la intratabilidad de especificar manualmente cada excepción de sentido común y cada propiedad que permanece inalterada tras ejecutar una acción en el mundo abierto.</li>
+<li><strong>La Revolución Probabilística y de Teoría de la Decisión (1985–2005):</strong> Impulsada por la formulación de redes bayesianas de Judea Pearl (1988) y la integración de la teoría de utilidad de von Neumann–Morgenstern, la IA abandonó los valores de verdad booleanos rígidos en favor de la cuantificación explícita de la incertidumbre mediante distribuciones de probabilidad. La inferencia gráfica exacta y aproximada unificó percepción, diagnóstico y planificación secuencial bajo observabilidad parcial.</li>
+<li><strong>El Paradigma del Aprendizaje Estadístico (1995–2012):</strong> La teoría de Vapnik–Chervonenkis, las máquinas de vectores de soporte (SVM), los métodos de kernel y los ensambles replantearon la inteligencia como minimización del riesgo empírico a partir de datos etiquetados, sustituyendo reglas frágiles por cotas demostrables de generalización en espacios de características de alta dimensión.</li>
+<li><strong>Aprendizaje Profundo de Representaciones y Modelos Fundacionales (2012–Presente):</strong> Impulsada por hardware masivamente paralelo para álgebra matricial (GPU/TPU), corpus a escala web y arquitecturas diferenciables escalables (CNN, Transformers), la IA reemplazó la ingeniería manual de características por el aprendizaje jerárquico de representaciones de extremo a extremo. La frontera actual sintetiza cada vez más estos linajes en arquitecturas <strong>neuro-simbólicas</strong> y de <strong>búsqueda en tiempo de inferencia</strong>, combinando priors neuronales con verificadores formales y búsqueda deliberativa en árboles.</li>
+</ol>
+<p>Formalmente, definimos un sistema de IA mediante su interacción con un entorno a lo largo de instantes discretos o continuos. Un agente recibe una percepción $o_t \in \mathcal{O}$ en el instante $t$, acumula un historial perceptual $h_t = (o_1, a_1, \dots, o_{t-1}, a_{t-1}, o_t) \in \mathcal{H}_t$ y selecciona una acción $a_t \in \mathcal{A}$ mediante una función de agente $f: \mathcal{H} \to \mathcal{A}$ ejecutada por un programa sobre hardware físico finito.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<p>Una caracterización rigurosa de la inteligencia artificial descansa sobre tres pilares matemáticos: la <strong>teoría de la decisión bayesiana</strong> (que define qué <em>debe</em> hacer un agente), la <strong>búsqueda heurística informada</strong> (que resuelve la planificación combinatoria determinista) y los <strong>modelos gráficos probabilísticos</strong> (que representan y actualizan creencias sobre mundos inciertos de alta dimensión).</p>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$\mathcal{S}, \mathcal{A}, \mathcal{O}$</td><td>Conjuntos finitos o medibles</td><td>Espacio de estados, espacio de acciones y espacio de observaciones</td></tr><tr><td>$\pi$</td><td>$\mathcal{H} \to \Delta(\mathcal{A})$</td><td>Política estocástica del agente que asigna historiales a distribuciones sobre acciones</td></tr><tr><td>$U(s)$</td><td>$\mathcal{S} \to \mathbb{R}$</td><td>Función de utilidad de von Neumann–Morgenstern sobre los estados del entorno</td></tr><tr><td>$L(y, a)$</td><td>$\mathcal{Y} \times \mathcal{A} \to \mathbb{R}_{\ge 0}$</td><td>Función de pérdida que mide la penalización de ejecutar $a$ cuando el estado real es $y$</td></tr><tr><td>$P(Y \mid X)$</td><td>$\Delta(\mathcal{Y})$</td><td>Distribución de creencia posterior sobre el estado latente $Y$ dada la observación $X$</td></tr><tr><td>$g(n), h(n), f(n)$</td><td>$\mathcal{V} \to \mathbb{R}_{\ge 0}$</td><td>Costo exacto desde el inicio, estimación heurística a la meta y prioridad $f = g + h$</td></tr><tr><td>$b, d$</td><td>$\mathbb{Z}_{&gt; 0}$</td><td>Factor de ramificación efectivo y profundidad de la solución óptima en un grafo</td></tr><tr><td>$G = (V, E)$</td><td>Grafo Acíclico Dirigido (DAG)</td><td>Estructura de una red bayesiana con vértices $V = \{X_1, \dots, X_n\}$</td></tr><tr><td>$\text{Pa}(X_i)$</td><td>$\subseteq V \setminus \{X_i\}$</td><td>Conjunto de nodos padre de la variable aleatoria $X_i$ en el DAG $G$</td></tr><tr><td>$w$</td><td>$\mathbb{Z}_{\ge 0}$</td><td>Ancho de árbol (<em>treewidth</em>) inducido del modelo gráfico moralizado y triangulado</td></tr></tbody></table></div>
+<h3 id="2-1-agencia-racional-y-reglas-de-decision-optimas-de-bayes">2.1 Agencia Racional y Reglas de Decisión Óptimas de Bayes</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Agente Racional (Maximización de la Utilidad Esperada).</strong> Dado un estado de creencia $b_t(s) = P(S_t = s \mid h_t)$, una dinámica de transición $P(s' \mid s, a)$ y una función de utilidad $U: \mathcal{S} \to \mathbb{R}$, un agente racional de un paso selecciona la acción $a^*$ que maximiza la utilidad esperada:</p>
+<div class="ia-math-block">$$
+a^* = \arg\max_{a \in \mathcal{A}} \mathbb{E}_{s' \sim P(\cdot \mid h_t, a)} [U(s')] = \arg\max_{a \in \mathcal{A}} \sum_{s \in \mathcal{S}} b_t(s) \sum_{s' \in \mathcal{S}} P(s' \mid s, a)\, U(s')
+$$</div></div></div>
+<p>De manera equivalente, en teoría estadística de la decisión, sea $X \in \mathcal{X}$ un vector de características observado y $Y \in \mathcal{Y}$ un estado objetivo latente extraídos conjuntamente de $P(X, Y)$. Para cualquier regla de decisión $\delta: \mathcal{X} \to \mathcal{A}$ y función de pérdida no negativa $L: \mathcal{Y} \times \mathcal{A} \to \mathbb{R}_{\ge 0}$, el <strong>riesgo esperado</strong> es:</p>
+<div class="ia-math-block">$$
+R(\delta) = \mathbb{E}_{(X,Y) \sim P}\big[L(Y, \delta(X))\big] = \int_{\mathcal{X}} \left( \sum_{y \in \mathcal{Y}} L(y, \delta(x))\, P(Y = y \mid X = x) \right) p(x)\, dx
+$$</div>
+<p>Como $p(x) \ge 0$ en todo el dominio, minimizar globalmente $R(\delta)$ equivale a minimizar la esperanza condicional interna punto a punto para cada $x \in \mathcal{X}$. Esto produce la <strong>regla de decisión óptima de Bayes</strong> $\delta^*(x)$:</p>
+<div class="ia-math-block">$$
+\delta^*(x) = \arg\min_{a \in \mathcal{A}} \sum_{y \in \mathcal{Y}} L(y, a)\, P(Y = y \mid X = x)
+$$</div>
+<p>Por el teorema de Bayes, la distribución posterior es $P(Y = y \mid X = x) = \frac{p(x \mid Y = y) P(Y = y)}{\sum_{y'} p(x \mid Y = y') P(Y = y')}$. Dado que la evidencia marginal $p(x)$ es estrictamente positiva e independiente de $a$, la regla se simplifica a:</p>
+<div class="ia-math-block">$$
+\delta^*(x) = \arg\min_{a \in \mathcal{A}} \sum_{y \in \mathcal{Y}} L(y, a)\, p(x \mid Y = y)\, P(Y = y)
+$$</div>
+<p>En clasificación binaria con $\mathcal{Y} = \mathcal{A} = \{0, 1\}$ y costos asimétricos $c_{01} = L(0, 1)$ (costo de falso positivo) y $c_{10} = L(1, 0)$ (costo de falso negativo), con $L(0,0) = L(1,1) = 0$, predecir $\hat{y} = 1$ es óptimo de Bayes si y solo si:</p>
+<div class="ia-math-block">$$
+c_{01}\, P(Y=0 \mid x) \le c_{10}\, P(Y=1 \mid x) \iff P(Y=1 \mid x) \ge \frac{c_{01}}{c_{01} + c_{10}}
+$$</div>
+<p>Únicamente bajo pérdida simétrica 0–1 ($c_{01} = c_{10} = 1$) el umbral óptimo colapsa a $0.5$.</p>
+<h3 id="2-2-busqueda-heuristica-informada-optimalidad-de-a">2.2 Búsqueda Heurística Informada (Optimalidad de $A^*$)</h3>
+<p>Cuando el entorno es determinista, totalmente observable y discreto, la selección racional de acciones se reduce a encontrar un camino de costo mínimo desde un estado inicial $s_0$ hasta un conjunto meta $\mathcal{G} \subseteq \mathcal{S}$ en un grafo ponderado $G = (\mathcal{S}, E, c)$ con costos de paso $c(n, a, n') \ge \epsilon &gt; 0$. La búsqueda primero-el-mejor expande nodos en orden creciente de la función de evaluación $f(n) = g(n) + h(n)$, donde $g(n)$ es el costo acumulado exacto desde $s_0$ hasta $n$ y $h(n)$ estima el costo óptimo restante $h^*(n)$ hasta $\mathcal{G}$.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Admisibilidad y Consistencia.</strong> Una heurística $h: \mathcal{S} \to \mathbb{R}_{\ge 0}$ es <strong>admisible</strong> si $0\le h(n) \le h^*(n)$ para todo $n \in \mathcal{S}$ (nunca sobreestima el costo real restante), con $h(g) = 0$ para todo $g \in \mathcal{G}$. Es <strong>consistente</strong> (monótona) si satisface la desigualdad triangular en toda arista $(n, a, n')$:</p>
+<div class="ia-math-block">$$
+h(n) \le c(n, a, n') + h(n')
+$$</div></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Optimalidad de la Búsqueda en Grafos $A^*$ (Hart, Nilsson y Raphael, 1968).</strong> Si $h$ es consistente, entonces (i) $f(n)$ es no decreciente a lo largo de cualquier camino, (ii) cada vez que $A^*$ extrae un nodo $n$ de su cola de prioridad para expandirlo, ya se ha encontrado el camino más corto hacia $n$ ($g(n) = g^*(n)$), y (iii) el primer nodo meta $g^* \in \mathcal{G}$ extraído para expansión es garantizadamente óptimo global ($g(g^*) = C^*$).</p></div></div>
+<p><strong>Bosquejo de demostración.</strong> Primero, en cualquier arista $(n, a, n')$, la consistencia implica $f(n') = g(n') + h(n') = g(n) + c(n, a, n') + h(n') \ge g(n) + h(n) = f(n)$, estableciendo la monotonía de $f$. Segundo, supongamos por contradicción que $A^*$ extrae un nodo $n$ con $g(n) &gt; g^*(n)$. Considérese un camino óptimo $s_0 = v_0 \to v_1 \to \dots \to v_k = n$. Como $s_0$ ya fue expandido y $n$ se está extrayendo ahora, debe existir un primer nodo no expandido $v_i$ sobre dicho camino óptimo que se encuentra actualmente en la frontera con $g(v_i) = g^*(v_i)$. Por ser $f$ no decreciente a lo largo del camino óptimo:</p>
+<div class="ia-math-block">$$
+f(v_i) = g^*(v_i) + h(v_i) \le g^*(n) + h(n) &lt; g(n) + h(n) = f(n)
+$$</div>
+<p>Por tanto, $v_i$ tenía una clave estrictamente menor que $n$ y habría sido extraído antes que $n$: contradicción. En consecuencia, $g(n) = g^*(n)$ al momento de la expansión. Cuando $n = g^* \in \mathcal{G}$, se cumple $f(g^*) = g(g^*) + 0 = g^*(g^*) = C^*$. $\square$</p>
+<h3 id="2-3-modelos-graficos-probabilisticos-y-complejidad-computacional">2.3 Modelos Gráficos Probabilísticos y Complejidad Computacional</h3>
+<p>En dominios inciertos con $n$ variables aleatorias binarias, almacenar explícitamente una distribución conjunta completa $P(X_1, \dots, X_n)$ requiere $2^n - 1$ parámetros, algo exponencialmente intratable incluso para $n = 50$. Una <strong>Red Bayesiana</strong> explota la independencia condicional mediante un DAG $G = (V, E)$ de modo que la distribución conjunta se factoriza en tablas de probabilidad condicional (CPT) locales:</p>
+<div class="ia-math-block">$$
+P(X_1, \dots, X_n) = \prod_{i=1}^{n} P\big(X_i \mid \text{Pa}(X_i)\big)
+$$</div>
+<p>Si cada nodo tiene a lo sumo $k$ padres y un dominio de tamaño $d$, el almacenamiento cae de $O(d^n)$ a $O(n \cdot d^{k+1})$. Calcular marginales posteriores $P(X_q \mid X_E = e)$ mediante <strong>Eliminación de Variables</strong> exacta toma tiempo y memoria $O(n \cdot d^{w+1})$, donde $w$ es el ancho de árbol (<em>treewidth</em>) inducido por el orden de eliminación. En grafos generales donde $w = \Omega(n)$, la inferencia exacta es <code class="ia-inline-code">#P</code>-difícil (Cooper, 1990), lo cual motiva algoritmos de inferencia aproximada como Monte Carlo por Cadenas de Markov (MCMC), Propagación de Creencias con Ciclos (<em>Loopy Belief Propagation</em>) e Inferencia Variacional.</p>
+<h3 id="resumen-de-complejidad">Resumen de Complejidad</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Clase Algorítmica</th><th>Complejidad Temporal</th><th>Complejidad Espacial</th><th>Cuello de Botella Principal</th></tr></thead><tbody><tr><td>BFS / Costo Uniforme (no informada)</td><td>$O(b^{d})$</td><td>$O(b^{d})$</td><td>Memoria exponencial de la frontera</td></tr><tr><td>Búsqueda en Grafos $A^*$</td><td>$O(b^{\epsilon d})$ (depende del error heurístico $\epsilon$)</td><td>$O(b^{\epsilon d})$</td><td>RAM de la frontera y cola de prioridad</td></tr><tr><td>$A^*$ con Profundización Iterativa (IDA*)</td><td>$O(b^{\epsilon d})$</td><td>$O(b d)$</td><td>Re-expansión repetida en grafos con ciclos</td></tr><tr><td>Eliminación de Variables Exacta (RB)</td><td>$O(n \cdot d^{w+1})$</td><td>$O(n \cdot d^{w+1})$</td><td>Ancho de árbol $w$ (peor caso exponencial)</td></tr><tr><td>Inferencia Neuronal Feedforward</td><td>$O(N_{\text{params}})$ por entrada</td><td>$O(N_{\text{params}} + \text{activaciones})$</td><td>Ancho de banda de memoria (HBM I/O)</td></tr></tbody></table></div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Los sistemas de IA en producción rara vez dependen de un único paradigma aislado. Las plataformas autónomas de alta confiabilidad —como pilas de planificación robótica, demostradores automáticos de teoremas y motores críticos de despacho— combinan <strong>estimación probabilística de estado</strong> (filtrando observaciones ruidosas en el dominio logarítmico para prevenir <em>underflow</em> de punto flotante) con <strong>búsqueda heurística admisible</strong> y <strong>selección de acciones basada en teoría de la decisión</strong>.</p>
+<p>A continuación se presenta una implementación de referencia autocontenida en NumPy que ilustra dos primitivas centrales de la agencia racional: (1) un filtro bayesiano de estado numéricamente estable en espacio logarítmico con minimizador de riesgo óptimo de Bayes asimétrico, y (2) un planificador en grafos $A^*$ con verificación de consistencia heurística. Obsérvense las anotaciones explícitas de formas tensoriales y la normalización mediante <em>log-sum-exp</em>.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+
+import heapq
+import math
+from typing import Callable, Dict, List, Optional, Tuple
+import numpy as np
+
+
+class LogSpaceBayesianDecisionAgent:
+    &quot;&quot;&quot;
+    Estimador bayesiano de estado numericamente estable y selector de
+    decisiones optimo de Bayes bajo una matriz de perdida asimetrica.
+    &quot;&quot;&quot;
+
+    def __init__(
+        self,
+        prior: np.ndarray,            # [K] distribucion a priori P(Y = k)
+        likelihood_table: np.ndarray, # [K, M] matriz de emision P(O = m | Y = k)
+        loss_matrix: np.ndarray,      # [K, A] perdida L(y=k, a)
+        eps: float = 1e-12,
+    ) -&gt; None:
+        assert prior.ndim == 1
+        K = prior.shape[0]
+        assert likelihood_table.shape[0] == K
+        assert loss_matrix.shape[0] == K
+
+        # Almacenar parametros en espacio logaritmico para evitar underflow en horizontes T largos
+        self.log_prior: np.ndarray = np.log(np.clip(prior, eps, 1.0))                 # [K]
+        self.log_lik: np.ndarray = np.log(np.clip(likelihood_table, eps, 1.0))        # [K, M]
+        self.loss_matrix: np.ndarray = loss_matrix.astype(np.float64)                 # [K, A]
+        self.log_belief: np.ndarray = self.log_prior.copy()                           # [K]
+
+    @staticmethod
+    def _logsumexp(vec: np.ndarray) -&gt; float:
+        &quot;&quot;&quot;Calculo estable de log(sum(exp(vec))) para un vector 1D [K].&quot;&quot;&quot;
+        m = float(np.max(vec))
+        return m + math.log(float(np.sum(np.exp(vec - m))))
+
+    def update(self, obs_sequence: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;
+        Actualiza la creencia posterior dada una secuencia de observaciones discretas.
+        Args:
+            obs_sequence: [T] indices enteros de observacion en [0, M-1].
+        Returns:
+            posterior: [K] vector normalizado de probabilidad posterior.
+        &quot;&quot;&quot;
+        # Recolectar log-verosimilitudes para las T observaciones: [K, T] -&gt; suma en T -&gt; [K]
+        obs_log_lik = self.log_lik[:, obs_sequence]                     # [K, T]
+        unnorm_log_post = self.log_belief + np.sum(obs_log_lik, axis=1) # [K]
+        log_z = self._logsumexp(unnorm_log_post)                        # escalar
+        self.log_belief = unnorm_log_post - log_z                       # [K]
+        return np.exp(self.log_belief)                                  # [K]
+
+    def bayes_optimal_action(self) -&gt; Tuple[int, np.ndarray]:
+        &quot;&quot;&quot;
+        Calcula a* = argmin_a E_{Y ~ posterior}[L(Y, a)].
+        Returns:
+            (mejor_accion, riesgos_esperados [A])
+        &quot;&quot;&quot;
+        posterior = np.exp(self.log_belief)                             # [K]
+        expected_risks = posterior @ self.loss_matrix                   # [A]
+        best_action = int(np.argmin(expected_risks))
+        return best_action, expected_risks
+
+
+def astar_search(
+    start: Tuple[int, int],
+    goal: Tuple[int, int],
+    neighbors_fn: Callable[[Tuple[int, int]], List[Tuple[Tuple[int, int], float]]],
+    heuristic_fn: Callable[[Tuple[int, int], Tuple[int, int]], float],
+    verify_consistency: bool = True,
+) -&gt; Tuple[Optional[List[Tuple[int, int]]], float, int]:
+    &quot;&quot;&quot;
+    Busqueda en grafos A* con garantia de camino optimo bajo heuristica consistente.
+    Devuelve (camino, costo_optimo, nodos_expandidos).
+    &quot;&quot;&quot;
+    # Entradas de la cola de prioridad: (valor_f, desempate_neg_g, estado)
+    open_heap: List[Tuple[float, float, Tuple[int, int]]] = [
+        (heuristic_fn(start, goal), 0.0, start)
+    ]
+    g_score: Dict[Tuple[int, int], float] = {start: 0.0}
+    parent: Dict[Tuple[int, int], Optional[Tuple[int, int]]] = {start: None}
+    closed: set[Tuple[int, int]] = set()
+    expanded = 0
+
+    while open_heap:
+        f_curr, neg_g, curr = heapq.heappop(open_heap)
+        if curr in closed:
+            continue
+        closed.add(curr)
+        expanded += 1
+
+        if curr == goal:
+            path: List[Tuple[int, int]] = []
+            node: Optional[Tuple[int, int]] = curr
+            while node is not None:
+                path.append(node)
+                node = parent[node]
+            path.reverse()
+            return path, g_score[curr], expanded
+
+        h_curr = heuristic_fn(curr, goal)
+        for nxt, step_cost in neighbors_fn(curr):
+            if step_cost &lt;= 0.0:
+                raise ValueError(&quot;A* requiere pesos de arista estrictamente positivos.&quot;)
+            h_nxt = heuristic_fn(nxt, goal)
+            if verify_consistency and h_curr &gt; step_cost + h_nxt + 1e-9:
+                raise ValueError(
+                    f&quot;Heuristica inconsistente en arista {curr}-&gt;{nxt}: &quot;
+                    f&quot;h(curr)={h_curr:.4f} &gt; c+h(nxt)={step_cost + h_nxt:.4f}&quot;
+                )
+            tentative_g = g_score[curr] + step_cost
+            if tentative_g &lt; g_score.get(nxt, math.inf):
+                g_score[nxt] = tentative_g
+                parent[nxt] = curr
+                # Desempate hacia mayor g (-tentative_g) para reducir expansiones con igual f
+                heapq.heappush(open_heap, (tentative_g + h_nxt, -tentative_g, nxt))
+
+    return None, math.inf, expanded</code></pre></div>
+<h3 id="notas-de-ingenieria-de-sistemas">Notas de Ingeniería de Sistemas</h3>
+<ol>
+<li>**Prevención de Subdesbordamiento (<em>Underflow</em>) en Punto Flotante:** Multiplicar $T = 1{,}000$ verosimilitudes de magnitud $0.1$ produce $10^{-1000}$, lo que genera <em>underflow</em> a cero exacto en IEEE-754 float64 (mínimo subnormal positivo $\approx 5 \times 10^{-324}$) y produce <code class="ia-inline-code">NaN</code> al normalizar. Ejecutar las actualizaciones de creencia mediante sumas de log-probabilidades y estabilizar la normalización con la identidad desplazada $\log \sum_k e^{z_k} = m + \log \sum_k e^{z_k - m}$ ($m = \max_k z_k$) preserva el rango dinámico completo en horizontes arbitrariamente largos.</li>
+<li><strong>Desempate Estratégico en $A^*$:</strong> Cuando muchos estados comparten el mismo valor óptimo $f(n) = C^*$ (frecuente en rejillas uniformes), desempatar a favor de un <strong>mayor $g(n)$</strong> (menor $h(n)$) dirige la búsqueda directamente hacia la meta en lugar de expandir en anchura toda la meseta de igual $f$, reduciendo las expansiones en órdenes de magnitud sin perder optimalidad.</li>
+<li><strong>Ejecución Híbrida Neuro-Simbólica:</strong> En arquitecturas modernas en producción (p. ej., AlphaZero, AlphaProof y planificadores de conducción autónoma), las redes neuronales proporcionan tanto la política a priori $\pi_\theta(a \mid s)$ como la heurística de valor $V_\theta(s)$, mientras que una capa determinista de búsqueda (MCTS o $A^*$) garantiza restricciones cinemáticas, lógicas o de seguridad bajo presupuestos estrictos de latencia en milisegundos.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<p>Seleccionar un paradigma de IA representa un compromiso fundamental entre <strong>sesgo inductivo</strong> (cuánta estructura del dominio se codifica a priori), <strong>eficiencia muestral</strong>, <strong>latencia de inferencia</strong> y <strong>verificabilidad formal</strong>.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Paradigma</th><th>Sistemas Representativos</th><th>Eficiencia Muestral</th><th>Calibración de Incertidumbre</th><th>Verificabilidad Formal</th><th>Régimen de Cómputo Principal</th></tr></thead><tbody><tr><td>Lógica Simbólica y Búsqueda Heurística</td><td>Solvers SAT/SMT, $A^*$, planificadores PDDL</td><td>Cero datos (requiere modelo explícito)</td><td>Nula (valores de verdad deterministas)</td><td>Pruebas completas y sólidas</td><td>Limitado por CPU y memoria de grafos</td></tr><tr><td>Modelos Gráficos Probabilísticos</td><td>Redes Bayesianas, Filtros de Kalman/Partículas</td><td>Alta (explota dispersión estructural)</td><td>Intervalos posteriores exactos o acotados</td><td>Estructura causal/independencia auditable</td><td>Exponencial en el ancho de árbol $w$</td></tr><tr><td>ML Estadístico Clásico</td><td>SVM, GBDT (XGBoost, LightGBM)</td><td>Moderada ($10^3$–$10^6$ filas tabulares)</td><td>Fuerte con calibración post-hoc</td><td>Atribución de variables (SHAP), árboles</td><td>Optimización convexa o árboles paralelos</td></tr><tr><td>Modelos Profundos / Fundacionales</td><td>ResNets, Transformers, LLMs de frontera</td><td>Baja ($10^8$–$10^{13}$ tokens/ejemplos)</td><td>Frecuentemente sobreconfiados bajo cambio</td><td>Débil (representaciones distribuidas opacas)</td><td>FLOPs masivos en GPU/TPU y ancho de banda HBM</td></tr><tr><td>Híbridos Neuro-Simbólicos</td><td>AlphaZero, AlphaGeometry, LLMs con verificador</td><td>Moderada a alta (autojuego/verificadores)</td><td>Alta en subespacios verificables</td><td>Solidez garantizada por verificador simbólico</td><td>Acelerador neuronal + búsqueda en CPU</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Explotación de la Especificación (<em>Specification Gaming</em>) y Ley de Goodhart.** Dado que un agente racional optimiza su función objetivo <em>formalizada</em> $\hat{U}(s)$ y no la utilidad <em>deseada</em> por el diseñador $U_{\text{true}}(s)$, cualquier discrepancia entre $\hat{U}$ y $U_{\text{true}}$ es amplificada sistemáticamente por la presión de optimización. Al aumentar la profundidad de búsqueda o la capacidad del modelo, los agentes descubren soluciones con alto $\hat{U}$ y bajo $U_{\text{true}}$, como explotar fallos físicos de simuladores robóticos o maximizar métricas proxy de retención a costa de la veracidad.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Problema del Marco y Cambio de Distribución (<em>Distribution Shift</em>).<strong> Los agentes puramente simbólicos fallan de forma catastrófica ante casos borde fuera de su ontología, mientras que los agentes puramente estadísticos sufren un </strong>colapso silencioso de calibración** cuando la distribución de prueba $P_{\text{test}}(X)$ diverge de la de entrenamiento $P_{\text{train}}(X)$, emitiendo errores con altísima confianza sin reconocer su propia incertidumbre epistémica.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Optimalidad Acotada y Metarrazonamiento:</strong> La teoría clásica de la decisión ignora el costo computacional de deliberar. Formalizar el <em>metarrazonamiento racional</em> —decidir cuándo dejar de calcular y actuar equilibrando el valor de la computación frente al costo temporal— sigue siendo un problema teórico central, directamente conectado con la asignación de cómputo en tiempo de prueba (<em>test-time compute</em>) en modelos de razonamiento.</li>
+<li><strong>Modelos Causales del Mundo:</strong> Las correlaciones estadísticas aprendidas mediante observación pasiva fallan ante cambios de distribución inducidos por intervenciones activas $do(X = x)$. Integrar los modelos causales estructurales de Pearl con el aprendizaje escalable de representaciones constituye una frontera clave para la generalización fuera de distribución.</li>
+<li><strong>Síntesis Neuro-Simbólica Verificable:</strong> Combinar la amplitud semántica abierta de las redes neuronales con pruebas formales verificables por máquina (como Lean 4 o solvers SMT) ofrece una vía rigurosa hacia sistemas simultáneamente generales y demostrablemente seguros.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Umbral de Decisión Óptimo de Bayes bajo Costos Asimétricos</h4></div><div class="ia-exercise-body"><p>Un sistema clínico de triaje con IA detecta una condición crítica $Y \in \{0, 1\}$ a partir de un vector de biomarcadores $x$. Suponga que la prevalencia a priori es $P(Y = 1) = 0.02$, la razón de verosimilitudes condicionales para la medición $x_0$ de un paciente es $\frac{p(x_0 \mid Y = 1)}{p(x_0 \mid Y = 0)} = 15$, y la matriz de pérdida clínica asigna $L(1, 0) = 100$ (diagnóstico crítico omitido), $L(0, 1) = 5$ (prueba confirmatoria innecesaria) y $L(0, 0) = L(1, 1) = 0$.</p>
+<ol>
+<li>Calcule la probabilidad posterior exacta $P(Y = 1 \mid x_0)$.</li>
+<li>Derive la acción óptima de Bayes $\delta^*(x_0)$ y compárela con la decisión de un clasificador ingenuo de pérdida 0–1 con umbral $0.5$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Primero calculamos las cuotas (<em>odds</em>) posteriores aplicando el teorema de Bayes:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{P(Y = 1 \mid x_0)}{P(Y = 0 \mid x_0)} = \frac{p(x_0 \mid Y = 1)}{p(x_0 \mid Y = 0)} \cdot \frac{P(Y = 1)}{P(Y = 0)} = 15 \cdot \frac{0.02}{0.98} = \frac{0.30}{0.98} \approx 0.3061
+$$</div>
+<p>Convirtiendo cuotas a probabilidad:</p>
+<div class="ia-math-block">$$
+P(Y = 1 \mid x_0) = \frac{0.30}{0.30 + 0.98} = \frac{0.30}{1.28} = 0.234375 \approx 23.44\%
+$$</div>
+<ol start="2">
+<li>Calculamos el riesgo esperado de cada acción:</li>
+</ol>
+<ul>
+<li>Acción $a = 1$ (ordenar prueba confirmatoria):</li>
+</ul>
+<div class="ia-math-block">$$
+R(1 \mid x_0) = L(0, 1)\, P(Y = 0 \mid x_0) = 5 \cdot (1 - 0.234375) = 3.828125
+$$</div>
+<ul>
+<li>Acción $a = 0$ (dar de alta al paciente):</li>
+</ul>
+<div class="ia-math-block">$$
+R(0 \mid x_0) = L(1, 0)\, P(Y = 1 \mid x_0) = 100 \cdot 0.234375 = 23.4375
+$$</div>
+<p>De forma equivalente, mediante la fórmula del umbral óptimo de Bayes:</p>
+<div class="ia-math-block">$$
+\tau^* = \frac{L(0, 1)}{L(0, 1) + L(1, 0)} = \frac{5}{5 + 100} = \frac{1}{21} \approx 0.0476
+$$</div>
+<p>Como $P(Y = 1 \mid x_0) = 0.2344 \ge 0.0476$, la acción óptima de Bayes es $\delta^*(x_0) = 1$ (riesgo esperado de $3.83$ frente a $23.44$). Un clasificador ingenuo con umbral $0.5$ predeciría $a = 0$, incurriendo en una pérdida clínica esperada más de $6$ veces mayor.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Demostración de que la Consistencia Heurística Implica Admisibilidad</h4></div><div class="ia-exercise-body"><p>Sea $G = (\mathcal{S}, E, c)$ un grafo dirigido finito con costos de arista no negativos $c(n, a, n') \ge 0$ y conjunto meta $\mathcal{G} \subseteq \mathcal{S}$. Suponga que $h(g) = 0$ para todo $g \in \mathcal{G}$ y que $h$ es consistente: $h(n) \le c(n, a, n') + h(n')$ para toda arista $(n, a, n') \in E$.</p>
+<ol>
+<li>Demuestre por inducción sobre la longitud $k$ del camino óptimo que $h$ es admisible ($h(n) \le h^*(n)$ para todo $n$ desde el cual $\mathcal{G}$ es alcanzable).</li>
+<li>Construya un contraejemplo mínimo de 3 nodos que demuestre que el recíproco es falso (una heurística admisible no tiene por qué ser consistente).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Demostración por inducción sobre $k$</strong> (número de aristas de un camino óptimo $n = v_0 \to v_1 \to \dots \to v_k \in \mathcal{G}$):</li>
+</ol>
+<ul>
+<li><strong>Caso base ($k = 0$):</strong> $n = v_0 \in \mathcal{G}$, por lo que $h(n) = 0 = h^*(n)$.</li>
+<li><strong>Hipótesis inductiva:</strong> Supongamos que para todo nodo $u$ con un camino óptimo de longitud $k - 1$ hacia $\mathcal{G}$ se cumple $h(u) \le h^*(u)$.</li>
+<li><strong>Paso inductivo:</strong> Sea $n = v_0$ un nodo con camino óptimo $v_0 \to v_1 \to \dots \to v_k$ de longitud $k$. Por el principio de optimalidad de Bellman, el sufijo $v_1 \to \dots \to v_k$ es un camino óptimo de longitud $k - 1$, de modo que $h^*(v_0) = c(v_0, v_1) + h^*(v_1)$ y, por hipótesis inductiva, $h(v_1) \le h^*(v_1)$. Aplicando consistencia a la arista $(v_0, v_1)$:</li>
+</ul>
+<div class="ia-math-block">$$
+h(v_0) \le c(v_0, v_1) + h(v_1) \le c(v_0, v_1) + h^*(v_1) = h^*(v_0)
+$$</div>
+<p>Por inducción, $h(n) \le h^*(n)$ para todos los nodos alcanzables. $\square$</p>
+<ol start="2">
+<li><strong>Contraejemplo (admisible pero inconsistente):</strong> Considere tres nodos $S \to A \to G$ con costos unitarios $c(S, A) = 1$ y $c(A, G) = 1$, de modo que los costos reales son $h^*(S) = 2$, $h^*(A) = 1$ y $h^*(G) = 0$. Defina $h(S) = 2$, $h(A) = 0$ y $h(G) = 0$. Claramente $0\le h(v) \le h^*(v)$ para todo $v$, por lo que $h$ es admisible. Sin embargo, en la arista $(S, A)$:</li>
+</ol>
+<div class="ia-math-block">$$
+h(S) = 2 &gt; c(S, A) + h(A) = 1 + 0 = 1
+$$</div>
+<p>lo cual viola la condición de consistencia.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Ancho de Árbol y Complejidad de la Inferencia Exacta en Redes Bayesianas</h4></div><div class="ia-exercise-body"><p>Considere una Red Bayesiana discreta sobre $n = 30$ variables binarias ($d = 2$).</p>
+<ol>
+<li>Compare el número exacto de parámetros necesarios para especificar una distribución conjunta completa sin restricciones frente a un DAG donde cada nodo tiene como máximo $k = 3$ padres.</li>
+<li>Explique por qué un número reducido de padres ($k \le 3$) no garantiza que la inferencia exacta por Eliminación de Variables sea tratable, haciendo referencia al ancho de árbol inducido $w$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Una distribución conjunta sin restricciones sobre $n = 30$ variables binarias requiere $2^{30} - 1 = 1{,}073{,}741{,}823$ parámetros independientes ($\approx 8.6$ GB en float64). En un DAG donde cada nodo tiene a lo sumo $k = 3$ padres, cada tabla condicional $P(X_i \mid \text{Pa}(X_i))$ posee como máximo $2^3 = 8$ configuraciones de padres, necesitando $8$ parámetros por nodo (ya que las probabilidades binarias suman $1$). Así, toda la red requiere a lo sumo $30 \times 8 = 240$ parámetros: un factor de compresión superior a $4.4 \times 10^6$.</li>
+<li>Incluso cuando todas las variables tienen grado de entrada acotado $k \le 3$, eliminar variables durante la inferencia exacta introduce aristas de relleno que conectan a todos los vecinos de cada nodo eliminado (formando cliques en el grafo moralizado y triangulado). Por ejemplo, un DAG en rejilla 2D de $m \times m$ tiene grado de entrada $k \le 2$, pero su ancho de árbol inducido es $w = \Theta(m) = \Theta(\sqrt{n})$. Como la Eliminación de Variables construye factores intermedios de tamaño $O(d^{w+1})$, una rejilla de $n = 400$ ($m = 20$) produce $w = 20$ y factores de tamaño $2^{21} \approx 2.1 \times 10^6$; en $m = 40$, la inferencia exacta se vuelve completamente intratable pese a tener $k \le 2$.</li>
+</ol></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Turing, A. M. (1950).</strong> <em>Computing Machinery and Intelligence.</em> Mind, 59(236), 433–460.<span class="ia-bib-note">Formula el juego de imitación para plantear la inteligencia de las máquinas mediante criterios conductuales observables en lugar de especulación filosófica sobre la conciencia. Es lectura primaria indispensable para comprender el origen conceptual de la evaluación de sistemas inteligentes y las objeciones clásicas que siguen vigentes hoy.</span></li>
+<li><strong>McCarthy, J., Minsky, M. L., Rochester, N., &amp; Shannon, C. E. (1955/2006).</strong> <em>A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.</em> AI Magazine, 27(4), 12–14.<span class="ia-bib-note">Acuña formalmente el término «inteligencia artificial» y traza la agenda fundacional del campo abarcando razonamiento simbólico, redes neuronales, lenguaje natural y automejora. Resulta esclarecedor observar cómo dos páginas anticiparon casi todas las líneas de investigación contemporáneas.</span></li>
+<li><strong>Rosenblatt, F. (1958).</strong> <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.</em> Psychological Review, 65(6), 386–408.<span class="ia-bib-note">Introduce la primera neurona artificial entrenable con regla de actualización supervisada y garantía matemática de convergencia sobre conjuntos linealmente separables. Conecta la neurofisiología temprana con el reconocimiento estadístico de patrones y sienta las bases directas de las redes profundas modernas.</span></li>
+<li><strong>Hart, P. E., Nilsson, N. J., &amp; Raphael, B. (1968).</strong> <em>A Formal Basis for the Heuristic Determination of Minimum Cost Paths.</em> IEEE Transactions on Systems Science and Cybernetics, 4(2), 100–107.<span class="ia-bib-note">Demuestra las condiciones de admisibilidad y optimalidad del algoritmo de búsqueda informada A* mediante cotas inferiores heurísticas. Sigue siendo la referencia canónica sobre cómo el conocimiento del dominio transforma búsquedas combinatorias intratables en planificación exacta.</span></li>
+<li><strong>Newell, A., &amp; Simon, H. A. (1976).</strong> <em>Computer Science as Empirical Inquiry: Symbols and Search.</em> Communications of the ACM, 19(3), 113–126.<span class="ia-bib-note">Articula la Hipótesis de los Sistemas de Símbolos Físicos y la búsqueda heurística como pilares de la inteligencia artificial simbólica clásica. Su estudio es clave para contrastar el razonamiento lógico explícito con las representaciones distribuidas del aprendizaje profundo actual.</span></li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="arquitecturas-modernas-estudios-empiricos-y-sistemas">Arquitecturas Modernas, Estudios Empíricos y Sistemas</h3>
+<ol class="ia-references-list" start="6">
+<li><strong>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986).</strong> <em>Learning Representations by Back-Propagating Errors.</em> Nature, 323(6088), 533–536.<span class="ia-bib-note">Demuestra cómo la retropropagación del error entrena redes multicapa para aprender representaciones internas útiles sin ingeniería manual de características. Supera la limitación de los modelos lineales de una capa y constituye el motor de optimización de casi toda la IA profunda moderna.</span></li>
+<li><strong>Cooper, G. F. (1990).</strong> <em>The Computational Complexity of Probabilistic Inference Using Bayesian Belief Networks.</em> Artificial Intelligence, 42(2–3), 393–405.<span class="ia-bib-note">Prueba que la inferencia probabilística exacta en redes bayesianas generales es NP-dura, motivando el desarrollo de algoritmos aproximados como muestreo de Monte Carlo e inferencia variacional. Es fundamental para entender por qué cuantificar la incertidumbre a gran escala impone compromisos computacionales estrictos.</span></li>
+<li><strong>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012).</strong> <em>ImageNet Classification with Deep Convolutional Neural Networks.</em> Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105.<span class="ia-bib-note">Evidencia que una red convolucional profunda entrenada en GPUs sobre millones de imágenes supera drásticamente a los sistemas clásicos basados en rasgos artesanales. Marca el punto de inflexión empírico que inauguró la era contemporánea del aprendizaje profundo a gran escala.</span></li>
+<li><strong>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017).</strong> <em>Attention Is All You Need.</em> Advances in Neural Information Processing Systems (NeurIPS), 30, 5998–6008. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">arXiv:1706.03762</a>.<span class="ia-bib-note">Reemplaza la recurrencia secuencial por autoatención paralelizable, permitiendo escalar el entrenamiento sobre corpus masivos de texto y modalidades heterogéneas. Define la arquitectura estructural que sustenta a los grandes modelos de lenguaje y modelos fundacionales actuales.</span></li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-revisiones-y-estandares-tecnicos">Libros de Texto, Revisiones y Estándares Técnicos</h3>
+<ol class="ia-references-list" start="10">
+<li><strong>Pearl, J. (1988).</strong> <em>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference.</em> Morgan Kaufmann Publishers.<span class="ia-bib-note">Consolida las redes bayesianas y la propagación de creencias como el lenguaje matemático riguroso para razonar bajo incertidumbre. Es una obra de referencia imprescindible para integrar la teoría de la probabilidad con modelos gráficos causales y de decisión.</span></li>
+<li><strong>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015).</strong> <em>Deep Learning.</em> Nature, 521(7553), 436–444.<span class="ia-bib-note">Ofrece una síntesis autorizada y concisa sobre aprendizaje de representaciones, redes convolucionales, modelos recurrentes e incrustaciones distribuidas redactada por tres pioneros del área. Sirve como mapa conceptual de alto rigor para entender cómo las jerarquías aprendidas sustituyeron a las reglas manuales.</span></li>
+<li><strong>Russell, S., &amp; Norvig, P. (2020).</strong> <em>Artificial Intelligence: A Modern Approach</em> (4.ª ed.). Pearson.<span class="ia-bib-note">El tratado integral de referencia que unifica agentes racionales, búsqueda heurística, lógica, inferencia probabilística, aprendizaje por refuerzo y redes profundas bajo una taxonomía coherente. Todo estudiante serio debe consultarlo para conectar los paradigmas clásicos con los sistemas modernos.</span></li>
+<li><strong>International Organization for Standardization &amp; International Electrotechnical Commission (ISO/IEC). (2022).</strong> <em>Information Technology — Artificial Intelligence — Artificial Intelligence Concepts and Terminology (ISO/IEC 22989:2022).</em> ISO/IEC JTC 1/SC 42.<span class="ia-bib-note">Establece definiciones técnicas armonizadas internacionalmente para sistemas de IA, ciclos de vida de aprendizaje automático, niveles de autonomía y propiedades de confiabilidad. Resulta esencial para alinear el diseño de arquitectura con estándares globales de auditoría y gobernanza.</span></li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="que-es-ia" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/prompt-engineering.html" class="btn-editorial primary">Siguiente: Lección 02 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_que_es_ia,
+  author       = {{Ruichis Lab}},
+  title        = {{Fundamentos de la Inteligencia Artificial}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/que-es-ia.html)},
+  note         = {Lección 01 (RL-101)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Fundamentos de la Inteligencia Artificial [Lección 01, RL-101]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/que-es-ia.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/machine-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="11" rx="0.5"/><rect x="15" y="10" width="3" height="8" rx="0.5"/></svg></span>
+          <div><strong>Machine Learning: Cómo Aprenden las Máquinas</strong><span>RL-201 - 14–17 min</span></div>
+        </a>
+                <a href="/cursos/historia-fronteras-agi.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg></span>
+          <div><strong>Historia de la IA y Fronteras hacia la AGI</strong><span>RL-206 - 14–17 min</span></div>
+        </a>
+                <a href="/cursos/redes-neuronales.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg></span>
+          <div><strong>Redes Neuronales y Backpropagation</strong><span>RL-202 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <div></div>
+                <a href="/cursos/prompt-engineering.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 02 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Cómo Dar Buenas Instrucciones (Prompting)</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

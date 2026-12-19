@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Machine Learning: Cómo Aprenden las Máquinas | Ruichis Lab</title>
+  <meta name="description" content="Aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/machine-learning.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/machine-learning.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/machine-learning.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/machine-learning.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Machine Learning: Cómo Aprenden las Máquinas | Ruichis Lab">
+  <meta property="og:description" content="Aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/machine-learning.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Machine Learning: Cómo Aprenden las Máquinas">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Machine Learning: Cómo Aprenden las Máquinas | Ruichis Lab">
+  <meta name="twitter:description" content="Aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 07: Machine Learning: Cómo Aprenden las Máquinas",
+          "item": "https://ruichislab.com/cursos/machine-learning.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Machine Learning: Cómo Aprenden las Máquinas",
+      "name": "Machine Learning: Cómo Aprenden las Máquinas",
+      "description": "Aprendizaje con ejemplos (supervisado), sin etiquetas (no supervisado) y auto-supervisado; cómo evitar que un modelo memorice en lugar de aprender.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 7,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5302,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "Supervisado, No Supervisado, Sobreajuste, XGBoost, Validación",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/machine-learning.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/machine-learning.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/machine-learning.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 07: Machine Learning: Cómo Aprenden las Máquinas</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 07 / 30</span>
+              <span class="stage-pill stage-zero">Desde Cero</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-201</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 02: Machine Learning y Deep Learning</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~5,302 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/que-es-ia.html" class="ia-prereq-chip"><span>RL-101</span> Fundamentos de la Inteligencia Artificial</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#formulacion-formal-del-problema">Formulación Formal del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-1-descomposicion-sesgo-varianza-ruido">2.1 Descomposición Sesgo–Varianza–Ruido</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-2-erm-regularizado-contraccion-espectral-y-equivalencia-map">2.2 ERM Regularizado, Contracción Espectral y Equivalencia MAP</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-3-cotas-de-generalizacion-y-el-teorema-del-representador">2.3 Cotas de Generalización y el Teorema del Representador</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#comparativa-de-complejidad-asintotica">Comparativa de Complejidad Asintótica</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#notas-de-ingenieria-de-sistemas-y-produccion">Notas de Ingeniería de Sistemas y Producción</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#arquitecturas-modernas-teoria-y-escalamiento-empirico">Arquitecturas Modernas, Teoría y Escalamiento Empírico</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-revisiones-y-monografias-de-referencia">Libros de Texto, Revisiones y Monografías de Referencia</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="machine-learning" data-canonical-id="machine-learning" data-lesson-num="7" data-path-id="2" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="machine-learning-como-aprenden-las-maquinas-a-partir-de-ejemplos">Machine Learning: Cómo Aprenden las Máquinas a Partir de Ejemplos</h1>
+<p>Imagina intentar escribir una lista estricta de reglas para distinguir cualquier foto de un perro de cualquier foto de un gato: sin importar cuántas reglas redactes, un cachorro muy peludo o un ángulo raro de cámara las romperá todas. El Aprendizaje Automático (<em>Machine Learning</em>, ML) le da la vuelta al problema: en lugar de programar instrucciones rígidas paso a paso, le mostramos a la computadora miles de ejemplos y dejamos que descubra los patrones por sí sola. Partiendo de una intuición cotidiana y avanzando de forma gradual hacia el rigor de posgrado, este módulo construye las bases matemáticas y algorítmicas de cómo las máquinas aprenden a partir de datos finitos. Formalmente, un algoritmo de ML selecciona una hipótesis dentro de una clase estructurada de funciones minimizando una pérdida empírica regularizada sobre una muestra extraída de una distribución de probabilidad desconocida, articulado sobre tres pilares interdependientes: la <strong>teoría estadística del aprendizaje</strong> (que caracteriza cuándo el desempeño en muestras finitas garantiza generalización fuera de muestra), la <strong>optimización numérica</strong> (que resuelve problemas de minimización de riesgo convexos y no convexos en alta dimensión de manera estable y eficiente) y el <strong>diseño del sesgo inductivo</strong> (que alinea la geometría de hipótesis, la regularización y las representaciones con la estructura causal del proceso generador de datos).</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>Ajustar los datos de entrenamiento es trivial si se dispone de suficiente capacidad; el reto científico central del machine learning es la <strong>generalización</strong>: controlar la brecha entre el riesgo empírico sobre la muestra de entrenamiento y el riesgo poblacional en datos nuevos sin destruir la capacidad de capturar la señal real subyacente.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Imagina que vas a un mercado local un domingo y quieres elegir un aguacate en su punto perfecto. Si alguien te entrega una regla rígida de manual —&quot;compra solo frutos verde oscuro que pesen entre 170 y 210 gramos&quot;—, esa lista fallará en cuanto aparezca otra variedad, una temporada distinta o un lote más pequeño. Ahora imagina una estrategia mucho mejor: haces las compras junto a un vendedor con experiencia durante varias semanas. Cada vez que pruebas con suavidad la firmeza del aguacate, miras el color bajo el tallo y luego lo abres en casa, tu mente ajusta silenciosamente qué se siente &quot;en su punto&quot;. Después de cincuenta intentos, puedes acercarte a una canasta completamente nueva de aguacates que jamás tocaste y elegir uno perfecto al primer intento.</p>
+<p>Eso es el <strong>Aprendizaje Automático</strong> en una sola idea: en lugar de darle a una computadora una lista congelada de reglas escritas por humanos, le damos muchos ejemplos y dejamos que afine su propio criterio mediante la experiencia. En la programación tradicional, un humano escribe las reglas y la máquina las aplica a los datos para obtener respuestas. En el aprendizaje automático invertimos el orden: le entregamos datos junto con respuestas reales, y la máquina descubre las reglas por cuenta propia.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Reunir ejemplos reales con sus resultados:</strong> Comenzamos con una colección de casos pasados y lo que ocurrió de verdad —como miles de apartamentos alquilados con su tamaño, barrio y precio mensual, o miles de correos marcados como &quot;basura&quot; o &quot;seguro&quot;.</li>
+<li><strong>Adivinar, medir el error y corregir:</strong> La computadora observa cada ejemplo, hace una predicción, compara su intento con el resultado verdadero y ajusta ligeramente sus hábitos internos para equivocarse menos la próxima vez. Repetir este ciclo miles de veces transforma conjeturas torpes en un instinto afinado.</li>
+<li><strong>Responder bien ante casos nuevos:</strong> Recordar ejemplos pasados es fácil: cualquier cuaderno puede memorizar. La prueba real llega cuando aparece un caso completamente nuevo. Un sistema bien entrenado usa los patrones generales que descubrió —y no coincidencias pasajeras— para acertar en datos nunca vistos.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Piensa en el filtro de correo basura (<em>spam</em>) que protege tu bandeja de entrada. Hace años, los programadores escribían reglas manuales como &quot;bloquea cualquier mensaje que contenga la palabra lotería&quot;. Los estafadores simplemente escribían &quot;l0tería&quot; con un cero y pasaban sin problema. Un filtro de aprendizaje automático funciona más bien como un lector experimentado: estudia millones de mensajes que personas reales marcaron como basura o conservaron como correo legítimo. Sin que nadie escriba reglas fijas, detecta combinaciones sutiles de pistas —remitentes sospechosos, frases con falsa urgencia, enlaces extraños y formatos inusuales— y se adapta automáticamente cada vez que surgen engaños nuevos. Exactamente la misma lógica impulsa las alertas de fraude bancario, las recomendaciones de películas y los pronósticos del clima.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>Los ejemplos reemplazan los manuales rígidos:</strong> El aprendizaje automático permite que las computadoras descubran patrones útiles directamente de datos pasados en vez de depender de listas frágiles escritas a mano.</li>
+<li><strong>El aprendizaje nace de corregir errores:</strong> Un modelo mejora haciendo predicciones, comprobando cuánto se equivocó y ajustando poco a poco sus criterios para acercarse cada vez más.</li>
+<li><strong>Memorizar no es aprender:</strong> El objetivo verdadero es la <strong>generalización</strong>: desempeñarse con acierto en situaciones nuevas que el sistema nunca había visto antes.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">Memorizar frente a Aprender de Verdad</h4></div><div class="course-quickcheck-body"><p>Supón que un estudiante se prepara para el examen de conducir memorizando exactamente las respuestas de veinte tarjetas de práctica (&quot;la pregunta 4 es la B&quot;), sin entender qué significan las señales de tránsito. El día del examen aparecen fotos de calles nuevas y preguntas redactadas de otra forma, y el estudiante reprueba. ¿Qué lección central del aprendizaje automático ilustra esta situación?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>El estudiante sufrió <strong>sobreajuste</strong> con el material de práctica: memorizó detalles superficiales de los ejemplos de entrenamiento en lugar de comprender las reglas reales de conducción. En aprendizaje automático, un modelo que solo memoriza los datos de entrenamiento fracasa en el mundo real; aprender de verdad significa capturar patrones generales que sigan funcionando ante ejemplos completamente nuevos.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>El linaje conceptual del aprendizaje automático estadístico comienza con el programa de damas automejorado de Arthur Samuel (1959), que popularizó el término <em>machine learning</em>, y con el Perceptrón de Frank Rosenblatt (1958), acompañado por el teorema de convergencia en pasos finitos de Novikoff para datos linealmente separables. Durante las décadas de 1970 y 1980, la disciplina maduró desde el reconocimiento empírico de patrones hacia una teoría matemática rigurosa mediante dos marcos fundacionales: la <strong>teoría estadística del aprendizaje de Vapnik–Chervonenkis (VC)</strong> (1971, 1998), que acotó la convergencia uniforme de medias empíricas sobre clases infinitas de funciones, y el modelo de aprendizaje <strong>Probablemente Aproximadamente Correcto (PAC)</strong> de Leslie Valiant (1984), que unificó la complejidad muestral estadística con la tratabilidad computacional en tiempo polinómico.</p>
+<p>En los años noventa y dos mil, estos fundamentos teóricos cristalizaron en algoritmos decisivos: Cortes y Vapnik (1995) introdujeron las <strong>Máquinas de Vectores de Soporte (SVM)</strong> de margen máximo junto con los Espacios de Hilbert con Núcleo Reproductor (RKHS); Tibshirani (1996) formalizó la recuperación dispersa penalizada por $\ell_1$ (<strong>Lasso</strong>); Breiman (2001) demostró cotas de reducción de varianza para los **Bosques Aleatorios (<em>Random Forests</em>)<strong>; y Friedman (2001) formuló los </strong>Árboles Potenciados por Gradiente (GBDT)<strong> como descenso de gradiente en espacio de funciones. En la última década, los hallazgos empíricos en regímenes sobreparametrizados —especialmente el fenómeno de </strong>doble descenso (<em>double descent</em>)** (Belkin et al., 2019)— han impulsado la extensión de las cotas clásicas de convergencia uniforme para incorporar la regularización algorítmica implícita y el sobreajuste benigno.</p>
+<h3 id="formulacion-formal-del-problema">Formulación Formal del Problema</h3>
+<p>Sea $\mathcal{X} \subseteq \mathbb{R}^d$ un espacio de entradas, $\mathcal{Y}$ un espacio de salidas (p. ej., $\mathbb{R}$ en regresión o $\{1, \dots, C\}$ en clasificación multiclase) y $\mathcal{D}$ una distribución conjunta desconocida sobre $\mathcal{X} \times \mathcal{Y}$. Dada una muestra finita de entrenamiento $S = \{(x_i, y_i)\}_{i=1}^N \overset{\text{i.i.d.}}{\sim} \mathcal{D}^N$, una clase de hipótesis $\mathcal{H} \subseteq \mathcal{Y}^{\mathcal{X}}$ y una función de pérdida no negativa $\ell: \mathcal{Y} \times \mathcal{Y} \to \mathbb{R}_{\ge 0}$, buscamos una hipótesis $\hat{h}_S \in \mathcal{H}$ que minimice el <strong>riesgo poblacional verdadero</strong>:</p>
+<div class="ia-math-block">$$
+R(h) = \mathbb{E}_{(x, y) \sim \mathcal{D}}\big[\ell(h(x), y)\big]
+$$</div>
+<p>Como $\mathcal{D}$ es desconocida, los algoritmos minimizan en su lugar el <strong>riesgo empírico</strong> $\hat{R}_S(h) = \frac{1}{N}\sum_{i=1}^N \ell(h(x_i), y_i)$ más una penalización de complejidad $\lambda \Omega(h)$. Sea $h^* = \arg\min_{h \in \mathcal{Y}^\mathcal{X}} R(h)$ el predictor óptimo de Bayes y $h_{\mathcal{H}}^* = \arg\min_{h \in \mathcal{H}} R(h)$ el mejor predictor dentro de $\mathcal{H}$. El exceso total de riesgo de una hipótesis aprendida $\hat{h}_S$ se descompone exactamente en tres fuentes de error:</p>
+<div class="ia-math-block">$$
+R(\hat{h}_S) - R(h^*) = \underbrace{\big[R(h_{\mathcal{H}}^*) - R(h^*)\big]}_{\text{Error de aproximación}} + \underbrace{\big[R(\hat{h}_{\text{ERM}}) - R(h_{\mathcal{H}}^*)\big]}_{\text{Error de estimación}} + \underbrace{\big[R(\hat{h}_S) - R(\hat{h}_{\text{ERM}})\big]}_{\text{Error de optimización}}
+$$</div>
+<p>Cada decisión de modelado en ML negocia compromisos entre estos tres términos: ampliar $\mathcal{H}$ reduce el error de aproximación pero incrementa el error de estimación, mientras que la parada temprana (<em>early stopping</em>) o la optimización estocástica intercambian error de optimización por regularización implícita.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$X$</td><td>$\mathbb{R}^{N \times d}$</td><td>Matriz de diseño con $N$ ejemplos y $d$ características</td></tr><tr><td>$y$</td><td>$\mathbb{R}^N$ o $\{0, \dots, C-1\}^N$</td><td>Vector objetivo de respuestas continuas o etiquetas de clase</td></tr><tr><td>$w$</td><td>$\mathbb{R}^d$</td><td>Vector de parámetros (pesos) de un modelo lineal</td></tr><tr><td>$\mathcal{H}$</td><td>$\subseteq \mathcal{Y}^{\mathcal{X}}$</td><td>Espacio de hipótesis de predictores candidatos</td></tr><tr><td>$R(h), \hat{R}_S(h)$</td><td>$\mathbb{R}_{\ge 0}$</td><td>Riesgo poblacional bajo $\mathcal{D}$ y riesgo empírico sobre la muestra $S$</td></tr><tr><td>$\Omega(w), \lambda$</td><td>$\mathbb{R}_{\ge 0}$</td><td>Funcional de penalización regularizadora e intensidad de regularización</td></tr><tr><td>$d_{\text{VC}}(\mathcal{H})$</td><td>$\mathbb{Z}_{\ge 0} \cup \{\infty\}$</td><td>Dimensión de Vapnik–Chervonenkis de la clase binaria $\mathcal{H}$</td></tr><tr><td>$U \Sigma V^\top$</td><td>$\mathbb{R}^{N \times r} \times \mathbb{R}^{r \times r} \times \mathbb{R}^{r \times d}$</td><td>Descomposición en Valores Singulares (SVD) reducida de $X$</td></tr><tr><td>$\kappa(X)$</td><td>$[1, \infty)$</td><td>Número de condición espectral $\sigma_{\max}(X) / \sigma_{\min}(X)$</td></tr><tr><td>$K(x, x')$</td><td>$\mathcal{X} \times \mathcal{X} \to \mathbb{R}$</td><td>Función núcleo (<em>kernel</em>) semidefinida positiva de Mercer que induce un RKHS</td></tr></tbody></table></div>
+<h3 id="2-1-descomposicion-sesgo-varianza-ruido">2.1 Descomposición Sesgo–Varianza–Ruido</h3>
+<p>Considere un problema de regresión donde $y = f^*(x) + \epsilon$ con ruido irreducible de media nula $\mathbb{E}[\epsilon \mid x] = 0$ y varianza $\text{Var}(\epsilon \mid x) = \sigma_\epsilon^2$. Sea $\hat{f}_S$ un estimador entrenado sobre una muestra aleatoria $S \sim \mathcal{D}^N$, y sea $\bar{f}(x) = \mathbb{E}_S[\hat{f}_S(x)]$ su predicción esperada a través de realizaciones de $S$. Para cualquier punto de prueba fijo $x$, el error cuadrático esperado se descompone exactamente:</p>
+<div class="ia-math-block">$$
+\begin{aligned}
+\mathbb{E}_{S, \epsilon}\big[(y - \hat{f}_S(x))^2\big] &amp;= \mathbb{E}_{S, \epsilon}\big[(f^*(x) + \epsilon - \hat{f}_S(x))^2\big] \\
+&amp;= \mathbb{E}_\epsilon[\epsilon^2] + \mathbb{E}_S\big[(f^*(x) - \hat{f}_S(x))^2\big] \\
+&amp;= \sigma_\epsilon^2 + \mathbb{E}_S\big[(f^*(x) - \bar{f}(x) + \bar{f}(x) - \hat{f}_S(x))^2\big] \\
+&amp;= \underbrace{\sigma_\epsilon^2}_{\text{Ruido irreducible}} + \underbrace{\big(f^*(x) - \bar{f}(x)\big)^2}_{\text{Sesgo}^2(\hat{f}(x))} + \underbrace{\mathbb{E}_S\big[(\hat{f}_S(x) - \bar{f}(x))^2\big]}_{\text{Var}(\hat{f}(x))}
+\end{aligned}
+$$</div>
+<p>El término cruzado $2(f^*(x) - \bar{f}(x))\mathbb{E}_S[\bar{f}(x) - \hat{f}_S(x)]$ se anula idénticamente por definición de $\bar{f}(x)$, y $\epsilon$ es independiente de $S$ con esperanza cero.</p>
+<h3 id="2-2-erm-regularizado-contraccion-espectral-y-equivalencia-map">2.2 ERM Regularizado, Contracción Espectral y Equivalencia MAP</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Minimización del Riesgo Estructural (Tikhonov / Ridge y Lasso).</strong> La minimización de la pérdida cuadrática con regularización $\ell_2$ (Ridge) o $\ell_1$ (Lasso) resuelve:</p>
+<div class="ia-math-block">$$
+\hat{w}_{\text{ridge}} = \arg\min_{w \in \mathbb{R}^d} \frac{1}{2} \|X w - y\|_2^2 + \frac{\lambda}{2} \|w\|_2^2, \qquad \hat{w}_{\text{lasso}} = \arg\min_{w \in \mathbb{R}^d} \frac{1}{2} \|X w - y\|_2^2 + \lambda \|w\|_1
+$$</div></div></div>
+<p>Igualar a cero el gradiente del objetivo estrictamente convexo de Ridge produce las ecuaciones normales $(X^\top X + \lambda I_d) w = X^\top y$. Sustituyendo la SVD reducida $X = U \Sigma V^\top$ (con valores singulares $\sigma_1 \ge \dots \ge \sigma_r &gt; 0$, $U^\top U = I_r$, $V^\top V = I_r$), obtenemos la acción espectral exacta de la regresión Ridge:</p>
+<div class="ia-math-block">$$
+\hat{w}_{\text{ridge}} = V (\Sigma^2 + \lambda I_r)^{-1} \Sigma U^\top y = \sum_{j=1}^{r} \frac{\sigma_j}{\sigma_j^2 + \lambda} (u_j^\top y)\, v_j
+$$</div>
+<p>Las predicciones ajustadas $\hat{y} = X \hat{w}_{\text{ridge}} = \sum_{j=1}^r \frac{\sigma_j^2}{\sigma_j^2 + \lambda} (u_j^\top y)\, u_j$ contraen agresivamente hacia cero las direcciones de baja varianza ($\sigma_j^2 \ll \lambda$) mientras preservan casi intactas las direcciones de alta señal ($\sigma_j^2 \gg \lambda$). La traza de la matriz suavizadora $H_\lambda = X(X^\top X + \lambda I_d)^{-1} X^\top$ define los <strong>grados de libertad efectivos</strong>:</p>
+<div class="ia-math-block">$$
+\text{df}(\lambda) = \text{tr}(H_\lambda) = \sum_{j=1}^{r} \frac{\sigma_j^2}{\sigma_j^2 + \lambda} \in (0, r]
+$$</div>
+<p>Desde el punto de vista bayesiano, asumiendo una verosimilitud gaussiana $y \mid X, w \sim \mathcal{N}(Xw, \sigma^2 I_N)$ y un prior gaussiano isotrópico $w \sim \mathcal{N}(0, \tau^2 I_d)$, maximizar el log-posterior $\log p(w \mid X, y) \propto -\frac{1}{2\sigma^2}\|Xw - y\|_2^2 - \frac{1}{2\tau^2}\|w\|_2^2$ es matemáticamente idéntico a Ridge con $\lambda = \sigma^2 / \tau^2$. Sustituir el prior gaussiano por un prior de Laplace factorizado $p(w_j) = \frac{1}{2b}\exp(-|w_j|/b)$ produce Lasso con $\lambda = \sigma^2 / b$, cuya geometría $\ell_1$ induce dispersión exacta ($\hat{w}_j = 0$).</p>
+<h3 id="2-3-cotas-de-generalizacion-y-el-teorema-del-representador">2.3 Cotas de Generalización y el Teorema del Representador</h3>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Cota Uniforme de Generalización VC (Vapnik y Chervonenkis, 1971).</strong> Sea $\mathcal{H}$ una clase binaria con dimensión VC finita $d_{\text{VC}} = d_{\text{VC}}(\mathcal{H}) &lt; \infty$ bajo pérdida 0–1. Para toda distribución $\mathcal{D}$ y nivel de confianza $\delta \in (0, 1)$, con probabilidad al menos $1 - \delta$ sobre una muestra i.i.d. $S$ de tamaño $N &gt; d_{\text{VC}}$, toda $h \in \mathcal{H}$ satisface simultáneamente:</p>
+<div class="ia-math-block">$$
+R(h) \le \hat{R}_S(h) + \sqrt{\frac{8 d_{\text{VC}} \ln\!\left(\frac{2eN}{d_{\text{VC}}}\right) + 8 \ln\!\left(\frac{4}{\delta}\right)}{N}}
+$$</div></div></div>
+<p>Por tanto, alcanzar un exceso de error $\varepsilon$ con probabilidad $1 - \delta$ exige una complejidad muestral $N = O\!\left(\frac{d_{\text{VC}} \log(1/\varepsilon) + \log(1/\delta)}{\varepsilon^2}\right)$ en el régimen agnóstico. Paralelamente, el <strong>Teorema No Free Lunch</strong> de Wolpert y Macready demuestra que, promediado uniformemente sobre todas las distribuciones posibles $\mathcal{D}$, ningún algoritmo supera al azar, probando que todo aprendiz exitoso depende de un <strong>sesgo inductivo</strong> adecuado.</p>
+<p>Para extender los modelos lineales a fronteras no lineales preservando la convexidad, mapeamos las entradas a un espacio de Hilbert $\mathcal{H}_K$ mediante $\phi: \mathcal{X} \to \mathcal{H}_K$ dotado de un kernel de Mercer $K(x, x') = \langle \phi(x), \phi(x') \rangle_{\mathcal{H}_K}$. Por el <strong>Teorema del Representador</strong> (Kimeldorf y Wahba, 1971; Schölkopf et al., 2001), todo minimizador $f^* \in \mathcal{H}_K$ de $\sum_{i=1}^N \ell(f(x_i), y_i) + \lambda \|f\|_{\mathcal{H}_K}^2$ admite una expansión finito-dimensional en el subespacio generado por los puntos de entrenamiento:</p>
+<div class="ia-math-block">$$
+f^*(x) = \sum_{i=1}^{N} \alpha_i K(x_i, x)
+$$</div>
+<p>Incluso cuando $\mathcal{H}_K$ es de dimensión infinita (como el kernel RBF $K(x, x') = \exp(-\gamma \|x - x'\|_2^2)$), la optimización se reduce a resolver un problema dual de dimensión $N$ sobre la matriz de Gram $G_{ij} = K(x_i, x_j)$.</p>
+<h3 id="comparativa-de-complejidad-asintotica">Comparativa de Complejidad Asintótica</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Algoritmo</th><th>Tiempo de Entrenamiento</th><th>Memoria de Entrenamiento</th><th>Tiempo de Inferencia (por consulta)</th></tr></thead><tbody><tr><td>Regresión Ridge (SVD / Cholesky)</td><td>$O(N d \min(N, d))$</td><td>$O(N d + d^2)$</td><td>$O(d)$</td></tr><tr><td>Regresión Softmax (SGD mini-lote, $E$ épocas)</td><td>$O(E N d C)$</td><td>$O(d C + B d)$</td><td>$O(d C)$</td></tr><tr><td>SVM con Kernel / Kernel Ridge exacto</td><td>$O(N^2 d + N^3)$</td><td>$O(N^2)$</td><td>$O(N_{\text{sv}} d)$</td></tr><tr><td>GBDT por Histogramas ($M$ árboles, prof. $D$, $B_h$ bins)</td><td>$O(M N d + M 2^D d B_h)$</td><td>$O(N d + M 2^D)$</td><td>$O(M D)$</td></tr><tr><td>$k$-NN Exacto (Fuerza Bruta)</td><td>$O(1)$</td><td>$O(N d)$</td><td>$O(N d)$</td></tr></tbody></table></div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Traducir fórmulas matemáticas de forma ingenua a código suele fallar en producción debido a matrices mal condicionadas y desbordamientos en punto flotante. Por ejemplo, resolver Ridge formando explícitamente las ecuaciones normales $X^\top X$ <strong>eleva al cuadrado el número de condición</strong> ($\kappa(X^\top X) = \kappa(X)^2$), destruyendo la precisión numérica ante colinealidad ($\kappa(X) \ge 10^8$ agota la precisión IEEE-754 float64). Calcular directamente la SVD reducida mantiene estabilidad $O(\kappa(X))$ y permite evaluar arbitrariamente muchos valores de $\lambda$ en tiempo $O(r)$ sin refactorizar.</p>
+<p>A continuación se presenta una implementación de referencia en NumPy de (1) <strong>Regresión Ridge Estabilizada por SVD</strong> con grados de libertad efectivos analíticos y validación cruzada generalizada (GCV), y (2) <strong>Regresión Softmax Multiclase con regularización $\ell_2$</strong> estabilizada mediante <em>log-sum-exp</em>.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+
+from typing import Dict, Tuple
+import numpy as np
+
+
+class StabilizedSVDRidge:
+    &quot;&quot;&quot;
+    Regresion Ridge numericamente estable mediante SVD reducida.
+    Evita formar X^T X (que eleva al cuadrado el numero de condicion) y calcula
+    grados de libertad efectivos y puntuacion GCV exacta en forma cerrada.
+    &quot;&quot;&quot;
+
+    def __init__(self, lambdas: np.ndarray) -&gt; None:
+        self.lambdas: np.ndarray = np.asarray(lambdas, dtype=np.float64)  # [L]
+        self.best_lambda: float = 0.0
+        self.w: np.ndarray = np.empty(0)                                  # [D]
+        self.bias: float = 0.0
+        self.x_mean: np.ndarray = np.empty(0)                             # [D]
+        self.x_std: np.ndarray = np.empty(0)                              # [D]
+
+    def fit(self, X: np.ndarray, y: np.ndarray) -&gt; Dict[str, np.ndarray]:
+        &quot;&quot;&quot;
+        Args:
+            X: [N, D] matriz de diseno de entrenamiento.
+            y: [N] vector objetivo continuo.
+        Returns:
+            Diccionario con gcv_errors [L] y effective_df [L].
+        &quot;&quot;&quot;
+        N, D = X.shape
+        # Estandarizar estrictamente dentro de fit(), nunca con estadisticas de prueba
+        self.x_mean = X.mean(axis=0)                                      # [D]
+        self.x_std = np.where(X.std(axis=0) &gt; 1e-12, X.std(axis=0), 1.0)  # [D]
+        Xc = (X - self.x_mean) / self.x_std                               # [N, D]
+        self.bias = float(y.mean())
+        yc = y - self.bias                                                # [N]
+
+        # SVD reducida: Xc = U @ diag(s) @ Vt
+        U, s, Vt = np.linalg.svd(Xc, full_matrices=False)                 # [N, R], [R], [R, D]
+        uty = U.T @ yc                                                    # [R]
+        s2 = s ** 2                                                       # [R]
+        y_norm2 = float(np.dot(yc, yc))
+        proj_norm2 = float(np.dot(uty, uty))
+        orth_resid2 = max(0.0, y_norm2 - proj_norm2)                      # residuo fuera de col(X)
+
+        L = self.lambdas.shape[0]
+        gcv = np.empty(L, dtype=np.float64)                               # [L]
+        dfs = np.empty(L, dtype=np.float64)                               # [L]
+
+        for idx, lam in enumerate(self.lambdas):
+            shrink = s2 / (s2 + lam)                                      # [R]
+            df = float(np.sum(shrink)) + 1.0                              # +1 por el intercepto
+            dfs[idx] = df
+            rss = orth_resid2 + float(np.sum(((1.0 - shrink) * uty) ** 2))
+            denom = max(1e-12, (1.0 - df / N) ** 2)
+            gcv[idx] = (rss / N) / denom
+
+        best_idx = int(np.argmin(gcv))
+        self.best_lambda = float(self.lambdas[best_idx])
+        filter_factors = s / (s2 + self.best_lambda)                      # [R]
+        self.w = Vt.T @ (filter_factors * uty)                            # [D]
+        return {&quot;gcv_errors&quot;: gcv, &quot;effective_df&quot;: dfs}
+
+    def predict(self, X: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;Predice respuestas para X [M, D] -&gt; [M].&quot;&quot;&quot;
+        Xn = (X - self.x_mean) / self.x_std                               # [M, D]
+        return Xn @ self.w + self.bias                                    # [M]
+
+
+class SoftmaxClassifierL2:
+    &quot;&quot;&quot;
+    Regresion Softmax multiclase regularizada con L2 y estabilizacion
+    numerica log-sum-exp para calculo exacto de perdida y gradientes.
+    &quot;&quot;&quot;
+
+    def __init__(self, num_features: int, num_classes: int, l2_reg: float = 1e-3) -&gt; None:
+        self.D = num_features
+        self.C = num_classes
+        self.l2_reg = l2_reg
+        self.W = np.zeros((self.D, self.C), dtype=np.float64)             # [D, C]
+        self.b = np.zeros((1, self.C), dtype=np.float64)                  # [1, C]
+
+    @staticmethod
+    def _log_softmax(logits: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;Log-softmax numericamente estable sobre el ultimo eje: [B, C] -&gt; [B, C].&quot;&quot;&quot;
+        max_logits = np.max(logits, axis=1, keepdims=True)                # [B, 1]
+        shifted = logits - max_logits                                     # [B, C]
+        log_z = np.log(np.sum(np.exp(shifted), axis=1, keepdims=True))    # [B, 1]
+        return shifted - log_z                                            # [B, C]
+
+    def loss_and_grad(
+        self, X_batch: np.ndarray, y_batch: np.ndarray
+    ) -&gt; Tuple[float, np.ndarray, np.ndarray]:
+        &quot;&quot;&quot;
+        Args:
+            X_batch: [B, D] matriz de caracteristicas.
+            y_batch: [B] etiquetas enteras en [0, C-1].
+        Returns:
+            (perdida_total, grad_W [D, C], grad_b [1, C])
+        &quot;&quot;&quot;
+        B = X_batch.shape[0]
+        logits = X_batch @ self.W + self.b                                # [B, C]
+        log_probs = self._log_softmax(logits)                             # [B, C]
+        probs = np.exp(log_probs)                                         # [B, C]
+
+        nll = -float(np.mean(log_probs[np.arange(B), y_batch]))
+        reg = 0.5 * self.l2_reg * float(np.sum(self.W * self.W))
+        loss = nll + reg
+
+        # d(NLL)/d(logits) = (probs - one_hot(y)) / B
+        dlogits = probs.copy()                                            # [B, C]
+        dlogits[np.arange(B), y_batch] -= 1.0
+        dlogits /= float(B)                                               # [B, C]
+
+        grad_W = X_batch.T @ dlogits + self.l2_reg * self.W               # [D, C]
+        grad_b = np.sum(dlogits, axis=0, keepdims=True)                   # [1, C]
+        return loss, grad_W, grad_b</code></pre></div>
+<h3 id="notas-de-ingenieria-de-sistemas-y-produccion">Notas de Ingeniería de Sistemas y Producción</h3>
+<ol>
+<li>**Pipelines sin Fuga de Datos (<em>Zero-Leakage</em>):** Estadísticas como <code class="ia-inline-code">x_mean</code>, <code class="ia-inline-code">x_std</code>, codificaciones objetivo (<em>target encoding</em>) y proyecciones PCA deben calcularse <strong>estrictamente dentro de cada pliegue de entrenamiento</strong>. Estandarizar todo el conjunto antes de la validación cruzada filtra momentos de la distribución de prueba e infla artificialmente las métricas.</li>
+<li><strong>Exclusión del Intercepto en la Regularización:</strong> Tanto <code class="ia-inline-code">self.bias</code> en <code class="ia-inline-code">StabilizedSVDRidge</code> como <code class="ia-inline-code">self.b</code> en <code class="ia-inline-code">SoftmaxClassifierL2</code> se excluyen deliberadamente de la penalización $\ell_2$. Penalizar el sesgo rompe la equivariancia ante traslaciones y sesga las predicciones hacia cero cuando la media objetivo es distinta de cero o existen clases desbalanceadas.</li>
+<li><strong>Despliegue Tabular y Compromisos de Hardware:</strong> En datos tabulares estructurados ($N \in [10^3, 10^7]$, $d \in [10, 10^3]$), los GBDT por histogramas (LightGBM, XGBoost, CatBoost) dominan tanto en tiempo de entrenamiento como en precisión predictiva porque sus particiones alineadas con los ejes son invariantes a transformaciones monótonas y explotan la localidad de caché L1/L2 en CPU. Compiladores como Treelite traducen ensambles a código C sin ramificaciones con latencias p99 inferiores al milisegundo.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<p>Los estudios empíricos sistemáticos sobre cientos de conjuntos de datos tabulares heterogéneos (p. ej., Grinsztajn, Oyallon y Varoquaux, NeurIPS 2022) evidencian diferencias estructurales profundas entre las familias clásicas de ML y las redes neuronales profundas.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Familia de Modelos</th><th>Régimen Óptimo de Datos</th><th>Sesgo Inductivo</th><th>Robustez ante Variables Irrelevantes</th><th>Calidad de Calibración</th><th>Interpretabilidad</th></tr></thead><tbody><tr><td>Ridge / Lasso / Logística</td><td>Alta dimensión dispersa ($d \gg N$) o señal lineal</td><td>Linealidad global / suavidad aditiva</td><td>Alta (Lasso selecciona soporte disperso)</td><td>Excelente (regla de puntuación propia)</td><td>Pesos exactos por coeficiente</td></tr><tr><td>SVM con Kernel (RBF)</td><td>$N$ mediano ($&lt; 5 \times 10^4$), variedades suaves</td><td>Invariancia rotacional local en $\ell_2$</td><td>Baja (el ruido distorsiona la distancia euclídea)</td><td>Requiere calibración de Platt o isotónica</td><td>Baja (vectores de soporte densos)</td></tr><tr><td>Random Forests</td><td>Datos tabulares ruidosos, poco ajuste manual</td><td><em>Bagging</em> constante a trozos por ejes</td><td>Alta (submuestreo aleatorio de variables)</td><td>Moderada (la varianza contrae colas)</td><td>Permutación y TreeSHAP</td></tr><tr><td>GBDT por Histogramas (XGBoost / LightGBM)</td><td>Tabulares estructurados ($10^3$–$10^7$ filas), tipos mixtos</td><td>Interacciones aditivas alineadas a ejes</td><td>Alta (particiones por ganancia ignoran ruido)</td><td>Fuerte con calibración isotónica o temperatura</td><td>TreeSHAP exacto en tiempo polinómico</td></tr><tr><td>MLP Profundos / Transformers Tabulares</td><td>$N$ masivo, modalidades homogéneas o perceptuales</td><td>Variedades composicionales suaves</td><td>Débil sin regularización intensa</td><td>Frecuentemente descalibrados bajo cambio</td><td>Baja (aproximaciones por gradiente)</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Fuga Temporal y Fuga del Objetivo (<em>Data &amp; Target Leakage</em>).** En ML en producción, la causa más frecuente de degradación catastrófica entre evaluación <em>offline</em> y despliegue real es la fuga de datos: incluir variables generadas causalmente <em>después</em> del instante de predicción, repartir registros de una misma entidad (usuario o paciente) entre entrenamiento y prueba, o aplicar sobremuestreo sintético (SMOTE) <em>antes</em> de dividir la validación cruzada. Estos sistemas alcanzan ROC-AUC <em>offline</em> superiores a $0.99$ pero colapsan a desempeño aleatorio en producción.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Cambio de Covariables (<em>Covariate Shift</em>), Deriva de Concepto y Correlaciones Espurias.<strong> El ERM clásico supone que entrenamiento y despliegue provienen i.i.d. de la misma distribución $\mathcal{D}$. Bajo </strong>cambio de covariables<strong> ($P_{\text{test}}(X) \ne P_{\text{train}}(X)$ con $P(Y \mid X)$ constante), se requiere reponderación por importancia $w(x) = \frac{p_{\text{test}}(x)}{p_{\text{train}}(x)}$ para recuperar estimaciones insesgadas; bajo </strong>deriva de concepto** ($P_{\text{test}}(Y \mid X) \ne P_{\text{train}}(Y \mid X)$), los modelos históricos pueden volverse activamente anticorrelacionados con la realidad si no se monitoriza continuamente su calibración.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Sobreajuste Benigno y Doble Descenso:</strong> La teoría VC clásica predice un deterioro monótono del error de prueba cuando un modelo interpola datos ruidosos ($\hat{R}_S(h) = 0$). Caracterizar exactamente cuándo los interpoladores de norma mínima logran generalización casi óptima de Bayes en regímenes sobreparametrizados ($d \gg N$) constituye un frente activo de la teoría moderna del aprendizaje.</li>
+<li><strong>Optimización Distribucionalmente Robusta (DRO):</strong> En lugar de minimizar el riesgo promedio bajo $\mathcal{D}$, DRO minimiza el riesgo en el peor caso sobre una bola de ambigüedad $\mathcal{P} = \{Q : D_f(Q \,\|\, \mathcal{D}) \le \rho\}$ alrededor de la distribución empírica, protegiendo contra fallos en subgrupos minoritarios y cambios de covariables.</li>
+<li><strong>Predicción Conformal:</strong> Proporciona garantías de cobertura en muestras finitas y libres de distribución $\mathbb{P}(Y_{\text{new}} \in \hat{C}(X_{\text{new}})) \ge 1 - \alpha$ sobre cualquier predictor de caja negra asumiendo únicamente intercambiabilidad, habilitando cuantificación rigurosa de incertidumbre en ingeniería crítica.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Equivalencia Bayesiana MAP de las Regresiones Ridge y Lasso</h4></div><div class="ia-exercise-body"><p>Suponga que las observaciones siguen $y_i = w^\top x_i + \epsilon_i$ con ruido gaussiano independiente $\epsilon_i \sim \mathcal{N}(0, \sigma^2)$ para $i = 1, \dots, N$.</p>
+<ol>
+<li>Derive el objetivo exacto de Máximo A Posteriori (MAP) para $w \in \mathbb{R}^d$ bajo un prior gaussiano isotrópico $w_j \overset{\text{i.i.d.}}{\sim} \mathcal{N}(0, \tau^2)$, y exprese la penalización equivalente $\lambda_{\text{ridge}}$ en función de $\sigma^2$ y $\tau^2$.</li>
+<li>Repita la derivación bajo un prior independiente de Laplace $p(w_j) = \frac{1}{2b}\exp(-|w_j|/b)$, expresando $\lambda_{\text{lasso}}$ en función de $\sigma^2$ y $b$, y explique geométricamente por qué el prior de Laplace produce ceros exactos mientras que el gaussiano no.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Por la regla de Bayes, $\hat{w}_{\text{MAP}} = \arg\max_w \big[\log p(y \mid X, w) + \log p(w)\big]$. Sustituyendo la verosimilitud y el prior gaussianos (omitiendo constantes independientes de $w$):</li>
+</ol>
+<div class="ia-math-block">$$
+\log p(y \mid X, w) + \log p(w) = -\frac{1}{2\sigma^2} \|X w - y\|_2^2 - \frac{1}{2\tau^2} \|w\|_2^2 + C
+$$</div>
+<p>Multiplicando por $-\sigma^2$ convertimos la maximización en minimización:</p>
+<div class="ia-math-block">$$
+\hat{w}_{\text{MAP}} = \arg\min_{w \in \mathbb{R}^d} \frac{1}{2} \|X w - y\|_2^2 + \frac{\sigma^2}{2\tau^2} \|w\|_2^2
+$$</div>
+<p>Comparando con $\frac{1}{2}\|Xw - y\|_2^2 + \frac{\lambda_{\text{ridge}}}{2}\|w\|_2^2$ resulta $\lambda_{\text{ridge}} = \frac{\sigma^2}{\tau^2}$: mayor ruido de observación $\sigma^2$ o menor varianza a priori $\tau^2$ exigen mayor contracción.</p>
+<ol start="2">
+<li>Bajo el prior de Laplace, $\log p(w) = -\frac{1}{b}\|w\|_1 - d \log(2b)$. Multiplicando el log-posterior negativo por $\sigma^2$ obtenemos:</li>
+</ol>
+<div class="ia-math-block">$$
+\hat{w}_{\text{MAP}} = \arg\min_{w \in \mathbb{R}^d} \frac{1}{2} \|X w - y\|_2^2 + \frac{\sigma^2}{b} \|w\|_1
+$$</div>
+<p>Así, $\lambda_{\text{lasso}} = \frac{\sigma^2}{b}$. Geométricamente, la bola de restricción $\ell_1$ $\{w : \|w\|_1 \le t\}$ es un politopo cruzado con vértices agudos sobre los ejes coordenados, donde las curvas de nivel elípticas de la pérdida cuadrática suelen hacer contacto primero, anulando coordenadas exactas. En cambio, la bola $\ell_2$ es estrictamente suave en todo punto, por lo que la tangencia ocurre casi seguramente fuera de los ejes.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Contracción Espectral, Condicionamiento y Grados de Libertad Efectivos</h4></div><div class="ia-exercise-body"><p>Una matriz de diseño centrada $X \in \mathbb{R}^{100 \times 3}$ posee valores singulares $\sigma_1 = 10$, $\sigma_2 = 2$ y $\sigma_3 = 0.01$.</p>
+<ol>
+<li>Calcule el número de condición de $X$ frente al de la matriz de ecuaciones normales $X^\top X$, y explique la consecuencia en punto flotante al resolver mínimos cuadrados ordinarios.</li>
+<li>Bajo regresión Ridge con $\lambda = 1$, calcule el factor de contracción $\frac{\sigma_j^2}{\sigma_j^2 + \lambda}$ para cada modo singular y los grados de libertad efectivos totales $\text{df}(\lambda)$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>El número de condición de $X$ es $\kappa(X) = \frac{\sigma_1}{\sigma_3} = \frac{10}{0.01} = 10^3$. Formar $X^\top X$ eleva al cuadrado todos los valores singulares, dando $\kappa(X^\top X) = \frac{\sigma_1^2}{\sigma_3^2} = 10^6$. En general, si $\kappa(X) = 10^8$, entonces $\kappa(X^\top X) = 10^{16}$, superando el épsilon de máquina de IEEE-754 float64 ($\approx 2.2 \times 10^{-16}$) y provocando la pérdida catastrófica de todos los dígitos significativos al usar Cholesky sobre $X^\top X$.</li>
+<li>Con $\lambda = 1$ y $\sigma^2 = (100, 4, 10^{-4})$:</li>
+</ol>
+<ul>
+<li>Modo 1: $\frac{100}{100 + 1} = \frac{100}{101} \approx 0.9901$</li>
+<li>Modo 2: $\frac{4}{4 + 1} = \frac{4}{5} = 0.8000$</li>
+<li>Modo 3: $\frac{10^{-4}}{10^{-4} + 1} \approx 0.0001$</li>
+</ul>
+<p>Sumando los tres modos obtenemos los grados de libertad efectivos:</p>
+<div class="ia-math-block">$$
+\text{df}(1) = 0.9901 + 0.8000 + 0.0001 \approx 1.7902
+$$</div>
+<p>La regresión Ridge preserva el $99\%$ de la dirección dominante de señal mientras suprime el $99.99\%$ de la dirección casi colineal de ruido $\sigma_3$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Dimensión VC y Complejidad Muestral Agnóstica</h4></div><div class="ia-exercise-body"><p>La dimensión VC de los semiespacios lineales $\{x \mapsto \text{sign}(w^\top x + b)\}$ en $\mathbb{R}^d$ es $d_{\text{VC}} = d + 1$.</p>
+<ol>
+<li>Usando la cota estándar $\varepsilon = \sqrt{\frac{8 d_{\text{VC}} \ln(2eN/d_{\text{VC}}) + 8 \ln(4/\delta)}{N}}$, explique cómo escala el tamaño muestral requerido $N$ con la dimensión $d$ y la tolerancia de error $\varepsilon$.</li>
+<li>Suponga que expandimos $d = 50$ variables originales a todas las características polinómicas de grado 2 (interacciones cuadráticas y términos lineales). Calcule la nueva dimensión VC y el factor multiplicativo aproximado de datos adicionales necesarios para mantener constante la brecha de generalización VC.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Despejando $N$ en $\varepsilon^2 \approx \frac{8 d_{\text{VC}} \ln(2eN/d_{\text{VC}}) + 8 \ln(4/\delta)}{N}$ se obtiene que $N$ escala <strong>linealmente</strong> en $d_{\text{VC}}$ (salvo factores logarítmicos) y <strong>cuadráticamente</strong> en $1/\varepsilon$: $N = \tilde{O}\!\left(\frac{d_{\text{VC}} + \log(1/\delta)}{\varepsilon^2}\right)$. Reducir a la mitad la brecha tolerable $\varepsilon$ exige aproximadamente $4$ veces más datos etiquetados.</li>
+<li>Para $d = 50$ características originales, los semiespacios lineales tienen $d_{\text{VC}}^{(1)} = 50 + 1 = 51$. Expandir a todos los monomios de grado 2 añade $d = 50$ términos cuadráticos y $\binom{50}{2} = \frac{50 \times 49}{2} = 1{,}225$ interacciones cruzadas, produciendo una nueva dimensión:</li>
+</ol>
+<div class="ia-math-block">$$
+d' = 50 + 50 + 1{,}225 = 1{,}325
+$$</div>
+<p>Por consiguiente, la nueva dimensión VC es $d_{\text{VC}}^{(2)} = d' + 1 = 1{,}326$. Para sostener la misma cota VC de generalización, el tamaño muestral debe multiplicarse por aproximadamente:</p>
+<div class="ia-math-block">$$
+\frac{d_{\text{VC}}^{(2)}}{d_{\text{VC}}^{(1)}} = \frac{1{,}326}{51} = 26\times
+$$</div>
+<p>Esto explica por qué la expansión polinómica explícita sin regularización $\ell_2$ o de margen induce sobreajuste severo en conjuntos de tamaño moderado.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Hoerl, A. E., &amp; Kennard, R. W. (1970).</strong> <em>Ridge Regression: Biased Estimation for Nonorthogonal Problems.</em> Technometrics, 12(1), 55–67. Introduce la regularización $\ell_2$ (Tikhonov) y demuestra que un sesgo espectral controlado en los valores singulares pequeños reduce estrictamente el error cuadrático medio frente a mínimos cuadrados ordinarios bajo colinealidad; lectura esencial para comprender la geometría de la contracción espectral.</li>
+<li><strong>Vapnik, V. N., &amp; Chervonenkis, A. Ya. (1971).</strong> <em>On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities.</em> Theory of Probability and Its Applications, 16(2), 264–280. Establece la dimensión combinatoria VC y demuestra condiciones necesarias y suficientes para la convergencia uniforme de medias empíricas sobre clases infinitas de conjuntos; piedra angular de las cotas de generalización en muestras finitas.</li>
+<li><strong>Valiant, L. G. (1984).</strong> <em>A Theory of the Learnable.</em> Communications of the ACM, 27(11), 1134–1142. Formula el marco Probablemente Aproximadamente Correcto (PAC), acoplando por primera vez la complejidad muestral estadística con la tratabilidad computacional en tiempo polinómico; indispensable para entender qué hace que una clase de conceptos sea aprendible de manera eficiente.</li>
+<li><strong>Cortes, C., &amp; Vapnik, V. (1995).</strong> <em>Support-Vector Networks.</em> Machine Learning, 20(3), 273–297. Introduce las Máquinas de Vectores de Soporte (SVM) de margen blando junto con el truco del núcleo para separación no lineal en Espacios de Hilbert con Núcleo Reproductor (RKHS); referente clásico sobre dualidad convexa y generalización dependiente del margen.</li>
+<li><strong>Tibshirani, R. (1996).</strong> <em>Regression Shrinkage and Selection via the Lasso.</em> Journal of the Royal Statistical Society: Series B, 58(1), 267–288. Propone la penalización convexa $\ell_1$ para lograr contracción y selección simultánea de variables en alta dimensión; lectura fundamental para comprender la geometría de la dispersión y los métodos de gradiente proximal.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="arquitecturas-modernas-teoria-y-escalamiento-empirico">Arquitecturas Modernas, Teoría y Escalamiento Empírico</h3>
+<ol class="ia-references-list" start="6">
+<li><strong>Breiman, L. (2001).</strong> <em>Random Forests.</em> Machine Learning, 45(1), 5–32. Demuestra cotas de error de generalización para ensambles de árboles de decisión decorrelacionados en función de la fortaleza individual y la correlación entre árboles; explica por qué el <em>bagging</em> con muestreo aleatorio de características reduce drásticamente la varianza sin inflar el sesgo.</li>
+<li><strong>Friedman, J. H. (2001).</strong> <em>Greedy Function Approximation: A Gradient Boosting Machine.</em> Annals of Statistics, 29(5), 1189–1232. Unifica el <em>boosting</em> como descenso de gradiente funcional sobre espacios de árboles de regresión para pérdidas diferenciables arbitrarias; base teórica directa de todos los sistemas modernos de árboles potenciados.</li>
+<li><strong>Bartlett, P. L., &amp; Mendelson, S. (2002).</strong> <em>Rademacher and Gaussian Complexities: Risk Bounds and Structural Results.</em> Journal of Machine Learning Research (JMLR), 3, 463–482. Desarrolla cotas de generalización dependientes de los datos basadas en la complejidad de Rademacher, afinando drásticamente las cotas VC del peor caso para métodos de núcleos, redes neuronales y ensambles.</li>
+<li><strong>Chen, T., &amp; Guestrin, C. (2016).</strong> <em>XGBoost: A Scalable Tree Boosting System.</em> Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785–794. <a href="https://arxiv.org/abs/1603.02754" target="_blank" rel="noopener noreferrer">arXiv:1603.02754</a>. Combina expansiones de segundo orden con regularización de hojas, búsqueda consciente de dispersión y diseño de memoria amigable con caché para escalar GBDTs a miles de millones de ejemplos; lectura obligatoria para ingeniería de ML tabular en producción.</li>
+<li><strong>Belkin, M., Hsu, D., Ma, S., &amp; Mandal, S. (2019).</strong> <em>Reconciling Modern Machine-Learning Practice and the Classical Bias–Variance Trade-Off.</em> Proceedings of the National Academy of Sciences (PNAS), 116(32), 15849–15854. <a href="https://arxiv.org/abs/1812.11118" target="_blank" rel="noopener noreferrer">arXiv:1812.11118</a>. Caracteriza la curva de riesgo de doble descenso (<em>double descent</em>), reconciliando el régimen clásico en forma de U con la generalización empírica de modelos interpolantes sobreparametrizados de norma mínima.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-revisiones-y-monografias-de-referencia">Libros de Texto, Revisiones y Monografías de Referencia</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Vapnik, V. N. (1998).</strong> <em>Statistical Learning Theory.</em> John Wiley &amp; Sons. Tratado definitivo sobre la Minimización del Riesgo Empírico y Estructural, el principio de convergencia uniforme y las propiedades estadísticas de las máquinas de núcleos; referencia primaria para el análisis matemático riguroso de la generalización.</li>
+<li><strong>Bishop, C. M. (2006).</strong> <em>Pattern Recognition and Machine Learning.</em> Springer. Presenta una síntesis magistral del aprendizaje automático desde la perspectiva bayesiana y probabilística, conectando regresión regularizada, modelos lineales generalizados, métodos de núcleos, EM e inferencia variacional en un lenguaje unificado.</li>
+<li><strong>Hastie, T., Tibshirani, R., &amp; Friedman, J. (2009).</strong> <em>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</em> (2nd ed.). Springer. Monografía de referencia en aprendizaje estadístico que integra fundamentos geométricos y asintóticos de regresión penalizada, árboles, <em>boosting</em>, SVMs y validación cruzada con análisis empírico profundo.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="machine-learning" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/redes-neuronales.html" class="btn-editorial primary">Siguiente: Lección 08 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_machine_learning,
+  author       = {{Ruichis Lab}},
+  title        = {{Machine Learning: Cómo Aprenden las Máquinas}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/machine-learning.html)},
+  note         = {Lección 07 (RL-201)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Machine Learning: Cómo Aprenden las Máquinas [Lección 07, RL-201]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/machine-learning.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/que-es-ia.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx="0.6"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span>
+          <div><strong>Fundamentos de la Inteligencia Artificial</strong><span>RL-101 - 12–15 min</span></div>
+        </a>
+                <a href="/cursos/redes-neuronales.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg></span>
+          <div><strong>Redes Neuronales y Backpropagation</strong><span>RL-202 - 14–17 min</span></div>
+        </a>
+                <a href="/cursos/datos-entrenamiento-calidad.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg></span>
+          <div><strong>Datos de Entrenamiento y Datos Sintéticos</strong><span>RL-503 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/ciberseguridad-deepfakes-ia.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 06</span><strong>Ciberseguridad, Deepfakes y Defensa Digital</strong></a>
+                <a href="/cursos/redes-neuronales.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 08 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Redes Neuronales y Backpropagation</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

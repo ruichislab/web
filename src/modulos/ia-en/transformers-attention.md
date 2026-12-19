@@ -1,8 +1,44 @@
 # Transformer Architecture and Self-Attention
 
-The Transformer architecture (Vaswani et al., 2017) replaced sequential recurrence with **multi-head self-attention**, enabling constant $O(1)$ path length between any two positions in a sequence and exposing massive data-parallel matrix multiplication across all tokens simultaneously. Over the past decade, the Transformer has evolved from an encoder–decoder machine translation model into the universal computational backbone of modern artificial intelligence across language, vision, audio, code, and structural biology. At a graduate research level, mastering Transformers requires understanding exact variance-scaled attention mechanics, relative rotational geometry (**RoPE**), memory-bandwidth-efficient **Grouped-Query Attention (GQA)**, and **IO-aware SRAM tiling (FlashAttention)** that bridges algorithmic complexity with GPU memory hierarchies.
+Imagine trying to understand a mystery novel if you were only allowed to peek at one word at a time through a tiny keyhole, versus spreading the whole page open on your desk and seeing how every clue connects at once. That shift—from reading strictly one step at a time to looking across an entire sentence simultaneously—is the breakthrough behind the **Transformer**, the core engine powering modern AI tools for language, images, audio, and code. Once we build that crystal-clear mental model from scratch, this lesson climbs smoothly into the graduate-level mathematics and systems engineering behind Vaswani et al. (2017): exact variance-scaled attention mechanics, relative rotational geometry (**RoPE**), memory-bandwidth-efficient **Grouped-Query Attention (GQA)**, and **IO-aware SRAM tiling (FlashAttention)** that bridges algorithmic complexity with GPU memory hierarchies.
 
 > **Key Insight:** Self-attention is a **data-dependent, permutation-equivariant kernel smoother** over token representations; positional encodings (such as RoPE) break permutation symmetry, while modern systems innovations (GQA and FlashAttention) resolve its quadratic HBM traffic and KV-cache bottlenecks without sacrificing exact mathematical equivalence.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+Before diving into matrices, rotations, and GPU hardware, let us understand the big idea behind Transformers using a picture anyone can recognize.
+
+Suppose you are reading a long paragraph in a detective story. Older AI models read like someone looking through a tiny **keyhole** sliding across the page one word at a time. By the time they reached the end of a long paragraph, they had often forgotten an important clue from the first sentence—and because they had to move one word after another, reading took a long time.
+
+A **Transformer** throws away the keyhole and lays the **entire page flat on a table**. Every word on the page can glance directly at every other word at the exact same moment, drawing bright highlighter lines between words that depend on each other. That instant cross-referencing ability is called **self-attention**. Instead of forcing a single memory thread to carry the whole story forward, every word asks the rest of the sentence, "Who here helps clarify what I mean?"
+
+### How It Works in 3 Simple Steps
+
+1. **Everyone sits at the same table at once (with seat numbers).** Instead of processing a sentence word by word, the Transformer loads all the words together. Because reading everything simultaneously could scramble word order ("the dog chased the cat" versus "the cat chased the dog"), each word receives a subtle **position tag**—like a numbered seat at a conference table—so the model always knows who came first and how far apart two words are.
+2. **Each word shines a spotlight on the most helpful words (Self-Attention).** Every word sends out a quick question to the rest of the sentence, checks which other words have matching clues, and blends their information together. A Transformer runs several of these spotlights in parallel—like having a team of specialists where one tracks grammar, another tracks pronouns, and another tracks tone.
+3. **Every word refines its updated meaning.** After gathering clues from across the sentence, each word passes through a short thinking step that polishes its new, context-aware meaning. Stacking many of these spotlight-and-refine layers lets the model move from simple word pairs to deep paragraphs, logic, and nuance.
+
+### Real-Life Everyday Example
+
+Consider the sentence: *"The trophy would not fit inside the brown suitcase because **it** was too big."*
+
+As a human reader, you immediately know that **"it"** refers to the **trophy**, not the suitcase—because something that will not fit must be the larger object. Now change just one word at the end: *"because **it** was too **small**."* Instantly, **"it"** flips to mean the **suitcase**.
+
+Self-attention solves this exact puzzle. When the model looks at the word **"it"**, its attention spotlights connect strongly to **"trophy"** and **"big"** in the first version, and shift cleanly to **"suitcase"** and **"small"** in the second version. Because all words see each other directly in one step, the model resolves long-distance clues effortlessly—even across hundreds of pages.
+
+### What You Just Learned
+
+- **Reading in parallel beats reading through a keyhole:** Transformers inspect all words at once instead of waiting one step at a time, making them dramatically faster to train and far better at remembering distant context.
+- **Self-attention is a smart spotlight for context:** Every word dynamically decides which other words in the sentence matter most to clarify its meaning, and multiple spotlights work side by side to capture different kinds of relationships.
+- **Position tags preserve word order:** Because parallel reading ignores sequence order on its own, Transformers attach position signals to every word so the model knows exactly where each piece sits.
+
+:::quickcheck Which spotlight connects the missing clue?
+Suppose you read two sentences: (A) "Maria handed Elena her umbrella because she was walking into the rain," and (B) "Maria handed Elena her umbrella because she already had a spare coat." Why is a Transformer much better at figuring out who "she" refers to than an older word-by-word keyhole reader?
+:::answer
+Because the Transformer views the entire sentence at once, the word "she" can look directly back at both "Maria" and "Elena" while also looking directly ahead at "walking into the rain" or "already had a spare coat." An older sequential reader has to compress earlier names into a fading memory before reaching the end of the sentence, whereas self-attention links the pronoun straight to the exact person and clue in a single glance.
+:::
 
 ---
 
@@ -359,13 +395,26 @@ Wait—with FlashAttention-2 outer-loop over $Q_i$ and larger block $B_c = 256$ 
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. **Bahdanau, D., Cho, K., & Bengio, Y. (2015).** *Neural Machine Translation by Jointly Learning to Align and Translate.* International Conference on Learning Representations (ICLR 2015).
-2. **Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017).** *Attention Is All You Need.* Advances in Neural Information Processing Systems (NeurIPS), 30, [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
-3. **Shazeer, N. (2019).** *Fast Transformer Decoding: One Write-Head is All You Need.* [arXiv:1911.02150](https://arxiv.org/abs/1911.02150).
-4. **Xiong, R., Yang, Y., He, D., et al. (2020).** *On Layer Normalization in the Transformer Architecture.* Proceedings of ICML, PMLR 119, 10524–10533.
-5. **Su, J., Ahmed, M., Lu, Y., Pan, S., Bo, W., & Liu, Y. (2024).** *RoFormer: Enhanced Transformer with Rotary Position Embedding.* Neurocomputing, 568, 127063, [arXiv:2104.09864](https://arxiv.org/abs/2104.09864).
-6. **Dao, T., Fu, D. Y., Ermon, S., Rudra, A., & Ré, C. (2022).** *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.* Advances in Neural Information Processing Systems (NeurIPS), 35, [arXiv:2205.14135](https://arxiv.org/abs/2205.14135).
-7. **Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., & Sanghai, S. (2023).** *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.* Proceedings of EMNLP 2023, [arXiv:2305.13245](https://arxiv.org/abs/2305.13245).
-8. **Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2024).** *Lost in the Middle: How Language Models Use Long Contexts.* Transactions of the Association for Computational Linguistics (TACL), 12, 157–173.
+### Foundational & Seminal Works
+
+1. **Bahdanau, D., Cho, K., & Bengio, Y.** (2015). Neural Machine Translation by Jointly Learning to Align and Translate. *International Conference on Learning Representations (ICLR)*. [arXiv:1409.0473](https://arxiv.org/abs/1409.0473). — Introduced differentiable additive attention to eliminate the fixed-length bottleneck of recurrent encoder-decoder networks. Study Section 3 and the alignment heatmaps to see how soft content-based addressing first enabled dynamic cross-token routing.
+2. **Luong, M.-T., Pham, H., & Manning, C. D.** (2015). Effective Approaches to Attention-Based Neural Machine Translation. *Proceedings of EMNLP*, 1412–1421. — Formalized multiplicative (dot-product) global and local attention mechanisms that execute far faster on matrix hardware than additive MLPs. Study the comparative ablation of scoring functions (dot, general, concat) that directly paved the way for scaled dot-product attention.
+3. **Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I.** (2017). Attention Is All You Need. *Advances in Neural Information Processing Systems (NeurIPS)*, 30, 5998–6008. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762). — Replaced recurrence and convolutions entirely with multi-head scaled dot-product self-attention, unlocking full sequence-level parallelism during training. Study Section 3.2 on variance scaling by the inverse square root of head dimension and Table 1 comparing path lengths and per-layer complexity.
+4. **Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K.** (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. *Proceedings of NAACL-HLT*, 4171–4186. — Demonstrated that deep bidirectional Transformer encoders pretrained with masked language modeling learn broadly transferable contextual representations. Study the masked-token corruption schedule and attention-mask geometry contrasting bidirectional encoders with causal decoders.
+5. **Xiong, R., Yang, Y., He, D., Zheng, K., Zheng, S., Xing, C., Zhang, H., Lan, Y., Wang, L., & Liu, T.-Y.** (2020). On Layer Normalization in the Transformer Architecture. *International Conference on Machine Learning (ICML)*, PMLR 119, 10524–10533. — Proved theoretically and empirically why Pre-LN placement bounds gradient norms at initialization, removing the fragile warmup sensitivity of Post-LN Transformers. Study the mean-field gradient analysis in Section 3 to understand why modern deep LLMs default to Pre-LN and RMSNorm blocks.
+
+### Modern Architectures, Scaling & Systems
+
+1. **Shazeer, N.** (2019). Fast Transformer Decoding: One Write-Head is All You Need. *Preprint*. [arXiv:1911.02150](https://arxiv.org/abs/1911.02150). — Introduced Multi-Query Attention (MQA), sharing a single key and value projection across all query heads to slash KV-cache memory bandwidth during autoregressive decoding. Study the arithmetic-intensity analysis showing how KV-cache reads—rather than matrix FLOPs—govern incremental decoding latency.
+2. **Su, J., Ahmed, M., Lu, Y., Pan, S., Bo, W., & Liu, Y.** (2024). RoFormer: Enhanced Transformer with Rotary Position Embedding. *Neurocomputing*, 568, 127063. [arXiv:2104.09864](https://arxiv.org/abs/2104.09864). — Encoded absolute token positions via block-diagonal 2D orthogonal rotations so query-key inner products depend strictly on relative token displacement. Study Section 3.2 on the complex-plane rotation derivation and long-term decay properties that made RoPE the standard in modern foundation models.
+3. **Dao, T., Fu, D. Y., Ermon, S., Rudra, A., & Ré, C.** (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 16344–16359. [arXiv:2205.14135](https://arxiv.org/abs/2205.14135). — Redesigned exact self-attention as an IO-aware GPU kernel using SRAM tiling and online softmax rescaling, cutting HBM traffic and lowering peak attention memory from quadratic to linear in sequence length. Study Algorithm 1 and Theorem 2 proving exact mathematical equivalence with optimal HBM IO complexity.
+4. **Dao, T.** (2024). FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning. *International Conference on Learning Representations (ICLR)*. [arXiv:2307.08691](https://arxiv.org/abs/2307.08691). — Refined FlashAttention by trimming non-matmul FLOPs, parallelizing across the sequence length dimension, and optimizing warp partitioning inside thread blocks for roughly 2x higher GPU utilization. Study the warp-scheduling diagrams contrasting split-K and split-Q work distribution.
+5. **Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., & Sanghai, S.** (2023). GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints. *Proceedings of EMNLP*, 4895–4901. [arXiv:2305.13245](https://arxiv.org/abs/2305.13245). — Interpolated between MHA and MQA via Grouped-Query Attention and showed that multi-head checkpoints can be mean-pooled and uptrained into GQA with near-MHA quality at MQA-like serving speeds. Study the quality-versus-latency Pareto frontier across group counts.
+
+### Textbooks, Surveys & Protocol Specifications
+
+1. **Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P.** (2024). Lost in the Middle: How Language Models Use Long Contexts. *Transactions of the Association for Computational Linguistics (TACL)*, 12, 157–173. — Documented the U-shaped recall curve in long-context Transformers, where accuracy peaks at the beginning and end of context while degrading sharply in the middle. Study the controlled multi-document QA experiments to guide context ordering and long-context evaluation.
+2. **Phuong, M., & Hutter, M.** (2022). Formal Algorithms for Transformers. *DeepMind Technical Report*. — Provides a completely self-contained, unambiguous mathematical pseudocode specification of encoder-decoder, causal decoder, and masked encoder Transformers from tokenization to sampling. Study the exact tensor-shape conventions and normalization orderings as a rigorous implementation reference.
+3. **Prince, S. J. D.** (2023). *Understanding Deep Learning*. MIT Press. — Offers a clear modern graduate textbook treatment of self-attention, multi-head projections, residual connections, and positional encoding in Chapter 12. Study the geometric diagrams depicting attention matrices as data-dependent linear combinations of value vectors.

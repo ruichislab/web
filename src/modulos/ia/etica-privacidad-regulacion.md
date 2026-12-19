@@ -1,8 +1,40 @@
 # Ética, Privacidad y Regulación en Inteligencia Artificial
 
-El despliegue de sistemas de aprendizaje estadístico en suscripción crediticia, triaje clínico, justicia penal, selección de personal y administración pública transforma el modelado predictivo de un problema puramente empírico de optimización en una disciplina formal de gobernanza e ingeniería de escala constitucional. Los modelos profundos contemporáneos memorizan simultáneamente registros individuales de entrenamiento, amplifican disparidades históricas de medición y operan a través de cadenas de suministro multicapa que diluyen la responsabilidad jurídica. Enfrentar estos riesgos exige superar las listas de verificación éticas genéricas para adoptar garantías matemáticamente verificables: privacidad diferencial $(\varepsilon, \delta)$ contra la fuga de información, teoremas formales de imposibilidad que delimitan la equidad estadística y arquitecturas legales escalonadas por riesgo como el Reglamento de Inteligencia Artificial de la Unión Europea.
+Cuando un sistema de IA recomienda una canción equivocada, no pasa nada grave. Cuando una IA ayuda a decidir quién recibe un crédito hipotecario, una entrevista laboral o atención médica urgente, la equidad y la privacidad afectan directamente la vida y la dignidad de las personas. Esta lección explica primero la ética, la privacidad y las leyes de IA en un lenguaje claro y cotidiano —para que reconozcas tus derechos y detectes riesgos reales— y luego te guía paso a paso hacia las matemáticas formales de privacidad, los teoremas de equidad y los marcos regulatorios globales que aplican ingenieros y legisladores.
 
 > **Idea clave:** La privacidad, la equidad y la utilidad predictiva no fallan de manera independiente, sino que obedecen compromisos matemáticos estrictos. La privacidad diferencial acota la memorización individual con un costo irreducible en complejidad muestral que escala con la dimensión $\sqrt{d}/(n\varepsilon)$, mientras que tasas base desiguales entre grupos demográficos hacen algebraicamente imposible satisfacer simultáneamente la calibración y la igualdad de tasas de error para cualquier predictor imperfecto.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Piensa en cómo la sociedad mantiene seguros **los alimentos y los edificios**. Cuando abre un restaurante en tu barrio, no simplemente cruzamos los dedos esperando que el dueño sea honesto. Contamos con etiquetas claras de ingredientes, inspecciones de higiene y reglas proporcionales al riesgo: la cocina de un hospital que prepara comida para pacientes delicados pasa por controles mucho más estrictos que el puesto de limonada de un niño en la esquina.
+
+La ética, la privacidad y la regulación de la IA siguen exactamente esa misma lógica. Como los sistemas de IA aprenden a partir de millones de registros de personas reales, dos peligros cotidianos pueden colarse en silencio. Primero, un sistema entrenado con datos privados puede memorizar sin querer y revelar detalles de una persona concreta. Segundo, si las decisiones humanas del pasado contenían prejuicios, la IA puede absorber esas viejas costumbres y repetirlas automáticamente a gran escala. Las reglas modernas de IA existen para evitar ambos daños sin frenar las herramientas útiles del día a día.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Proteger los datos personales para que nadie quede expuesto:** Borrar tu nombre de una hoja de cálculo rara vez basta para mantenerte anónimo, porque tu fecha de nacimiento, código postal y hábitos de compra aún pueden señalarte con precisión. Las técnicas modernas de privacidad añaden un pequeño desenfoque aleatorio controlado durante el entrenamiento para que la IA aprenda tendencias generales sin memorizar la historia privada de ninguna persona individual.
+2. **Auditar las decisiones para detectar injusticias ocultas:** Antes de dejar que un programa filtre solicitudes o calcule riesgos, los equipos responsables comprueban si el sistema comete muchas más falsas alarmas o rechazos injustos en un grupo que en otro, reconociendo que decidir qué es "justo" es siempre una decisión humana y ética, no un simple ajuste matemático.
+3. **Ajustar las reglas al nivel de riesgo real:** Las leyes modernas de IA dividen los sistemas por niveles de riesgo. Herramientas cotidianas como filtros de correo o recomendadores de películas tienen exigencias mínimas; los asistentes conversacionales deben avisarte con claridad que estás hablando con una IA; y los sistemas de alto impacto en salud, empleo, banca o justicia requieren pruebas rigurosas, documentación clara y supervisión humana real.
+
+### Ejemplo de la Vida Real
+
+Imagina solicitar por internet el **alquiler de un apartamento o un préstamo bancario**. Detrás de la pantalla, un sistema automático puede evaluar tu solicitud en milisegundos. Si esa herramienta aprendió de décadas de registros antiguos donde ciertos barrios eran rechazados injustamente, la IA podría penalizar en silencio a buenos solicitantes de esas zonas —aunque nunca se haya escrito el género ni el origen en el formulario— usando simplemente el código postal o el historial laboral como sustitutos.
+
+Al mismo tiempo, piensa en **historiales médicos o conversaciones privadas** que escribes en un asistente en línea. Sin reglas sólidas de privacidad, los datos confidenciales que compartes hoy podrían guardarse, reutilizarse o incluso reaparecer en futuros entrenamientos. Entender cómo funcionan las protecciones de privacidad y las leyes basadas en riesgo te ayuda a hacer las preguntas correctas tanto como ciudadano como profesional que usa IA en su trabajo.
+
+### Lo Que Acabas de Aprender
+
+- **Borrar nombres no garantiza privacidad real:** Los registros personales aún pueden identificarte al cruzar detalles cotidianos, por lo que las defensas modernas protegen la huella individual desde el entrenamiento.
+- **La equidad es una decisión humana respaldada por pruebas:** El software refleja los datos con los que aprende, y equilibrar distintos tipos de errores exige responsabilidad humana, no fe ciega en un algoritmo.
+- **Las buenas leyes de IA se ajustan al riesgo:** Las herramientas cotidianas siguen siendo ágiles, mientras que los sistemas que afectan la salud, el empleo, el crédito o los derechos legales exigen transparencia y supervisión humana estricta.
+
+:::quickcheck ¿Por Qué Distintas Herramientas de IA Tienen Reglas Distintas?
+Un hospital utiliza una herramienta de IA para ayudar a los médicos a detectar señales tempranas de tumores en radiografías, mientras que una aplicación de música usa IA para armar tu lista de canciones del viernes por la tarde. Bajo la regulación moderna basada en riesgos, ¿por qué el sistema del hospital enfrenta pruebas estrictas, auditorías y supervisión humana obligatoria mientras la aplicación de música no?
+:::answer
+Porque el daño real de un error es completamente distinto. Si la aplicación de música falla con una canción, presionas "siguiente" y pierdes dos segundos. Si la herramienta del hospital pasa por alto un tumor o genera falsas alarmas constantes, están en juego la salud y la vida de un paciente. La regulación basada en riesgos concentra las exigencias fuertes allí donde un error puede afectar gravemente la seguridad, los derechos o el sustento de las personas.
+:::
 
 ---
 
@@ -391,14 +423,53 @@ Lograr un exceso de riesgo equivalente con DP-SGD sobre todos los parámetros re
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
+
+### Obras Fundacionales y Artículos Seminales
 
 1. **Dwork, C., McSherry, F., Nissim, K., & Smith, A. (2006).** *Calibrating Noise to Sensitivity in Private Data Analysis.* Proceedings of the Third Theory of Cryptography Conference (TCC 2006), Lecture Notes in Computer Science, Vol. 3876, pp. 265–284.
-2. **Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., & Zhang, L. (2016).** *Deep Learning with Differential Privacy.* Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security (CCS 2016), pp. 308–318.
-3. **Mironov, I. (2017).** *Rényi Differential Privacy.* Proceedings of the 30th IEEE Computer Security Foundations Symposium (CSF 2017), pp. 263–275.
-4. **Chouldechova, A. (2017).** *Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments.* Big Data, 5(2), 153–163.
-5. **Kleinberg, J., Mullainathan, S., & Raghavan, M. (2017).** *Inherent Trade-Offs in the Fair Determination of Risk Scores.* Proceedings of the 8th Innovations in Theoretical Computer Science Conference (ITCS 2017), LIPIcs Vol. 67, pp. 43:1–43:23.
-6. **Hardt, M., Price, E., & Srebro, N. (2016).** *Equality of Opportunity in Supervised Learning.* Advances in Neural Information Processing Systems (NeurIPS 2016), Vol. 29, pp. 3315–3323.
-7. **Bagdasaryan, E., Poursaeed, O., & Shmatikov, V. (2019).** *Differential Privacy Has Disparate Impact on Model Accuracy.* Advances in Neural Information Processing Systems (NeurIPS 2019), Vol. 32.
-8. **Obermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019).** *Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations.* Science, 366(6464), 447–453.
-9. **Parlamento Europeo y Consejo de la Unión Europea (2024).** *Reglamento (UE) 2024/1689 por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial).* Diario Oficial de la Unión Europea, DO L, 2024/1689.
+   Introduce la definición matemática de Privacidad Diferencial y el mecanismo de Laplace calibrado a la sensibilidad global de una consulta. Sienta el fundamento formal que permite cuantificar rigurosamente la fuga de información individual ante cualquier adversario con conocimiento auxiliar.
+
+2. **Hardt, M., Price, E., & Srebro, N. (2016).** *Equality of Opportunity in Supervised Learning.* Advances in Neural Information Processing Systems (NeurIPS 2016), Vol. 29, pp. 3315–3323.
+   Formaliza las definiciones de igualdad de oportunidades y probabilidades igualadas (*equalized odds*) como criterios de equidad supervisada, junto con algoritmos de posprocesamiento óptimos. Es referencia central para trasladar exigencias normativas de no discriminación a restricciones verificables sobre tasas de error.
+
+3. **Chouldechova, A. (2017).** *Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments.* Big Data, 5(2), 153–163.
+   Demuestra algebraicamente que cuando las tasas base difieren entre grupos demográficos, un evaluador de riesgo bien calibrado no puede igualar simultáneamente las tasas de falsos positivos y falsos negativos. Explica con claridad matemática el debate central sobre equidad en decisiones algorítmicas de alto impacto.
+
+4. **Kleinberg, J., Mullainathan, S., & Raghavan, M. (2017).** *Inherent Trade-Offs in the Fair Determination of Risk Scores.* Proceedings of the 8th Innovations in Theoretical Computer Science Conference (ITCS 2017), LIPIcs Vol. 67, pp. 43:1–43:23.
+   Prueba el teorema general de imposibilidad que muestra que calibración intragrupo, balance para la clase positiva y balance para la clase negativa son mutuamente incompatibles salvo en casos triviales. Lectura obligatoria para comprender por qué toda métrica de equidad conlleva una elección normativa explícita.
+
+### Arquitecturas Modernas, Estudios Empíricos y Sistemas
+
+5. **Abadi, M., Chu, A., Goodfellow, I., McMahan, H. B., Mironov, I., Talwar, K., & Zhang, L. (2016).** *Deep Learning with Differential Privacy.* Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security (CCS 2016), pp. 308–318. [arXiv:1607.00133](https://arxiv.org/abs/1607.00133).
+   Presenta el algoritmo DP-SGD (recorte de gradiente por ejemplo más ruido gaussiano) y el contador de momentos (*moments accountant*) para entrenar redes neuronales profundas con garantías formales de privacidad. Habilita el entrenamiento privado a gran escala controlando con precisión el presupuesto acumulado $(\varepsilon, \delta)$.
+
+6. **Mironov, I. (2017).** *Rényi Differential Privacy.* Proceedings of the 30th IEEE Computer Security Foundations Symposium (CSF 2017), pp. 263–275.
+   Formula la Privacidad Diferencial de Rényi (RDP), ofreciendo cotas de composición mucho más ajustadas y analíticamente tratables que la composición avanzada clásica para mecanismos gaussianos reiterados. Constituye el motor contable estándar de librerías modernas de entrenamiento privado como Opacus y TensorFlow Privacy.
+
+7. **Buolamwini, J., & Gebru, T. (2018).** *Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification.* Proceedings of the 1st Conference on Fairness, Accountability and Transparency (FAT* 2018), PMLR 81, pp. 77–91.
+   Realiza una auditoría interseccional pionera sobre clasificadores comerciales de análisis facial, revelando brechas de error superiores a treinta puntos porcentuales entre grupos demográficos. Demuestra por qué las métricas agregadas de exactitud ocultan fallos sistémicos que solo emergen bajo evaluación desagregada.
+
+8. **Bagdasaryan, E., Poursaeed, O., & Shmatikov, V. (2019).** *Differential Privacy Has Disparate Impact on Model Accuracy.* Advances in Neural Information Processing Systems (NeurIPS 2019), Vol. 32.
+   Evidencia que el recorte de gradientes y la inyección de ruido de DP-SGD degradan de forma desproporcionada la precisión sobre subgrupos subrepresentados y clases de cola larga. Ilustra una tensión crítica del mundo real entre la privacidad formal y la equidad algorítmica.
+
+9. **Obermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019).** *Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations.* Science, 366(6464), 447–453.
+   Audita un algoritmo clínico desplegado a escala nacional y descubre que emplear el gasto sanitario histórico como variable sustituta (*proxy*) de necesidad médica introdujo un sesgo racial severo. Constituye el caso empírico más instructivo sobre cómo la elección de la etiqueta objetivo determina la equidad real de un sistema.
+
+### Libros de Texto, Revisiones y Estándares Técnicos
+
+10. **Dwork, C., & Roth, A. (2014).** *The Algorithmic Foundations of Differential Privacy.* Foundations and Trends in Theoretical Computer Science, 9(3–4), 211–407.
+    La monografía matemática definitiva sobre privacidad diferencial, abarcando mecanismos de Laplace y gaussianos, teoremas de composición, posprocesamiento y cotas de utilidad. Es la referencia indispensable para dominar las demostraciones detrás de las garantías formales de privacidad.
+
+11. **Mitchell, M., Wu, S., Zaldivar, A., Barnes, P., Vasserman, L., Hutchinson, B., Spitzer, E., Raji, I. D., & Gebru, T. (2019).** *Model Cards for Model Reporting.* Proceedings of the Conference on Fairness, Accountability, and Transparency (FAT* 2019), pp. 220–229.
+    Establece el estándar práctico de tarjetas de modelo (*Model Cards*) para documentar usos previstos, evaluaciones desagregadas por subgrupo, límites operativos y riesgos éticos antes del despliegue. Ha sido adoptado globalmente por laboratorios, plataformas abiertas y reguladores.
+
+12. **Barocas, S., Hardt, M., & Narayanan, A. (2023).** *Fairness and Machine Learning: Limitations and Opportunities.* MIT Press.
+    Tratado integral de nivel posgrado que unifica criterios estadísticos de equidad, causalidad, procesos de recolección de datos y marcos jurídicos antidiscriminación. Imprescindible para ir más allá de fórmulas aisladas y abordar sistemas sociotécnicos completos.
+
+13. **National Institute of Standards and Technology (NIST). (2023).** *Artificial Intelligence Risk Management Framework (AI RMF 1.0, NIST AI 100-1).* U.S. Department of Commerce.
+    Define el estándar técnico operativo más influyente para gestionar riesgos de IA mediante cuatro funciones continuas (*Govern, Map, Measure, Manage*). Proporciona una arquitectura práctica para auditar confiabilidad, privacidad, transparencia y resiliencia durante todo el ciclo de vida del sistema.
+
+14. **Parlamento Europeo y Consejo de la Unión Europea (2024).** *Reglamento (UE) 2024/1689 por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial).* Diario Oficial de la Unión Europea, DO L, 2024/1689.
+    Primera legislación integral y vinculante sobre inteligencia artificial a escala continental, estructurada por niveles de riesgo con obligaciones específicas para sistemas de alto riesgo y modelos de uso general (GPAI). Es la referencia jurídica primaria para ingeniería de cumplimiento normativo global.
+

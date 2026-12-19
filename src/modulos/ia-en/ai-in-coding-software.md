@@ -1,8 +1,42 @@
 # AI for Coding and Software Development: From Autocomplete to Autonomous Agents
 
-Software engineering is uniquely positioned among intellectual disciplines for AI automation because source code obeys formal machine-checkable grammars and executes against deterministic verification oracles—compilers, static type checkers, and automated test suites. Over the past five years, neural code generation has evolved from single-line autoregressive completion to repository-scale autonomous agents that navigate call graphs, synthesize multi-file patches, execute test runners inside isolated containers, and iteratively repair failures from stack traces. Mastering modern coding AI requires unifying probabilistic evaluation theory (unbiased $\mathrm{pass}@k$ estimation), formal language constraints (Fill-in-the-Middle objectives, Context-Free Grammar decoding, and Abstract Syntax Trees), and execution-guided verification engineering.
+Imagine working beside an attentive coding partner who not only finishes your sentences in the editor, but also runs your tests, spots why a feature broke, and proposes a clean fix before you even ask. That leap—from simple text prediction to automated software engineering—works uniquely well because computer code follows strict rules and can be tested automatically by machines. Once we build a plain-language mental model from scratch, this lesson climbs into the formal foundations behind modern coding AI: probabilistic evaluation theory (unbiased pass@k estimation), formal language constraints (Fill-in-the-Middle objectives, Context-Free Grammar decoding, and Abstract Syntax Trees), and execution-guided verification engineering.
 
 > **Key Insight:** Code generation is not merely text generation—it is search inside a formal language space coupled with a sound execution verifier. Because running unit tests is orders of magnitude cheaper than manual code authoring, shifting compute from single-shot generation to verifier-guided sampling and iterative error-trace repair drives exponential reliability gains, provided test suites prevent reward hacking and security regression.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+Before diving into formal grammars, code trees, and probabilistic estimators, let us understand why AI has become so surprisingly good at helping build software.
+
+Think of a modern AI coding assistant as an **experienced pair-programmer sitting beside an automated workbench**. When an AI writes a poem or a marketing email, nobody has a button that instantly proves whether the result is "right." Software is completely different. Every line of code must obey exact grammar rules, and once written, you can press a button to run it and see whether it works or crashes.
+
+Early coding tools worked like phone autocomplete: they guessed the next few words based on what you had just typed. Modern coding agents go much further. Because they can read surrounding files, run automated tests, and inspect exact error messages, they do not have to get everything right on the very first guess. Instead, they try a solution, test it on the workbench, read what broke, and refine it until every check turns green.
+
+### How It Works in 3 Simple Steps
+
+1. **Read the surrounding neighborhood, not just the last line.** When you pause in the middle of a file, a coding assistant looks both above and below your cursor—and across related files in the project—so the new lines fit seamlessly with existing names, styles, and rules.
+2. **Draft a targeted change and run the tests immediately.** Rather than guessing blindly and hoping for the best, the assistant applies a small, focused edit and runs the project's automated checks (the compiler, code checker, and test suite) inside a safe workspace.
+3. **Learn from the error message and repair.** If a test fails, the system hands the assistant the exact line number and reason for the failure. The assistant reads that clue, adjusts its change, and re-runs the entire test suite—making sure it fixed the new problem without breaking older features that already worked.
+
+### Real-Life Everyday Example
+
+Suppose an online store has a frustrating checkout bug: whenever a shopper applies a 10 percent coupon, removes an item, and adds it back, the discount accidentally gets applied twice.
+
+A human engineer hands this bug report to a coding agent. First, the agent searches the project folders to locate the shopping cart calculation file. Next, it writes a tiny automated test that mimics a shopper adding, removing, and re-adding an item—watching the test fail to confirm it caught the real bug. Then it edits the discount rule so a coupon only counts once per order, runs the new test (now passing), and runs fifty older checkout tests to verify that shipping fees, taxes, and gift cards still calculate properly. Finally, it presents a compact summary of the exact lines changed for a human developer to review and approve.
+
+### What You Just Learned
+
+- **Code has built-in truth checks:** Unlike open-ended essays, software can be compiled and tested automatically, giving AI immediate, objective feedback on whether its work actually succeeds.
+- **Testing and retrying beats guessing once:** Letting an AI test its draft, read error messages, and iterate turns an imperfect first guess into a reliable fix.
+- **Good tests protect against shortcuts:** An AI coding partner is only as trustworthy as its test suite and human review—strong tests stop quick fixes from silently breaking other parts of the app or introducing security holes.
+
+:::quickcheck Why is grading AI code by how neat it looks not enough?
+Suppose an AI assistant rewrites a billing function and produces clean, well-commented code that looks almost identical to a textbook example—except it uses a less-than sign where it should have used less-than-or-equal. Why do software teams test AI code by running it rather than comparing text similarity?
+:::answer
+Because in software, two programs can look 99 percent identical on the page while behaving completely differently—a single wrong symbol can overcharge customers or crash checkout. Conversely, two correct solutions can be written with totally different variable names and structure. Running automated tests checks what the code actually does, not just whether it looks familiar.
+:::
 
 ---
 
@@ -357,13 +391,26 @@ A cyclomatic complexity of $6$ means there are $6$ linearly independent basis pa
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. **McCabe, T. J. (1976).** *A Complexity Measure.* IEEE Transactions on Software Engineering, SE-2(4), 308–320.
-2. **Gulwani, S. (2011).** *Automating String Processing in Spreadsheets Using Input-Output Examples.* Proceedings of the 38th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL 2011), pp. 317–330.
-3. **Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., et al. (2021).** *Evaluating Large Language Models Trained on Code.* Technical Report (Codex & HumanEval).
-4. **Bavarian, M., Jun, H., Tezak, N., Schulman, J., McLeavey, C., Tworek, J., & Chen, M. (2022).** *Efficient Training of Language Models to Fill in the Middle.* Technical Report (FIM Objective).
-5. **Pearce, H., Ahmad, B., Tan, B., Dolan-Gavitt, B., & Karri, R. (2022).** *Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions.* Proceedings of the 43rd IEEE Symposium on Security and Privacy (S&P 2022), pp. 754–768.
-6. **Perry, N., Srivastava, M., Kumar, D., & Boneh, D. (2023).** *Do Users Write More Insecure Code with AI Assistants?* Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS 2023), pp. 2785–2799.
-7. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024).** *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* Proceedings of the Twelfth International Conference on Learning Representations (ICLR 2024).
-8. **Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., & Press, O. (2024).** *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.* Advances in Neural Information Processing Systems (NeurIPS 2024), Vol. 37.
+### Foundational & Seminal Works
+
+1. **McCabe, T. J. (1976).** *A Complexity Measure.* IEEE Transactions on Software Engineering, SE-2(4), 308–320. Defines cyclomatic complexity from the Control Flow Graph, establishing a tight lower bound on linearly independent execution paths required for basis-path test coverage; indispensable for auditing whether AI-authored patches introduce untested branching complexity.
+2. **Manna, Z., & Waldinger, R. (1980).** *A Deductive Approach to Program Synthesis.* ACM Transactions on Programming Languages and Systems (TOPLAS), 2(1), 90–121. Formalizes program construction as theorem proving from logical specifications, founding the deductive synthesis tradition and providing the formal contrast to modern probabilistic code generation.
+3. **Solar-Lezama, A. (2008).** *Program Synthesis by Sketching.* Ph.D. Dissertation, University of California, Berkeley. Introduces Counterexample-Guided Inductive Synthesis (CEGIS), where a developer supplies a partial program sketch and an automated solver refines holes using failing counterexamples—directly anticipating modern generate-verify-repair loops in coding agents.
+4. **Gulwani, S. (2011).** *Automating String Processing in Spreadsheets Using Input-Output Examples.* Proceedings of the 38th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL), pp. 317–330. Presents the version-space algebra behind FlashFill, proving that inductive synthesis from a handful of user examples scales to millions of users when domain-specific grammars prune the search space.
+
+### Modern Systems, Scaling & Safety Research
+
+5. **Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... & Zaremba, W. (2021).** *Evaluating Large Language Models Trained on Code.* OpenAI Technical Report. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374). Introduces Codex, the HumanEval benchmark, and the unbiased hypergeometric pass@k estimator, decisively replacing string-overlap metrics like BLEU with execution-verified functional correctness.
+6. **Bavarian, M., Jun, H., Tezak, N., Schulman, J., McLeavey, C., Tworek, J., & Chen, M. (2022).** *Efficient Training of Language Models to Fill in the Middle.* OpenAI Technical Report. [arXiv:2207.14255](https://arxiv.org/abs/2207.14255). Formalizes Fill-in-the-Middle (FIM) pre-training via prefix-suffix-middle sentinel reordering and establishes the "FIM-for-free" property that powers nearly all modern low-latency IDE code completion engines.
+7. **Pearce, H., Ahmad, B., Tan, B., Dolan-Gavitt, B., & Karri, R. (2022).** *Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions.* Proceedings of the 43rd IEEE Symposium on Security and Privacy (S&P), pp. 754–768. Audits AI-generated completions across MITRE's top CWE vulnerability classes and finds exploitable weaknesses in roughly 40% of security-critical scenarios, establishing why automated SAST gates must guard AI-authored pull requests.
+8. **Perry, N., Srivastava, M., Kumar, D., & Boneh, D. (2023).** *Do Users Write More Insecure Code with AI Assistants?* Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2785–2799. Conducts a controlled developer study showing that participants aided by code LLMs write significantly less secure code while expressing higher confidence in its security, highlighting automation bias as a core engineering risk.
+9. **Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., & Press, O. (2024).** *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.* Advances in Neural Information Processing Systems (NeurIPS), 37. Demonstrates that purposefully engineered Agent-Computer Interfaces (ACIs)—featuring structured file viewers, syntax-checked editors, and concise shell feedback—dramatically boost repository-level bug resolution compared to raw bash access.
+
+### Textbooks, Benchmarks & Engineering References
+
+10. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024).** *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* International Conference on Learning Representations (ICLR). [arXiv:2310.06770](https://arxiv.org/abs/2310.06770). Establishes the flagship repository-scale evaluation benchmark built from 2,294 real GitHub issues and pull requests verified by Fail-to-Pass and Pass-to-Pass test suites, shifting code-AI research from isolated functions to real software maintenance.
+11. **Austin, J., Odena, A., Nye, M., Bosma, M., Michalewski, H., Dohan, D., Jiang, E., Cai, C., Terry, M., Le, Q., & Sutton, C. (2021).** *Program Synthesis with Large Language Models.* Google Research Technical Report (MBPP Benchmark). Introduces the Mostly Basic Python Problems (MBPP) benchmark and quantifies how parameter scale, fine-tuning, and interactive error feedback improve execution-verified program synthesis.
+12. **Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2006).** *Compilers: Principles, Techniques, and Tools* (2nd ed.). Addison-Wesley. The canonical textbook covering lexical analysis, Context-Free Grammars, LR/LL parsing, Abstract Syntax Trees, and data-flow analysis; essential background for implementing grammar-constrained decoding and static verification oracles.
+

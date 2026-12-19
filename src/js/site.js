@@ -23,8 +23,20 @@
         copied: 'Link Copied',
         codeCopied: 'Copied',
         citeCopied: 'Citation Copied',
-        showingArticles: (a, b) => `Showing ${a} of ${b} monographs`,
+        showingArticles: (a, b) => `Showing ${a} of ${b} lessons`,
         showingBooks: (a, b) => `Showing ${a} of ${b} books`,
+        markComplete: 'Mark as Completed',
+        completedLabel: 'Completed',
+        startFreeCta: (num) => `Start Free — Lesson ${num}`,
+        continueCta: (num) => `Continue — Lesson ${num}`,
+        reviewCta: (num) => `Review Course — Lesson ${num}`,
+        ranks: {
+          explorer: 'Explorer',
+          learner: 'Learner',
+          builder: 'Builder',
+          engineer: 'AI Engineer',
+          research: 'Research Fellow'
+        },
         sending: 'Preparing message...',
         fallbackEmail: 'Please contact us directly at contacto@ruichislab.com.'
       }
@@ -39,8 +51,20 @@
         copied: 'Enlace Copiado',
         codeCopied: 'Copiado',
         citeCopied: 'Cita Copiada',
-        showingArticles: (a, b) => `Mostrando ${a} de ${b} monografías`,
+        showingArticles: (a, b) => `Mostrando ${a} de ${b} lecciones`,
         showingBooks: (a, b) => `Mostrando ${a} de ${b} libros`,
+        markComplete: 'Marcar como Completada',
+        completedLabel: 'Completada',
+        startFreeCta: (num) => `Empezar Gratis — Lección ${num}`,
+        continueCta: (num) => `Continuar — Lección ${num}`,
+        reviewCta: (num) => `Repasar Curso — Lección ${num}`,
+        ranks: {
+          explorer: 'Explorador',
+          learner: 'Aprendiz',
+          builder: 'Constructor',
+          engineer: 'Ingeniero IA',
+          research: 'Investigador IA'
+        },
         sending: 'Preparando mensaje...',
         fallbackEmail: 'Por favor escribe directamente a contacto@ruichislab.com.'
       };
@@ -354,36 +378,140 @@
     });
   }
 
-  // --- 8. AI Encyclopedia Index Filter (over static HTML cards) ---
-  function initEncyclopediaIndex() {
-    const grid = document.getElementById('ia-articles-grid');
-    if (!grid) return;
+  // --- Shared Academy Storage & Progress Helpers ---
+  const COURSE_KEYS = {
+    read: 'ruichis_ia_read_v1',
+    last: 'ruichis_ia_last_v1',
+    lastLegacy: 'ruichis_ia_last_read_v1',
+    bookmarks: 'ruichis_ia_bookmarks_v1',
+    depthPref: 'ruichis_course_depth_pref'
+  };
 
-    const BOOKMARKS_KEY = 'ruichis_ia_bookmarks_v1';
-    const loadBookmarks = () => {
+  function loadIdList(key) {
+    try {
+      const arr = JSON.parse(localStorage.getItem(key) || '[]');
+      if (!Array.isArray(arr)) return [];
+      const seen = new Set();
+      const out = [];
+      arr.forEach((item) => {
+        if (typeof item === 'string' && item.trim() && !seen.has(item)) {
+          seen.add(item);
+          out.push(item);
+        }
+      });
+      return out;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveIdList(key, arr) {
+    try {
+      localStorage.setItem(key, JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  function loadLastVisitedId() {
+    const readKey = (k) => {
       try {
-        const arr = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
-        return Array.isArray(arr) ? arr : [];
+        const raw = localStorage.getItem(k);
+        if (!raw) return '';
+        if (raw.charAt(0) === '{') {
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed.id === 'string' ? parsed.id : '';
+        }
+        if (raw.charAt(0) === '"') {
+          const parsed = JSON.parse(raw);
+          return typeof parsed === 'string' ? parsed : '';
+        }
+        return raw.trim();
       } catch (e) {
-        return [];
+        return '';
       }
     };
+    return readKey(COURSE_KEYS.last) || readKey(COURSE_KEYS.lastLegacy) || '';
+  }
 
-    const cards = Array.from(grid.querySelectorAll('.ia-article-card'));
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function normalizeCourseStage(raw) {
+    const val = String(raw || '').trim().toLowerCase();
+    if (!val || val === 'todos' || val === 'all') return 'todos';
+    if (val === 'zero' || val === 'esencial' || val === 'essential' || val === 'beginner') return 'zero';
+    if (val === 'builder' || val === 'intermedio' || val === 'intermediate' || val === 'practico' || val === 'práctico') return 'builder';
+    if (val === 'research' || val === 'avanzado' || val === 'advanced' || val === 'pro') return 'research';
+    return val;
+  }
+
+  function getRankLabel(doneCount, totalCount) {
+    const total = totalCount > 0 ? totalCount : 30;
+    if (doneCount <= 0) return T.ranks.explorer;
+    if (doneCount < 6) return T.ranks.learner;
+    if (doneCount < 15) return T.ranks.builder;
+    if (doneCount < 25 && doneCount < total) return T.ranks.engineer;
+    return T.ranks.research;
+  }
+
+  // --- 8. Free AI Courses Academy Hub (Filters, Search & Live Progress Dashboard) ---
+  function initEncyclopediaIndex() {
+    const hub = document.getElementById('academy-hub');
+    const grid = document.getElementById('ia-articles-grid') || hub;
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.course-lesson-card, .ia-article-card'));
+    const pathGroups = Array.from(grid.querySelectorAll('.academy-path-group'));
+    const pathBtns = Array.from(document.querySelectorAll('[data-course-path]'));
     const catBtns = Array.from(document.querySelectorAll('#ia-category-pills [data-ia-cat]'));
-    const levelBtns = Array.from(document.querySelectorAll('[data-ia-level]'));
+    const stageBtns = Array.from(document.querySelectorAll('[data-course-stage], [data-ia-level]'));
     const searchInput = document.getElementById('ia-search');
     const bookmarksBtn = document.getElementById('btn-ia-bookmarks');
     const bookmarksCount = document.getElementById('ia-bookmarks-count');
+    const completedBtn = document.getElementById('btn-ia-completed');
+    const completedCountEl = document.getElementById('ia-completed-count');
     const randomBtn = document.getElementById('btn-ia-random');
     const countEl = document.getElementById('ia-results-count');
     const emptyEl = document.getElementById('ia-empty-state');
-    const resetBtn = document.getElementById('btn-ia-reset-filters');
+    const resetBtns = Array.from(document.querySelectorAll('#btn-ia-reset-filters, [data-reset-academy-filters]'));
 
+    const getCardCanonicalId = (card) =>
+      card.getAttribute('data-canonical-id') || card.getAttribute('data-article-id') || '';
+    const getCardArticleId = (card) =>
+      card.getAttribute('data-article-id') || card.getAttribute('data-canonical-id') || '';
+    const getCardPathId = (card) =>
+      card.getAttribute('data-path-id') ||
+      card.getAttribute('data-course-path') ||
+      (card.closest('.academy-path-group') ? card.closest('.academy-path-group').getAttribute('data-path-id') : '') ||
+      '';
+    const getCardStage = (card) =>
+      normalizeCourseStage(card.getAttribute('data-stage') || card.getAttribute('data-level') || '');
+    const getCardHref = (card) => {
+      if (card.tagName === 'A') return card.getAttribute('href') || '';
+      const link = card.querySelector('a[href]');
+      return link ? link.getAttribute('href') || '' : '';
+    };
+    const getCardLessonNum = (card, fallbackIdx) => {
+      const n = parseInt(card.getAttribute('data-lesson-num') || '', 10);
+      if (Number.isFinite(n) && n > 0) return n;
+      const badge = card.querySelector('.course-num-badge');
+      const parsedBadge = badge ? parseInt((badge.textContent || '').replace(/\D+/g, ''), 10) : NaN;
+      return Number.isFinite(parsedBadge) && parsedBadge > 0 ? parsedBadge : fallbackIdx + 1;
+    };
+
+    const isCardInSet = (card, idSet) => {
+      const cid = getCardCanonicalId(card);
+      const aid = getCardArticleId(card);
+      return Boolean((cid && idSet.has(cid)) || (aid && idSet.has(aid)));
+    };
+
+    let activePath = 'all';
     let activeCat = 'todos';
-    let activeLevel = 'todos';
+    let activeStage = 'todos';
     let onlySaved = false;
+    let onlyCompleted = false;
     let query = '';
+
     try {
       const qParam = new URLSearchParams(window.location.search).get('q');
       if (qParam && qParam.trim()) {
@@ -392,37 +520,179 @@
       }
     } catch (e) {}
 
-    const updateBookmarkCount = () => {
-      const saved = loadBookmarks();
-      if (bookmarksCount) bookmarksCount.textContent = String(saved.length);
-      cards.forEach((card) => {
-        const id = card.getAttribute('data-article-id');
-        card.classList.toggle('is-bookmarked', saved.includes(id));
+    const syncPathBtnStates = () => {
+      pathBtns.forEach((btn) => {
+        const raw = btn.getAttribute('data-course-path') || 'all';
+        const val = raw === 'todos' ? 'all' : raw;
+        const isActive = val === activePath;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
-      return saved;
+    };
+
+    const syncStageBtnStates = () => {
+      stageBtns.forEach((btn) => {
+        const raw = btn.getAttribute('data-course-stage') || btn.getAttribute('data-ia-level') || 'todos';
+        const val = normalizeCourseStage(raw);
+        const isActive = val === activeStage;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    };
+
+    const updateProgressDashboard = () => {
+      const savedSet = new Set(loadIdList(COURSE_KEYS.bookmarks));
+      const readList = loadIdList(COURSE_KEYS.read);
+      const readSet = new Set(readList);
+      const total = cards.length || (Array.isArray(window.ENCICLOPEDIA_IA_ARTICULOS) ? window.ENCICLOPEDIA_IA_ARTICULOS.length : 30);
+
+      let matchedCompleted = 0;
+      const pathTotals = {};
+      const pathDone = {};
+
+      cards.forEach((card) => {
+        const isSaved = isCardInSet(card, savedSet);
+        const isDone = isCardInSet(card, readSet);
+        card.classList.toggle('is-bookmarked', isSaved);
+        card.classList.toggle('is-completed', isDone);
+        card.classList.toggle('is-read', isDone);
+        if (isDone) matchedCompleted++;
+
+        const pid = getCardPathId(card);
+        if (pid) {
+          pathTotals[pid] = (pathTotals[pid] || 0) + 1;
+          if (isDone) pathDone[pid] = (pathDone[pid] || 0) + 1;
+        }
+      });
+
+      const doneCount = cards.length ? matchedCompleted : Math.min(total, readSet.size);
+      const pct = total > 0 ? Math.min(100, Math.round((doneCount / total) * 100)) : 0;
+
+      if (bookmarksCount) bookmarksCount.textContent = String(savedSet.size);
+      if (completedCountEl) completedCountEl.textContent = String(doneCount);
+
+      // Update SVG progress ring & learner rank inside #academy-progress-card
+      const ringFill = document.getElementById('academy-ring-fill');
+      if (ringFill) {
+        const rAttr = parseFloat(ringFill.getAttribute('r') || '');
+        const radius = Number.isFinite(rAttr) && rAttr > 0 ? rAttr : 42;
+        const circumference = 2 * Math.PI * radius;
+        ringFill.style.strokeDasharray = `${circumference}`;
+        ringFill.style.strokeDashoffset = `${circumference * (1 - pct / 100)}`;
+      }
+      const pctText = document.getElementById('academy-pct-text');
+      if (pctText) pctText.textContent = `${pct}%`;
+
+      const doneText = document.getElementById('academy-done-count');
+      if (doneText) doneText.textContent = `${doneCount} / ${total}`;
+
+      const rankPill = document.getElementById('academy-rank-pill');
+      if (rankPill) rankPill.textContent = getRankLabel(doneCount, total);
+
+      // Update each guided path card's mini progress bar and done/total counter
+      document.querySelectorAll('.academy-path-card[data-path-id], .academy-path-card[data-course-path]').forEach((pathCard) => {
+        const pid = pathCard.getAttribute('data-path-id') || pathCard.getAttribute('data-course-path') || '';
+        if (!pid || pid === 'all' || pid === 'todos') return;
+        const pTotal = pathTotals[pid] || 6;
+        const pDone = Math.min(pTotal, pathDone[pid] || 0);
+        const pPct = pTotal > 0 ? Math.min(100, Math.round((pDone / pTotal) * 100)) : 0;
+        const barFill = pathCard.querySelector('.academy-path-bar-fill');
+        const counter = pathCard.querySelector('.academy-path-count');
+        if (barFill) barFill.style.width = `${pPct}%`;
+        if (counter) counter.textContent = `${pDone} / ${pTotal}`;
+        pathCard.classList.toggle('is-path-complete', pTotal > 0 && pDone >= pTotal);
+      });
+
+      // Update Hero Primary CTA (#academy-primary-cta)
+      const primaryCta = document.getElementById('academy-primary-cta');
+      if (primaryCta && cards.length) {
+        const ordered = cards
+          .map((card, idx) => ({ card, num: getCardLessonNum(card, idx) }))
+          .sort((a, b) => a.num - b.num);
+        const lastVisitedId = loadLastVisitedId();
+        let targetEntry = ordered[0];
+        let ctaLabel = T.startFreeCta(pad2(ordered[0].num));
+
+        if (doneCount >= total) {
+          targetEntry = ordered[0];
+          ctaLabel = T.reviewCta(pad2(ordered[0].num));
+        } else if (doneCount > 0) {
+          const nextUncompleted = ordered.find((entry) => !isCardInSet(entry.card, readSet)) || ordered[0];
+          targetEntry = nextUncompleted;
+          ctaLabel = T.continueCta(pad2(nextUncompleted.num));
+        } else if (lastVisitedId) {
+          const visited = ordered.find(
+            (entry) =>
+              getCardCanonicalId(entry.card) === lastVisitedId || getCardArticleId(entry.card) === lastVisitedId
+          );
+          if (visited) {
+            targetEntry = visited;
+            ctaLabel = T.continueCta(pad2(visited.num));
+          }
+        }
+
+        const targetHref = targetEntry ? getCardHref(targetEntry.card) : '';
+        if (targetHref) primaryCta.setAttribute('href', targetHref);
+        const labelSpan = primaryCta.querySelector('[data-cta-label], .cta-label');
+        if (labelSpan) {
+          labelSpan.textContent = ctaLabel;
+        } else {
+          const playIc = icon('play', 'rl-icon-sm');
+          primaryCta.innerHTML = playIc ? `${playIc} ${ctaLabel}` : ctaLabel;
+        }
+      }
+
+      // Sync optional compact curriculum bar
+      const fill = document.getElementById('ia-curriculum-fill');
+      const label = document.getElementById('ia-curriculum-text');
+      if (fill) fill.style.width = `${pct}%`;
+      if (label) label.textContent = `${doneCount} / ${total} ${IS_EN ? 'lessons completed' : 'lecciones completadas'}`;
+
+      return { savedSet, readSet };
     };
 
     const apply = () => {
-      const saved = updateBookmarkCount();
+      const { savedSet, readSet } = updateProgressDashboard();
       let visible = 0;
+
       cards.forEach((card) => {
+        const pid = getCardPathId(card);
         const cat = card.getAttribute('data-cat') || '';
-        const level = card.getAttribute('data-level') || '';
-        const id = card.getAttribute('data-article-id') || '';
+        const stage = getCardStage(card);
         const text = (card.getAttribute('data-search') || card.textContent || '').toLowerCase();
 
         const show =
+          (activePath === 'all' || pid === activePath) &&
           (activeCat === 'todos' || cat === activeCat) &&
-          (activeLevel === 'todos' || level === activeLevel) &&
-          (!onlySaved || saved.includes(id)) &&
+          (activeStage === 'todos' || stage === activeStage) &&
+          (!onlySaved || isCardInSet(card, savedSet)) &&
+          (!onlyCompleted || isCardInSet(card, readSet)) &&
           (!query || text.includes(query));
 
         card.hidden = !show;
         if (show) visible++;
       });
+
+      // Automatically hide empty path groups when all lessons inside them are hidden
+      pathGroups.forEach((group) => {
+        const groupCards = Array.from(group.querySelectorAll('.course-lesson-card, .ia-article-card'));
+        if (!groupCards.length) return;
+        group.hidden = !groupCards.some((c) => !c.hidden);
+      });
+
       if (countEl) countEl.textContent = T.showingArticles(visible, cards.length);
       if (emptyEl) emptyEl.hidden = visible > 0;
     };
+
+    pathBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const raw = btn.getAttribute('data-course-path') || 'all';
+        const val = raw === 'todos' ? 'all' : raw;
+        activePath = val !== 'all' && activePath === val ? 'all' : val;
+        syncPathBtnStates();
+        apply();
+      });
+    });
 
     catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -432,10 +702,11 @@
       });
     });
 
-    levelBtns.forEach((btn) => {
+    stageBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeLevel = btn.getAttribute('data-ia-level') || 'todos';
-        levelBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        const raw = btn.getAttribute('data-course-stage') || btn.getAttribute('data-ia-level') || 'todos';
+        activeStage = normalizeCourseStage(raw);
+        syncStageBtnStates();
         apply();
       });
     });
@@ -456,74 +727,262 @@
       });
     }
 
+    if (completedBtn) {
+      completedBtn.addEventListener('click', () => {
+        onlyCompleted = !onlyCompleted;
+        completedBtn.classList.toggle('active', onlyCompleted);
+        completedBtn.setAttribute('aria-pressed', onlyCompleted ? 'true' : 'false');
+        apply();
+      });
+    }
+
     if (randomBtn && cards.length) {
       randomBtn.addEventListener('click', () => {
-        const pick = cards[Math.floor(Math.random() * cards.length)];
-        const href = pick.getAttribute('href');
+        const visibleCards = cards.filter((c) => !c.hidden);
+        const pool = visibleCards.length ? visibleCards : cards;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const href = getCardHref(pick);
         if (href) window.location.href = href;
       });
     }
 
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
+    resetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activePath = 'all';
         activeCat = 'todos';
-        activeLevel = 'todos';
+        activeStage = 'todos';
         onlySaved = false;
+        onlyCompleted = false;
         query = '';
         if (searchInput) searchInput.value = '';
         if (bookmarksBtn) {
           bookmarksBtn.classList.remove('active');
           bookmarksBtn.setAttribute('aria-pressed', 'false');
         }
+        if (completedBtn) {
+          completedBtn.classList.remove('active');
+          completedBtn.setAttribute('aria-pressed', 'false');
+        }
         catBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-ia-cat') === 'todos'));
-        levelBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-ia-level') === 'todos'));
+        syncPathBtnStates();
+        syncStageBtnStates();
         apply();
       });
-    }
+    });
 
+    syncPathBtnStates();
+    syncStageBtnStates();
     apply();
+
+    window.addEventListener('ruichis:lesson-progress-changed', apply);
+    window.addEventListener('storage', (e) => {
+      if (
+        !e ||
+        !e.key ||
+        e.key === COURSE_KEYS.read ||
+        e.key === COURSE_KEYS.last ||
+        e.key === COURSE_KEYS.bookmarks
+      ) {
+        apply();
+      }
+    });
   }
 
-  // --- 9. Monograph Reader Enhancements (Bookmarks, Copy URL, Copy Code, Active TOC) ---
+  // --- 9. Lesson Reader Enhancements (Depth Switcher, Completion, Bookmarks, Copy, TOC, Cite) ---
   function initMonographReader() {
     const article = document.getElementById('ia-static-article');
     if (!article) return;
 
-    const BOOKMARKS_KEY = 'ruichis_ia_bookmarks_v1';
     const articleId = article.getAttribute('data-article-id') || '';
+    const canonicalId = article.getAttribute('data-canonical-id') || articleId;
     const bookmarkBtn = document.getElementById('btn-ia-toggle-bookmark');
     const shareBtn = document.getElementById('btn-ia-share-article');
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const getSaved = () => {
-      try {
-        const arr = JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || '[]');
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
+    // 9a. Depth Mode Switcher (Zero -> Research progressive reader)
+    const depthSwitcher = document.getElementById('course-depth-switcher');
+    const depthBtns = depthSwitcher ? Array.from(depthSwitcher.querySelectorAll('[data-depth-mode]')) : [];
+    const unlockBanner = document.getElementById('course-unlock-research-banner');
+    const unlockBtn = document.getElementById('btn-unlock-research');
+    const depthBridge = document.getElementById('course-depth-bridge');
+    const tocDepthItems = Array.from(document.querySelectorAll('#ia-reader-toc li')).filter(
+      (li) => li.hasAttribute('data-depth') || li.querySelector('[data-depth]')
+    );
+
+    const normalizeDepthMode = (raw) => (raw === 'zero' || raw === 'research' ? raw : 'all');
+
+    const applyDepthMode = (rawMode, opts) => {
+      const options = opts || {};
+      const mode = normalizeDepthMode(rawMode);
+
+      article.classList.toggle('depth-mode-zero', mode === 'zero');
+      article.classList.toggle('depth-mode-research', mode === 'research');
+      article.setAttribute('data-active-depth', mode);
+
+      depthBtns.forEach((btn) => {
+        const btnMode = normalizeDepthMode(btn.getAttribute('data-depth-mode'));
+        const isActive = btnMode === mode;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      if (unlockBanner) {
+        unlockBanner.hidden = mode !== 'zero';
+      }
+
+      tocDepthItems.forEach((li) => {
+        const depthVal =
+          li.getAttribute('data-depth') ||
+          (li.querySelector('[data-depth]') ? li.querySelector('[data-depth]').getAttribute('data-depth') : '');
+        if (!depthVal) return;
+        li.hidden = mode === 'zero' && depthVal !== 'zero';
+      });
+
+      if (options.persist !== false) {
+        try {
+          localStorage.setItem(COURSE_KEYS.depthPref, mode);
+        } catch (e) {}
+      }
+
+      if (options.scrollToBridge && depthBridge) {
+        depthBridge.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
       }
     };
 
+    if (depthSwitcher || unlockBanner || unlockBtn) {
+      let savedDepth = 'all';
+      try {
+        savedDepth = normalizeDepthMode(localStorage.getItem(COURSE_KEYS.depthPref));
+      } catch (e) {}
+
+      applyDepthMode(savedDepth, { persist: false, scrollToBridge: false });
+
+      depthBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetMode = normalizeDepthMode(btn.getAttribute('data-depth-mode'));
+          applyDepthMode(targetMode, {
+            persist: true,
+            scrollToBridge: targetMode === 'research'
+          });
+        });
+      });
+
+      if (unlockBtn) {
+        unlockBtn.addEventListener('click', () => {
+          applyDepthMode('all', { persist: true, scrollToBridge: true });
+        });
+      }
+
+      document.querySelectorAll('[data-set-depth-mode]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const targetMode = normalizeDepthMode(trigger.getAttribute('data-set-depth-mode'));
+          applyDepthMode(targetMode, {
+            persist: true,
+            scrollToBridge: targetMode !== 'zero'
+          });
+        });
+      });
+    }
+
+    // 9b. Manual Lesson Completion Toggle (#btn-mark-lesson-complete & #lesson-progress-mini)
+    const completeBtn = document.getElementById('btn-mark-lesson-complete');
+    const progressMini = document.getElementById('lesson-progress-mini');
+    const totalLessons =
+      Array.isArray(window.ENCICLOPEDIA_IA_ARTICULOS) && window.ENCICLOPEDIA_IA_ARTICULOS.length > 0
+        ? window.ENCICLOPEDIA_IA_ARTICULOS.length
+        : 30;
+
+    const syncCompletionUI = () => {
+      const readList = loadIdList(COURSE_KEYS.read);
+      const isDone = Boolean(
+        (canonicalId && readList.includes(canonicalId)) || (articleId && readList.includes(articleId))
+      );
+      const doneCount = Math.min(totalLessons, readList.length);
+
+      if (completeBtn) {
+        completeBtn.classList.toggle('is-completed', isDone);
+        completeBtn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        const checkIc = icon('check', 'rl-icon-sm');
+        const label = isDone ? T.completedLabel : T.markComplete;
+        completeBtn.innerHTML = checkIc ? `${checkIc} ${label}` : label;
+        const bar = completeBtn.closest('.course-complete-bar');
+        if (bar) bar.classList.toggle('is-completed', isDone);
+      }
+
+      if (progressMini) {
+        progressMini.textContent = `${doneCount} / ${totalLessons}`;
+      }
+    };
+
+    if (completeBtn || progressMini) {
+      syncCompletionUI();
+
+      if (completeBtn && canonicalId) {
+        completeBtn.addEventListener('click', () => {
+          const readList = loadIdList(COURSE_KEYS.read);
+          const alreadyDone = readList.includes(canonicalId) || (articleId && readList.includes(articleId));
+          let nextList;
+          let nextCompleted;
+
+          if (alreadyDone) {
+            nextList = readList.filter((id) => id !== canonicalId && id !== articleId);
+            nextCompleted = false;
+            article.dataset.manualUncompleted = '1';
+          } else {
+            nextList = readList.concat(canonicalId);
+            nextCompleted = true;
+            delete article.dataset.manualUncompleted;
+          }
+
+          saveIdList(COURSE_KEYS.read, nextList);
+          syncCompletionUI();
+
+          try {
+            window.dispatchEvent(
+              new CustomEvent('ruichis:lesson-progress-changed', {
+                detail: { canonicalId, completed: nextCompleted, list: nextList, source: 'button' }
+              })
+            );
+          } catch (e) {}
+        });
+      }
+
+      window.addEventListener('ruichis:lesson-progress-changed', syncCompletionUI);
+      window.addEventListener('storage', (e) => {
+        if (!e || !e.key || e.key === COURSE_KEYS.read) {
+          syncCompletionUI();
+        }
+      });
+    }
+
+    // 9c. Bookmark Toggle (synced by canonical ID + legacy article ID)
     const syncBookmarkBtn = () => {
-      if (!bookmarkBtn || !articleId) return;
-      const saved = getSaved().includes(articleId);
+      if (!bookmarkBtn || !canonicalId) return;
+      const savedList = loadIdList(COURSE_KEYS.bookmarks);
+      const saved = savedList.includes(canonicalId) || (articleId && savedList.includes(articleId));
       bookmarkBtn.classList.toggle('active', saved);
+      bookmarkBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
       bookmarkBtn.innerHTML = `${icon('bookmark', 'rl-icon-sm')} ${saved ? T.bookmarked : T.saveBookmark}`;
     };
 
-    if (bookmarkBtn && articleId) {
+    if (bookmarkBtn && canonicalId) {
       syncBookmarkBtn();
       bookmarkBtn.addEventListener('click', () => {
-        const list = getSaved();
-        const idx = list.indexOf(articleId);
-        if (idx >= 0) list.splice(idx, 1);
-        else list.push(articleId);
-        try {
-          localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list));
-        } catch (e) {}
+        const list = loadIdList(COURSE_KEYS.bookmarks);
+        const isSaved = list.includes(canonicalId) || (articleId && list.includes(articleId));
+        const next = isSaved
+          ? list.filter((id) => id !== canonicalId && id !== articleId)
+          : list.concat(canonicalId);
+        saveIdList(COURSE_KEYS.bookmarks, next);
         syncBookmarkBtn();
       });
     }
 
+    // 9d. Clipboard Copy Utility with Fallback
     const fallbackTextareaCopy = (text) =>
       new Promise((resolve, reject) => {
         try {
@@ -569,7 +1028,7 @@
       });
     }
 
-    // Copy code buttons
+    // 9e. Copy Code Buttons
     article.querySelectorAll('.btn-ia-copy-code').forEach((btn) => {
       btn.addEventListener('click', () => {
         const codeEl = btn.closest('.ia-code-block')?.querySelector('code');
@@ -586,7 +1045,7 @@
       });
     });
 
-    // Active TOC link highlighting on scroll
+    // 9f. Active TOC Link Highlighting on Scroll
     const tocLinks = Array.from(document.querySelectorAll('#ia-reader-toc a'));
     const headings = tocLinks
       .map((a) => document.getElementById((a.getAttribute('href') || '').slice(1)))
@@ -607,7 +1066,7 @@
       headings.forEach((h) => obs.observe(h));
     }
 
-    // Cite This Monograph widget (#ia-cite-box: BibTeX / APA tabs + copy button)
+    // 9g. Cite This Lesson Widget (#ia-cite-box: BibTeX / APA tabs + copy button)
     const citeBox = document.getElementById('ia-cite-box');
     if (citeBox) {
       const citeTabs = Array.from(citeBox.querySelectorAll('[data-cite-tab]'));

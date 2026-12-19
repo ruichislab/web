@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Grandes Modelos de Lenguaje (LLMs) | Ruichis Lab</title>
+  <meta name="description" content="Cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/llms-modelos-lenguaje.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/llms-language-models.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/llms-modelos-lenguaje.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/llms-language-models.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Grandes Modelos de Lenguaje (LLMs) | Ruichis Lab">
+  <meta property="og:description" content="Cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/llms-modelos-lenguaje.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Grandes Modelos de Lenguaje (LLMs)">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Grandes Modelos de Lenguaje (LLMs) | Ruichis Lab">
+  <meta name="twitter:description" content="Cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 14: Grandes Modelos de Lenguaje (LLMs)",
+          "item": "https://ruichislab.com/cursos/llms-modelos-lenguaje.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Grandes Modelos de Lenguaje (LLMs)",
+      "name": "Grandes Modelos de Lenguaje (LLMs)",
+      "description": "Cómo leen y escriben los modelos de lenguaje dividiendo texto en tokens, prediciendo la siguiente palabra y ajustando creatividad con temperatura.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 14,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5572,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "LLM, Tokens BPE, Temperatura, Top-p, Lenguaje",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/llms-modelos-lenguaje.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/llms-language-models.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/llms-modelos-lenguaje.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 14: Grandes Modelos de Lenguaje (LLMs)</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 14 / 30</span>
+              <span class="stage-pill stage-builder">Práctico</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-302</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 03: Transformers, LLMs y Agentes</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~5,572 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/transformers-atencion.html" class="ia-prereq-chip"><span>RL-301</span> Arquitectura Transformer y Auto-Atención</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#formulacion-formal-del-problema">Formulación Formal del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-1-entropia-cruzada-perplejidad-y-bits-por-byte-invariantes-al-tokenizador">2.1 Entropía Cruzada, Perplejidad y Bits por Byte Invariantes al Tokenizador</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-2-geometria-de-decodificacion-temperatura-top-k-nucleus-top-p-y-min-p">2.2 Geometría de Decodificación: Temperatura, Top-k, Nucleus (Top-p) y Min-p</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-3-fisica-de-sistemas-en-inferencia-memoria-cache-kv-y-limites-roofline">2.3 Física de Sistemas en Inferencia: Memoria Caché KV y Límites Roofline</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-4-enrutamiento-en-mezcla-dispersa-de-expertos-moe">2.4 Enrutamiento en Mezcla Dispersa de Expertos (MoE)</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-costos-arquitectonicos-y-de-servicio-en-llms">Tabla de Costos Arquitectónicos y de Servicio en LLMs</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#notas-de-arquitectura-de-servicio-en-produccion">Notas de Arquitectura de Servicio en Producción</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#arquitecturas-modernas-escalamiento-y-sistemas">Arquitecturas Modernas, Escalamiento y Sistemas</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-revisiones-y-especificaciones">Libros de Texto, Revisiones y Especificaciones</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="llms-modelos-lenguaje" data-canonical-id="llms-modelos-lenguaje" data-lesson-num="14" data-path-id="3" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="grandes-modelos-de-lenguaje-llms">Grandes Modelos de Lenguaje (LLMs)</h1>
+<p>Cada vez que tu teléfono completa un mensaje de texto por ti, estás viendo a un pariente diminuto de un <strong>Gran Modelo de Lenguaje (LLM)</strong>. Ahora imagina escalar ese sencillo juego de adivinar la siguiente palabra a un sistema que ha leído miles de millones de páginas de libros, sitios web, manuales y código, y ocurre algo asombroso: para acertar la siguiente palabra en cualquier tema del mundo, el modelo se ve obligado a aprender gramática, hechos, lógica y resolución de problemas en el camino. Partiendo de esa intuición cercana, esta lección asciende al rigor científico de posgrado de los LLMs como distribuciones de probabilidad autorregresivas sobre secuencias discretas de tokens, cubriendo cuatro pilares esenciales: <strong>objetivos de modelado del lenguaje en teoría de la información</strong>, <strong>geometría de tokenización subpalabra</strong>, <strong>alineamiento y optimización de razonamiento en post-entrenamiento</strong> y **física de inferencia limitada por ancho de banda de memoria (caché KV, techos <em>roofline</em> de <em>prefill</em>/<em>decode</em> y Mezcla Dispersa de Expertos)**.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>La predicción del siguiente token no es coincidencia superficial de patrones: por la dualidad de codificación de fuentes de Shannon, reducir la entropía cruzada hacia la entropía real del lenguaje obliga a un LLM a descubrir representaciones internas compactas de lógica, causalidad y conocimiento del mundo; sin embargo, al momento de servirlo, la decodificación autorregresiva está <strong>estrictamente limitada por el ancho de banda HBM</strong>, convirtiendo la geometría de la caché KV y la precisión numérica en el cuello de botella decisivo.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Al ver a un asistente de inteligencia artificial escribir poesía, depurar código o explicar historia, es fácil suponer que esconde un cerebro misterioso imposible de entender. En realidad, el truco central detrás de todo Gran Modelo de Lenguaje parte de una idea cotidiana que ya conoces: un <strong>super-autocompletado</strong>.</p>
+<p>Imagina a un amigo que pasó mil vidas leyendo casi todos los libros públicos, enciclopedias, recetas, manuales técnicos y conversaciones jamás escritos. Si comienzas una frase —&quot;Para hornear pan de masa madre, primero debes...&quot;— tu amigo no busca una ficha guardada en un archivador. En cambio, predice la palabra más sensata que sigue (&quot;mezclar&quot;), la añade a la frase, predice la siguiente (&quot;harina&quot;) y repite ese ciclo una y otra vez hasta construir una guía completa y coherente.</p>
+<p>¿Por qué un juego tan simple produce inteligencia real? Piensa en una novela policíaca cuya última frase dice: <em>&quot;Por lo tanto, el verdadero ladrón debe ser...&quot;</em> No puedes adivinar el nombre correcto repitiendo frases bonitas de memoria: tienes que seguir la trama, cruzar las coartadas y deducir quién estuvo en cada lugar. A escala masiva, volverse excelente prediciendo la siguiente palabra obliga al modelo a construir un mapa interno de cómo funciona el mundo.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Cortar el texto en piezas manejables (Tokens).</strong> Antes de leer nada, el modelo divide las frases en fragmentos frecuentes llamados <strong>tokens</strong>: palabras cortas completas como &quot;sol&quot; o piezas reutilizables como &quot;in-&quot;, &quot;creí&quot; y &quot;-ble&quot;. Esto mantiene su diccionario compacto y le permite manejar jerga, palabras nuevas y decenas de idiomas sin atascarse.</li>
+<li><strong>Leer la biblioteca y practicar predicciones (Preentrenamiento).</strong> El modelo recorre billones de piezas de texto. En cada fragmento, tapa la pieza siguiente, intenta adivinarla, comprueba la respuesta real y ajusta suavemente sus perillas internas para acertar un poco mejor la próxima vez. Tras miles de millones de rondas, absorbe gramática, hechos, programación y patrones de razonamiento.</li>
+<li><strong>Aprender buenos modales y hábitos útiles (Post-entrenamiento).</strong> Un autocompletado crudo solo continúa textos: si le haces una pregunta, podría responder con cinco preguntas más como si fuera un examen. Por eso los entrenadores lo guían con ejemplos de respuestas claras, honestas y útiles, premiando las que realmente resuelven el problema del usuario de forma segura y convirtiendo un predictor en un verdadero asistente.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Piensa en cocinar la cena junto a un chef experimentado que conoce miles de recetas. Le dices: <em>&quot;Tengo pollo, limones, ajo y romero; dame un plan de cena en 20 minutos.&quot;</em></p>
+<p>Al presionar Enviar, el LLM lee primero toda tu petición de un solo barrido, como el chef observando los ingredientes sobre la encimera. Luego escribe su respuesta <strong>una pieza de palabra a la vez</strong>, releyendo lo que ya escribió en cada paso para mantener coherentes los tiempos y pasos. Si mantienes baja su &quot;perilla de creatividad&quot;, te dará siempre la receta clásica y confiable de pollo al limón; si la subes un poco, explorará combinaciones más originales sin perder el sentido.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>Los LLMs son un super-autocompletado a escala mundial:</strong> Escriben respuestas pieza por pieza prediciendo qué sigue con mayor naturalidad a partir de todo lo escrito hasta ese momento.</li>
+<li><strong>Predecir bien obliga a comprender de verdad:</strong> Para acertar la siguiente palabra en lógica, código o historias de misterio, el modelo no puede limitarse a copiar frases; debe comprimir reglas, hechos y causa-efecto en su memoria.</li>
+<li><strong>El acompañamiento convierte al predictor en asistente:</strong> El preentrenamiento aporta conocimiento general, mientras que el post-entrenamiento le enseña a seguir instrucciones, ser útil y sostener una conversación segura.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">¿Por qué un LLM a veces suena muy seguro aunque un dato sea incorrecto?</h4></div><div class="course-quickcheck-body"><p>Imagina que le preguntas a un LLM el año exacto de publicación de un boletín local poco conocido que apenas vio durante su entrenamiento, y responde con fluidez dando una fecha convincente pero falsa. Según cómo funciona la predicción de la siguiente palabra, ¿por qué ocurrió eso?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>Porque el LLM construye su respuesta eligiendo las piezas de palabras más probables según el patrón de la frase, no consultando un archivador verificado. Cuando no recuerda con firmeza un dato raro, un año con aspecto realista sigue pareciendo una continuación más natural que detenerse; por eso conectar los LLMs con buscadores o documentos reales es tan importante cuando se exige precisión factual estricta.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La formulación matemática del modelado del lenguaje nace con Claude Shannon (1948, 1951), quien definió la tasa de entropía del inglés y modeló el texto como un proceso de Márkov de orden $n$. Durante medio siglo, los modelos estadísticos de $n$-gramas con suavizado de Kneser–Ney dominaron el reconocimiento de voz y la traducción automática, pero chocaron frontalmente contra la <strong>maldición de la dimensionalidad</strong>: estimar tablas de transición sobre un vocabulario $|\mathcal{V}| = 50{,}000$ para un contexto $n = 5$ exige $|\mathcal{V}|^5 \approx 3.1 \times 10^{23}$ entradas, asignando probabilidad cero a casi cualquier frase nueva.</p>
+<p>Yoshua Bengio et al. (2003) superaron esta dispersión discreta al introducir los <strong>Modelos Neuronales Probabilísticos del Lenguaje</strong>, proyectando tokens discretos en embeddings distribuidos continuos $E \in \mathbb{R}^{|\mathcal{V}| \times D}$ para que palabras semánticamente afines compartan fuerza estadística. Cuatro hitos posteriores transformaron los modelos de lenguaje en motores cognitivos de propósito general:</p>
+<ol>
+<li><strong>Tokenización por Subpalabras (2016):</strong> Sennrich, Haddow y Birch adaptaron <strong>Byte-Pair Encoding (BPE)</strong> a la traducción neuronal de vocabulario abierto, eliminando tokens desconocidos mientras mantenían $|\mathcal{V}|$ compacto ($32\text{K}$–$256\text{K}$).</li>
+<li><strong>Preentrenamiento Autorregresivo No Supervisado (2018–2020):</strong> Radford et al. (GPT-1, GPT-2) y Brown et al. (GPT-3, 175B parámetros) demostraron que escalar Transformers decodificadores hace emerger el <strong>aprendizaje en contexto (ICL)</strong>: adaptarse a tareas nuevas solo a partir de ejemplos en el <em>prompt</em>, sin actualizar gradientes.</li>
+<li><strong>Escalado Óptimo en Cómputo y Alineamiento Post-Entrenamiento (2022–2023):</strong> Hoffmann et al. (2022) establecieron las leyes conjuntas de escalado parámetro–datos, mientras Ouyang et al. (2022, InstructGPT) definieron el flujo moderno de post-entrenamiento —<strong>Ajuste Fino Supervisado (SFT)</strong> seguido de <strong>Aprendizaje por Refuerzo a partir de Retroalimentación Humana (RLHF)</strong>— alineando predictores crudos para seguir instrucciones de forma útil, veraz y segura.</li>
+<li><strong>MoE Disperso y RL con Recompensas Verificables (2024–Presente):</strong> Los LLMs de frontera desacoplan la capacidad total de conocimiento de los FLOPs por token mediante <strong>Mezcla Dispersa de Expertos (MoE)</strong> y superan la imitación mediante <strong>RL con Recompensas Verificables (RLVR)</strong>, asignando cómputo dinámico en tiempo de prueba a cadenas de pensamiento multipaso.</li>
+</ol>
+<h3 id="formulacion-formal-del-problema">Formulación Formal del Problema</h3>
+<p>Dado un vocabulario finito de subpalabras $\mathcal{V}$ de tamaño $V = |\mathcal{V}|$ y un tokenizador $\tau: \Sigma^* \to \mathcal{V}^*$ que mapea cadenas de bytes UTF-8 a secuencias de tokens $x = (x_1, \dots, x_T) \in \mathcal{V}^T$, un LLM autorregresivo define una distribución condicional parametrizada por $\theta \in \mathbb{R}^N$ mediante la regla exacta de la cadena de la probabilidad:</p>
+<div class="ia-math-block">$$
+p_\theta(x_1, x_2, \dots, x_T) = \prod_{t=1}^{T} p_\theta\big(x_t \mid x_1, \dots, x_{t-1}\big) = \prod_{t=1}^{T} p_\theta(x_t \mid x_{&lt;t})
+$$</div>
+<p>En cada paso $t$, el Transformer mapea $x_{&lt;t}$ a un estado oculto final $h_t \in \mathbb{R}^D$, proyecta mediante la matriz de salida $W_U \in \mathbb{R}^{V \times D}$ a logits $z_t = W_U h_t \in \mathbb{R}^V$, y devuelve $p_\theta(x_t = v \mid x_{&lt;t}) = \frac{\exp(z_{t, v})}{\sum_{v' \in \mathcal{V}} \exp(z_{t, v'})}$.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$\mathcal{V}, V$</td><td>Conjunto finito, $\mathbb{Z}_{&gt; 0}$</td><td>Vocabulario de subpalabras y su cardinalidad ($V \in [32\text{K}, 256\text{K}]$)</td></tr><tr><td>$x_{1:T}, x_{&lt;t}$</td><td>$\mathcal{V}^T, \mathcal{V}^{t-1}$</td><td>Secuencia de $T$ tokens y prefijo causal estricto anterior al token $t$</td></tr><tr><td>$z_t$</td><td>$\mathbb{R}^V$</td><td>Vector de logits del siguiente token en el paso $t$ ($z_t = W_U h_t$)</td></tr><tr><td>$\mathcal{L}_{\text{NLL}}, \text{PPL}, \text{BPB}$</td><td>$\mathbb{R}_{&gt; 0}$</td><td>Log-verosimilitud negativa (nats/token), Perplejidad y Bits por Byte</td></tr><tr><td>$\tau, k, p$</td><td>$\mathbb{R}_{&gt; 0}, \mathbb{Z}_{&gt; 0}, (0, 1]$</td><td>Temperatura de muestreo, corte Top-$k$ y masa acumulada Nucleus Top-$p$</td></tr><tr><td>$N, N_{\text{active}}$</td><td>$\mathbb{Z}_{&gt; 0}$</td><td>Parámetros totales y parámetros activos por token (en MoE: $N_{\text{active}} \ll N$)</td></tr><tr><td>$L, H_{kv}, d_h$</td><td>$\mathbb{Z}_{&gt; 0}$</td><td>Profundidad del Transformer, cabezas clave–valor por capa y dim. por cabeza</td></tr><tr><td>$s_{\text{bytes}}, \text{BW}_{\text{HBM}}$</td><td>Bytes, Bytes/s</td><td>Precisión de almacenamiento (2 en bf16, 1 en fp8) y ancho de banda HBM</td></tr><tr><td>$M_{\text{KV}}$</td><td>Bytes</td><td>Memoria VRAM total consumida por los tensores cacheados de claves y valores</td></tr></tbody></table></div>
+<h3 id="2-1-entropia-cruzada-perplejidad-y-bits-por-byte-invariantes-al-tokenizador">2.1 Entropía Cruzada, Perplejidad y Bits por Byte Invariantes al Tokenizador</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Entropía Cruzada Autorregresiva y Perplejidad.</strong> Sobre un corpus de evaluación de $T$ tokens extraído de la distribución real $P_{\text{data}}$, la log-verosimilitud negativa empírica (NLL) y la <strong>Perplejidad (PPL)</strong> se definen como:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{NLL}}(\theta) = -\frac{1}{T} \sum_{t=1}^{T} \ln p_\theta(x_t \mid x_{&lt;t}), \qquad \text{PPL}(\theta) = \exp\!\big(\mathcal{L}_{\text{NLL}}(\theta)\big) = \left(\prod_{t=1}^{T} \frac{1}{p_\theta(x_t \mid x_{&lt;t})}\right)^{1/T}
+$$</div></div></div>
+<p>En esperanza, $\mathbb{E}_{P_{\text{data}}}[\mathcal{L}_{\text{NLL}}(\theta)] = H(P_{\text{data}}, p_\theta) = H(P_{\text{data}}) + D_{\text{KL}}(P_{\text{data}} \,\|\, p_\theta)$. Como la entropía intrínseca $H(P_{\text{data}})$ no depende de $\theta$, minimizar la NLL del siguiente token equivale estrictamente a minimizar la divergencia de Kullback–Leibler hacia adelante respecto a la distribución verdadera del lenguaje.</p>
+<p><strong>Error Crítico — La Perplejidad No Es Comparable entre Tokenizadores Distintos:</strong> Un tokenizador con vocabulario más grande empaqueta más caracteres por token, inflando la perplejidad por token incluso si el modelo asigna <em>mayor</em> probabilidad a la misma cadena exacta de bytes UTF-8. Para comparar modelos con vocabularios diferentes de manera justa, las evaluaciones de posgrado normalizan por la longitud exacta en bytes $N_{\text{bytes}}$ usando <strong>Bits por Byte (BPB)</strong>:</p>
+<div class="ia-math-block">$$
+\text{BPB}(\theta) = \frac{N_{\text{tokens}}}{N_{\text{bytes}}} \cdot \frac{\mathcal{L}_{\text{NLL}}(\theta)}{\ln 2} = -\frac{1}{N_{\text{bytes}}} \sum_{t=1}^{N_{\text{tokens}}} \log_2 p_\theta(x_t \mid x_{&lt;t})
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposición</div><div class="ia-callout-body"><p><strong>Dualidad de Compresión Sin Pérdida (Codificación de Fuentes de Shannon).</strong> Combinar cualquier LLM autorregresivo $p_\theta$ con un codificador aritmético produce un código binario prefijo sin pérdida cuya longitud comprimida para una cadena $S$ cumple $|C(S)| \le N_{\text{bytes}} \cdot \text{BPB}(\theta) + 2$ bits. Reducir los BPB exige extraer regularidades predictivas cada vez más profundas —gramática, matemáticas, hechos y estructura algorítmica— directamente en $\theta$.</p></div></div>
+<h3 id="2-2-geometria-de-decodificacion-temperatura-top-k-nucleus-top-p-y-min-p">2.2 Geometría de Decodificación: Temperatura, Top-$k$, Nucleus (Top-$p$) y Min-$p$</h3>
+<p>La decodificación voraz ($\arg\max_v z_{t,v}$) maximiza la verosimilitud local en cada paso pero suele colapsar en bucles repetitivos degenerados porque los modos planos de alta probabilidad carecen de la entropía del conjunto típico (Holtzman et al., 2020). El muestreo en producción reescala los logits con una temperatura $\tau &gt; 0$:</p>
+<div class="ia-math-block">$$
+p_\tau(v \mid x_{&lt;t}) = \frac{\exp(z_{t,v} / \tau)}{\sum_{v' \in \mathcal{V}} \exp(z_{t,v'} / \tau)}
+$$</div>
+<p>Cuando $\tau \to 0^+$, $p_\tau$ colapsa al argmax; cuando $\tau \to \infty$, tiende a la distribución uniforme $\text{Unif}(\mathcal{V})$. Para truncar la cola larga poco fiable de $10^5$ tokens improbables adaptándose dinámicamente a la entropía del modelo, el <strong>Muestreo Nucleus (Top-$p$)</strong> restringe el soporte al subconjunto más pequeño $\mathcal{V}^{(p)} \subseteq \mathcal{V}$ cuya masa acumulada alcanza $p \in (0, 1]$:</p>
+<div class="ia-math-block">$$
+\mathcal{V}^{(p)} = \arg\min_{S \subseteq \mathcal{V}} |S| \quad \text{s.a.} \quad \sum_{v \in S} p_\tau(v \mid x_{&lt;t}) \ge p
+$$</div>
+<p>De modo análogo, el <strong>Muestreo Min-$p$</strong> conserva cada token que cumpla $p_\tau(v \mid x_{&lt;t}) \ge p_{\min} \cdot \max_{v'} p_\tau(v' \mid x_{&lt;t})$, ajustando el umbral proporcionalmente a la confianza máxima del modelo.</p>
+<h3 id="2-3-fisica-de-sistemas-en-inferencia-memoria-cache-kv-y-limites-roofline">2.3 Física de Sistemas en Inferencia: Memoria Caché KV y Límites Roofline</h3>
+<p>El despliegue autorregresivo de LLMs se divide en dos regímenes físicos radicalmente distintos:</p>
+<ol>
+<li><strong>Fase de Prefill (Procesamiento del Prompt):</strong> Todos los $T_{\text{prompt}}$ tokens de entrada se procesan en paralelo en una sola pasada hacia adelante. Cada matriz de pesos $W \in \mathbb{R}^{D \times D}$ se lee una sola vez desde HBM y se multiplica contra $B \cdot T_{\text{prompt}}$ vectores, logrando alta intensidad aritmética $\text{AI}_{\text{prefill}} \approx \frac{B T_{\text{prompt}}}{s_{\text{bytes}}}$ FLOPs/byte: <strong>limitada por cómputo</strong> en los <em>tensor cores</em> (punto de inflexión de una H100 en BF16 $\approx 989\text{ TFLOPS} / 3.35\text{ TB/s} \approx 295$ FLOPs/byte).</li>
+<li><strong>Fase de Decodificación (Generación Token a Token):</strong> Generar un nuevo token por secuencia ($T = 1$) reutiliza claves y valores previos cacheados en lugar de recomputar la atención $O(T^2)$. La VRAM total requerida por la <strong>caché KV</strong> a lo largo de $L$ capas con $H_{kv}$ cabezas clave–valor es:</li>
+</ol>
+<div class="ia-math-block">$$
+M_{\text{KV}} = \underbrace{2}_{\text{K y V}} \cdot B \cdot T \cdot L \cdot H_{kv} \cdot d_h \cdot s_{\text{bytes}}
+$$</div>
+<p>En cada paso de decodificación, la GPU debe leer desde HBM <strong>todos los pesos activos del modelo</strong> ($N_{\text{active}} \cdot s_{\text{bytes}}$) más <strong>toda la caché KV</strong> ($M_{\text{KV}}$) tan solo para ejecutar $2 B N_{\text{active}}$ FLOPs. Para lotes pequeños ($B \ll 295$), la intensidad aritmética $\text{AI}_{\text{decode}} \approx \frac{B}{s_{\text{bytes}}}$ cae órdenes de magnitud por debajo del techo de cómputo: <strong>estrictamente limitada por ancho de banda de memoria</strong>. Esto fija la cota inferior exacta de latencia por token generado (TPOT):</p>
+<div class="ia-math-block">$$
+\text{TPOT}_{\min} \approx \frac{N_{\text{active}} \cdot s_{\text{bytes}} + M_{\text{KV}}}{\text{BW}_{\text{HBM}}}
+$$</div>
+<h3 id="2-4-enrutamiento-en-mezcla-dispersa-de-expertos-moe">2.4 Enrutamiento en Mezcla Dispersa de Expertos (MoE)</h3>
+<p>Para escalar el conocimiento total $N$ sin incrementar linealmente $N_{\text{active}}$ (ni los FLOPs de <em>prefill</em> ni el tráfico HBM de decodificación), MoE sustituye cada FFN densa por $E$ expertos paralelos $\{E_1, \dots, E_E\}$ y un enrutador ligero $G(x) = \text{softmax}(x W_g) \in \Delta^E$ que activa solo los $k$ mejores expertos por token (típicamente $k = 2$ u $8$ de $E = 64$–$256$):</p>
+<div class="ia-math-block">$$
+\text{MoE}(x) = \sum_{i \in \text{TopK}(G(x))} \frac{G_i(x)}{\sum_{j \in \text{TopK}(G(x))} G_j(x)}\, E_i(x)
+$$</div>
+<p>Una pérdida auxiliar de balanceo de carga $\mathcal{L}_{\text{aux}} = \alpha E \sum_{i=1}^E f_i P_i$ (o balanceo dinámico por sesgos sin pérdida auxiliar) evita el colapso del enrutador hacia unos pocos expertos.</p>
+<h3 id="tabla-de-costos-arquitectonicos-y-de-servicio-en-llms">Tabla de Costos Arquitectónicos y de Servicio en LLMs</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Régimen del Sistema</th><th>Recurso Cuello de Botella</th><th>Costo Asintótico por Token Generado</th><th>Optimización de Ingeniería Principal</th></tr></thead><tbody><tr><td>Prefill ($T_{\text{prompt}}$ tokens)</td><td>FLOPs de Tensor Cores</td><td>$O(T_{\text{prompt}} N_{\text{active}} + L T_{\text{prompt}}^2 D)$ total</td><td>FlashAttention, <em>chunked prefill</em>, GEMMs FP8</td></tr><tr><td>Decodificación ($B = 1$, baja latencia)</td><td>Ancho de banda HBM ($\text{BW}_{\text{HBM}}$)</td><td>$\Theta(N_{\text{active}} s_{\text{bytes}} + L T H_{kv} d_h s_{\text{bytes}})$ bytes</td><td>Cuantización (FP8/INT4), GQA/MLA, Decodificación Especulativa</td></tr><tr><td>Decodificación en Lotes Altos</td><td>Capacidad VRAM ($M_{\text{KV}}$)</td><td>$O(B \cdot T \cdot L \cdot H_{kv} \cdot d_h)$ bytes</td><td><em>Continuous batching</em>, PagedAttention (vLLM), caché de prefijos</td></tr><tr><td>Servicio MoE Disperso</td><td>Interconexión All-to-All y VRAM</td><td>$O(N_{\text{active}})$ FLOPs, $O(N_{\text{total}})$ VRAM de pesos</td><td>Paralelismo de expertos sobre NVLink, pesos FP8</td></tr></tbody></table></div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Los motores de inferencia de producción (vLLM, SGLang, TensorRT-LLM) combinan un ciclo en dos fases <strong>Prefill + Decodificación con Caché KV</strong>, muestreo vectorizado en FP32 y presupuestación exacta de VRAM. La implementación autocontenida en PyTorch a continuación ofrece: (1) un <strong>Muestreador Vectorizado con Temperatura, Top-$k$, Nucleus Top-$p$ y Min-$p$</strong>, (2) un motor completo en dos fases con caché KV incremental, y (3) un <strong>Estimador de Física de Caché KV y Techo Roofline HBM</strong>.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Callable, List, Optional, Tuple
+import torch
+import torch.nn.functional as F
+
+
+@dataclass(frozen=True)
+class ModelConfig:
+    n_layers: int
+    n_q_heads: int
+    n_kv_heads: int
+    head_dim: int
+    active_params: int
+    dtype_bytes: int = 2                 # 2 para bf16/fp16, 1 para fp8
+
+
+def estimate_serving_physics(
+    cfg: ModelConfig,
+    batch_size: int,
+    seq_len: int,
+    hbm_bandwidth_tb_s: float = 3.35,    # NVIDIA H100 SXM5 = 3.35 TB/s
+) -&gt; dict[str, float]:
+    &quot;&quot;&quot;Calcula GB exactos de cache KV y techo teorico de latencia TPOT en decodificacion.&quot;&quot;&quot;
+    kv_bytes = 2 * batch_size * seq_len * cfg.n_layers * cfg.n_kv_heads * cfg.head_dim * cfg.dtype_bytes
+    weight_bytes = cfg.active_params * cfg.dtype_bytes
+    total_bytes_per_step = weight_bytes + kv_bytes
+    bw_bytes_s = hbm_bandwidth_tb_s * 1e12
+    min_tpot_ms = (total_bytes_per_step / bw_bytes_s) * 1e3
+    max_tok_per_s_per_user = 1000.0 / min_tpot_ms
+    return {
+        &quot;weights_gb&quot;: weight_bytes / (1024 ** 3),
+        &quot;kv_cache_gb&quot;: kv_bytes / (1024 ** 3),
+        &quot;min_tpot_ms&quot;: min_tpot_ms,
+        &quot;max_user_tok_s&quot;: max_tok_per_s_per_user,
+        &quot;max_total_tok_s&quot;: max_tok_per_s_per_user * batch_size,
+    }
+
+
+def sample_next_token(
+    logits: torch.Tensor,                # [B, V] logits crudos del siguiente token
+    temperature: float = 0.8,
+    top_k: int = 0,
+    top_p: float = 0.95,
+    min_p: float = 0.0,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;
+    Muestreador vectorizado numericamente estable con soporte greedy,
+    temperatura, Top-k, Nucleus (Top-p) y filtrado Min-p.
+    Returns:
+        next_tokens: [B, 1] indices muestreados del vocabulario.
+    &quot;&quot;&quot;
+    if temperature &lt;= 0.0:
+        return torch.argmax(logits, dim=-1, keepdim=True)        # [B, 1]
+
+    # Operar en FP32 para evitar errores de redondeo bf16 en vocabularios grandes (128K+)
+    scaled = logits.float() / temperature                        # [B, V]
+
+    # 1. Truncado opcional Top-k
+    if top_k &gt; 0 and top_k &lt; scaled.size(-1):
+        kth_vals = torch.topk(scaled, top_k, dim=-1).values[:, -1:]  # [B, 1]
+        scaled = scaled.masked_fill(scaled &lt; kth_vals, float(&quot;-inf&quot;))
+
+    # 2. Truncado opcional Min-p relativo a la probabilidad maxima
+    if min_p &gt; 0.0:
+        probs_pre = F.softmax(scaled, dim=-1)                    # [B, V]
+        max_probs = probs_pre.max(dim=-1, keepdim=True).values   # [B, 1]
+        scaled = scaled.masked_fill(probs_pre &lt; (min_p * max_probs), float(&quot;-inf&quot;))
+
+    # 3. Truncado opcional Nucleus (Top-p)
+    if 0.0 &lt; top_p &lt; 1.0:
+        sorted_logits, sorted_idx = torch.sort(scaled, descending=True, dim=-1)  # [B, V]
+        sorted_probs = F.softmax(sorted_logits, dim=-1)          # [B, V]
+        cum_probs = torch.cumsum(sorted_probs, dim=-1)           # [B, V]
+
+        # Desplazar 1 posicion para conservar SIEMPRE el primer token que cruza top_p
+        remove_sorted = (cum_probs - sorted_probs) &gt; top_p       # [B, V]
+        remove_sorted[:, 0] = False
+        sorted_logits = sorted_logits.masked_fill(remove_sorted, float(&quot;-inf&quot;))
+
+        # Devolver los logits filtrados a sus posiciones originales en el vocabulario
+        scaled = torch.empty_like(scaled).scatter_(dim=-1, index=sorted_idx, src=sorted_logits)
+
+    probs = F.softmax(scaled, dim=-1)                            # [B, V]
+    return torch.multinomial(probs, num_samples=1)               # [B, 1]
+
+
+@torch.inference_mode()
+def autoregressive_generate(
+    forward_fn: Callable[
+        [torch.Tensor, Optional[List[Tuple[torch.Tensor, torch.Tensor]]]],
+        Tuple[torch.Tensor, List[Tuple[torch.Tensor, torch.Tensor]]],
+    ],
+    prompt_ids: torch.Tensor,            # [B, T_prompt]
+    max_new_tokens: int,
+    eos_token_id: int,
+    temperature: float = 0.7,
+    top_p: float = 0.9,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;
+    Motor en dos fases: Prefill paralelo + Decodificacion incremental con cache KV.
+    Args:
+        forward_fn: model(input_ids [B, T_step], kv_caches) -&gt; (logits [B, T_step, V], new_caches)
+    Returns:
+        full_sequence: [B, T_prompt + T_gen]
+    &quot;&quot;&quot;
+    generated = prompt_ids                                       # [B, T_prompt]
+
+    # Fase 1: Prefill (limitado por computo, procesa los T_prompt tokens en paralelo)
+    logits, kv_caches = forward_fn(prompt_ids, None)             # [B, T_prompt, V]
+    next_token = sample_next_token(logits[:, -1, :], temperature=temperature, top_p=top_p)  # [B, 1]
+    generated = torch.cat([generated, next_token], dim=1)        # [B, T_prompt + 1]
+    finished = (next_token.squeeze(-1) == eos_token_id)          # [B]
+
+    # Fase 2: Decodificacion incremental (limitada por ancho de banda HBM, T_step = 1)
+    for _ in range(max_new_tokens - 1):
+        if bool(finished.all()):
+            break
+        logits, kv_caches = forward_fn(next_token, kv_caches)    # [B, 1, V]
+        next_token = sample_next_token(logits[:, -1, :], temperature=temperature, top_p=top_p)
+        # Mantener EOS en secuencias ya finalizadas dentro del lote
+        next_token = torch.where(
+            finished.unsqueeze(-1),
+            torch.full_like(next_token, eos_token_id),
+            next_token,
+        )
+        generated = torch.cat([generated, next_token], dim=1)
+        finished = finished | (next_token.squeeze(-1) == eos_token_id)
+
+    return generated</code></pre></div>
+<h3 id="notas-de-arquitectura-de-servicio-en-produccion">Notas de Arquitectura de Servicio en Producción</h3>
+<ol>
+<li><strong>PagedAttention y Continuous Batching:</strong> Reservar tensores contiguos de caché KV para <code class="ia-inline-code">max_seq_len</code> desperdicia $60$–$80\%$ de la VRAM por fragmentación interna. <strong>PagedAttention</strong> (Kwon et al., 2023, vLLM) divide la caché KV de cada solicitud en bloques virtuales no contiguos de tamaño fijo (p. ej., 16 tokens/bloque) gestionados mediante una tabla de páginas, eliminando fragmentación y habilitando compartición <em>zero-copy</em> de prefijos comunes (<em>prefix caching</em>).</li>
+<li><strong>Decodificación Especulativa (Aceleración Sin Pérdida):</strong> Como la decodificación está limitada por ancho de banda HBM, verificar $K = 4$–$8$ tokens candidatos en paralelo cuesta prácticamente el mismo tiempo HBM que generar 1 solo token. La decodificación especulativa propone $K$ tokens con un modelo borrador ligero (o cabezas de predicción multitoken) y aplica muestreo por rechazo exacto frente al LLM objetivo, garantizando <strong>idéntica distribución matemática de salida</strong> con aceleraciones de $2\times$–$3\times$.</li>
+<li><strong>Muestreo de Logits en FP32:</strong> En vocabularios modernos ($V = 128{,}000$–$256{,}000$), acumular <code class="ia-inline-code">cumsum(sorted_probs)</code> en <code class="ia-inline-code">bfloat16</code> introduce graves errores de redondeo que impiden que la suma alcance $1.0$. Elevar los logits finales <code class="ia-inline-code">[B, V]</code> a <code class="ia-inline-code">float32</code> antes de aplicar softmax y filtrado Nucleus es obligatorio en producción.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<p>Los LLMs de frontera se construyen mediante un ciclo de vida en varias etapas donde cada fase optimiza una función objetivo distinta.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Etapa del Ciclo de Vida</th><th>Objetivo de Entrenamiento</th><th>Escala Típica de Datos</th><th>Capacidad Principal Adquirida</th><th>Riesgo Principal de Fallo</th></tr></thead><tbody><tr><td>Preentrenamiento</td><td>Entropía cruzada del siguiente token (NLL)</td><td>$10^{12}$–$10^{14}$ tokens crudos</td><td>Conocimiento del mundo, sintaxis, priors amplios</td><td>Toxicidad, falta de obediencia, memorización</td></tr><tr><td>Entrenamiento Intermedio Largo</td><td>NLL con base RoPE extendida</td><td>$10^{10}$–$10^{11}$ docs largos</td><td>Coherencia en contextos de $128\text{K}$–$1\text{M}$</td><td>Regresión en contexto corto si la mezcla falla</td></tr><tr><td>Ajuste Fino Supervisado (SFT)</td><td>NLL enmascarada en turnos del asistente</td><td>$10^4$–$10^6$ diálogos curados</td><td>Formato conversacional, uso de herramientas</td><td>Techo de imitación, memorización superficial</td></tr><tr><td>Optimización de Preferencias (RLHF/DPO)</td><td>Recompensa Bradley–Terry regularizada con KL</td><td>$10^4$–$10^6$ pares preferidos</td><td>Utilidad, tono y calibración de seguridad</td><td>Adulación (<em>sycophancy</em>), sesgo de verbosidad</td></tr><tr><td>RL de Razonamiento Verificable (RLVR/GRPO)</td><td>Recompensa de resultado (tests, pruebas)</td><td>$10^4$–$10^6$ problemas verificables</td><td>Autocorrección, planificación multipaso, CoT</td><td>Cadenas infieles, latencia por sobrepensamiento</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Alucinación como Consecuencia Estructural de la Calibración por Máxima Verosimilitud.</strong> Un LLM entrenado exclusivamente bajo verosimilitud del siguiente token recibe recompensa por asignar probabilidad a continuaciones plausibles incluso cuando un hecho consultado apareció una sola vez o nunca figuró en el corpus. Bajo entropía cruzada estándar sin penalización explícita de abstención epistémica, producir una invención fluida incurre en menor pérdida que abstenerse, generando falsedades sintácticamente impecables salvo que se ancle mediante RAG, verificación con herramientas o post-entrenamiento consciente de incertidumbre.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Patologías de Tokenización e Impuesto de Fertilidad Multilingüe.</strong> Al operar BPE sobre frecuencias estadísticas de bytes y no sobre caracteres ni dígitos, los LLMs padecen ceguera sistemática al conteo de letras dentro de subpalabras y aritmética inconsistente según la segmentación arbitraria de cifras (<code class="ia-inline-code">1234</code> frente a <code class="ia-inline-code">12</code> + <code class="ia-inline-code">34</code>). Además, los vocabularios dominados por inglés imponen un <strong>impuesto de fertilidad</strong> de $2\times$–$5\times$ más tokens por oración en escrituras no latinas e idiomas de bajos recursos, reduciendo proporcionalmente el contexto efectivo y multiplicando latencia y costo.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li>**Leyes de Escalado en Tiempo de Prueba (<em>Test-Time Compute</em>):** Más allá de escalar parámetros $N$ y datos $D$, asignar tokens adaptativos de razonamiento y búsqueda guiada por verificadores en inferencia abre un eje ortogonal donde modelos compactos superan a modelos estáticos mucho mayores en matemáticas formales e ingeniería de software.</li>
+<li><strong>Arquitecturas a Nivel de Bytes sin Tokenizador:</strong> Reemplazar los tokenizadores estáticos BPE por parches dinámicos basados en entropía de bytes promete eliminar simultáneamente la ceguera de caracteres, la inequidad multilingüe y los <em>glitch tokens</em>.</li>
+<li><strong>Incertidumbre Calibrada y Razonamiento Fiel:</strong> Garantizar que la cadena de pensamiento emitida refleje fielmente el cómputo causal interno que produce la respuesta final —y que el modelo se abstenga fiablemente ante alta incertidumbre epistémica— sigue siendo una prioridad abierta en despliegues científicos y críticos.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Presupuesto Exacto de Memoria Caché KV: GQA frente a MHA</h4></div><div class="ia-exercise-body"><p>Considere un LLM Transformer de 70B parámetros con $L = 80$ capas, $H_q = 64$ cabezas de consulta y dimensión por cabeza $d_h = 128$, almacenado en <code class="ia-inline-code">bfloat16</code> ($s_{\text{bytes}} = 2$). Compare el servicio de un lote de $B = 16$ usuarios concurrentes con longitud de contexto $T = 32{,}768$ tokens bajo:</p>
+<ol>
+<li>Atención Multicabeza estándar ($H_{kv} = 64$).</li>
+<li>Atención de Consultas Agrupadas con factor de grupo $G = 8$ ($H_{kv} = 8$).</li>
+</ol>
+<p>Exprese ambos resultados en gibibytes ($\text{GiB} = 2^{30}$ bytes) y compárelos con un nodo de 8 GPUs H100 ($640\text{ GiB}$ HBM totales, reservando $\approx 130\text{ GiB}$ para los pesos <code class="ia-inline-code">bf16</code> del modelo de 70B).</p></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><p>Usando $M_{\text{KV}} = 2 \cdot B \cdot T \cdot L \cdot H_{kv} \cdot d_h \cdot s_{\text{bytes}}$:</p>
+<ol>
+<li><strong>MHA Estándar ($H_{kv} = 64$):</strong></li>
+</ol>
+<ul>
+<li>Por token en las 80 capas:</li>
+</ul>
+<div class="ia-math-block">$$
+m_{\text{MHA}} = 2 \times 80 \times 64 \times 128 \times 2 = 2{,}621{,}440\text{ bytes} = 2.50\text{ MiB/token}
+$$</div>
+<ul>
+<li>Para $B = 16$ usuarios con $T = 32{,}768$ tokens ($524{,}288$ tokens totales cacheados):</li>
+</ul>
+<div class="ia-math-block">$$
+M_{\text{KV}}^{\text{MHA}} = 524{,}288 \times 2.50\text{ MiB} = 1{,}310{,}720\text{ MiB} = \mathbf{1{,}280\text{ GiB}}
+$$</div>
+<p>Esto supera más de $2.5\times$ toda la HBM disponible en el nodo de 8 H100 ($510\text{ GiB}$ libres), haciendo imposible servir un lote de 16 usuarios sin <em>offloading</em> o cuantización agresiva.</p>
+<ol start="2">
+<li><strong>GQA ($H_{kv} = 8$, $G = 8$):</strong></li>
+</ol>
+<ul>
+<li>Por token en las 80 capas: $m_{\text{GQA}} = m_{\text{MHA}} / 8 = 0.3125\text{ MiB/token}$ ($320\text{ KiB/token}$).</li>
+<li>Caché KV total para $B = 16, T = 32{,}768$:</li>
+</ul>
+<div class="ia-math-block">$$
+M_{\text{KV}}^{\text{GQA}} = \frac{1{,}280}{8} = \mathbf{160\text{ GiB}}
+$$</div>
+<p>Sumado a los $\sim 130\text{ GiB}$ de pesos ($290\text{ GiB}$ en total), GQA cabe holgadamente en un nodo de 8 H100 dejando $350\text{ GiB}$ libres para lotes mayores o contextos de $128\text{K}$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Techo Roofline de Ancho de Banda HBM en Decodificación Autorregresiva</h4></div><div class="ia-exercise-body"><p>Suponga que sirve un LLM denso de 70B parámetros ($N = 7 \times 10^{10}$) para un único usuario ($B = 1$) con contexto corto (de modo que $M_{\text{KV}} \ll N \cdot s_{\text{bytes}}$) en GPUs NVIDIA H100, cada una con $3.35\text{ TB/s}$ ($3.35 \times 10^{12}$ bytes/s) de ancho de banda HBM y $989\text{ TFLOPS}$ de cómputo en BF16.</p>
+<ol>
+<li>Calcule la velocidad máxima teórica de generación (tokens/s) con pesos en <code class="ia-inline-code">bf16</code> ($s_{\text{bytes}} = 2$) paralelizados idealmente en 2 GPUs H100 ($\text{BW}_{\text{agg}} = 6.70\text{ TB/s}$).</li>
+<li>Calcule la utilización de cómputo de GPU (TFLOPS efectivos divididos por $1{,}978\text{ TFLOPS}$ agregados) en ese techo de ancho de banda, y explique por qué cuantizar los pesos de <code class="ia-inline-code">bf16</code> a <code class="ia-inline-code">fp8</code> ($s_{\text{bytes}} = 1$) casi duplica la velocidad de generación para un usuario.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>En <code class="ia-inline-code">bf16</code>, el tamaño total de los pesos es $W_{\text{bytes}} = 7 \times 10^{10} \times 2 = 1.40 \times 10^{11}$ bytes ($140\text{ GB}$). Cada token generado debe leer los $140\text{ GB}$ completos desde HBM. Despreciando la sobrecarga de comunicación entre las 2 H100 ($\text{BW}_{\text{agg}} = 6.70 \times 10^{12}$ bytes/s):</li>
+</ol>
+<div class="ia-math-block">$$
+\text{TPOT}_{\min} = \frac{1.40 \times 10^{11}}{6.70 \times 10^{12}} \approx 0.0209\text{ s} = 20.9\text{ ms/token}
+$$</div>
+<div class="ia-math-block">$$
+\text{Rendimiento}_{\max} = \frac{1}{0.0209} \approx \mathbf{47.9\text{ tokens/s}}
+$$</div>
+<ol start="2">
+<li>Generar un token ejecuta $2 N = 1.40 \times 10^{11}$ FLOPs ($0.14\text{ TFLOP}$). A $47.9\text{ tokens/s}$, el cómputo efectivo es apenas:</li>
+</ol>
+<div class="ia-math-block">$$
+47.9 \times 0.14\text{ TFLOP} \approx 6.70\text{ TFLOPS}
+$$</div>
+<p>Frente a los $1{,}978\text{ TFLOPS}$ pico de las 2 H100, la utilización de los <em>tensor cores</em> es solamente $\frac{6.70}{1{,}978} \approx \mathbf{0.34\%}$: las GPUs permanecen ociosas más del $99.6\%$ del tiempo esperando transferencias desde HBM. Cuantizar los pesos a <code class="ia-inline-code">fp8</code> reduce $W_{\text{bytes}}$ a la mitad ($70\text{ GB}$), dividiendo por dos el tiempo de lectura HBM y casi duplicando la velocidad de decodificación ($\sim 95.7\text{ tokens/s}$, e incluso permitiendo ejecutarlo en una sola H100 de $80\text{ GB}$).</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Comparación Justa entre Tokenizadores mediante Bits por Byte (BPB)</h4></div><div class="ia-exercise-body"><p>Dos LLMs se evalúan sobre exactamente el mismo pasaje de evaluación de $10{,}000$ bytes en inglés:</p>
+<ul>
+<li>El <strong>Modelo A</strong> emplea un tokenizador de vocabulario grande que divide el texto en $2{,}500$ tokens ($4.0$ bytes/token) y logra una perplejidad por token $\text{PPL}_A = 12.0$.</li>
+<li>El <strong>Modelo B</strong> emplea un vocabulario más pequeño que divide el mismo texto en $4{,}000$ tokens ($2.5$ bytes/token) y logra $\text{PPL}_B = 6.0$.</li>
+</ul>
+<p>Calcule los <strong>Bits por Byte (BPB)</strong> exactos y la longitud total comprimida en bits de ambos modelos. ¿Cuál es realmente el mejor modelo de lenguaje sobre ese pasaje?</p></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><p>Recordemos que $\text{BPB} = \frac{N_{\text{tokens}}}{N_{\text{bytes}}} \cdot \log_2(\text{PPL})$ (puesto que $\mathcal{L}_{\text{NLL}} / \ln 2 = \ln(\text{PPL}) / \ln 2 = \log_2(\text{PPL})$).</p>
+<ul>
+<li><strong>Modelo A:</strong></li>
+</ul>
+<div class="ia-math-block">$$
+\text{BPB}_A = \frac{2{,}500}{10{,}000} \cdot \log_2(12.0) = 0.25 \times 3.58496 \approx \mathbf{0.8962\text{ bits/byte}}
+$$</div>
+<p>Longitud total comprimida: $10{,}000 \times 0.8962 \approx 8{,}962$ bits.</p>
+<ul>
+<li><strong>Modelo B:</strong></li>
+</ul>
+<div class="ia-math-block">$$
+\text{BPB}_B = \frac{4{,}000}{10{,}000} \cdot \log_2(6.0) = 0.40 \times 2.58496 \approx \mathbf{1.0340\text{ bits/byte}}
+$$</div>
+<p>Longitud total comprimida: $10{,}000 \times 1.0340 \approx 10{,}340$ bits.</p>
+<p>Aunque el Modelo B exhibe una perplejidad por token equivalente a la <strong>mitad</strong> de la del Modelo A ($6.0$ frente a $12.0$), el <strong>Modelo A es sustancialmente superior</strong>, asignando una probabilidad $2^{10340 - 8962} = 2^{1378}$ veces mayor exactamente al mismo pasaje. Nunca deben compararse perplejidades brutas por token entre modelos con tokenizadores distintos.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Shannon, C. E.</strong> (1948). A Mathematical Theory of Communication. <em>Bell System Technical Journal</em>, 27(3), 379–423. — Fundó la teoría de la información al definir entropía, entropía cruzada y los límites de codificación de fuente que gobiernan directamente la predicción del siguiente token y la evaluación en bits por byte en los LLMs. Estudia la Parte I sobre fuentes discretas de Markov y la dualidad entre modelado probabilístico y compresión sin pérdidas.</li>
+<li><strong>Bengio, Y., Ducharme, R., Vincent, P., &amp; Janvin, C.</strong> (2003). A Neural Probabilistic Language Model. <em>Journal of Machine Learning Research (JMLR)</em>, 3, 1137–1155. — Introdujo representaciones distribuidas continuas de palabras entrenadas conjuntamente con un estimador neuronal de probabilidad del siguiente término, superando la maldición de la dimensionalidad de las tablas discretas de n-gramas. Estudia la Sección 2 sobre cómo la geometría compartida de <em>embeddings</em> permite generalizar a secuencias no vistas.</li>
+<li><strong>Sennrich, R., Haddow, B., &amp; Birch, A.</strong> (2016). Neural Machine Translation of Rare Words with Subword Units. <em>Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (ACL)</em>, 1715–1725. — Adaptó <em>Byte-Pair Encoding</em> (BPE) desde la compresión de datos al modelado neuronal de vocabulario abierto, eliminando fallos por palabras fuera de vocabulario con vocabularios compactos. Estudia el Algoritmo 1 sobre fusiones iterativas por frecuencia y su impacto en la fertilidad de tokens entre idiomas.</li>
+<li><strong>Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., &amp; Sutskever, I.</strong> (2019). Language Models are Unsupervised Multitask Learners. <em>OpenAI Technical Report</em>. — Presentó GPT-2 y BPE a nivel de bytes, demostrando que escalar la predicción causal del siguiente token sobre texto web diverso induce resumen, traducción y respuesta a preguntas <em>zero-shot</em> sin supervisión específica. Estudia el diseño de tokenización a nivel de bytes y la evaluación de transferencia sin ejemplos previos.</li>
+<li><strong>Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., ... &amp; Amodei, D.</strong> (2020). Language Models are Few-Shot Learners. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 33, 1877–1901. <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">arXiv:2005.14165</a>. — Demostró con GPT-3 de 175B parámetros que los modelos autorregresivos escalados realizan aprendizaje en contexto a partir de demostraciones en el prompt sin actualizar gradientes. Estudia la Sección 3 que compara curvas de escalamiento <em>zero-shot</em>, <em>one-shot</em> y <em>few-shot</em> en razonamiento y comprensión lectora.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="arquitecturas-modernas-escalamiento-y-sistemas">Arquitecturas Modernas, Escalamiento y Sistemas</h3>
+<ol class="ia-references-list">
+<li><strong>Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., &amp; Amodei, D.</strong> (2020). Scaling Laws for Neural Language Models. <em>Preprint</em>. <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener noreferrer">arXiv:2001.08361</a>. — Estableció leyes de potencia suaves entre la pérdida de entropía cruzada en prueba y el tamaño del modelo, el volumen de datos y el cómputo de entrenamiento a lo largo de varios órdenes de magnitud. Estudia los exponentes empíricos y la distinción entre regímenes limitados por cómputo y limitados por datos.</li>
+<li><strong>Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., de Las Casas, D., ... &amp; Sifre, L.</strong> (2022). Training Compute-Optimal Large Language Models. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 30016–30030. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener noreferrer">arXiv:2203.15556</a>. — Demostró con Chinchilla (70B parámetros entrenados sobre 1.4T tokens) que el preentrenamiento óptimo en cómputo escala parámetros y tokens en proporción similar, corrigiendo asignaciones previas dominadas por tamaño. Estudia las curvas isoFLOP de la Sección 3 y el giro práctico hacia el sobreentrenamiento óptimo para inferencia.</li>
+<li><strong>Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., Zhang, C., ... &amp; Lowe, R.</strong> (2022). Training Language Models to Follow Instructions with Human Feedback. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 35, 27730–27744. <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">arXiv:2203.02155</a>. — Formalizó la canalización de post-entrenamiento de InstructGPT en tres fases —ajuste fino supervisado, modelado de recompensa y PPO regularizado por KL— para alinear modelos base con la intención humana. Estudia la Sección 3.5 sobre la penalización KL que contiene el <em>reward hacking</em> y el impuesto de alineamiento.</li>
+<li><strong>Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux, M.-A., Lacroix, T., Rozière, B., ... &amp; Lample, G.</strong> (2023). LLaMA: Open and Efficient Foundation Language Models. <em>Preprint</em>. <a href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener noreferrer">arXiv:2302.13971</a>. — Popularizó el plano moderno de decodificadores de pesos abiertos combinando RMSNorm, bloques SwiGLU y RoPE, demostrando que modelos más compactos entrenados mucho más allá del óptimo de Chinchilla dominan la economía de servicio. Estudia la Sección 2 para conocer las decisiones arquitectónicas adoptadas en los LLMs abiertos.</li>
+<li><strong>Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J., Zhang, H., &amp; Stoica, I.</strong> (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention. <em>Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)</em>, 611–626. — Tomó la paginación de memoria virtual de los sistemas operativos para eliminar la fragmentación de caché KV en vLLM, logrando desperdicio casi nulo y compartición de prefijos <em>copy-on-write</em> entre solicitudes en lote. Estudia la Sección 4 sobre tablas de bloques y <em>batching</em> continuo por iteración para alto rendimiento.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-revisiones-y-especificaciones">Libros de Texto, Revisiones y Especificaciones</h3>
+<ol class="ia-references-list">
+<li><strong>Holtzman, A., Buys, J., Du, L., Forbes, M., &amp; Choi, Y.</strong> (2020). The Curious Case of Neural Text Degeneration. <em>International Conference on Learning Representations (ICLR)</em>. — Diagnosticó por qué la decodificación que maximiza verosimilitud cae en bucles repetitivos e introdujo el muestreo núcleo (top-p) para truncar dinámicamente la cola poco fiable de la distribución. Estudia las gráficas de masa de probabilidad que comparan <em>beam search</em>, top-k y muestreo núcleo.</li>
+<li><strong>Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., &amp; Finn, C.</strong> (2023). Direct Preference Optimization: Your Language Model is Secretly a Reward Model. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36, 53728–53741. <a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener noreferrer">arXiv:2305.18290</a>. — Derivó una reparametrización en forma cerrada del objetivo RLHF con restricción KL que alinea LLMs directamente desde pares de preferencia mediante entropía cruzada binaria sin muestreos de RL en línea. Estudia la Sección 4 para el vínculo analítico entre cocientes logarítmicos de política y recompensas implícitas de Bradley-Terry.</li>
+<li><strong>Jurafsky, D., &amp; Martin, J. H.</strong> (2025). <em>Speech and Language Processing</em> (3.ª ed., borrador). Pearson / Edición Abierta. — Brinda un libro de texto de posgrado de referencia y actualización continua sobre tokenización subpalabra, modelado neuronal del lenguaje, perplejidad, ajuste por instrucciones y alineamiento de preferencias. Estudia los Capítulos 7–10 para derivaciones paso a paso que conectan el modelado clásico con los LLMs Transformer modernos.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="llms-modelos-lenguaje" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/fine-tuning-lora.html" class="btn-editorial primary">Siguiente: Lección 15 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_llms_modelos_lenguaje,
+  author       = {{Ruichis Lab}},
+  title        = {{Grandes Modelos de Lenguaje (LLMs)}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/llms-modelos-lenguaje.html)},
+  note         = {Lección 14 (RL-302)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Grandes Modelos de Lenguaje (LLMs) [Lección 14, RL-302]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/llms-modelos-lenguaje.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/transformers-atencion.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg></span>
+          <div><strong>Arquitectura Transformer y Auto-Atención</strong><span>RL-301 - 15–19 min</span></div>
+        </a>
+                <a href="/cursos/prompt-engineering.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M20.2 4.3a5.2 5.2 0 0 0-7.4 0L5.5 11.6V18.5h6.9l7.8-7.8a4.5 4.5 0 0 0 0-6.4Z"/><path d="M16 8L3.5 20.5"/><path d="M17.5 14.5H9.5"/></svg></span>
+          <div><strong>Cómo Dar Buenas Instrucciones (Prompting)</strong><span>RL-102 - 12–15 min</span></div>
+        </a>
+                <a href="/cursos/ia-open-source-local.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></span>
+          <div><strong>IA Open-Source y Modelos Locales en Tu PC</strong><span>RL-504 - 13–16 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/transformers-atencion.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 13</span><strong>Arquitectura Transformer y Auto-Atención</strong></a>
+                <a href="/cursos/fine-tuning-lora.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 15 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Fine-Tuning, LoRA y QLoRA</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

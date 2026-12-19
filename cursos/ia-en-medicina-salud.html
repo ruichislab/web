@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>IA en Medicina, Diagnóstico y Fármacos | Ruichis Lab</title>
+  <meta name="description" content="Cómo ayuda la IA a médicos e investigadores: lectura de radiografías, predicción de proteínas con AlphaFold y ensayos clínicos más rápidos.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/ia-en-medicina-salud.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/ai-in-medicine-healthcare.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/ia-en-medicina-salud.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/ai-in-medicine-healthcare.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="IA en Medicina, Diagnóstico y Fármacos | Ruichis Lab">
+  <meta property="og:description" content="Cómo ayuda la IA a médicos e investigadores: lectura de radiografías, predicción de proteínas con AlphaFold y ensayos clínicos más rápidos.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/ia-en-medicina-salud.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="IA en Medicina, Diagnóstico y Fármacos">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IA en Medicina, Diagnóstico y Fármacos | Ruichis Lab">
+  <meta name="twitter:description" content="Cómo ayuda la IA a médicos e investigadores: lectura de radiografías, predicción de proteínas con AlphaFold y ensayos clínicos más rápidos.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 24: IA en Medicina, Diagnóstico y Fármacos",
+          "item": "https://ruichislab.com/cursos/ia-en-medicina-salud.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "IA en Medicina, Diagnóstico y Fármacos",
+      "name": "IA en Medicina, Diagnóstico y Fármacos",
+      "description": "Cómo ayuda la IA a médicos e investigadores: lectura de radiografías, predicción de proteínas con AlphaFold y ensayos clínicos más rápidos.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 24,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5978,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "Salud, AlphaFold, Radiología, Fármacos, Medicina",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/ia-en-medicina-salud.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/ai-in-medicine-healthcare.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/ia-en-medicina-salud.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 24: IA en Medicina, Diagnóstico y Fármacos</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 24 / 30</span>
+              <span class="stage-pill stage-zero">Desde Cero</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-406</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 04: Multimodal, Robótica y Medicina</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~5,978 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 14 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/vision-computacional.html" class="ia-prereq-chip"><span>RL-205</span> Visión Computacional: De CNNs a ViT y YOLO</a>
+                <a href="/cursos/evaluacion-benchmarks.html" class="ia-prereq-chip"><span>RL-505</span> Cómo Se Evalúa la IA y Qué Miden los Tests</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#discriminacion-clinica-colapso-bayesiano-en-baja-prevalencia-y-beneficio-neto">Discriminación Clínica, Colapso Bayesiano en Baja Prevalencia y Beneficio Neto</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#aprendizaje-profundo-geometrico-invariante-en-mathrm-se-3-fape-y-plddt-de-alphafold">Aprendizaje Profundo Geométrico Invariante en SE(3): FAPE y pLDDT de AlphaFold</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#complejidad-cuantitativa-y-escalamiento-computacional">Complejidad Cuantitativa y Escalamiento Computacional</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#arquitecturas-modernas-sistemas-clinicos-y-fisicos">Arquitecturas Modernas, Sistemas Clínicos y Físicos</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-revisiones-y-estandares">Libros de Texto, Revisiones y Estándares</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="ia-en-medicina-salud" data-canonical-id="ia-en-medicina-salud" data-lesson-num="24" data-path-id="4" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="ia-en-medicina-diagnostico-clinico-y-descubrimiento-de-farmacos">IA en Medicina, Diagnóstico Clínico y Descubrimiento de Fármacos</h1>
+<p>En medicina, un error de inteligencia artificial nunca es simplemente una mala recomendación de película: puede significar pasar por alto un tumor oculto o someter a un paciente sano a una cirugía innecesaria. Hoy la IA biomédica actúa en dos mundos extraordinarios: ayudar a los médicos a leer estudios e historias clínicas con mayor rapidez, y ayudar a los científicos a descifrar cómo se pliegan moléculas microscópicas para descubrir medicamentos que salvan vidas. Comenzamos esta lección con intuición clara y cotidiana —sin título médico ni matemáticas— antes de avanzar al rigor de posgrado de la teoría bayesiana de decisión clínica, la calibración probabilística, la validación hospitalaria y el aprendizaje profundo geométrico 3D.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>Un AUROC elevado en cohortes hospitalarias retrospectivas no garantiza utilidad clínica. Bajo baja prevalencia de enfermedad, el teorema de Bayes colapsa el Valor Predictivo Positivo salvo que la especificidad sea extraordinariamente alta y las probabilidades estén calibradas; de forma paralela, en biología estructural, alcanzar precisión atómica sub-ángstrom exige incorporar exactamente las simetrías rígidas euclidianas ($\mathrm{SE}(3)$) en la función de pérdida y la arquitectura neuronal.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Imagina a un <strong>especialista incansable de segunda opinión</strong> sentado junto a un médico de urgencias a las tres de la madrugada. Cada vez que llega una radiografía de tórax, una fotografía del ojo o un registro del corazón, este asistente examina sombras diminutas y patrones sutiles en segundos y resalta con calma cualquier detalle sospechoso para que el médico jamás pase por alto un caso urgente por cansancio. Ahora haz un acercamiento mil millones de veces más pequeño, dentro de una sola célula humana: imagina a un <strong>maestro del origami en 3D</strong> mirando una larga cinta de ingredientes biológicos y prediciendo al instante la forma tridimensional exacta en que se plegará, para que los científicos diseñen medicinas que encajen en ella como una llave a medida en una cerradura.</p>
+<p>Esas son las dos grandes fronteras de la <strong>IA en medicina y salud</strong>: el diagnóstico clínico a escala hospitalaria y el descubrimiento de fármacos a escala molecular. Sin embargo, la salud es completamente distinta de las aplicaciones de consumo. Un modelo con &quot;95 por ciento de precisión&quot; en una prueba de laboratorio puede inundar a los médicos de falsas alarmas en una clínica real, y un sistema entrenado en un hospital puede fallar al trasladarse a otro con una marca distinta de escáner. Construir IA médica confiable depende tanto de la honestidad, la prudencia y la seguridad real como de la potencia computacional.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Detectar patrones sutiles sabiendo qué tan segura está:</strong> Los modelos clínicos de IA estudian cientos de miles de estudios anónimos e historias médicas para reconocer señales tempranas, como diminutos vasos sanguíneos dañados en el ojo o nódulos pulmonares casi invisibles. Igual de importante que detectar el patrón es dar un <strong>puntaje de riesgo honesto</strong>: cuando la IA indica un 30 por ciento de riesgo, alrededor de 30 de cada 100 pacientes similares deberían tener realmente la condición.</li>
+<li><strong>Sopesar consecuencias reales, no solo notas de laboratorio:</strong> Omitir una enfermedad grave suele ser mucho peor que pedir un examen extra, pero disparar demasiadas falsas alarmas agota a los médicos hasta que dejan de confiar en las alertas. Por eso los equipos médicos ajustan con cuidado cuándo suena la alerta según qué tan rara sea la enfermedad y cuánto cueste cada tipo de error para el paciente.</li>
+<li><strong>Predecir formas 3D para diseñar mejores medicamentos:</strong> En el descubrimiento de fármacos, muchas enfermedades dependen de diminutas máquinas biológicas llamadas <strong>proteínas</strong>, cuya función está determinada por su forma tridimensional plegada. Modelos como AlphaFold predicen esas formas complejas directamente a partir de secuencias genéticas y respetan la geometría real en 3D: reconocen que una molécula girada sigue siendo la misma, pero nunca confunden una molécula con su reflejo en un espejo (igual que un zapato izquierdo no encaja en el pie derecho).</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Piensa en una clínica rural de tamizaje visual para personas con diabetes donde casi no hay oftalmólogos. Una enfermera toma una foto digital rápida de la retina de cada paciente. Una IA médica rigurosamente validada revisa la foto en el momento, marca a quienes muestran signos tempranos de daño visual y los agenda de inmediato con un especialista, previniendo la ceguera años antes de que aparezcan síntomas mientras los pacientes sanos regresan tranquilos a casa. Mientras tanto, en los laboratorios, los biólogos usan IA de plegamiento proteico para analizar una proteína viral nueva en días en lugar de años, acelerando enormemente la búsqueda de vacunas y tratamientos dirigidos.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>La medicina abarca dos escalas:</strong> La IA biomédica apoya a los médicos en el cuidado clínico macroscópico (imágenes e historias) y ayuda a los científicos a resolver rompecabezas moleculares microscópicos (plegamiento de proteínas y fármacos).</li>
+<li><strong>Una alta precisión en laboratorio no basta ante enfermedades raras:</strong> Cuando una afección es poco frecuente, incluso una pequeña tasa de falsas alarmas abruma a los médicos salvo que la IA sea sumamente precisa y esté bien calibrada.</li>
+<li><strong>La seguridad y las pruebas reales van primero:</strong> La IA médica debe demostrar que funciona de manera confiable en distintos hospitales, escáneres y poblaciones, apoyando siempre —y nunca reemplazando a ciegas— el criterio clínico humano.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">¿Por qué una alerta médica con &quot;95 por ciento de precisión&quot; puede generar sobre todo falsas alarmas?</h4></div><div class="course-quickcheck-body"><p>Imagina examinar a 1.000 visitantes sanos en una feria comunitaria de salud para detectar una condición rara que solo afecta a 1 persona de cada 1.000. Supón que una herramienta de IA detecta a la única persona enferma y descarta bien al 95 por ciento de las personas sanas —es decir, marca por error al 5 por ciento de los sanos (unas 50 personas). Si la IA activa una alerta para ti, ¿qué tan alarmado deberías estar antes de hacerte una prueba confirmatoria?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>De aproximadamente 51 personas en las que sonó la alerta, solo 1 tiene realmente la condición rara mientras que unas 50 están completamente sanas. Aunque la IA sonaba impresionante en el papel, en enfermedades poco frecuentes hay muchísimas más personas sanas que enfermas, así que las falsas alarmas superan con facilidad a los casos reales. Por eso la IA médica real exige tasas mínimas de falsos positivos, probabilidades honestas y confirmación médica cuidadosa.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La IA clínica nació en la década de 1970 con sistemas expertos simbólicos —destacando <strong>MYCIN</strong> (Shortliffe, 1976), que codificaba unas 600 reglas de producción y &quot;factores de certeza&quot; heurísticos para recomendar terapia antimicrobiana en bacteriemias. Aunque MYCIN igualó a especialistas en enfermedades infecciosas en evaluaciones ciegas, nunca se desplegó clínicamente por fricción de integración, responsabilidad legal y fragilidad de ontologías médicas manuales.</p>
+<p>El giro estadístico llegó mediante la detección asistida por computadora (CAD) en mamografía durante los años noventa y se aceleró drásticamente con redes convolucionales profundas a mediados de la década de 2010. Estudios retrospectivos emblemáticos demostraron clasificación de lesiones cutáneas al nivel de dermatólogos (Esteva et al., 2017) y gradación de retinopatía diabética en fotografías de fondo de ojo al nivel de oftalmólogos (Gulshan et al., 2016). Sin embargo, las validaciones externas posteriores revelaron una profunda <strong>brecha de traslación</strong>: modelos entrenados en un solo centro sufrían caídas abruptas ante distintos fabricantes de escáneres, demografías y flujos clínicos. Esto impulsó estándares formales de reporte y ensayo clínico como <strong>TRIPOD+AI</strong>, <strong>CONSORT-AI</strong> y los <strong>Planes Predeterminados de Control de Cambios (PCCP)</strong> de la FDA para actualizaciones poscomercialización.</p>
+<p>En paralelo, la biología estructural computacional experimentó una transición de fase histórica. Durante cincuenta años, predecir las coordenadas atómicas 3D de una proteína a partir de su secuencia 1D de aminoácidos —el problema del plegamiento proteico— resistió la minimización energética clásica. En CASP14, <strong>AlphaFold2</strong> de DeepMind (Jumper et al., 2021) alcanzó una precisión mediana de esqueleto inferior a $1.0\text{ \AA}$ de RMSD al unificar atención coevolutiva sobre alineamientos múltiples de secuencias (<em>Evoformer</em>) con generación 3D equivariante bajo $\mathrm{SE}(3)$ (<em>Invariant Point Attention</em>). Posteriormente, <strong>AlphaFold3</strong> (Abramson et al., 2024) generalizó este paradigma mediante un tronco <em>Pairformer</em> acoplado a un módulo de difusión atómica capaz de modelar conjuntamente proteínas, ácidos nucleicos (ADN/ARN), ligandos pequeños, iones y modificaciones postraduccionales.</p>
+<p>Formalmente, el problema diagnóstico clínico busca un estimador de riesgo calibrado $\hat{p}(x) = \mathbb{P}_\theta(Y = 1 \mid X = x)$ y un umbral de intervención $p_t \in (0, 1)$ que minimicen la pérdida clínica asimétrica esperada bajo distribuciones hospitalarias cambiantes $\mathcal{P}_{\text{hosp}}$, mientras que el problema estructural busca un mapeo $\mathrm{SE}(3)$-equivariante $f_\theta: \mathcal{S} \to \mathbb{R}^{N_{\text{atom}} \times 3}$ que minimice el error geométrico módulo movimientos rígidos globales.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$X, Y$</td><td>$\mathcal{X} \times \{0, 1\}$</td><td>Variables clínicas del paciente (imagen/HCE) y estado binario de enfermedad</td></tr><tr><td>$\hat{p}(x)$</td><td>$[0, 1]$</td><td>Probabilidad posterior predicha de enfermedad</td></tr><tr><td>$\pi$</td><td>$(0, 1)$</td><td>Prevalencia poblacional real de la enfermedad, $\pi = \mathbb{P}(Y = 1)$</td></tr><tr><td>$\mathrm{Se}, \mathrm{Sp}$</td><td>$[0, 1]$</td><td>Sensibilidad ($\mathrm{TPR}$) y Especificidad ($\mathrm{TNR} = 1 - \mathrm{FPR}$)</td></tr><tr><td>$\mathrm{PPV}, \mathrm{NPV}$</td><td>$[0, 1]$</td><td>Valor Predictivo Positivo y Valor Predictivo Negativo</td></tr><tr><td>$\mathrm{LR}^+$</td><td>$\mathbb{R}_{\ge 0}$</td><td>Razón de verosimilitud positiva, $\mathrm{LR}^+ = \mathrm{Se} / (1 - \mathrm{Sp})$</td></tr><tr><td>$C_{\text{FN}}, C_{\text{FP}}$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Costo clínico de diagnóstico omitido frente a falsa alarma / biopsia innecesaria</td></tr><tr><td>$\mathrm{NB}(p_t)$</td><td>$\mathbb{R}$</td><td>Beneficio Neto en Análisis de Curva de Decisión al umbral de riesgo $p_t$</td></tr><tr><td>$T_i = (R_i, t_i)$</td><td>$\mathrm{SO}(3) \times \mathbb{R}^3$</td><td>Marco rígido local del esqueleto del residuo aminoácido $i$</td></tr><tr><td>$x_j$</td><td>$\mathbb{R}^3$</td><td>Coordenadas cartesianas 3D predichas del átomo $j$</td></tr><tr><td>$d_{\text{clamp}}, Z$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Constante de recorte de distancia FAPE ($10\text{ \AA}$) y escala de normalización</td></tr><tr><td>$L, N_{\text{MSA}}$</td><td>$\mathbb{N}$</td><td>Longitud de secuencia proteica (residuos) y profundidad del alineamiento MSA</td></tr></tbody></table></div>
+<h3 id="discriminacion-clinica-colapso-bayesiano-en-baja-prevalencia-y-beneficio-neto">Discriminación Clínica, Colapso Bayesiano en Baja Prevalencia y Beneficio Neto</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p>(AUROC frente a AUPRC y Umbral Bayesiano Asimétrico) Sea $S = \hat{p}(X)$ una puntuación diagnóstica continua, con $S^+ \sim S \mid (Y=1)$ y $S^- \sim S \mid (Y=0)$.</p>
+<ul>
+<li><strong>AUROC</strong> equivale a la probabilidad de concordancia $\mathrm{AUROC} = \mathbb{P}(S^+ &gt; S^-)$, que es matemáticamente <strong>invariante a la prevalencia $\pi$</strong>.</li>
+<li><strong>AUPRC</strong> integra la precisión sobre el <em>recall</em>, $\mathrm{AUPRC} = \int_0^1 \mathrm{PPV}(r)\,dr$, y depende directamente de $\pi$ (un clasificador aleatorio obtiene $\mathrm{AUROC} = 0.5$ pero $\mathrm{AUPRC} = \pi$).</li>
+<li>Bajo costos clínicos asimétricos $C_{\text{FN}}$ (patología omitida) y $C_{\text{FP}}$ (intervención innecesaria), la regla Bayes-óptima $\hat{Y} = \mathbf{1}\{\hat{p}(x) \ge p^*\}$ minimiza el costo esperado $\mathbb{E}[\mathrm{Cost}] = \hat{p}\,C_{\text{FN}}(1 - \hat{Y}) + (1 - \hat{p})\,C_{\text{FP}}\hat{Y}$ en el umbral:</li>
+</ul>
+<div class="ia-math-block">$$
+p^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}}.
+$$</div></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p>(Colapso Bayesiano del Valor Predictivo Positivo bajo Baja Prevalencia) Para toda prueba diagnóstica binaria con sensibilidad $\mathrm{Se} \in (0, 1]$ y especificidad $\mathrm{Sp} \in (0, 1)$ aplicada en una población con prevalencia $\pi \in (0, 1)$, el Valor Predictivo Positivo satisface:</p>
+<div class="ia-math-block">$$
+\mathrm{PPV}(\pi) = \frac{\mathrm{Se} \cdot \pi}{\mathrm{Se} \cdot \pi + (1 - \mathrm{Sp})(1 - \pi)} = \frac{1}{1 + \dfrac{1 - \pi}{\pi} \cdot \dfrac{1 - \mathrm{Sp}}{\mathrm{Se}}},
+$$</div>
+<p>o equivalentemente en forma de <em>odds</em> posteriores:</p>
+<div class="ia-math-block">$$
+\frac{\mathrm{PPV}(\pi)}{1 - \mathrm{PPV}(\pi)} = \mathrm{LR}^+ \cdot \frac{\pi}{1 - \pi}, \qquad \mathrm{LR}^+ = \frac{\mathrm{Se}}{1 - \mathrm{Sp}}.
+$$</div></div></div>
+<p><em>Derivación e implicación clínica:</em> Aplicando la regla de Bayes a $\mathbb{P}(Y = 1 \mid \hat{Y} = 1)$ se obtiene numerador $\mathbb{P}(\hat{Y}=1 \mid Y=1)\mathbb{P}(Y=1) = \mathrm{Se}\,\pi$ y denominador $\mathrm{Se}\,\pi + \mathbb{P}(\hat{Y}=1 \mid Y=0)\mathbb{P}(Y=0) = \mathrm{Se}\,\pi + (1 - \mathrm{Sp})(1 - \pi)$. Dividiendo ambos términos por $\mathrm{Se}\,\pi$ emerge el factor de <em>odds</em> previas $(1 - \pi)/\pi$. En tamizaje de enfermedades poco frecuentes (p. ej., $\pi = 10^{-3}$), $(1 - \pi)/\pi \approx 999$: incluso una prueba con $\mathrm{Se} = 0.95$ y $\mathrm{Sp} = 0.95$ ($\mathrm{LR}^+ = 19$) produce $\mathrm{PPV} = \frac{19}{19 + 999} \approx 1.87\%$. Más del $98\%$ de las alertas resultan falsos positivos, desencadenando fatiga de alertas pese a un AUROC superior a $0.98$.</p>
+<p>Para evaluar si un modelo aporta valor clínico real frente a las estrategias &quot;tratar a todos&quot; o &quot;no tratar a nadie&quot;, Vickers y Elkin (2006) introdujeron el <strong>Análisis de Curvas de Decisión (DCA)</strong> mediante el <strong>Beneficio Neto</strong> en cualquier umbral probabilístico $p_t$:</p>
+<div class="ia-math-block">$$
+\mathrm{NB}(p_t) = \frac{\mathrm{TP}(p_t)}{N} - \frac{\mathrm{FP}(p_t)}{N} \cdot \left( \frac{p_t}{1 - p_t} \right).
+$$</div>
+<p>El factor de ponderación $\frac{p_t}{1 - p_t} = \frac{C_{\text{FP}}}{C_{\text{FN}}}$ codifica la tasa clínica de intercambio implícita al elegir $p_t$: exigir un riesgo de $p_t = 0.05$ para ordenar un estudio invasivo equivale a valorar evitar $1$ cáncer omitido como equivalente hasta a $19$ estudios falsos positivos. El DCA exige estrictamente <strong>probabilidades calibradas</strong>, medidas mediante el <strong>Error de Calibración Esperado (ECE)</strong> sobre $M$ intervalos $B_m$:</p>
+<div class="ia-math-block">$$
+\mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{N} \Big| \mathrm{acc}(B_m) - \mathrm{conf}(B_m) \Big|.
+$$</div>
+<h3 id="aprendizaje-profundo-geometrico-invariante-en-mathrm-se-3-fape-y-plddt-de-alphafold">Aprendizaje Profundo Geométrico Invariante en $\mathrm{SE}(3)$: FAPE y pLDDT de AlphaFold</h3>
+<p>Una estructura proteica en el espacio 3D carece de origen u orientación globales canónicos: rotar cada átomo por $Q \in \mathrm{SO}(3)$ y trasladarlo por $b \in \mathbb{R}^3$ representa exactamente la misma molécula física. Sin embargo, los aminoácidos son <strong>quirales</strong> (L-aminoácidos frente a D-aminoácidos): reflejar las coordenadas en un espejo ($Q \in \mathrm{O}(3)$ con $\det(Q) = -1$) produce un estereoisómero biológicamente inválido. Las matrices puras de distancias euclidianas $\|x_i - x_j\|_2$ no distinguen una proteína de su imagen especular.</p>
+<p>AlphaFold2 resolvió este obstáculo representando cada residuo $i \in \{1, \dots, L\}$ mediante un marco rígido local dextrógiro $T_i = (R_i, t_i) \in \mathrm{SE}(3)$ construido a partir del triángulo del esqueleto $\mathrm{N}$–$\mathrm{C}_\alpha$–$\mathrm{C}$ vía ortogonalización de Gram-Schmidt, donde $T_i \circ v = R_i v + t_i$ y su inversa exacta es $T_i^{-1} \circ x = R_i^\top (x - t_i)$.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p>(Error de Puntos Alineados por Marco — FAPE; Jumper et al., 2021) Dados marcos predichos $\{T_i\}_{i=1}^{N_{\text{frames}}}$, posiciones atómicas predichas $\{x_j\}_{j=1}^{N_{\text{atoms}}}$ y sus contrapartes experimentales $\{T_i^{\text{true}}, x_j^{\text{true}}\}$, la pérdida FAPE proyecta cada átomo $j$ en el marco local de cada residuo $i$ antes de computar la distancia euclidiana recortada:</p>
+<div class="ia-math-block">$$
+d_{ij} = \sqrt{ \big\| T_i^{-1} \circ x_j - (T_i^{\text{true}})^{-1} \circ x_j^{\text{true}} \big\|_2^2 + \epsilon },
+$$</div>
+<div class="ia-math-block">$$
+\mathcal{L}_{\mathrm{FAPE}} = \frac{1}{Z \cdot N_{\text{frames}} N_{\text{atoms}}} \sum_{i=1}^{N_{\text{frames}}} \sum_{j=1}^{N_{\text{atoms}}} \min\big( d_{\text{clamp}},\, d_{ij} \big).
+$$</div></div></div>
+<p>Bajo cualquier movimiento rígido global propio $g = (Q, b) \in \mathrm{SE}(3)$, los marcos y átomos transforman de manera covariante: $T_i' = (Q R_i,\, Q t_i + b)$ y $x_j' = Q x_j + b$. Al evaluar la coordenada local transformada ocurre cancelación exacta:</p>
+<div class="ia-math-block">$$
+(T_i')^{-1} \circ x_j' = (Q R_i)^\top \big( (Q x_j + b) - (Q t_i + b) \big) = R_i^\top Q^\top Q (x_j - t_i) = R_i^\top (x_j - t_i) = T_i^{-1} \circ x_j,
+$$</div>
+<p>pues $Q^\top Q = I_3$. Por el contrario, bajo una reflexión especular $M$ con $\det(M) = -1$, la reconstrucción dextrógira de Gram-Schmidt invierte el vector del producto vectorial respecto a los átomos reflejados, produciendo $d_{ij} &gt; 0$ y penalizando explícitamente violaciones de quiralidad. Junto con las coordenadas, AlphaFold predice una puntuación de confianza estructural calibrada por residuo <strong>pLDDT</strong> $\in [0, 100]$ que estima el <em>Local Distance Difference Test</em> (lDDT-$\mathrm{C}_\alpha$): valores $&gt;90$ indican alta precisión atómica, $70$–$90$ topología confiable de esqueleto y $&lt;50$ suelen correlacionarse con regiones intrínsecamente desordenadas.</p>
+<h3 id="complejidad-cuantitativa-y-escalamiento-computacional">Complejidad Cuantitativa y Escalamiento Computacional</h3>
+<ul>
+<li><strong>Cuello de Botella del Evoformer / Pairformer:</strong> Mantener la representación de pares $z \in \mathbb{R}^{L \times L \times c_z}$ consume memoria $O(L^2 c_z)$, mientras que las <strong>Actualizaciones Multiplicativas Triangulares</strong> y la <strong>Autoatención Triangular</strong> imponen consistencia geométrica sobre ternas $(i, j, k)$ con complejidad temporal cúbica $O(L^3 c_z)$. La atención por filas sobre el alineamiento MSA escala como $O(N_{\text{MSA}} L^2 c_m)$. Dado el crecimiento cúbico en complejos multimeros grandes ($L &gt; 2{,}000$), el entrenamiento emplea recortes espaciales ($L_{\text{crop}} \approx 256$–$512$) y <em>gradient checkpointing</em>.</li>
+<li><strong>Patología Digital de Lámina Completa:</strong> Una única lámina H&amp;E gigapíxel ($100{,}000 \times 100{,}000$ píxeles) excede en tres órdenes de magnitud la VRAM de una GPU, exigiendo arquitecturas de Aprendizaje de Múltiples Instancias (MIL) que fragmentan la lámina en $K \approx 10^4$ parches tisulares, extraen <em>embeddings</em> con modelos fundacionales de visión en $O(K)$ y agregan pesos de atención en $O(K d)$.</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Los sistemas biomédicos de producción combinan dos módulos rigurosos de verificación: (1) un <strong>Auditor Clínico de Tamizaje, Calibración por Temperatura y Curvas de Decisión</strong> que verifica calibración y Beneficio Neto positivo bajo la prevalencia real, y (2) un módulo exacto de <strong>pérdida FAPE invariante en $\mathrm{SE}(3)$</strong> para modelado molecular estructural.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from typing import Dict, Tuple
+import numpy as np
+
+
+def compute_auroc_auprc(y_true: np.ndarray, y_score: np.ndarray) -&gt; Tuple[float, float]:
+    &quot;&quot;&quot;Calculo exacto de AUROC y AUPRC mediante barrido de umbrales (sin dependencias externas).&quot;&quot;&quot;
+    order = np.argsort(-y_score, kind=&quot;mergesort&quot;)
+    y_sorted = y_true[order]
+    n_pos = float(np.sum(y_sorted == 1))
+    n_neg = float(np.sum(y_sorted == 0))
+    if n_pos == 0 or n_neg == 0:
+        return 0.5, 0.0
+
+    tp = np.cumsum(y_sorted == 1)
+    fp = np.cumsum(y_sorted == 0)
+    tpr = tp / n_pos
+    fpr = fp / n_neg
+    precision = tp / np.maximum(tp + fp, 1.0)
+
+    # Anteponer el origen para integracion exacta trapezoidal ROC y escalonada PR
+    auroc = float(np.trapz(np.concatenate([[0.0], tpr]), np.concatenate([[0.0], fpr])))
+    recall_diff = np.diff(np.concatenate([[0.0], tpr]))
+    auprc = float(np.sum(recall_diff * precision))
+    return auroc, auprc
+
+
+def clinical_screening_audit(
+    y_true: np.ndarray,
+    logits: np.ndarray,
+    threshold: float = 0.05,
+    temperature: float = 1.0,
+    n_bins: int = 10,
+) -&gt; Dict[str, float]:
+    &quot;&quot;&quot;Evalua AUROC, AUPRC, PPV/NPV, ECE y Beneficio Neto de Curva de Decision.&quot;&quot;&quot;
+    probs = 1.0 / (1.0 + np.exp(-np.clip(logits / temperature, -30.0, 30.0)))
+    preds = (probs &gt;= threshold).astype(int)
+    N = float(len(y_true))
+
+    tp = float(np.sum((y_true == 1) &amp; (preds == 1)))
+    fp = float(np.sum((y_true == 0) &amp; (preds == 1)))
+    tn = float(np.sum((y_true == 0) &amp; (preds == 0)))
+    fn = float(np.sum((y_true == 1) &amp; (preds == 0)))
+
+    prevalence = float(np.mean(y_true))
+    sensitivity = tp / max(tp + fn, 1.0)
+    specificity = tn / max(tn + fp, 1.0)
+    ppv = tp / max(tp + fp, 1.0)
+    npv = tn / max(tn + fn, 1.0)
+
+    # Beneficio Neto (DCA) frente a estrategia base &quot;Tratar a Todos&quot;
+    odds_weight = threshold / (1.0 - threshold)
+    net_benefit_model = (tp / N) - (fp / N) * odds_weight
+    net_benefit_treat_all = prevalence - (1.0 - prevalence) * odds_weight
+
+    # Error de Calibracion Esperado (ECE)
+    bins = np.linspace(0.0, 1.0, n_bins + 1)
+    ece = 0.0
+    for lo, hi in zip(bins[:-1], bins[1:]):
+        mask = (probs &gt;= lo) &amp; (probs &lt; hi if hi &lt; 1.0 else probs &lt;= hi)
+        if np.any(mask):
+            ece += float(np.mean(mask)) * abs(float(np.mean(y_true[mask])) - float(np.mean(probs[mask])))
+
+    auroc, auprc = compute_auroc_auprc(y_true, probs)
+    return {
+        &quot;prevalence&quot;: prevalence,
+        &quot;auroc&quot;: auroc,
+        &quot;auprc&quot;: auprc,
+        &quot;sensitivity&quot;: sensitivity,
+        &quot;specificity&quot;: specificity,
+        &quot;ppv&quot;: ppv,
+        &quot;npv&quot;: npv,
+        &quot;ece&quot;: ece,
+        &quot;net_benefit_model&quot;: net_benefit_model,
+        &quot;net_benefit_treat_all&quot;: net_benefit_treat_all,
+    }
+
+
+def build_backbone_frames(
+    n_coords: np.ndarray,   # forma: (L, 3) atomos de nitrogeno del esqueleto
+    ca_coords: np.ndarray,  # forma: (L, 3) atomos de carbono alfa (origen t_i)
+    c_coords: np.ndarray,   # forma: (L, 3) atomos de carbono carbonilo
+    eps: float = 1e-8,
+) -&gt; Tuple[np.ndarray, np.ndarray]:
+    &quot;&quot;&quot;Construye marcos locales dextrogiros SE(3) por Gram-Schmidt (AlphaFold2 Alg. 21).&quot;&quot;&quot;
+    v1 = c_coords - ca_coords                                   # forma: (L, 3)
+    v2 = n_coords - ca_coords                                   # forma: (L, 3)
+    e1 = v1 / np.maximum(np.linalg.norm(v1, axis=-1, keepdims=True), eps)
+    u2 = v2 - np.sum(e1 * v2, axis=-1, keepdims=True) * e1
+    e2 = u2 / np.maximum(np.linalg.norm(u2, axis=-1, keepdims=True), eps)
+    e3 = np.cross(e1, e2)                                       # producto vectorial dextrogiro
+    # Matrices de rotacion R_i con columnas [e1, e2, e3]: forma (L, 3, 3)
+    rotations = np.stack([e1, e2, e3], axis=-1)
+    return rotations, ca_coords
+
+
+def compute_fape_loss(
+    pred_R: np.ndarray,     # forma: (F, 3, 3) rotaciones predichas
+    pred_t: np.ndarray,     # forma: (F, 3)    traslaciones predichas
+    pred_x: np.ndarray,     # forma: (A, 3)    coordenadas atomicas predichas
+    true_R: np.ndarray,     # forma: (F, 3, 3) rotaciones experimentales
+    true_t: np.ndarray,     # forma: (F, 3)    traslaciones experimentales
+    true_x: np.ndarray,     # forma: (A, 3)    coordenadas atomicas experimentales
+    d_clamp: float = 10.0,
+    z_scale: float = 10.0,
+    eps: float = 1e-4,
+) -&gt; float:
+    &quot;&quot;&quot;
+    Error de Puntos Alineados por Marco (FAPE) exacto: invariante en SE(3) y sensible a quiralidad.
+    Proyecta cada atomo j en cada marco local i: x_ij = R_i^T (x_j - t_i).
+    &quot;&quot;&quot;
+    pred_diff = pred_x[None, :, :] - pred_t[:, None, :]         # forma: (F, A, 3)
+    true_diff = true_x[None, :, :] - true_t[:, None, :]         # forma: (F, A, 3)
+
+    # Coordenadas locales mediante R_i^T @ (x_j - t_i): forma (F, A, 3)
+    pred_local = np.einsum(&quot;fki,fak-&gt;fai&quot;, pred_R, pred_diff)
+    true_local = np.einsum(&quot;fki,fak-&gt;fai&quot;, true_R, true_diff)
+
+    sq_dist = np.sum((pred_local - true_local) ** 2, axis=-1)   # forma: (F, A)
+    dist = np.sqrt(sq_dist + eps)
+    clamped = np.minimum(dist, d_clamp)
+    return float(np.mean(clamped) / z_scale)</code></pre></div>
+<p>En infraestructuras hospitalarias de producción, los modelos de decisión clínica operan detrás de capas de interoperabilidad <strong>FHIR/HL7</strong> con despliegue silencioso (<em>shadow mode</em>): cada predicción se registra en paralelo con los desenlaces clínicos reales durante $3$–$6$ meses para monitorear desplazamiento de covariables, recalibrar la temperatura $T$ y comprobar Beneficio Neto positivo antes de habilitar alertas activas en la historia clínica.</p>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<p>Los sistemas de IA biomédica abarcan un espectro amplio de madurez clínica, anclaje físico y perfiles de fallo.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Dominio / Sistema de IA Biomédica</th><th>Modalidad de Entrada</th><th>Métrica Canónica</th><th>Madurez de Validación</th><th>Perfil de Cómputo / Latencia</th><th>Régimen Dominante de Fallo</th></tr></thead><tbody><tr><td>CNN/ViT de Tamizaje Radiológico (Mamografía, Retinopatía)</td><td>Imágenes DICOM 2D/3D</td><td>AUROC, Sensibilidad a Especificidad fija, tasa de rellamado</td><td>Múltiples autorizaciones FDA 510(k)/De Novo y ECA prospectivos</td><td>Milisegundos–segundos por estudio en una GPU</td><td>Cambio de escáner y aprendizaje por atajos</td></tr><tr><td>Alerta Temprana en HCE (Sepsis / Deterioro Clínico)</td><td>Series irregulares de signos vitales, laboratorios, notas</td><td>AUPRC, sensibilidad anticipada, razón alerta-evento</td><td>Resultados prospectivos mixtos; deriva frecuente</td><td><em>Streaming</em> en tiempo real ($&lt;1\text{ s}$ por paciente)</td><td>Fatiga de alertas en baja prevalencia y fuga temporal</td></tr><tr><td>LLMs Multimodales Clínicos (p. ej., Med-PaLM 2)</td><td>Notas clínicas, exámenes médicos, imagenología</td><td>Precisión MedQA, rúbrica de consenso médico, alucinación</td><td>Investigación / documentación ambiental; no diagnóstico autónomo</td><td>Alto ($1$–$10\text{ s}$ por consulta, multi-GPU)</td><td>Adulación (<em>sycophancy</em>), citas inventadas, mala calibración</td></tr><tr><td>AlphaFold2 (Evoformer + IPA)</td><td>Secuencia 1D de aminoácidos + MSA</td><td>TM-score, GDT_TS, RMSD de esqueleto, pLDDT</td><td>Validado experimentalmente en $&gt;200\text{M}$ estructuras</td><td>Minutos por proteína ($O(L^3)$); horas en complejos</td><td>Confórmero estático único; dinámica <em>apo-holo</em> limitada</td></tr><tr><td>AlphaFold3 (Pairformer + Difusión)</td><td>Proteína, ADN/ARN y ligandos moleculares conjuntos</td><td>Interface LDDT, RMSD ligando $&lt;2\text{ \AA}$, DockQ</td><td>Benchmarks experimentales (PoseBusters / CASP)</td><td>Alto (tronco $O(L^3)$ + muestreo iterativo de difusión)</td><td>Estereoquímica alucinada / choques estéricos en colas</td></tr><tr><td>Diseño Generativo de Proteínas / Fármacos (RFdiffusion)</td><td>Restricciones de motivo estructural / bolsillos diana</td><td>Autoconsistencia <em>in silico</em> (scTM), afinidad $K_d$ experimental</td><td>Aciertos preclínicos en laboratorio; fases I/II iniciales</td><td>Muestreo costoso + cuello de botella de síntesis húmeda</td><td>Fracaso clínico por toxicidad ADMET e inmunogenicidad</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Confusión Hospitalaria y Aprendizaje por Atajos (Zech et al., 2018).</strong> Clasificadores profundos de radiografías de tórax entrenados en cohortes multi-institucionales alcanzan frecuentemente $&gt;0.93$ de AUROC interno explotando marcas de agua de equipos portátiles, postura del paciente y cables de UCI en lugar de infiltrados pulmonares. Dado que los equipos portátiles se emplean preferentemente en pacientes críticos de UCI, los metadatos del escáner correlacionan fuertemente con la prevalencia de neumonía, causando caídas catastróficas al evaluar en hospitales ambulatorios externos.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Fuga de Etiquetas y Distorsión Temporal en Modelos de HCE.</strong> En la predicción de sepsis, los registros retrospectivos suelen incluir órdenes de hemocultivo o antibióticos de amplio espectro <em>antes</em> del sello temporal del diagnóstico codificado. Los modelos aprenden inadvertidamente a detectar que el médico ya sospechó sepsis en lugar de anticipar el deterioro fisiológico horas antes, inflando artificialmente el AUROC retrospectivo sin aportar valor proactivo real.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>El Abismo de Desgaste ADMET en Descubrimiento de Fármacos.</strong> Incluso cuando el aprendizaje geométrico diseña un ligando con afinidad nanomolar ($K_d &lt; 10\text{ nM}$) para una diana proteica, más del $90\%$ de los candidatos fracasan en ensayos clínicos humanos debido a Absorción, Distribución, Metabolismo, Excreción y Toxicidad (ADMET), promiscuidad fuera de diana o hipótesis biológicas erróneas. La predicción estructural acelera la identificación inicial ($6$–$18$ meses), pero la complejidad fisiológica humana sigue siendo el cuello de botella dominante.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Ensambles Conformacionales y Emulación de Dinámica Molecular:</strong> Superar las estructuras cristalográficas estáticas mediante generadores de Boltzmann y modelos de <em>flow matching</em> capaces de muestrear la distribución termodinámica de equilibrio de proteínas flexibles y bolsillos alostéricos crípticos.</li>
+<li><strong>Ensayos Clínicos Aleatorizados (ECA) Prospectivos de Colaboración Humano-IA:</strong> Transitar desde comparaciones aisladas de &quot;modelo frente a médico&quot; hacia ECA pragmáticos que midan si la asistencia de IA reduce mortalidad, morbilidad, retraso diagnóstico y agotamiento clínico sin inducir sesgo de automatización.</li>
+<li><strong>Modelos Fundacionales de Célula Virtual:</strong> Integrar secuenciación de ARN unicelular, transcriptómica espacial, proteómica y ensayos de perturbación CRISPR para predecir transiciones de estado celular frente a intervenciones químicas o genéticas novedosas antes del experimento húmedo.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Colapso Bayesiano del PPV y Umbralización Sensible a Costos en Tamizaje Oncológico</h4></div><div class="ia-exercise-body"><p>Un clasificador de IA para tamizaje de una neoplasia rara con prevalencia poblacional real $\pi = 0.002$ ($2$ casos por cada $1{,}000$ pacientes tamizados) alcanza Sensibilidad $\mathrm{Se} = 0.96$ y Especificidad $\mathrm{Sp} = 0.95$.</p>
+<ol>
+<li>Calcule la Razón de Verosimilitud Positiva $\mathrm{LR}^+$ y el Valor Predictivo Positivo exacto $\mathrm{PPV}(\pi)$.</li>
+<li>Manteniendo fija $\mathrm{Se} = 0.96$, ¿qué Especificidad mínima $\mathrm{Sp}_{\min}$ se requiere para garantizar que al menos el $20\%$ de las alertas positivas correspondan a malignidades reales ($\mathrm{PPV} \ge 0.20$)?</li>
+<li>Suponga que omitir un cáncer real conlleva un costo de $C_{\text{FN}} = 50$ unidades de utilidad mientras que una biopsia diagnóstica innecesaria cuesta $C_{\text{FP}} = 1$ unidad. Calcule el umbral probabilístico Bayes-óptimo $p^*$ y el peso correspondiente en Beneficio Neto $\frac{p^*}{1 - p^*}$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Calculamos primero la Razón de Verosimilitud Positiva:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathrm{LR}^+ = \frac{\mathrm{Se}}{1 - \mathrm{Sp}} = \frac{0.96}{1 - 0.95} = \frac{0.96}{0.05} = 19.2.
+$$</div>
+<p>Aplicando el teorema de Bayes para PPV con $\pi = 0.002$ ($1 - \pi = 0.998$):</p>
+<div class="ia-math-block">$$
+\mathrm{PPV} = \frac{0.96 \times 0.002}{0.96 \times 0.002 + 0.05 \times 0.998} = \frac{0.00192}{0.00192 + 0.04990} = \frac{0.00192}{0.05182} \approx 0.03705 \quad (3.71\%).
+$$</div>
+<p>Por consiguiente, más del $96.3\%$ de los pacientes señalados resultan falsos positivos pese a una sensibilidad del $96\%$ y especificidad del $95\%$.</p>
+<ol start="2">
+<li>Para lograr $\mathrm{PPV} \ge 0.20$, las <em>odds</em> posteriores deben cumplir $\frac{\mathrm{PPV}}{1 - \mathrm{PPV}} \ge \frac{0.20}{0.80} = 0.25$. Usando $\mathrm{Odds}_{\text{post}} = \mathrm{LR}^+ \cdot \frac{\pi}{1 - \pi}$:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{0.96}{1 - \mathrm{Sp}_{\min}} \cdot \frac{0.002}{0.998} \ge 0.25 \implies 1 - \mathrm{Sp}_{\min} \le \frac{0.96 \times 0.002}{0.25 \times 0.998} = \frac{0.00192}{0.2495} \approx 0.007695.
+$$</div>
+<p>Por tanto:</p>
+<div class="ia-math-block">$$
+\mathrm{Sp}_{\min} \ge 1 - 0.007695 \approx 0.9923 \quad (99.23\%).
+$$</div>
+<p>Reducir las falsas alarmas a una proporción operativa $4:1$ exige elevar la especificidad de $95\%$ a más de $99.23\%$ (una reducción de $6.5\times$ en la tasa de falsos positivos).</p>
+<ol start="3">
+<li>Para $C_{\text{FN}} = 50$ y $C_{\text{FP}} = 1$, el umbral Bayes-óptimo es:</li>
+</ol>
+<div class="ia-math-block">$$
+p^* = \frac{C_{\text{FP}}}{C_{\text{FP}} + C_{\text{FN}}} = \frac{1}{1 + 50} = \frac{1}{51} \approx 0.0196 \quad (1.96\%).
+$$</div>
+<p>El factor de ponderación en Curva de Decisión es $\frac{p^*}{1 - p^*} = \frac{1}{50} = 0.02$, confirmando que incluso una prueba con $\mathrm{PPV} = 3.71\% &gt; p^*$ aporta Beneficio Neto estrictamente positivo frente a no tratar a nadie, siempre que las probabilidades estén bien calibradas en torno al $2\%$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Demostración de Invarianza en $\mathrm{SE}(3)$ y Sensibilidad a Reflexiones de FAPE</h4></div><div class="ia-exercise-body"><p>Sea un marco local de residuo construido a partir de los átomos del esqueleto $(x_{\mathrm{N}}, x_{\mathrm{C}_\alpha}, x_{\mathrm{C}})$ por ortogonalización de Gram-Schmidt: $e_1 = \widehat{x_{\mathrm{C}} - x_{\mathrm{C}_\alpha}}$, $e_2 = \widehat{(x_{\mathrm{N}} - x_{\mathrm{C}_\alpha})_\perp}$ y $e_3 = e_1 \times e_2$, formando $R = [e_1,\, e_2,\, e_3]$ y traslación $t = x_{\mathrm{C}_\alpha}$.</p>
+<ol>
+<li>Demuestre algebraicamente que aplicar cualquier movimiento rígido propio $(Q, b) \in \mathrm{SE}(3)$ (donde $Q^\top Q = I_3$ y $\det(Q) = +1$) a todas las coordenadas atómicas deja estrictamente invariante la coordenada local $T^{-1} \circ x_j = R^\top (x_j - t)$.</li>
+<li>Muestre qué ocurre con $T^{-1} \circ x_j$ bajo una reflexión impropia $M \in \mathrm{O}(3)$ con $\det(M) = -1$ (por ejemplo, $M = \mathrm{diag}(1, 1, -1)$), probando por qué FAPE detecta errores especulares de quiralidad mientras que las matrices de distancias por pares no lo hacen.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Bajo una transformación rígida global propia $x \mapsto Q x + b$ con $Q \in \mathrm{SO}(3)$:</li>
+</ol>
+<ul>
+<li>Los vectores relativos transforman linealmente: $v'_1 = (Q x_{\mathrm{C}} + b) - (Q x_{\mathrm{C}_\alpha} + b) = Q v_1$ y $v'_2 = Q v_2$.</li>
+<li>Como $Q$ es ortogonal, preserva normas y productos internos, de modo que $e'_1 = Q e_1$ y $e'_2 = Q e_2$.</li>
+<li>Para todo $Q \in \mathrm{SO}(3)$ ($\det(Q) = +1$), el producto vectorial es equivariante: $e'_3 = (Q e_1) \times (Q e_2) = (\det Q)\, Q (e_1 \times e_2) = + Q e_3$.</li>
+<li>Por ende $R' = [Q e_1,\, Q e_2,\, Q e_3] = Q R$ y $t' = Q t + b$.</li>
+<li>Evaluando la coordenada local transformada de cualquier átomo $x_j$:</li>
+</ul>
+<div class="ia-math-block">$$
+(T')^{-1} \circ x'_j = (R')^\top (x'_j - t') = (Q R)^\top \big( Q(x_j - t) \big) = R^\top Q^\top Q (x_j - t) = R^\top (x_j - t) = T^{-1} \circ x_j.
+$$</div>
+<p>Así, cada error alineado $d_{ij}$ y la pérdida FAPE completa son idénticamente invariantes bajo $\mathrm{SE}(3)$.</p>
+<ol start="2">
+<li>Aplicando ahora una reflexión impropia $M \in \mathrm{O}(3)$ con $\det(M) = -1$, siguen cumpliéndose $e'_1 = M e_1$ y $e'_2 = M e_2$, pero el producto vectorial dextrógiro obedece la identidad de pseudovector:</li>
+</ol>
+<div class="ia-math-block">$$
+e'_3 = (M e_1) \times (M e_2) = (\det M)\, M (e_1 \times e_2) = - M e_3.
+$$</div>
+<p>En consecuencia, $R' = M R \, \mathrm{diag}(1, 1, -1)$, y la coordenada local transforma como:</p>
+<div class="ia-math-block">$$
+(T')^{-1} \circ x'_j = \mathrm{diag}(1, 1, -1)\, R^\top M^\top M (x_j - t) = \mathrm{diag}(1, 1, -1)\, (T^{-1} \circ x_j).
+$$</div>
+<p>La tercera coordenada local invierte su signo ($z_{ij} \mapsto -z_{ij}$). Para todo átomo fuera del plano $\mathrm{N}$–$\mathrm{C}_\alpha$–$\mathrm{C}$ ($z_{ij} \neq 0$, como todo carbono $\mathrm{C}_\beta$ de cadena lateral y contactos terciarios), $\| (T')^{-1} \circ x'_j - (T^{\text{true}})^{-1} \circ x^{\text{true}}_j \|_2 = 2 |z_{ij}| &gt; 0$, penalizando el estereoisómero incorrecto. En contraste, las distancias por pares satisfacen $\|M x_i - M x_j\|_2 = \|x_i - x_j\|_2$ y son ciegas a la quiralidad.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Escalamiento Cúbico de la Atención Triangular del Evoformer en Complejos Proteicos</h4></div><div class="ia-exercise-body"><p>En el tronco Evoformer de AlphaFold2, la representación de pares $z \in \mathbb{R}^{L \times L \times c_z}$ tiene ancho de canal $c_z = 128$ (almacenado en <code class="ia-inline-code">bfloat16</code>, $2\text{ bytes}$ por escalar), y cada uno de los $48$ bloques ejecuta Actualizaciones Multiplicativas Triangulares y Autoatención Triangular con complejidad temporal $O(L^3 c_z)$ y memoria de activaciones de pares $O(L^2 c_z)$.</p>
+<ol>
+<li>Calcule la huella de memoria (en megabytes) de un único tensor de pares $z$ en la longitud de recorte de entrenamiento $L_1 = 384$ frente a un complejo anticuerpo-antígeno de longitud $L_2 = 1{,}536$.</li>
+<li>¿En qué factor crecen la memoria del tensor de pares y los FLOPs de Atención Triangular al pasar de $L_1 = 384$ a $L_2 = 1{,}536$, y qué estrategias arquitectónicas hacen viable la inferencia en $L_2 = 1{,}536$ sobre una sola GPU de $80\text{ GB}$?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>La memoria en bytes de un único tensor de pares $z$ es $L^2 \cdot c_z \cdot 2$:</li>
+</ol>
+<ul>
+<li>Para $L_1 = 384$:</li>
+</ul>
+<div class="ia-math-block">$$
+M(L_1) = 384^2 \times 128 \times 2 = 147{,}456 \times 256 = 37{,}748{,}736 \text{ bytes} = 36.0 \text{ MiB}.
+$$</div>
+<ul>
+<li>Para $L_2 = 1{,}536$:</li>
+</ul>
+<div class="ia-math-block">$$
+M(L_2) = 1{,}536^2 \times 128 \times 2 = 2{,}359{,}296 \times 256 = 603{,}979{,}776 \text{ bytes} = 576.0 \text{ MiB}.
+$$</div>
+<p>(Durante el entrenamiento sin <em>checkpointing</em> a través de $48$ bloques con matrices intermedias de atención de forma $(H, L, L, L)$, la memoria pico de activaciones crece mucho más allá de un solo tensor).</p>
+<ol start="2">
+<li>Dado que $L_2 / L_1 = 1{,}536 / 384 = 4$:</li>
+</ol>
+<ul>
+<li>La memoria de la representación de pares escala cuadráticamente: $4^2 = 16\times$.</li>
+<li>Los FLOPs de Atención Triangular y Actualizaciones Multiplicativas escalan cúbicamente: $4^3 = 64\times$.</li>
+</ul>
+<p>En inferencia (sin grafo de retropropagación), la ejecución en una GPU de $80\text{ GB}$ se logra mediante **sub-loteo (<em>chunking</em>)** a lo largo del eje exterior de residuos de la Atención Triangular (procesando bloques de tamaño $B_{\text{chunk}} \ll L$ secuencialmente para reducir los <em>logits</em> temporales de $O(L^3)$ a $O(B_{\text{chunk}} L^2)$), <em>kernels</em> fusionados tipo FlashAttention y multiplicaciones en baja precisión (<code class="ia-inline-code">bf16</code>/<code class="ia-inline-code">fp8</code>).</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Shortliffe, E. H. (1976).</strong> <em>Computer-Based Medical Consultations: MYCIN.</em> Elsevier, New York. Documenta el sistema pionero basado en reglas para diagnosticar infecciones bacterianas en sangre y recomendar terapia antimicrobiana mediante factores de certeza heurísticos. Referencia histórica esencial que ilustra por qué la utilidad clínica exige calibración e integración de flujos de trabajo, no solo exactitud aislada.</li>
+<li><strong>Vickers, A. J., &amp; Elkin, E. B. (2006).</strong> <em>Decision Curve Analysis: A Novel Method for Evaluating Prediction Models.</em> Medical Decision Making, 26(6), 565–574. Introduce el Beneficio Neto a lo largo de probabilidades umbral clínicamente significativas para evaluar modelos diagnósticos ponderando verdaderos positivos frente a falsos positivos. Herramienta estadística indispensable que conecta métricas abstractas como AUC con decisiones reales junto al paciente.</li>
+<li><strong>Gulshan, V., Peng, L., Coram, M., Stumpe, M. C., Wu, D., Narayanaswamy, A., et al. (2016).</strong> <em>Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs.</em> JAMA, 316(22), 2402–2410. Demuestra alta sensibilidad y especificidad para retinopatía diabética referible mediante ensambles convolucionales profundos validados contra paneles de oftalmólogos certificados. Estudio emblemático de imagen médica que impulsó las primeras autorizaciones de IA diagnóstica autónoma.</li>
+<li><strong>Esteva, A., Kuprel, B., Novoa, R. A., Ko, J., Swetter, S. M., Blau, H. M., &amp; Thrun, S. (2017).</strong> <em>Dermatologist-Level Classification of Skin Cancer with Deep Neural Networks.</em> Nature, 542(7639), 115–118. Entrena una CNN profunda de extremo a extremo sobre 129,450 imágenes clínicas de lesiones cutáneas abarcando 2,032 enfermedades, igualando a 21 dermatólogos certificados en carcinoma queratinocítico y melanoma confirmados por biopsia. Prueba de concepto seminal para la visión médica profunda de extremo a extremo.</li>
+<li><strong>Zech, J. R., Badgeley, M. A., Liu, M., Costa, A. B., Titano, J. J., &amp; Oermann, E. K. (2018).</strong> <em>Variable Generalization Performance of a Deep Learning Model to Detect Pneumonia in Chest Radiographs: A Cross-Sectional Study.</em> PLOS Medicine, 15(11), e1002683. Expone degradaciones severas en validación externa entre sistemas hospitalarios causadas por aprendizaje de atajos sobre marcadores de escáneres portátiles y prevalencias locales. Lectura preventiva obligada sobre confusores, desplazamiento de dominio y validación multicéntrica.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="arquitecturas-modernas-sistemas-clinicos-y-fisicos">Arquitecturas Modernas, Sistemas Clínicos y Físicos</h3>
+<ol class="ia-references-list" start="6">
+<li><strong>Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019).</strong> <em>Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations.</em> Science, 366(6464), 447–453. Demuestra que un algoritmo de gestión de riesgo sanitario ampliamente desplegado exhibía sesgo racial severo al usar el gasto sanitario como variable sustituta de la necesidad clínica real. Evidencia empírica definitiva sobre el sesgo por selección de etiquetas en aprendizaje automático clínico.</li>
+<li><strong>Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., et al. (2021).</strong> <em>Highly Accurate Protein Structure Prediction with AlphaFold.</em> Nature, 596(7873), 583–589. Resuelve el problema del plegamiento proteico con precisión atómica combinando la arquitectura de atención <em>Evoformer</em> con <em>Invariant Point Attention</em> equivariante bajo $\mathrm{SE}(3)$. Hito histórico que transformó la biología estructural y el diseño de fármacos guiado por estructura.</li>
+<li><strong>Rajpurkar, P., Chen, E., Banerjee, O., &amp; Topol, E. J. (2022).</strong> <em>AI in Health and Medicine.</em> Nature Medicine, 28(1), 31–38. Sintetiza avances y cuellos de botella de despliegue en imagenología médica, historias clínicas electrónicas, genómica y colaboración clínico-IA. Hoja de ruta concisa y rigurosa que conecta innovaciones algorítmicas con validación clínica prospectiva.</li>
+<li><strong>Singhal, K., Azizi, S., Tu, T., Mahdavi, S. S., Wei, J., Chung, H. W., et al. (2023).</strong> <em>Large Language Models Encode Clinical Knowledge.</em> Nature, 620(7972), 172–180. Introduce MultiMedQA y Med-PaLM, evaluando sistemáticamente LLMs médicos junto con clínicos en consenso científico, razonamiento, comprensión y daño potencial. Establece rúbricas rigurosas de evaluación clínica más allá de los exámenes de opción múltiple.</li>
+<li><strong>Abramson, J., Adler, J., Dunger, J., Evans, R., Green, T., Pritzel, A., et al. (2024).</strong> <em>Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3.</em> Nature, 630(8016), 493–500. Sustituye los marcos estructurales equivariantes por un tronco <em>Pairformer</em> y un módulo de difusión atómica completa para predecir conjuntamente complejos de proteínas, ADN, ARN, ligandos pequeños e iones. Abre el modelado generativo unificado en química terapéutica y biología molecular.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-revisiones-y-estandares">Libros de Texto, Revisiones y Estándares</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Topol, E. J. (2019).</strong> <em>Deep Medicine: How Artificial Intelligence Can Make Healthcare Human Again.</em> Basic Books, New York. Sintetiza evidencia clínica en radiología, patología, cardiología y medicina digital analizando cómo la automatización bien validada puede devolver tiempo a la relación médico-paciente. Perspectiva ampliamente documentada sobre traslación clínica y gobernanza.</li>
+<li><strong>Liu, X., Rivera, S. C., Moher, D., Calvert, M. J., Denniston, A. K., &amp; SPIRIT-AI and CONSORT-AI Working Group (2020).</strong> <em>Reporting Guidelines for Clinical Trial Reports for Interventions Involving Artificial Intelligence: The CONSORT-AI Extension.</em> Nature Medicine, 26(9), 1364–1374. Establece estándares obligatorios de reporte para ensayos clínicos aleatorizados con intervenciones de IA, cubriendo manejo de datos de entrada, interacción humano-IA y análisis de errores. Lista de verificación esencial para diseñar y auditar ensayos clínicos con IA.</li>
+<li><strong>Collins, G. S., Moons, K. G. M., Dhiman, P., Riley, R. D., Beam, A. L., Van Calster, B., et al. (2024).</strong> <em>TRIPOD+AI Statement: Updated Guidance for Reporting Clinical Prediction Models That Use Regression or Machine Learning Methods.</em> BMJ, 385, e078378. Define la guía de reporte de 27 ítems para modelos clínicos diagnósticos y pronósticos de regresión o aprendizaje automático, enfatizando calibración, validación externa, equidad y reproducibilidad. Estándar de referencia para publicaciones clínicas revisadas por pares.</li>
+<li><strong>U.S. Food and Drug Administration (FDA) (2024).</strong> <em>Marketing Submission Recommendations for a Predetermined Change Control Plan for Artificial Intelligence-Enabled Device Software Functions.</em> Center for Devices and Radiological Health (CDRH), Final Guidance. Define la vía regulatoria que permite a fabricantes de <em>Software as a Medical Device</em> (SaMD) especificar de antemano protocolos seguros de reentrenamiento poscomercialización, límites de validación y análisis de impacto. Estándar regulatorio central para el ciclo de vida de IA clínica adaptativa.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="ia-en-medicina-salud" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/ia-en-codigo-desarrollo.html" class="btn-editorial primary">Siguiente: Lección 25 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_ia_en_medicina_salud,
+  author       = {{Ruichis Lab}},
+  title        = {{IA en Medicina, Diagnóstico y Fármacos}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/ia-en-medicina-salud.html)},
+  note         = {Lección 24 (RL-406)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). IA en Medicina, Diagnóstico y Fármacos [Lección 24, RL-406]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/ia-en-medicina-salud.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/vision-computacional.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
+          <div><strong>Visión Computacional: De CNNs a ViT y YOLO</strong><span>RL-205 - 14–17 min</span></div>
+        </a>
+                <a href="/cursos/etica-privacidad-regulacion.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3.5v17"/><path d="M6.5 20.5h11"/><path d="M4.5 7.5h15"/><path d="M6 7.5l-2.5 6h5L6 7.5Z"/><path d="M18 7.5l-2.5 6h5L18 7.5Z"/></svg></span>
+          <div><strong>Ética, Privacidad y Leyes de IA (EU AI Act)</strong><span>RL-105 - 13–16 min</span></div>
+        </a>
+                <a href="/cursos/evaluacion-benchmarks.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg></span>
+          <div><strong>Cómo Se Evalúa la IA y Qué Miden los Tests</strong><span>RL-505 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/robotica-ia-fisica.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 23</span><strong>Robótica Inteligente e IA Física</strong></a>
+                <a href="/cursos/ia-en-codigo-desarrollo.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 25 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>IA para Programación y Software</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

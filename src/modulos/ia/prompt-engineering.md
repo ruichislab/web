@@ -1,8 +1,42 @@
 # Ingeniería de Prompts y Razonamiento en Tiempo de Inferencia
 
-La ingeniería de prompts y el razonamiento en tiempo de inferencia constituyen la disciplina dedicada a dirigir modelos de lenguaje autorregresivos preentrenados sin modificar sus parámetros $\theta$. En lugar de depender de actualizaciones por gradiente sobre conjuntos de datos curados, estos métodos moldean la distribución condicionada $P_\theta(y \mid x)$ mediante demostraciones estructuradas en contexto, trayectorias latentes de razonamiento (*Chain-of-Thought*), gramáticas formales restringidas y búsqueda guiada por verificadores bajo un presupuesto de cómputo en inferencia. Avances teóricos y empíricos recientes demuestran que asignar cómputo de forma dinámica durante la decodificación modifica tanto la complejidad de circuitos efectiva de las arquitecturas Transformer como la frontera óptima entre el tamaño del modelo y la profundidad del razonamiento.
+¿Alguna vez le pediste ayuda a un asistente de IA y recibiste una respuesta genérica y poco útil, mientras otra persona le hace una pregunta ligeramente mejor a la misma herramienta y obtiene resultados sorprendentes? La diferencia es la **ingeniería de prompts**: la habilidad práctica de comunicarte con claridad con la IA para que entienda tu meta, adopte el tono adecuado y resuelva problemas complejos con cuidado. Esta lección comienza con hábitos sencillos y sin matemáticas que cualquiera puede aplicar hoy mismo, y avanza progresivamente hasta la teoría formal, los algoritmos de razonamiento y las técnicas de investigación que llevan a los modelos modernos al límite.
 
 > **Idea clave:** Un Transformer de profundidad fija asigna una cantidad constante de cómputo secuencial por cada token emitido. Generar tokens explícitos de razonamiento intermedio externaliza la memoria de trabajo hacia la caché de claves y valores (KV cache), elevando redes neuronales de profundidad acotada desde circuitos de umbral de profundidad constante ($\mathsf{TC}^0$) hasta cómputo secuencial polinomialmente acotado.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Imagina que contratas a un **practicante brillante en su primer día de oficina**. Esta persona ha leído millones de libros, domina decenas de idiomas y escribe a toda velocidad, pero todavía no te conoce, no sabe quiénes son tus clientes y no puede leerte la mente.
+
+Si pasas frente a su escritorio y dices al vuelo *"Escríbeme un informe para el viernes"*, recibirás un documento genérico y algo desenfocado. No porque el practicante sea incapaz, sino porque tus instrucciones omitieron todo lo importante. Ahora imagina que le entregas una guía breve: para quién es el informe, qué tono debe usar, dos ejemplos de informes pasados que te gustaron y una indicación clara: *"Primero ordena los datos clave, verifica las cifras y recién después redacta el resumen final."* De pronto, exactamente el mismo practicante entrega un trabajo que parece hecho por un colega con años de experiencia.
+
+En eso consiste realmente la ingeniería de prompts. No estás reprogramando ni entrenando de nuevo a la IA. Simplemente estás guiando lo que ya sabe mediante contexto claro, ejemplos concretos y espacio para pensar un problema paso a paso.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Define el rol, la meta y el formato:** Dile al asistente a quién está ayudando, qué resultado buscas y cómo debe entregarlo (por ejemplo, una lista de cinco puntos, un correo breve de tres frases o una tabla comparativa). Unos límites claros eliminan de inmediato el relleno vago.
+2. **Muestra uno o dos ejemplos en lugar de solo describir:** Las personas aprenden mucho más rápido con ejemplos, y los asistentes de IA también. Incluir una pequeña muestra del estilo o la estructura exacta que prefieres alinea al asistente con mucha más precisión que un párrafo largo lleno de adjetivos abstractos.
+3. **Pídele pensar paso a paso en tareas difíciles:** Cuando una consulta implica planificación, lógica o varias piezas a la vez, pedirle a la IA que desarrolle su razonamiento paso a paso equivale a darle una hoja de borrador. Resolver cada etapa en orden evita respuestas apresuradas y hace que cualquier error sea fácil de detectar.
+
+### Ejemplo de la Vida Real
+
+Supón que tienes una entrevista de trabajo importante la próxima semana y quieres practicar con un asistente de IA. Si escribes *"Ayúdame a prepararme para una entrevista"*, probablemente recibirás la misma lista genérica de diez consejos que aparece en cualquier página web.
+
+En cambio, prueba un prompt estructurado: *"Actúa como una gerente de contratación amable que me entrevista para un puesto de líder de operaciones con clientes en una empresa mediana de software. Hazme una pregunta realista a la vez, espera mi respuesta y luego dame dos cosas: un punto fuerte de lo que dije y una forma concreta de mejorarlo. Antes de tu primera pregunta, dime las tres habilidades que vas a evaluar."* En segundos, el asistente pasa de ser un buscador genérico a convertirse en un entrenador personalizado, usando exactamente el mismo modelo, solo mejor guiado.
+
+### Lo Que Acabas de Aprender
+
+- **Las instrucciones claras desbloquean capacidad real:** Un buen prompt no modifica el modelo; simplemente orienta su conocimiento hacia lo que necesitas.
+- **Los ejemplos superan a las descripciones vagas:** Añadir una o dos muestras breves de tu formato o tono preferido mejora drásticamente la calidad y consistencia.
+- **Pensar paso a paso funciona como una hoja de borrador:** Darle espacio al asistente para dividir un problema complejo en partes pequeñas produce respuestas mucho más fiables que exigir una solución instantánea en una sola línea.
+
+:::quickcheck Cómo Arreglar una Petición Vaga
+Carlos quiere que un asistente de IA le ayude a ahorrar dinero cada mes, así que escribe: "Arregla mi presupuesto". El asistente le responde con consejos genéricos como "prepara café en casa" y "cancela suscripciones". ¿Qué dos detalles podría añadir Carlos para obtener un plan realmente útil?
+:::answer
+Podría compartir su contexto real (sus ingresos mensuales, gastos fijos y meta de ahorro) y especificar el formato que desea (por ejemplo: "Organiza un presupuesto mensual realista en cinco categorías y dame tres pasos concretos para revisar primero mis mayores gastos variables"). Dar contexto real y un formato claro sustituye de inmediato los consejos genéricos por un plan a medida.
+:::
 
 ---
 
@@ -350,15 +384,50 @@ Compartir el prefijo libera más de 10 GB de HBM en una sola consulta, ampliando
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei, D. (2020). Language Models are Few-Shot Learners. *Advances in Neural Information Processing Systems (NeurIPS)*, 33, 1877–1901. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)
-2. Xie, S. M., Raghunathan, A., Liang, P., & Ma, T. (2022). An Explanation of In-context Learning as Implicit Bayesian Inference. *International Conference on Learning Representations (ICLR)*.
-3. Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 24824–24837. [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
-4. Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2022). Large Language Models are Zero-Shot Reasoners. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 22199–22213.
-5. Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., & Zhou, D. (2023). Self-Consistency Improves Chain of Thought Reasoning in Language Models. *International Conference on Learning Representations (ICLR)*.
-6. Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., & Narasimhan, K. (2023). Tree of Thoughts: Deliberate Problem Solving with Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 36. [arXiv:2305.10601](https://arxiv.org/abs/2305.10601)
-7. Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., & Cobbe, K. (2024). Let's Verify Step by Step. *International Conference on Learning Representations (ICLR)*.
-8. Feng, G., Zhang, B., Gu, Y., Ye, H., He, D., & Wang, L. (2023). Towards Revealing the Mystery behind Chain of Thought: A Theoretical Perspective. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
-9. Snell, C., Lee, J., Xu, K., & Kumar, A. (2024). Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters. *Preprint / ICLR 2025*.
-10. Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
+### Obras Fundacionales y Artículos Seminales
+
+1. **Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S., Radford, A., Sutskever, I., & Amodei, D. (2020).** *Language Models are Few-Shot Learners.* Advances in Neural Information Processing Systems (NeurIPS), 33, 1877–1901. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165).
+   Demuestra que escalar modelos autorregresivos a 175 mil millones de parámetros habilita el aprendizaje en contexto (*in-context learning*) sin actualizar pesos mediante ejemplos en el prompt. Constituye el punto de partida empírico de la ingeniería de prompts moderna como interfaz programable.
+
+2. **Xie, S. M., Raghunathan, A., Liang, P., & Ma, T. (2022).** *An Explanation of In-context Learning as Implicit Bayesian Inference.* International Conference on Learning Representations (ICLR).
+   Formaliza el aprendizaje en contexto como inferencia bayesiana implícita donde el modelo infiere un concepto latente compartido a partir de las demostraciones del prompt, incluso bajo desajuste de distribución. Es lectura clave para comprender por qué la coherencia estructural de los ejemplos gobierna la precisión final.
+
+3. **Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022).** *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 35, 24824–24837. [arXiv:2201.11903](https://arxiv.org/abs/2201.11903).
+   Muestra que incluir trazas intermedias de razonamiento en demostraciones *few-shot* desbloquea saltos drásticos en aritmética, sentido común y razonamiento simbólico en modelos de gran escala. Sienta las bases directas de todo el paradigma de razonamiento explícito en tiempo de inferencia.
+
+4. **Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2022).** *Large Language Models are Zero-Shot Reasoners.* Advances in Neural Information Processing Systems (NeurIPS), 35, 22199–22213.
+   Revela que una sola instrucción desencadenante (*«Let's think step by step»*) basta para inducir razonamiento multipaso sin ejemplos previos en un amplio conjunto de tareas lógicas. Demuestra la sensibilidad del espacio latente de los LLMs frente a pistas mínimas de estructuración cognitiva.
+
+### Arquitecturas Modernas, Estudios Empíricos y Sistemas
+
+5. **Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., & Zhou, D. (2023).** *Self-Consistency Improves Chain of Thought Reasoning in Language Models.* International Conference on Learning Representations (ICLR).
+   Sustituye la decodificación voraz por muestreo diverso de múltiples cadenas de pensamiento seguido de agregación por mayoría sobre la respuesta final. Prueba que marginalizar sobre múltiples trayectorias de razonamiento reduce drásticamente la varianza en problemas matemáticos y lógicos.
+
+6. **Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2023).** *ReAct: Synergizing Reasoning and Acting in Language Models.* International Conference on Learning Representations (ICLR).
+   Integra trazas de razonamiento en lenguaje natural con llamadas iterativas a herramientas y fuentes externas en un bucle unificado. Es la referencia fundacional de los agentes basados en LLMs que mitigan alucinaciones verificando hechos durante la deducción.
+
+7. **Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., & Narasimhan, K. (2023).** *Tree of Thoughts: Deliberate Problem Solving with Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 36. [arXiv:2305.10601](https://arxiv.org/abs/2305.10601).
+   Generaliza la cadena lineal de pensamiento a una búsqueda deliberada en árbol (BFS/DFS) con autoevaluación de estados intermedios y retroceso (*backtracking*). Demuestra cómo combinar modelos generativos con algoritmos clásicos de búsqueda para resolver problemas combinatorios de planificación.
+
+8. **Feng, G., Zhang, B., Gu, Y., Ye, H., He, D., & Wang, L. (2023).** *Towards Revealing the Mystery behind Chain of Thought: A Theoretical Perspective.* Advances in Neural Information Processing Systems (NeurIPS), 36.
+   Prueba mediante teoría de circuitos que los Transformers de profundidad acotada no pueden resolver aritmética general ni programación dinámica en una sola pasada, pero sí logran hacerlo al emitir tokens intermedios paso a paso. Aporta la justificación matemática rigurosa de por qué la cadena de pensamiento amplía la clase de complejidad expresiva.
+
+9. **Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., & Cobbe, K. (2024).** *Let's Verify Step by Step.* International Conference on Learning Representations (ICLR).
+   Compara modelos de recompensa por resultado (ORM) frente a modelos de recompensa por proceso (PRM) en matemáticas competitivas, evidenciando la superioridad de supervisar cada paso intermedio. Constituye un pilar técnico para la búsqueda guiada por verificadores en sistemas de razonamiento de frontera.
+
+10. **Snell, C., Lee, J., Xu, K., & Kumar, A. (2025).** *Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters.* International Conference on Learning Representations (ICLR).
+    Analiza leyes óptimas de asignación de cómputo en tiempo de prueba mediante búsqueda dirigida por verificadores y revisión iterativa condicionada a la dificultad del problema. Muestra cuándo un modelo más pequeño con presupuesto optimizado de inferencia supera a uno mucho mayor en una sola pasada.
+
+### Libros de Texto, Revisiones y Estándares Técnicos
+
+11. **Liu, P., Yuan, W., Fu, J., Jiang, Z., Hayashi, H., & Neubig, G. (2023).** *Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing.* ACM Computing Surveys, 55(9), Article 195, 1–35.
+    Ofrece la taxonomía académica más sistemática del paradigma basado en prompts, cubriendo ingeniería de plantillas, prompts continuos, verbalizadores y aprendizaje multitarea. Es lectura imprescindible para situar las técnicas prácticas dentro de una tipología formal de PLN.
+
+12. **Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023).** *Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting.* Advances in Neural Information Processing Systems (NeurIPS), 36.
+    Demuestra empíricamente que las explicaciones en cadena de pensamiento pueden racionalizar *a posteriori* sesgos ocultos en el prompt sin reflejar los factores causales reales de la predicción. Es una advertencia crítica para no confundir trazas plausibles de texto con interpretabilidad fiel o auditoría segura.
+
+13. **Qiao, S., Ou, Y., Zhang, N., Chen, X., Yao, Y., Deng, S., Tan, C., Huang, F., & Chen, H. (2023).** *Reasoning with Language Model Prompting: A Survey.* Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL), pp. 5368–5393.
+    Sintetiza el panorama completo de estrategias de elicitación de razonamiento, descomposición de problemas, verificación externa y conjuntos de referencia evaluativos. Proporciona una guía estructurada para comparar métodos según el tipo de razonamiento (matemático, lógico, simbólico y de sentido común).
+

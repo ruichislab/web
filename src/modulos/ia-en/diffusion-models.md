@@ -1,8 +1,38 @@
 # Diffusion Models, Score-Based SDEs, and Flow Matching
 
-Diffusion and flow-based generative models synthesize complex, high-dimensional signals—photorealistic images, video sequences, audio waveforms, and 3D molecular structures—by learning to reverse a gradual transport process between a tractable prior distribution $\mathcal{N}(\mathbf{0}, \mathbf{I})$ and an empirical data distribution $p_{\text{data}}(\mathbf{x})$. Whereas Generative Adversarial Networks (GANs) suffer from unstable minimax dynamics and mode collapse, and standard normalizing flows impose restrictive invertibility constraints on layer Jacobians, diffusion and flow-matching models optimize simple, convex-like regression objectives over neural vector fields while achieving state-of-the-art sample fidelity and full mode coverage.
+How does an artificial intelligence paint a breathtaking photograph, compose a realistic soundtrack, or sketch a never-before-seen molecule just from a short sentence you type? Modern diffusion and flow-based models pull off this magic by learning how to turn pure, meaningless static into sharp, detailed creations one gentle step at a time. In this lesson, we start with simple, everyday intuition—zero equations needed—before climbing step by step into the full graduate-level mathematics of denoising diffusion, score-based stochastic differential equations, latent Transformers, and optimal-transport flow matching.
 
 > **Key Insight:** Denoising diffusion, score-based stochastic differential equations, and optimal-transport flow matching are mathematically unified instances of continuous-time measure transport: a neural network learns either the Stein score $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$ or the marginal velocity field $v_t(\mathbf{x})$ whose differential equation deterministically or stochastically maps Gaussian noise onto the data manifold.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+Imagine turning on an old television with no signal. The screen is filled with flickering black-and-white snow—pure random static. Now imagine a master sculptor staring at that wall of static and gently wiping away tiny specks of snow, bit by bit. First, vague shapes appear: a warm sky, the curve of a hill. A few passes later, sharper outlines emerge: pine trees, a wooden cabin, glowing windows. By the final pass, every trace of static is gone, leaving behind a crisp, lifelike photograph that never existed before.
+
+That is the core secret behind **diffusion models**—the engines powering tools like Midjourney, Stable Diffusion, and Flux. Instead of trying to paint a complex masterpiece in one giant, risky leap, a diffusion model breaks creation into dozens of tiny, manageable cleanup steps. And even better, it learns how to clean up static by watching the exact opposite process first: taking real pictures and slowly burying them under snow until nothing recognizable remains.
+
+### How It Works in 3 Simple Steps
+
+1. **Practice ruining pictures on purpose (Forward Noising):** During training, the AI takes millions of real images—say, a golden retriever on a beach—and sprinkles a little bit of random static on top, then a little more, and a little more, until the photo turns into total television snow. Because the AI sees every stage of the mess, it knows exactly what static was added at each moment.
+2. **Learn to be an expert cleanup artist (Reverse Denoising):** Next, the AI practices the reverse game. We hand it a messy, half-fuzzy photo and ask: "Which specks here are just random static, and how do we nudge the picture back toward clarity?" After practicing millions of times alongside text descriptions, the model becomes astonishingly good at spotting static and steering blurred shapes into recognizable fur, waves, and sunlight.
+3. **Create from thin air using your words (Guided Generation):** When you type a prompt like "an astronaut riding a horse on Mars," we start the AI with a brand-new screen of pure random static. Step by step, the AI removes what looks like static while gently nudging the emerging shapes to match your description. Newer upgrades called **flow matching** even teach the AI to take a straight, direct highway from static to final picture—making generation dramatically faster without losing quality.
+
+### Real-Life Everyday Example
+
+Think about restoring an old, water-damaged family photograph, or cleaning fog off a bathroom mirror after a hot shower. You do not instantly guess every eyelash in one stroke. At first, wiping away a layer of fog reveals only the rough outline of a face. Another wipe brings out the eyes and hair. A final gentle polish makes every fine detail crystal clear. When you generate a poster for a school event or an illustration for a blog post with an AI image generator, the system is performing that exact fog-wiping loop dozens of times in just a few seconds—guided by your words so the face in the mirror matches whatever scene you imagined.
+
+### What You Just Learned
+
+- **Creation is cleanup in reverse:** Diffusion models learn to make brand-new images by practicing how to remove random static one small step at a time.
+- **Small steps beat one giant guess:** Splitting a hard artistic task into many tiny refinements avoids blurry, distorted results and keeps details razor-sharp.
+- **Text acts like a compass:** Your written prompt gently steers each cleanup step so the emerging image matches your idea instead of turning into a random picture.
+
+:::quickcheck Why clean static in many tiny steps instead of one big jump?
+Suppose you ask an AI image generator to turn a screen full of pure random snow into a detailed city skyline. Why does the model get dramatically sharper, more realistic results by cleaning up the static over 20 to 50 gradual steps instead of trying to guess the finished skyscraper photo in a single leap?
+:::answer
+Guessing an entire detailed scene from pure static in one shot is overwhelmingly ambiguous—there are millions of equally plausible cities, so a single guess tends to average them together into a muddy blur. By working in small steps, each round only has to solve a tiny, easy cleanup problem: first rough sky and horizon, then building silhouettes, then windows and streetlights. Every step locks in consistent choices so the final picture stays crisp and coherent.
+:::
 
 ---
 
@@ -326,13 +356,26 @@ A Diffusion Transformer (DiT) uses patch size $P = 2$ and hidden dimension $D = 
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. **Sohl-Dickstein, J., Weiss, E., Maheswaranathan, N., & Ganguli, S.** (2015). Deep unsupervised learning using nonequilibrium thermodynamics. *International Conference on Machine Learning (ICML)*, PMLR 37, 2256–2265.
-2. **Ho, J., Jain, A., & Abbeel, P.** (2020). Denoising diffusion probabilistic models. *Advances in Neural Information Processing Systems (NeurIPS)*, 33, 6840–6851. [arXiv:2006.11239](https://arxiv.org/abs/2006.11239).
-3. **Song, Y., Sohl-Dickstein, J., Kingma, D. P., Kumar, A., Ermon, S., & Poole, B.** (2021). Score-based generative modeling through stochastic differential equations. *International Conference on Learning Representations (ICLR)*.
-4. **Ho, J., & Salimans, T.** (2022). Classifier-free diffusion guidance. *NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications*.
-5. **Rombach, R., Blattmann, A., Lorenz, D., Esser, P., & Ommer, B.** (2022). High-resolution image synthesis with latent diffusion models. *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 10684–10695. [arXiv:2112.10752](https://arxiv.org/abs/2112.10752).
-6. **Peebles, W., & Xie, S.** (2023). Scalable diffusion models with transformers. *IEEE/CVF International Conference on Computer Vision (ICCV)*, 4195–4205.
-7. **Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M., & Le, M.** (2023). Flow matching for generative modeling. *International Conference on Learning Representations (ICLR)*.
-8. **Esser, P., Kulal, S., Blattmann, A., Entezari, R., Müller, J., Saini, H., ... & Rombach, R.** (2024). Scaling rectified flow transformers for high-resolution image synthesis. *International Conference on Machine Learning (ICML)*.
+### Foundational & Seminal Works
+
+1. **Vincent, P. (2011).** *A Connection Between Score Matching and Denoising Autoencoders.* Neural Computation, 23(7), 1661–1674. Proves that minimizing the denoising autoencoder objective is mathematically equivalent to matching the Stein score of a Parzen-smoothed data distribution. Essential theoretical bridge linking denoising neural networks to modern score-based generative modeling.
+2. **Sohl-Dickstein, J., Weiss, E. A., Maheswaranathan, N., & Ganguli, S. (2015).** *Deep Unsupervised Learning Using Nonequilibrium Thermodynamics.* Proceedings of the 32nd International Conference on Machine Learning (ICML), PMLR 37, 2256–2265. Introduces the forward-diffusion and learned reverse-denoising framework inspired by nonequilibrium statistical physics, deriving the variational lower bound on data log-likelihood. Required reading for the original thermodynamic formulation of diffusion probabilistic models.
+3. **Song, Y., & Ermon, S. (2019).** *Generative Modeling by Estimating Gradients of the Data Distribution.* Advances in Neural Information Processing Systems (NeurIPS), 32, 11895–11907. Proposes Noise Conditional Score Networks (NCSN) trained via multi-scale denoising score matching and sampled via annealed Langevin dynamics, overcoming score estimation collapse in low-density regions. Key paper uniting density-gradient estimation with iterative generative sampling.
+4. **Ho, J., Jain, A., & Abbeel, P. (2020).** *Denoising Diffusion Probabilistic Models.* Advances in Neural Information Processing Systems (NeurIPS), 33, 6840–6851, [arXiv:2006.11239](https://arxiv.org/abs/2006.11239). Introduces the simplified $\epsilon$-prediction objective (a reweighted ELBO) and demonstrates high-fidelity image synthesis competitive with GANs. Indispensable reference for discrete-time DDPM parameterization and variance schedule design.
+5. **Song, Y., Sohl-Dickstein, J., Kingma, D. P., Kumar, A., Ermon, S., & Poole, B. (2021).** *Score-Based Generative Modeling through Stochastic Differential Equations.* International Conference on Learning Representations (ICLR), [arXiv:2011.13456](https://arxiv.org/abs/2011.13456). Unifies DDPM and NCSN as discretizations of continuous-time forward/reverse SDEs and introduces the Probability Flow ODE for exact log-likelihood evaluation and deterministic sampling. Cornerstone mathematical reference for continuous-time diffusion theory.
+
+### Modern Architectures, Clinical & Physical Systems
+
+6. **Ho, J., & Salimans, T. (2022).** *Classifier-Free Diffusion Guidance.* NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications. Replaces external classifier gradients with joint conditional/unconditional training via label dropout, enabling tunable fidelity-versus-diversity trade-offs at inference. Standard conditioning mechanism across modern text-to-image, audio, and video diffusion models.
+7. **Rombach, R., Blattmann, A., Lorenz, D., Esser, P., & Ommer, B. (2022).** *High-Resolution Image Synthesis with Latent Diffusion Models.* Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 10684–10695, [arXiv:2112.10752](https://arxiv.org/abs/2112.10752). Moves diffusion from pixel space into a perceptually compressed autoencoder latent space with cross-attention conditioning, drastically lowering compute while preserving visual fidelity. Forms the architectural blueprint of Stable Diffusion and modern latent visual generators.
+8. **Peebles, W., & Xie, S. (2023).** *Scalable Diffusion Models with Transformers.* Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 4195–4205, [arXiv:2212.09748](https://arxiv.org/abs/2212.09748). Replaces convolutional U-Nets with patchified Vision Transformers conditioned via adaptive layer normalization (`adaLN-Zero`), establishing clean scaling laws between Gflops and FID. Foundational backbone for frontier image and video diffusion systems.
+9. **Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M., & Le, M. (2023).** *Flow Matching for Generative Modeling.* International Conference on Learning Representations (ICLR), [arXiv:2210.02747](https://arxiv.org/abs/2210.02747). Formulates simulation-free training of Continuous Normalizing Flows by regressing vector fields along conditional optimal-transport probability paths. Yields straighter sampling trajectories requiring fewer function evaluations than curved VP-SDE paths.
+10. **Esser, P., Kulal, S., Blattmann, A., Entezari, R., Müller, J., Saini, H., et al. (2024).** *Scaling Rectified Flow Transformers for High-Resolution Image Synthesis.* Proceedings of the 41st International Conference on Machine Learning (ICML), PMLR 235. Combines rectified flow training, logit-normal timestep sampling, and a Multimodal Diffusion Transformer (MMDiT) with separate modality weights for text and image tokens. Demonstrates state-of-the-art typography, prompt adherence, and scaling behavior in Stable Diffusion 3.
+
+### Textbooks, Surveys & Regulatory Standards
+
+11. **Karras, T., Aittala, M., Aila, T., & Laine, S. (2022).** *Elucidating the Design Space of Diffusion-Based Generative Models (EDM).* Advances in Neural Information Processing Systems (NeurIPS), 35, 26565–26577, [arXiv:2206.00364](https://arxiv.org/abs/2206.00364). Disentangles preconditioning, noise schedules, loss weighting, and second-order Heun ODE solvers into a modular engineering taxonomy. Serves as the definitive practical design guide for high-efficiency diffusion training and sampling.
+12. **Carlini, N., Hayes, J., Nasr, M., Jagielski, M., Sehwag, V., Tramèr, F., Balle, B., Ippolito, D., & Wallace, E. (2023).** *Extracting Training Data from Diffusion Models.* 32nd USENIX Security Symposium, 5253–5270. Demonstrates that large-scale diffusion models memorize and can verbatim reproduce duplicated training images under targeted prompting, raising privacy and copyright risks. Essential reading for auditing memorization, deduplication, and responsible deployment.
+13. **Yang, L., Zhang, Z., Song, Y., Hong, S., Xu, R., Zhao, Y., Zhang, W., Cui, B., & Yang, M.-H. (2023).** *Diffusion Models: A Comprehensive Survey of Methods and Applications.* ACM Computing Surveys, 56(4), Article 105, 1–39. Provides a systematic taxonomy of diffusion formulations, accelerated samplers, likelihood maximization, and cross-domain applications spanning vision, audio, molecules, and text. Ideal reference map for situating specialized papers within the broader literature.

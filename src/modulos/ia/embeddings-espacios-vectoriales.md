@@ -1,8 +1,42 @@
 # Embeddings, Espacios Vectoriales Contrastivos y Búsqueda Aproximada de Vecinos Más Cercanos
 
-Los *embeddings* vectoriales densos proyectan objetos discretos y no estructurados —pasajes de lenguaje natural, código fuente, imágenes, clips de audio y grafos moleculares— en variedades continuas de baja dimensión donde la proximidad geométrica codifica directamente la equivalencia semántica. En lugar de depender de coincidencias léxicas rígidas, los bicodificadores neuronales aprenden espacios métricos mediante maximización contrastiva de información mutua, acercando entradas semánticamente equivalentes sobre la hiperesfera unitaria $\mathbb{S}^{d-1}$ y dispersando uniformemente los elementos no relacionados. A escala productiva —de decenas de millones a miles de millones de vectores— convertir estas representaciones continuas en motores de recuperación de latencia milisegundo requiere estructuras de Búsqueda Aproximada de Vecinos Más Cercanos (ANN) que combinen grafos de proximidad navegables (HNSW, Vamana) con compresión por subespacios (Cuantización por Producto y Cuantización Binaria).
+¿Cómo sabe un buscador moderno que *"cómo arreglar una llave que gotea"* y *"reparar un grifo de cocina con fuga"* significan exactamente lo mismo aunque apenas compartan una sola palabra? El secreto son los ***embeddings***: convertir palabras, frases, imágenes o canciones en coordenadas dentro de un gigantesco **mapa GPS de ideas**, donde las cosas con significados parecidos viven en el mismo vecindario. Partiendo de esa intuición visual y directa, esta lección avanza hacia la teoría y la ingeniería de posgrado de los espacios vectoriales densos —donde los bicodificadores neuronales moldean variedades métricas sobre la hiperesfera unitaria $\mathbb{S}^{d-1}$ mediante maximización contrastiva de información mutua, y las estructuras de Búsqueda Aproximada de Vecinos Más Cercanos (ANN) como grafos navegables (HNSW, Vamana) y compresión por subespacios (Cuantización por Producto y Binaria) permiten consultar miles de millones de vectores en milisegundos.
 
 > **Idea clave:** La recuperación semántica moderna desacopla el aprendizaje de representaciones de la geometría de búsqueda en dos problemas acoplados: el **aprendizaje métrico contrastivo** moldea una variedad hiperesférica isotrópica maximizando alineamiento y uniformidad, mientras la **indexación ANN sublineal** intercambia una pérdida mínima y acotada de *recall* por ganancias de varios órdenes de magnitud en ancho de banda de memoria y latencia.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Las computadoras no "sienten" lo que significan las palabras: para una máquina cruda, **"perro"** y **"cachorro"** parecen tan distintos entre sí como **"perro"** y **"refrigerador"**, porque sus letras no coinciden. Los buscadores antiguos solo revisaban coincidencias exactas de texto; así, si escribías *"vuelos baratos"* y una página decía *"pasajes aéreos económicos"*, el buscador podía pasarla por alto por completo.
+
+Los ***embeddings*** resuelven este problema construyendo un gigantesco **mapa GPS del significado**. Así como un mapa urbano le asigna a cada cafetería y parque una latitud y longitud para saber al instante qué lugares están cerca, un modelo de embeddings le asigna a cada frase, foto o canción una lista de coordenadas en un gran mapa de ideas. En este mapa, **"perro"** y **"cachorro"** viven puerta con puerta, **"gato"** y **"gatito"** están cruzando la calle en el barrio de Mascotas, y **"refrigerador"** vive a kilómetros de distancia en el distrito de Electrodomésticos.
+
+Una vez que cada elemento tiene su alfiler en este mapa, buscar por significado se vuelve sorprendentemente sencillo: clavas un alfiler en la pregunta del usuario y recoges los alfileres más cercanos.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Convertir cada elemento en coordenadas GPS de significado.** Un modelo de embeddings lee una frase (o analiza una imagen) y devuelve una lista de números que marca su ubicación en el mapa de ideas, capturando tema, tono, intención y contexto a la vez.
+2. **Acercar a los amigos y separar a los desconocidos (Entrenar el mapa).** ¿Cómo aprende el modelo a trazar un buen mapa? Durante el entrenamiento observa millones de pares relacionados (como una pregunta y su mejor respuesta) junto con ejemplos ajenos. Suavemente acerca los pares que van juntos y empuja lejos a los que no tienen relación, hasta que todo el mapa forma vecindarios limpios y bien distribuidos.
+3. **Usar autopistas rápidas para encontrar a los vecinos más cercanos.** Imagina buscar en un mapa con mil millones de alfileres: medir la distancia uno por uno sería eterno. En su lugar, las bases de datos vectoriales construyen **atajos jerárquicos** —como pasar de autopistas nacionales a avenidas urbanas y luego a calles locales— para ubicar casi con exactitud a los vecinos más cercanos en unos pocos milisegundos.
+
+### Ejemplo de la Vida Real
+
+Piensa en cómo tu aplicación de música recomienda la siguiente canción, o cómo buscas *"atardecer en la playa"* en la galería de tu teléfono aunque jamás le pusiste etiquetas manuales a tus fotos.
+
+Tu teléfono no depende de nombres de archivo como `IMG_4821.jpg`. En cambio, coloca tanto tus fotografías como tu frase de búsqueda sobre el **mismo mapa GPS de significado**. Todas las fotos con cielos dorados, olas y arena caen juntas en el rincón de "atardecer costero". Al escribir *"atardecer en la playa"*, tu consulta aterriza justo en ese vecindario y el teléfono te muestra al instante las fotos más cercanas.
+
+### Lo Que Acabas de Aprender
+
+- **Los embeddings son coordenadas GPS para el significado:** Transforman palabras, documentos o imágenes en ubicaciones dentro de un mapa compartido donde las ideas afines quedan juntas.
+- **La cercanía en el mapa equivale a similitud de ideas:** Buscar por significado ya no exige repetir las mismas palabras exactas, sino encontrar los vecinos más próximos al punto de consulta.
+- **Los índices inteligentes hacen instantánea la búsqueda masiva:** En lugar de revisar cada documento uno por uno, las rutas rápidas aterrizan en el vecindario correcto en milisegundos.
+
+:::quickcheck ¿Por qué el mapa encontró la respuesta sin ninguna palabra repetida?
+Un cliente escribe en el buscador de soporte: *"Me cobraron dos veces en la tarjeta esta mañana."* El artículo de ayuda de la empresa se titula *"Cómo resolver cargos duplicados en tu estado de cuenta."* Un buscador básico por palabras clave no lo coloca primero, pero un buscador con embeddings sí. ¿Por qué?
+:::answer
+Porque el buscador básico revisa coincidencias exactas de letras y apenas encuentra palabras iguales entre ambas frases. En cambio, un modelo de embeddings ubica ambas expresiones en el mismo vecindario de "doble cobro accidental" en su mapa de significado, por lo que sus coordenadas quedan pegadas y devuelve el artículo correcto de inmediato.
+:::
 
 ---
 
@@ -285,13 +319,26 @@ Suponga que dos vectores $\mathbf{u}, \mathbf{v}$ se muestrean independiente y u
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **Jégou, H., Douze, M., & Schmid, C.** (2011). Product quantization for nearest neighbor search. *IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)*, 33(1), 117–128.
-2. **Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J.** (2013). Distributed representations of words and phrases and their compositionality. *Advances in Neural Information Processing Systems (NeurIPS)*, 26, 3111–3119.
-3. **Oord, A. v. d., Li, Y., & Vinyals, O.** (2018). Representation learning with contrastive predictive coding. [arXiv:1807.03748](https://arxiv.org/abs/1807.03748).
-4. **Malkov, Y. A., & Yashunin, D. A.** (2020). Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. *IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)*, 42(4), 824–836.
-5. **Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t.** (2020). Dense passage retrieval for open-domain question answering. *Empirical Methods in Natural Language Processing (EMNLP)*, 6769–6781. [arXiv:2004.04906](https://arxiv.org/abs/2004.04906).
-6. **Wang, T., & Isola, P.** (2020). Understanding contrastive representation learning through alignment and uniformity on the hypersphere. *International Conference on Machine Learning (ICML)*, PMLR 119, 9929–9939.
-7. **Khattab, O., & Zaharia, M.** (2020). ColBERT: Efficient and effective passage search via contextualized late interaction over BERT. *Proceedings of the 43rd International ACM SIGIR Conference*, 39–48.
-8. **Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., ... & Farhadi, A.** (2022). Matryoshka representation learning. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 30233–30249.
+### Obras Fundacionales y Artículos Seminales
+
+1. **Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J.** (2013). Distributed Representations of Words and Phrases and Their Compositionality. *Advances in Neural Information Processing Systems (NeurIPS)*, 26, 3111–3119. — Introdujo *Skip-gram* con muestreo negativo (Word2Vec), demostrando que la predicción log-bilineal superficial sobre corpus masivos produce espacios vectoriales densos con analogías semánticas lineales emergentes. Estudia la Sección 2.2 sobre el muestreo negativo como aproximación contrastiva eficiente a la normalización softmax completa.
+2. **Pennington, J., Socher, R., & Manning, C. D.** (2014). GloVe: Global Vectors for Word Representation. *Proceedings of EMNLP*, 1532–1543. — Unificó la factorización matricial global y las ventanas locales de contexto al ajustar productos escalares directamente contra cocientes logarítmicos de coocurrencia. Estudia la Sección 3 donde se deriva por qué las diferencias entre vectores codifican razones semánticas lineales.
+3. **Oord, A. v. d., Li, Y., & Vinyals, O.** (2018). Representation Learning with Contrastive Predictive Coding. *Preprint*. [arXiv:1807.03748](https://arxiv.org/abs/1807.03748). — Formalizó la función de pérdida contrastiva InfoNCE y probó que minimizarla maximiza una cota inferior de la información mutua entre pares positivos que crece con el logaritmo del número de negativos en el lote. Estudia la Sección 2.3 para la cota variacional detrás del entrenamiento moderno de bicodificadores.
+4. **Reimers, N., & Gurevych, I.** (2019). Sentence-BERT: Sentence Embeddings Using Siamese BERT-Networks. *Proceedings of EMNLP-IJCNLP*, 3982–3992. — Resolvió el cuello de botella cuadrático del codificador cruzado de BERT entrenando bicodificadores siameses cuyas representaciones agrupadas se comparan mediante similitud coseno en milisegundos. Estudia las ablaciones de *pooling* y la comparación de rendimiento que redujo la búsqueda semántica de horas a milisegundos.
+5. **Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W.-t.** (2020). Dense Passage Retrieval for Open-Domain Question Answering. *Proceedings of EMNLP*, 6769–6781. [arXiv:2004.04906](https://arxiv.org/abs/2004.04906). — Demostró que la recuperación densa con doble codificador entrenada únicamente con negativos en lote y negativos difíciles de BM25 supera al BM25 clásico en QA de dominio abierto. Estudia la Sección 3 sobre minería de negativos difíciles y eficiencia de los negativos en lote.
+
+### Arquitecturas Modernas, Escalamiento y Sistemas
+
+1. **Wang, T., & Isola, P.** (2020). Understanding Contrastive Representation Learning Through Alignment and Uniformity on the Hypersphere. *International Conference on Machine Learning (ICML)*, PMLR 119, 9929–9939. — Caracterizó los *embeddings* contrastivos óptimos sobre la hiperesfera unitaria mediante dos propiedades geométricas: alineamiento de pares positivos y máxima uniformidad global. Estudia el Teorema 1 que muestra cómo la temperatura de softmax equilibra la cohesión de positivos frente al colapso representacional.
+2. **Khattab, O., & Zaharia, M.** (2020). ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT. *Proceedings of the 43rd International ACM SIGIR Conference*, 39–48. — Preservó la granularidad semántica por token sin la latencia del codificador cruzado precomputando *embeddings* contextuales de cada token y puntuando mediante interacción tardía MaxSim. Estudia la Sección 3 sobre el equilibrio cómputo-precisión entre bicodificadores de vector único y codificadores cruzados.
+3. **Kusupati, A., Bhatt, G., Rege, A., Wallingford, M., Sinha, A., Ramanujan, V., Howard-Snyder, W., Chen, K., Kakade, S., Jain, P., & Farhadi, A.** (2022). Matryoshka Representation Learning. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 30233–30249. — Entrenó *embeddings* anidados de granularidad múltiple simultáneamente en varias dimensiones prefijo para truncar un mismo vector al vuelo e intercambiar RAM y latencia por precisión. Estudia la Sección 3 sobre recuperación adaptativa en embudo que combina prefijos cortos con reordenamiento en dimensión completa.
+4. **Jégou, H., Douze, M., & Schmid, C.** (2011). Product Quantization for Nearest Neighbor Search. *IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)*, 33(1), 117–128. — Descompuso vectores de alta dimensión en productos cartesianos de subespacios cuantizados con diccionarios k-means, comprimiendo la memoria entre 16x y 64x con cálculo asimétrico rápido de distancias mediante tablas de consulta (ADC). Estudia la Sección 3 sobre cotas de error en distancia asimétrica frente a simétrica.
+5. **Malkov, Y. A., & Yashunin, D. A.** (2020). Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs. *IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)*, 42(4), 824–836. — Construyó grafos de proximidad multicapa análogos a listas con saltos (*skip lists*), logrando navegación voraz en tiempo logarítmico con alto *recall* en espacios de alta dimensión. Estudia los Algoritmos 1–5 que detallan los parámetros `M`, `efConstruction` y `efSearch` de las bases vectoriales productivas.
+
+### Libros de Texto, Revisiones y Especificaciones
+
+1. **Subramanya, S. J., Devvrit, Kadekodi, R., Krishnaswamy, R., & Simhadri, H. V.** (2019). DiskANN: Fast Accurate Billion-Point Nearest Neighbor Search on a Single Node. *Advances in Neural Information Processing Systems (NeurIPS)*, 32, 13766–13776. — Presentó el grafo de proximidad Vamana diseñado para índices de miles de millones de vectores sobre SSD, minimizando lecturas aleatorias NVMe al combinar vectores PQ comprimidos en RAM con vectores completos en disco. Estudia el procedimiento de poda robusta que acota el diámetro del grafo en un solo nodo.
+2. **Muennighoff, N., Tazi, N., Magne, L., & Reimers, N.** (2023). MTEB: Massive Text Embedding Benchmark. *Proceedings of EACL*, 2014–2037. — Estableció la batería estándar multitarea que evalúa recuperación, agrupamiento, clasificación, reordenamiento y similitud semántica en 56 conjuntos de datos y decenas de idiomas. Estudia el análisis de correlación entre tareas que explica por qué ningún modelo de *embeddings* domina todas las métricas a la vez.
+3. **Douze, M., Guzhva, A., Deng, C., Johnson, J., Szilvasy, G., Mazaré, P.-E., Lomeli, M., Hosseini, L., & Jégou, H.** (2024). *The Faiss Library: Vector Similarity Search Systems Specification*. Meta AI Research Technical Report. — Documenta la arquitectura completa de sistemas de búsqueda vectorial en producción —combinando archivos invertidos IVF, grafos HNSW, cuantización PQ/SQ/binaria y kernels GPU— en un manual unificado de ingeniería. Estudia la taxonomía de *index-factory* y las fórmulas de dimensionamiento memoria-recall.

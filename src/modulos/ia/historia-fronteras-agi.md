@@ -1,8 +1,38 @@
 # Historia de la Inteligencia Artificial y el Camino hacia la AGI
 
-La trayectoria de setenta años de la inteligencia artificial no constituye un avance lineal de ingeniería, sino una oscilación entre teorías matemáticas rivales de la cognición: deducción simbólica explícita, aproximación estadística conexionista e inferencia inductiva universal. Aunque los modelos fundacionales contemporáneos alcanzan fluidez sobrehumana en lenguaje, código y matemática formal mediante preentrenamiento masivo y búsqueda en tiempo de inferencia, exponen al mismo tiempo fisuras conceptuales profundas sobre qué define a una inteligencia *general*. Evaluar con rigor la frontera hacia la Inteligencia Artificial General (AGI) exige anclar los paradigmas históricos en la teoría algorítmica de la información: complejidad de Kolmogorov, inducción de Solomonoff, optimalidad de AIXI de Hutter y la formalización de Chollet de la eficiencia en la adquisición de habilidades.
+Durante más de setenta años, científicos e ingenieros han perseguido una pregunta fascinante: ¿puede una máquina pensar y adaptarse a problemas nuevos con la misma soltura que una persona? Responderla ha significado recorrer un camino lleno de entusiasmo, tropiezos inesperados —los célebres "inviernos de la IA"— y cambios profundos sobre qué significa realmente ser inteligente. Partiendo de una intuición cotidiana y avanzando de forma gradual hacia el rigor de posgrado, este módulo recorre esa historia y explica la frontera actual hacia la Inteligencia Artificial General (AGI). La trayectoria de setenta años de la inteligencia artificial no constituye un avance lineal de ingeniería, sino una oscilación entre teorías matemáticas rivales de la cognición: deducción simbólica explícita, aproximación estadística conexionista e inferencia inductiva universal. Aunque los modelos fundacionales contemporáneos alcanzan fluidez sobrehumana en lenguaje, código y matemática formal mediante preentrenamiento masivo y búsqueda en tiempo de inferencia, exponen al mismo tiempo fisuras conceptuales profundas sobre qué define a una inteligencia *general*. Evaluar con rigor la frontera hacia la Inteligencia Artificial General (AGI) exige anclar los paradigmas históricos en la teoría algorítmica de la información: complejidad de Kolmogorov, inducción de Solomonoff, optimalidad de AIXI de Hutter y la formalización de Chollet de la eficiencia en la adquisición de habilidades.
 
 > **Idea clave:** La escala por sí sola optimiza el desempeño cristalizado dentro del soporte de la distribución de entrenamiento, mientras que la inteligencia general se caracteriza matemáticamente por la compresión eficiente en muestras y la síntesis de programas fuera de distribución. La inducción de Solomonoff y AIXI demuestran que la inteligencia general óptima existe como límite matemático ideal, pero su estricta incomputabilidad obliga a todo agente físico a navegar compromisos fundamentales entre sesgo a priori, cómputo de búsqueda y abstracción del modelo de mundo.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Imagina que quieres enseñar a un aprendiz de cocina a preparar comidas deliciosas. En tu primer intento escribes una carpeta gigante con diez mil reglas exactas: "si la sopa está muy salada, añade medio vaso de agua; si falta cebolla, usa puerro". Durante un tiempo el aprendiz sigue el manual al pie de la letra, pero en cuanto aparece un ingrediente inesperado o una estufa distinta, se queda paralizado. En tu segundo intento cambias por completo de método: dejas que el aprendiz pruebe miles de platos, observe a cocineros expertos y aprenda por experiencia qué combinaciones de sabores funcionan. De pronto cocina muchísimo mejor, pero todavía se confunde si le pides inventar una receta en una cocina desconocida con ingredientes que nunca vio antes. Un chef verdaderamente adaptable hace algo más: comprende principios generales sobre el calor, los sabores y la química de los alimentos, de modo que puede improvisar bien incluso frente a lo desconocido.
+
+Esa historia resume casi por completo los setenta años de la **Inteligencia Artificial** y la búsqueda actual de la **Inteligencia Artificial General (AGI)**. Primero intentamos programar la inteligencia como manuales de reglas lógicas escritas por humanos; luego descubrimos que las máquinas aprenden mucho mejor absorbiendo patrones a partir de enormes cantidades de datos y experiencia; hoy, el gran desafío científico consiste en construir sistemas que no solo brillen en lo que practicaron millones de veces, sino que aprendan habilidades completamente nuevas con muy poca información previa.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **La era de las reglas escritas a mano:** Entre los años cincuenta y ochenta, la IA intentó codificar el conocimiento humano en instrucciones lógicas y sistemas expertos. Funcionaba bien en problemas cerrados como demostrar teoremas sencillos o jugar ajedrez básico, pero resultaba frágil ante el ruido y la ambigüedad del mundo real.
+2. **La era del aprendizaje a partir de datos y escala:** A partir de finales de los ochenta —y con fuerza explosiva desde 2012 gracias a las redes profundas y grandes conjuntos de datos—, los investigadores reemplazaron las reglas manuales por algoritmos generales que aprenden patrones directamente de la experiencia, impulsados por más cómputo y más datos.
+3. **La frontera hacia la inteligencia general:** Los modelos actuales conversan, programan y resuelven problemas complejos, pero la **AGI** exige ir más allá de repetir conocimientos memorizados: significa razonar, planificar y adquirir destrezas nuevas de forma eficiente cuando cambia el entorno o las reglas del juego.
+
+### Ejemplo de la Vida Real
+
+Compara tres formas de inteligencia frente a un juego de mesa recién inventado. Un motor clásico de ajedrez puede derrotar al campeón mundial en ajedrez, pero es completamente incapaz de jugar damas o explicar sus jugadas: es una **inteligencia estrecha**. Un asistente moderno de IA puede redactar poemas, traducir idiomas y ayudarte a depurar código porque estudió gran parte del texto humano, pero aún puede tropezar en un acertijo lógico simple cuyas reglas jamás aparecieron en su entrenamiento. En cambio, un adolescente al que le explicas durante cinco minutos un juego de mesa completamente nuevo logra entender el objetivo, probar estrategias y jugar de manera razonable en la primera partida. Cerrar esa brecha de adaptación rápida es el corazón de la investigación moderna en AGI.
+
+### Lo Que Acabas de Aprender
+
+- **La IA evolucionó de manuales a aprendizaje:** Los sistemas pasaron de seguir reglas humanas rígidas a descubrir patrones propios mediante datos, redes neuronales y gran capacidad de cómputo.
+- **Habilidad especializada no equivale a inteligencia general:** Superar a los humanos en una tarea específica o memorizar mucha información es distinto de adaptarse rápido a problemas inéditos.
+- **La verdadera medida de la AGI es la eficiencia para aprender:** La frontera actual evalúa cuánta capacidad de razonamiento y adaptación muestra un sistema frente a situaciones verdaderamente nuevas con poca práctica previa.
+
+:::quickcheck Memorización Masiva frente a Inteligencia General
+Imagina dos sistemas de IA: el Sistema A resuelve con perfección todos los problemas de un libro clásico de acertijos que leyó durante su entrenamiento, pero falla por completo si cambias ligeramente las reglas; el Sistema B nunca ha visto un nuevo rompecabezas visual, observa solo tres ejemplos y deduce la regla correcta para resolverlo. ¿Cuál de los dos está más cerca de la idea formal de Inteligencia Artificial General y por qué?
+:::answer
+El **Sistema B** está más cerca de la Inteligencia Artificial General. El Sistema A demuestra conocimiento cristalizado o memorización sobre tareas ya vistas, mientras que la AGI se define por la capacidad de **generalizar fuera de distribución**: comprender principios nuevos y adquirir habilidades con muy pocos ejemplos cuando las reglas cambian.
+:::
 
 ---
 
@@ -337,14 +367,27 @@ En contraste, UCT Monte Carlo realiza $N_{\text{sim}} = 5{,}000$ simulaciones de
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **Turing, A. M. (1950).** *Computing Machinery and Intelligence.* Mind, 59(236), 433–460.
-2. **Solomonoff, R. J. (1964).** *A Formal Theory of Inductive Inference, Parts I and II.* Information and Control, 7(1), 1–22; 7(2), 224–254.
-3. **Newell, A., & Simon, H. A. (1976).** *Computer Science as Empirical Inquiry: Symbols and Search (1975 Turing Award Lecture).* Communications of the ACM, 19(3), 113–126.
-4. **Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).** *Learning Representations by Back-Propagating Errors.* Nature, 323(6088), 533–536.
-5. **Hutter, M. (2005).** *Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability.* Springer-Verlag, Texts in Theoretical Computer Science.
-6. **Legg, S., & Hutter, M. (2007).** *Universal Intelligence: A Definition of Machine Intelligence.* Minds and Machines, 17(4), 391–444.
-7. **Veness, J., Ng, K. S., Hutter, M., Uther, W., & Silver, D. (2011).** *A Monte-Carlo AIXI Approximation.* Journal of Artificial Intelligence Research (JAIR), 40, 95–142.
-8. **Chollet, F. (2019).** *On the Measure of Intelligence.* Monografía Técnica / Informe de Investigación (Formalismo ARC).
-9. **Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., et al. (2022).** *Training Compute-Optimal Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS 2022), Vol. 35, pp. 30016–30030.
+### Obras Fundacionales y Artículos Seminales
+
+1. **Turing, A. M. (1950).** *Computing Machinery and Intelligence.* Mind, 59(236), 433–460. Propone el Juego de la Imitación como criterio operacional para la inteligencia mecánica, responde a nueve objeciones filosóficas clásicas y anticipa las máquinas aprendices basadas en recompensa y castigo; texto fundacional de toda la disciplina.
+2. **Solomonoff, R. J. (1964).** *A Formal Theory of Inductive Inference, Parts I and II.* Information and Control, 7(1), 1–22; 7(2), 224–254. Introduce el prior universal algorítmico $M(x)$ basado en longitud mínima de programa, unificando la inferencia bayesiana con la Navaja de Occam y demostrando convergencia óptima para cualquier entorno computable.
+3. **Minsky, M., & Papert, S. (1969).** *Perceptrons: An Introduction to Computational Geometry.* MIT Press. Analiza rigurosamente las limitaciones geométricas de los perceptrones de una capa —como la imposibilidad de calcular paridad o XOR—; obra histórica decisiva que moldeó el debate entre IA simbólica y conexionismo.
+4. **Newell, A., & Simon, H. A. (1976).** *Computer Science as Empirical Inquiry: Symbols and Search (1975 Turing Award Lecture).* Communications of the ACM, 19(3), 113–126. Formula la Hipótesis del Sistema Físico de Símbolos y el principio de búsqueda heurística como base teórica de la IA simbólica clásica; lectura indispensable para entender el paradigma lógico y sus límites.
+5. **Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).** *Learning Representations by Back-Propagating Errors.* Nature, 323(6088), 533–536. Demuestra que el entrenamiento por retropropagación permite aprender representaciones internas distribuidas en redes multicapa, revirtiendo el estancamiento conexionista y abriendo el camino al aprendizaje profundo moderno.
+
+### Arquitecturas Modernas, Teoría y Escalamiento Empírico
+
+6. **Legg, S., & Hutter, M. (2007).** *Universal Intelligence: A Definition of Machine Intelligence.* Minds and Machines, 17(4), 391–444. Formaliza la medida matemática de inteligencia universal $\Upsilon(\pi)$ ponderando el desempeño esperado de un agente sobre todos los entornos computables según su complejidad de Kolmogorov.
+7. **Veness, J., Ng, K. S., Hutter, M., Uther, W., & Silver, D. (2011).** *A Monte-Carlo AIXI Approximation.* Journal of Artificial Intelligence Research (JAIR), 40, 95–142. Construye la primera aproximación computable de AIXI combinando Context Tree Weighting (CTW) con búsqueda Monte Carlo en árbol (UCT), demostrando aprendizaje general sin conocimiento previo en múltiples entornos estocásticos.
+8. **Silver, D., Huang, A., Maddison, C. J., Guez, A., Sifre, L., van den Driessche, G., et al. (2016).** *Mastering the Game of Go with Deep Neural Networks and Tree Search.* Nature, 529(7587), 484–489. Demuestra con AlphaGo cómo la sinergia entre intuición neuronal profunda (redes de política y valor) y deliberación por búsqueda en árbol supera la explosión combinatoria en uno de los desafíos clásicos de la IA.
+9. **Chollet, F. (2019).** *On the Measure of Intelligence.* [arXiv:1911.01547](https://arxiv.org/abs/1911.01547). Distingue formalmente habilidad cristalizada de inteligencia general mediante la eficiencia de adquisición de habilidades controlada por conocimiento previo y experiencia, introduciendo el benchmark ARC para evaluar razonamiento fluido fuera de distribución.
+10. **Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., et al. (2022).** *Training Compute-Optimal Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 35, 30016–30030. [arXiv:2203.15556](https://arxiv.org/abs/2203.15556). Establece las leyes empíricas de escala de Chinchilla para la asignación óptima de cómputo entre parámetros y datos, cuantificando tanto el poder como los límites del preentrenamiento estático.
+11. **Morris, M. R., Sohl-Dickstein, J., Fiedel, N., Warkentin, T., Dafoe, A., Faust, A., Farabet, C., & Legg, S. (2024).** *Position: Levels of AGI for Operationalizing Progress on the Path to AGI.* Proceedings of the 41st International Conference on Machine Learning (ICML), PMLR 235, 36308–36321. [arXiv:2311.02462](https://arxiv.org/abs/2311.02462). Propone una taxonomía operativa bidimensional que desacopla profundidad de desempeño, amplitud de generalidad y niveles de autonomía para evaluar el progreso y los riesgos hacia la AGI.
+
+### Libros de Texto, Revisiones y Monografías de Referencia
+
+12. **Hutter, M. (2005).** *Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability.* Springer-Verlag. Monografía fundacional que deriva el agente universal AIXI acoplando la inducción de Solomonoff con la teoría secuencial de decisiones, estableciendo cotas de optimalidad de Pareto y autootimizabilidad.
+13. **Li, M., & Vitányi, P. (2019).** *An Introduction to Kolmogorov Complexity and Its Applications* (4th ed.). Springer. Tratado enciclopédico de referencia sobre teoría algorítmica de la información, desigualdad de Kraft, incomputabilidad de la complejidad descriptiva y sus aplicaciones a la inducción universal.
+14. **Russell, S., & Norvig, P. (2020).** *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson. Obra maestra de síntesis que integra siete décadas de IA —búsqueda heurística, lógica, incertidumbre probabilística, aprendizaje automático y agentes racionales— con perspectiva histórica y rigor formal.

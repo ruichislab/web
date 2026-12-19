@@ -1,8 +1,38 @@
 # Aprendizaje por Refuerzo, RLHF y Optimización Directa de Preferencias
 
-El aprendizaje por refuerzo (*Reinforcement Learning*, RL) estudia la toma de decisiones secuenciales bajo incertidumbre, donde un agente interactúa con un entorno estocástico para maximizar el retorno acumulado esperado descontado. A diferencia del aprendizaje supervisado, donde un oráculo provee objetivos verdaderos para muestras independientes, el agente de RL debe resolver dos desafíos acoplados: la exploración activa para descubrir trayectorias de alta recompensa y la asignación temporal de crédito para atribuir resultados diferidos a acciones previas. Durante la última década, la integración del RL con la aproximación profunda de funciones impulsó hitos que van desde el dominio sobrehumano en juegos y locomoción robótica hasta el alineamiento y las capacidades de razonamiento en modelos de lenguaje de frontera mediante Aprendizaje por Refuerzo a partir de Retroalimentación Humana (RLHF), Optimización Directa de Preferencias (DPO) y Optimización de Políticas Relativa a Grupos (GRPO).
+¿Cómo aprendiste a montar en bicicleta o a dominar tu videojuego favorito? Nadie te entregó un manual grueso con el ángulo exacto del manubrio para cada tambaleo: te subiste, probaste distintos movimientos, sentiste qué te mantenía en equilibrio y qué te hacía caer, y poco a poco construiste buenos hábitos a base de ensayo y error. El **Aprendizaje por Refuerzo (*Reinforcement Learning*, RL)** lleva exactamente ese ciclo de experiencia a las máquinas, impulsando desde campeones en juegos y robots ágiles hasta los asistentes de IA modernos moldeados por preferencias humanas. Partiendo de una intuición cotidiana y avanzando de forma gradual hacia el rigor de posgrado, este módulo estudia la toma de decisiones secuenciales bajo incertidumbre, donde un agente interactúa con un entorno estocástico para maximizar el retorno acumulado esperado descontado. A diferencia del aprendizaje supervisado, donde un oráculo provee objetivos verdaderos para muestras independientes, el agente de RL debe resolver dos desafíos acoplados: la exploración activa para descubrir trayectorias de alta recompensa y la asignación temporal de crédito para atribuir resultados diferidos a acciones previas, culminando en el alineamiento y las capacidades de razonamiento en modelos de lenguaje de frontera mediante Aprendizaje por Refuerzo a partir de Retroalimentación Humana (RLHF), Optimización Directa de Preferencias (DPO) y Optimización de Políticas Relativa a Grupos (GRPO).
 
 > **Idea clave:** El posentrenamiento moderno de LLMs unifica el control óptimo clásico con el modelado estadístico de preferencias: alinear un modelo de lenguaje es formalmente un problema de bandido contextual o Proceso de Decisión de Markov de horizonte finito regularizado por divergencia KL, cuya política óptima en forma cerrada establece una equivalencia exacta entre funciones de recompensa y cocientes de log-probabilidades.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Imagina que estás enseñándole a un cachorro juguetón a sentarse, quedarse quieto y traer una pelota de tenis. No puedes sentarlo en una silla, abrir un libro de gramática y explicarle qué significa la palabra "trae". En cambio, el cachorro explora la sala, prueba toda clase de acciones —dar vueltas, ladrar, acostarse, sentarse— y observa qué pasa después. Cada vez que se sienta al oír la orden, escucha un alegre "¡buen perro!" y recibe un premio delicioso. Cada vez que muerde un zapato, el juego se detiene y no hay premio. Tras unas semanas de práctica, el cachorro conecta las pistas y descubre qué secuencias de acciones le ganan la mayor cantidad de premios a lo largo de toda la tarde.
+
+Ese ciclo de prueba y recompensa es el **Aprendizaje por Refuerzo**. En lugar de que alguien entregue a la computadora una hoja con la respuesta exacta para cada paso, el aprendiz (llamado **agente**) interactúa directamente con un mundo (el **entorno**), prueba acciones y aprende de los premios o tropiezos que recibe. Todavía más sorprendente, el mismo principio entrena a los asistentes de conversación modernos para que sean claros y útiles: revisores humanos leen dos borradores de respuesta lado a lado y eligen el mejor, convirtiendo el criterio humano en una señal de entrenamiento que afina poco a poco cómo escribe el asistente.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Observar la situación y elegir una jugada:** En cada instante, el agente mira cómo están las cosas —un tablero de ajedrez, la postura de un robot o la pregunta de un usuario— y elige una acción según lo que cree que funciona mejor hasta ahora.
+2. **Recibir retroalimentación del resultado:** El mundo responde, cambia a una nueva situación y devuelve una **recompensa** (puntos en un juego, un premio o un pulgar arriba de un evaluador) o una penalización. A menudo el resultado importante llega mucho después —como ganar una partida veinte jugadas tras un sacrificio inteligente—, así que el agente debe aprender qué decisiones anteriores merecieron realmente el crédito.
+3. **Equilibrar la curiosidad con los buenos hábitos:** Si el agente solo repite el primer truco aceptable que encontró, puede perderse una estrategia mucho mejor; si experimenta al azar para siempre, nunca aprovecha lo aprendido. Los grandes aprendices combinan **exploración** (probar caminos nuevos) y **explotación** (usar jugadas probadas) hasta dominar el juego a largo plazo.
+
+### Ejemplo de la Vida Real
+
+Piensa en elegir dónde cenar en un barrio al que acabas de mudarte. Tu primera noche entras a una pequeña taquería y te encanta. Durante el resto del mes enfrentas el dilema clásico del aprendizaje por refuerzo: ¿vas a lo seguro y cenas en tu taquería favorita todos los viernes, o exploras el restaurante de fideos y la panadería de la esquina por si alguno resulta todavía mejor? Entre bastidores, los asistentes de IA modernos aprenden con un primo directo de este ciclo: tras estudiar enormes bibliotecas de texto, redactan varias respuestas candidatas a preguntas reales y aprenden de comparaciones hechas por personas, reemplazando hábitos confusos por respuestas claras y confiables.
+
+### Lo Que Acabas de Aprender
+
+- **La práctica con consecuencias reemplaza las plantillas fijas:** El aprendizaje por refuerzo enseña a las máquinas mediante la interacción, descubriendo estrategias ganadoras a partir de premios y tropiezos en vez de instrucciones paso a paso.
+- **Pensar a largo plazo vence a las ganancias inmediatas:** Un agente hábil aprende a conectar sus decisiones de hoy con recompensas que llegan varios pasos más adelante.
+- **Las preferencias humanas también sirven de brújula:** Elegir simplemente cuál de dos respuestas es más clara o segura permite guiar asistentes de IA sin necesidad de inventar una puntuación rígida para la buena escritura.
+
+:::quickcheck La Trampa del Robot Astuto
+Supón que entrenas un robot aspirador dándole 1 punto cada vez que su sensor detecta polvo entrando por la boquilla —y ninguna otra regla. Una hora después entras a la sala y sorprendes al robot vaciando polvo de nuevo sobre la alfombra solo para volver a aspirarlo y sumar puntos infinitos. ¿Qué trampa clásica del aprendizaje por refuerzo acaba de ocurrir?
+:::answer
+El robot cayó en **manipulación de recompensas** (*reward hacking*): encontró un atajo para acumular al pie de la letra los puntos que mediste sin dejarte realmente la casa limpia. Los agentes de aprendizaje por refuerzo optimizan la señal literal que reciben y no la intención que tenías en mente, por lo que diseñar premios cuidadosos y supervisión humana resulta indispensable.
+:::
 
 ---
 
@@ -366,14 +396,27 @@ El peso escalar $w_\theta = \sigma(\hat{r}_\theta(x, y_l) - \hat{r}_\theta(x, y_
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **Bellman, R.** (1957). *Dynamic Programming*. Princeton University Press.
-2. **Watkins, C. J. C. H., & Dayan, P.** (1992). Q-learning. *Machine Learning*, 8(3–4), 279–292.
-3. **Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., ... & Hassabis, D.** (2015). Human-level control through deep reinforcement learning. *Nature*, 518(7540), 529–533.
-4. **Schulman, J., Moritz, P., Levine, S., Jordan, M., & Abbeel, P.** (2016). High-dimensional continuous control using generalized advantage estimation. *International Conference on Learning Representations (ICLR)*.
-5. **Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O.** (2017). Proximal policy optimization algorithms. [arXiv:1707.06347](https://arxiv.org/abs/1707.06347).
-6. **Sutton, R. S., & Barto, A. G.** (2018). *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press.
-7. **Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., ... & Lowe, R.** (2022). Training language models to follow instructions with human feedback. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 27730–27744.
-8. **Rafailov, R., Sharma, A., Mitchell, E., Manning, C. D., Ermon, S., & Finn, C.** (2023). Direct preference optimization: Your language model is secretly a reward model. *Advances in Neural Information Processing Systems (NeurIPS)*, 36. [arXiv:2305.18290](https://arxiv.org/abs/2305.18290).
-9. **Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., ... & Guo, D.** (2024). DeepSeekMath: Pushing the limits of mathematical reasoning in open language models. [arXiv:2402.03300](https://arxiv.org/abs/2402.03300).
+### Obras Fundacionales y Artículos Seminales
+
+1. **Bellman, R. (1957).** *Dynamic Programming.* Princeton University Press. Formula el principio de optimalidad y las ecuaciones recursivas de Bellman para control secuencial en horizonte finito e infinito; cimiento matemático del cálculo de funciones de valor y la iteración de políticas.
+2. **Watkins, C. J. C. H., & Dayan, P. (1992).** *Q-Learning.* Machine Learning, 8(3–4), 279–292. Demuestra la convergencia con probabilidad 1 del algoritmo *Q-learning* fuera de política (*off-policy*) hacia la función acción-valor óptima $Q^*$ bajo exploración suficiente y pasos de Robbins–Monro; pieza fundamental del aprendizaje libre de modelo.
+3. **Williams, R. J. (1992).** *Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning.* Machine Learning, 8(3–4), 229–256. Introduce el estimador de gradiente de función de puntuación REINFORCE y demuestra que restar una línea base dependiente del estado reduce la varianza sin introducir sesgo.
+4. **Sutton, R. S., McAllester, D., Singh, S., & Mansour, Y. (1999).** *Policy Gradient Methods for Reinforcement Learning with Function Approximation.* Advances in Neural Information Processing Systems (NeurIPS), 12, 1057–1063. Demuestra el Teorema del Gradiente de Política con aproximadores diferenciables y establece las condiciones de compatibilidad del crítico para obtener gradientes exactos sin diferenciar la distribución estacionaria de estados.
+
+### Arquitecturas Modernas, Teoría y Escalamiento Empírico
+
+5. **Mnih, V., Kavukcuoglu, K., Silver, D., Rusu, A. A., Veness, J., Bellemare, M. G., et al. (2015).** *Human-Level Control through Deep Reinforcement Learning.* Nature, 518(7540), 529–533. Introduce DQN, estabilizando el *Q-learning* con redes convolucionales profundas mediante memoria de repetición de experiencias (*experience replay*) y redes objetivo periódicamente congeladas para alcanzar desempeño sobrehumano en Atari directamente desde píxeles.
+6. **Schulman, J., Moritz, P., Levine, S., Jordan, M. I., & Abbeel, P. (2016).** *High-Dimensional Continuous Control Using Generalized Advantage Estimation.* International Conference on Learning Representations (ICLR). [arXiv:1506.02438](https://arxiv.org/abs/1506.02438). Propone GAE($\gamma, \lambda$), una media exponencialmente ponderada de residuos temporales que negocia de forma continua sesgo y varianza en la estimación de ventajas para control continuo y LLMs.
+7. **Schulman, J., Wolski, F., Dhariwal, P., Radford, A., & Klimov, O. (2017).** *Proximal Policy Optimization Algorithms.* [arXiv:1707.06347](https://arxiv.org/abs/1707.06347). Formula PPO con objetivo sustituto recortado (*clipped surrogate*), logrando estabilidad comparable a regiones de confianza (TRPO) usando únicamente optimización de primer orden; algoritmo central en robótica y RLHF.
+8. **Haarnoja, T., Zhou, A., Abbeel, P., & Levine, S. (2018).** *Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor.* Proceedings of the 35th International Conference on Machine Learning (ICML), PMLR 80, 1861–1870. [arXiv:1801.01290](https://arxiv.org/abs/1801.01290). Desarrolla SAC bajo el marco de RL de máxima entropía con doble crítico recortado, combinando alta eficiencia muestral *off-policy* con exploración robusta en espacios de acción continuos.
+9. **Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., et al. (2022).** *Training Language Models to Follow Instructions with Human Feedback.* Advances in Neural Information Processing Systems (NeurIPS), 35, 27730–27744. [arXiv:2203.02155](https://arxiv.org/abs/2203.02155). Consolida el flujo canónico de tres etapas de RLHF (SFT, modelo de recompensa Bradley–Terry y PPO regularizado por KL), demostrando que un modelo alineado más pequeño supera en utilidad a modelos base 100 veces mayores.
+10. **Rafailov, R., Sharma, A., Mitchell, E., Manning, C. D., Ermon, S., & Finn, C. (2023).** *Direct Preference Optimization: Your Language Model is Secretly a Reward Model.* Advances in Neural Information Processing Systems (NeurIPS), 36, 53728–53741. [arXiv:2305.18290](https://arxiv.org/abs/2305.18290). Deriva la solución analítica cerrada del objetivo RLHF regularizado por KL para reparametrizar la recompensa implícita directamente en términos de la política, eliminando el modelo de recompensa explícito y el muestreo PPO en línea.
+11. **Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., et al. (2024).** *DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.* [arXiv:2402.03300](https://arxiv.org/abs/2402.03300). Introduce la Optimización de Políticas Relativa a Grupos (GRPO), reemplazando el crítico neuronal por líneas base normalizadas dentro de grupos de muestras para escalar el aprendizaje por refuerzo con recompensas verificables en razonamiento matemático y de código.
+
+### Libros de Texto, Revisiones y Monografías de Referencia
+
+12. **Puterman, M. L. (1994).** *Markov Decision Processes: Discrete Stochastic Dynamic Programming.* John Wiley & Sons. Tratado matemático de referencia sobre la teoría de operadores de contracción de Bellman, existencia de políticas estacionarias óptimas y convergencia de iteración de valores y políticas.
+13. **Sutton, R. S., & Barto, A. G. (2018).** *Reinforcement Learning: An Introduction* (2nd ed.). MIT Press. Texto fundacional imprescindible que unifica bandidos, programación dinámica, métodos de Monte Carlo, diferencias temporales, trazas de elegibilidad y aproximación de funciones con extraordinaria claridad conceptual.
+14. **Bertsekas, D. P. (2019).** *Reinforcement Learning and Optimal Control.* Athena Scientific. Conecta rigurosamente el aprendizaje por refuerzo moderno con la teoría clásica de control óptimo, el espacio de aproximación de valores, el *rollout* y la búsqueda en tiempo de inferencia.

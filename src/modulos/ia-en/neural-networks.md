@@ -1,8 +1,38 @@
 # Artificial Neural Networks: The Mathematical Engine of Machine Learning
 
-Artificial Neural Networks (ANNs) are parameterized, differentiable computational graphs formed by composing affine linear transformations with pointwise or structured nonlinearities. Rather than relying on fixed basis functions engineered by hand, neural networks learn hierarchical feature representations jointly with the decision boundary via reverse-mode automatic differentiation (**backpropagation**) and stochastic first-order optimization. At a graduate research level, studying neural networks requires mastering their functional approximation theory, exact matrix-calculus Jacobian propagation, variance-preserving initialization dynamics, and the numerical and hardware realities of training non-convex parameterizations at scale.
+At first glance, an artificial neural network sounds mysterious, almost like a glowing digital brain—yet underneath, it is built from something surprisingly down-to-earth: rows of tiny decision-makers linked together like a team tuning dials on a giant mixing board. Each unit listens to incoming clues, weighs how much each clue matters, and passes its signal onward until the whole network reaches a verdict. Starting from plain everyday intuition and climbing smoothly to graduate-level rigor, this module unpacks how those simple interconnected pieces become the mathematical engine behind modern AI. Formally, Artificial Neural Networks (ANNs) are parameterized, differentiable computational graphs formed by composing affine linear transformations with pointwise or structured nonlinearities, learning hierarchical feature representations jointly with the decision boundary via reverse-mode automatic differentiation (**backpropagation**) and stochastic first-order optimization, governed by functional approximation theory, exact matrix-calculus Jacobian propagation, variance-preserving initialization dynamics, and the numerical and hardware realities of training non-convex parameterizations at scale.
 
 > **Key Insight:** A neural network's power arises not from biological fidelity, but from composing differentiable matrix multiplications with nonlinear activations so that **representation learning and task optimization occur simultaneously** via exact reverse-mode chain-rule gradients.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+Imagine standing in front of a massive recording-studio mixing board covered with hundreds of small volume dials arranged in rows. Sound from the instruments enters the first row of dials, flows through middle rows that blend harmonies and tone, and finally comes out of the studio speakers. At the beginning, every dial is twisted to a random position, so the song coming out of the speakers sounds like harsh noise. You listen carefully, hear that the drums are drowning out the voice, and trace backward from the speakers to the exact dials responsible, nudging each one a tiny fraction of a turn. After listening to hundreds of takes and making thousands of tiny adjustments, the entire wall of dials works in harmony and produces crisp, studio-quality audio automatically.
+
+An **artificial neural network** works in that exact same way. Despite the brain-inspired name, there is no mystical thinking happening inside. Each "neuron" is simply a tiny checkpoint that listens to incoming clues, gives each clue an importance level (its dial setting, called a **weight**), adds a personal threshold for how eager it is to speak up, and then passes a signal along to the next row. Crucially, each unit has a simple built-in switch—if the combined clues are weak, it stays quiet; once they cross a threshold, it speaks up. Stacking rows of these tiny switches lets the network capture wonderfully curved, flexible patterns that a single straight rule could never describe.
+
+### How It Works in 3 Simple Steps
+
+1. **Send the clues forward:** Raw information—such as the tiny brightness dots of a photo or facts about a weather forecast—enters the first row of units. Each unit blends its clues using its current dial settings, decides how strongly to fire, and hands its signal to the next row until a final verdict comes out the end.
+2. **Score the mistake:** At the exit, the network states its best guess—for instance, "80 percent sure this handwritten number is a 7." We compare that guess with the true answer to measure how far off the network was.
+3. **Trace the blame backward and nudge the dials:** Starting from the mistake at the exit, the network works backward row by row, asking each dial: "If you had been turned a tiny bit higher or lower, would our final guess have been closer to the truth?" Every dial shifts by a small notch in the helpful direction, and repeating this loop across thousands of examples tunes the whole board.
+
+### Real-Life Everyday Example
+
+Think about your banking app reading the handwritten dollar amount on a paper check. No two people write the digit "4" or "9" the exact same way—some slant it, some add loops, and some scribble in a hurry. A neural network receives the tiny light-and-dark squares of the camera image at its entrance. Early units respond to tiny slanted strokes and curves; middle units recognize corners, loops, and crossed lines; and final units combine those clues to vote for the right digit. Even with messy handwriting, a well-tuned network reads it accurately in a split second.
+
+### What You Just Learned
+
+- **Simple pieces build smart behavior:** A neural network is layers of small units turning adjustable dials to weigh clues and pass signals from start to finish.
+- **Thresholds unlock complex patterns:** Letting each unit stay quiet or switch on allows layers of simple units to draw curved, subtle boundaries rather than rigid straight lines.
+- **Feedback flows backward:** Training works by checking the final error and tracing backward so every single dial learns which tiny turn improves the next guess.
+
+:::quickcheck Why Huge Adjustments Backfire
+Imagine trying to get warm water from a sensitive shower faucet, but instead of making gentle tweaks, you yank the handle all the way from freezing cold to scalding hot every time the temperature feels wrong. What happens—and how does that mirror tuning the dials inside a neural network?
+:::answer
+You keep overshooting the sweet spot, swinging endlessly between freezing and burning without ever settling on warm water. In a neural network, turning the dials by too large a step causes the exact same wild overshooting; steady learning depends on taking **small, careful nudges** so the dials smoothly settle on the right settings.
+:::
 
 ---
 
@@ -362,14 +392,26 @@ Even under the best possible operating point ($z^{(\ell)} = 0$ at every single l
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. **McCulloch, W. S., & Pitts, W. (1943).** *A Logical Calculus of the Ideas Immanent in Nervous Activity.* Bulletin of Mathematical Biophysics, 5(4), 115–133.
-2. **Rosenblatt, F. (1958).** *The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.* Psychological Review, 65(6), 386–408.
-3. **Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).** *Learning Representations by Back-Propagating Errors.* Nature, 323(6088), 533–536.
-4. **Cybenko, G. (1989).** *Approximation by Superpositions of a Sigmoidal Function.* Mathematics of Control, Signals and Systems, 2(4), 303–314.
-5. **Hornik, K. (1991).** *Approximation Capabilities of Multilayer Feedforward Networks.* Neural Networks, 4(2), 251–257.
-6. **Glorot, X., & Bengio, Y. (2010).** *Understanding the Difficulty of Training Deep Feedforward Neural Networks.* Proceedings of AISTATS, PMLR 9, 249–256.
-7. **He, K., Zhang, X., Ren, S., & Sun, J. (2015).** *Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.* Proceedings of the IEEE International Conference on Computer Vision (ICCV), 1026–1034.
-8. **Kingma, D. P., & Ba, J. (2015).** *Adam: A Method for Stochastic Optimization.* International Conference on Learning Representations (ICLR 2015), [arXiv:1412.6980](https://arxiv.org/abs/1412.6980).
-9. **Loshchilov, I., & Hutter, F. (2019).** *Decoupled Weight Decay Regularization.* International Conference on Learning Representations (ICLR 2019).
+### Foundational & Seminal Works
+
+1. **McCulloch, W. S., & Pitts, W. (1943).** *A Logical Calculus of the Ideas Immanent in Nervous Activity.* Bulletin of Mathematical Biophysics, 5(4), 115–133. Proposes the first formal mathematical model of a linear-threshold neuron and shows that networks of binary units can compute arbitrary propositional logic formulas; the conceptual origin of computational connectionism.
+2. **Rosenblatt, F. (1958).** *The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.* Psychological Review, 65(6), 386–408. Introduces the Perceptron mistake-driven learning rule for linear classification, laying the geometric groundwork for separating hyperplanes and finite-step convergence proofs.
+3. **Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).** *Learning Representations by Back-Propagating Errors.* Nature, 323(6088), 533–536. Popularizes reverse-mode automatic differentiation (backpropagation) for training multilayer perceptrons with hidden units, demonstrating that internal feature representations can be learned end-to-end via the chain rule.
+4. **Cybenko, G. (1989).** *Approximation by Superpositions of a Sigmoidal Function.* Mathematics of Control, Signals and Systems, 2(4), 303–314. Uses the Hahn–Banach and Riesz representation theorems to prove that single-hidden-layer sigmoidal networks are dense in the space of continuous functions on compact subsets of $\mathbb{R}^d$; the classic first proof of universal approximation.
+5. **Hornik, K. (1991).** *Approximation Capabilities of Multilayer Feedforward Networks.* Neural Networks, 4(2), 251–257. Generalizes universal approximation by proving that expressivity stems from the multilayer feedforward architecture rather than sigmoid activations specifically, holding for any continuous, bounded, non-constant activation (and later any non-polynomial function).
+
+### Modern Architectures, Theory & Empirical Scaling
+
+6. **Glorot, X., & Bengio, Y. (2010).** *Understanding the Difficulty of Training Deep Feedforward Neural Networks.* Proceedings of the 13th International Conference on Artificial Intelligence and Statistics (AISTATS), PMLR 9, 249–256. Analyzes activation and gradient variance collapse across depth, deriving Xavier/Glorot initialization to preserve signal norms across layers with symmetric activations.
+7. **He, K., Zhang, X., Ren, S., & Sun, J. (2015).** *Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.* Proceedings of the IEEE International Conference on Computer Vision (ICCV), 1026–1034. [arXiv:1502.01852](https://arxiv.org/abs/1502.01852). Derives Kaiming/He initialization ($\text{Var}(W) = 2 / d_{\text{in}}$) to account for the $1/2$ variance attenuation of ReLU and introduces PReLU, enabling stable from-scratch training of deep rectified networks.
+8. **Kingma, D. P., & Ba, J. (2015).** *Adam: A Method for Stochastic Optimization.* International Conference on Learning Representations (ICLR). [arXiv:1412.6980](https://arxiv.org/abs/1412.6980). Proposes a first-order stochastic optimizer combining exponential moving averages of first and second gradient moments with bias correction; the standard workhorse for training modern neural networks.
+9. **Hendrycks, D., & Gimpel, K. (2016).** *Gaussian Error Linear Units (GELUs).* [arXiv:1606.08415](https://arxiv.org/abs/1606.08415). Introduces the smooth, non-monotonic activation $\text{GELU}(x) = x\Phi(x)$, weighting inputs by their standard Gaussian cumulative probability to prevent dead neurons; widely adopted in modern Transformer feedforward blocks.
+10. **Loshchilov, I., & Hutter, F. (2019).** *Decoupled Weight Decay Regularization.* International Conference on Learning Representations (ICLR). [arXiv:1711.05101](https://arxiv.org/abs/1711.05101). Proves that $\ell_2$ regularization and weight decay are not equivalent in adaptive optimizers and formulates **AdamW**, decoupling multiplicative weight shrinkage from second-moment preconditioning to substantially improve generalization.
+
+### Textbooks, Surveys & Reference Monographs
+
+11. **Goodfellow, I., Bengio, Y., & Courville, A. (2016).** *Deep Learning.* MIT Press. Seminal graduate textbook unifying linear algebra, non-convex optimization, computational-graph backpropagation, regularization, and distributed representations in neural networks.
+12. **Baydin, A. G., Pearlmutter, B. A., Radul, A. A., & Siskind, J. M. (2018).** *Automatic Differentiation in Machine Learning: A Survey.* Journal of Machine Learning Research (JMLR), 18(153), 1–43. [arXiv:1502.05767](https://arxiv.org/abs/1502.05767). Rigorous survey distinguishing symbolic, numerical, and forward/reverse-mode automatic differentiation, clarifying the differentiable-programming principles powering PyTorch and JAX.
+13. **Bishop, C. M., & Bishop, H. (2024).** *Deep Learning: Foundations and Concepts.* Springer. Modern treatise connecting classical neural networks, matrix-calculus gradient derivations, regularization, contemporary deep architectures, and probabilistic inference in a self-contained graduate exposition.

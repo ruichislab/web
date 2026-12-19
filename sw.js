@@ -1,11 +1,13 @@
 // sw.js — Service Worker for Ruichis Lab (Network-first with offline cache)
-const CACHE_NAME = 'ruichis-lab-v14';
+const CACHE_NAME = 'ruichis-lab-v15';
 
 const CORE_ASSETS = [
   '/',
   '/es/',
   '/books/',
   '/libros/',
+  '/courses/',
+  '/cursos/',
   '/mental-gym/',
   '/gimnasio-mental/',
   '/games/free-online-sudoku.html',

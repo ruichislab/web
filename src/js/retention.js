@@ -2,8 +2,8 @@
 // High-retention interactive layer for Ruichis Lab:
 // 1. Deterministic Daily 4x4 Mini Sudoku warm-up (solvable in ~60 seconds)
 // 2. Live Daily Ritual checklist & streak sync across localStorage
-// 3. AI Encyclopedia reading progress tracker (EN/ES synced by canonical ID)
-// 4. Daily Curated AI Monograph spotlight picker
+// 3. Free AI Courses lesson progress tracker (EN/ES synced by canonical ID)
+// 4. Daily Curated AI Lesson spotlight picker
 // 5. Subtle scroll-reveal observer
 // Zero emojis — bespoke SVG icons via window.RuichisIcons.
 
@@ -22,7 +22,8 @@
     sudokuDaily: 'ruichis_sudoku_daily_history_v1',
     gymStats: 'ruichis_gym_stats',
     iaRead: 'ruichis_ia_read_v1',
-    iaLastRead: 'ruichis_ia_last_read_v1'
+    iaLast: 'ruichis_ia_last_v1',
+    iaLastLegacy: 'ruichis_ia_last_read_v1'
   };
 
   function todayKey(d = new Date()) {
@@ -355,6 +356,61 @@
     render();
   }
 
+  function getCourseList() {
+    return Array.isArray(window.ENCICLOPEDIA_IA_ARTICULOS) ? window.ENCICLOPEDIA_IA_ARTICULOS : [];
+  }
+
+  function getTotalLessons() {
+    const list = getCourseList();
+    return list.length > 0 ? list.length : 30;
+  }
+
+  function getReadIds() {
+    const raw = safeJson(KEYS.iaRead, []);
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    raw.forEach((item) => {
+      if (typeof item === 'string' && item.trim() && !seen.has(item)) {
+        seen.add(item);
+        out.push(item);
+      }
+    });
+    return out;
+  }
+
+  function getLastVisitedId() {
+    const readEntry = (key) => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return '';
+        if (raw.charAt(0) === '{') {
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed.id === 'string' ? parsed.id : '';
+        }
+        if (raw.charAt(0) === '"') {
+          const parsed = JSON.parse(raw);
+          return typeof parsed === 'string' ? parsed : '';
+        }
+        return raw.trim();
+      } catch (e) {
+        return '';
+      }
+    };
+    return readEntry(KEYS.iaLast) || readEntry(KEYS.iaLastLegacy) || '';
+  }
+
+  function saveLastVisited(canonicalId) {
+    if (!canonicalId) return;
+    const payload = { id: canonicalId, ts: Date.now() };
+    saveJson(KEYS.iaLast, payload);
+    saveJson(KEYS.iaLastLegacy, payload);
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
   // =========================================================================
   // 2. LIVE DAILY RITUAL CHECKLIST & PROGRESS SYNC
   // =========================================================================
@@ -364,8 +420,9 @@
     const miniDone = Array.isArray(miniData.dates) && miniData.dates.includes(tKey);
     const sudokuDailyArr = safeJson(KEYS.sudokuDaily, []);
     const sudokuDone = Array.isArray(sudokuDailyArr) && sudokuDailyArr.includes(tKey);
-    const iaReadArr = safeJson(KEYS.iaRead, []);
-    const iaReadCount = Array.isArray(iaReadArr) ? iaReadArr.length : 0;
+    const totalLessons = getTotalLessons();
+    const iaReadArr = getReadIds();
+    const iaReadCount = Math.min(totalLessons, iaReadArr.length);
 
     const miniRow = document.getElementById('ritual-row-mini');
     const miniMeta = document.getElementById('ritual-meta-mini');
@@ -392,8 +449,16 @@
       iaRow.classList.toggle('is-done', doneAny);
       const dot = iaRow.querySelector('.ritual-status-dot');
       if (dot) dot.innerHTML = doneAny ? ic('check', 'rl-icon-xs') : '';
+      const href = iaRow.getAttribute('href') || '';
+      if (href === '/encyclopedia/' || href === '/enciclopedia/') {
+        iaRow.setAttribute('href', IS_EN ? '/courses/' : '/cursos/');
+      }
+      iaRow.setAttribute(
+        'title',
+        `${iaReadCount} / ${totalLessons} ${IS_EN ? 'lessons completed' : 'lecciones completadas'}`
+      );
     }
-    if (iaMeta) iaMeta.textContent = `${iaReadCount} / 30 ${IS_EN ? 'READ' : 'LEÍDAS'}`;
+    if (iaMeta) iaMeta.textContent = `${iaReadCount} / ${totalLessons} ${IS_EN ? 'DONE' : 'LISTAS'}`;
 
     const streakVal = document.getElementById('ritual-streak-val');
     if (streakVal) {
@@ -402,102 +467,143 @@
       streakVal.textContent = `${st} ${st === 1 ? (IS_EN ? 'day' : 'día') : (IS_EN ? 'days' : 'días')}`;
     }
 
-    // Update Home encyclopedia progress bar
+    // Update Home Section 04 Free AI Courses progress bar
     const homeFill = document.getElementById('home-ia-progress-fill');
     const homeTxt = document.getElementById('home-ia-progress-text');
-    if (homeFill) homeFill.style.width = `${Math.min(100, Math.round((iaReadCount / 30) * 100))}%`;
-    if (homeTxt) homeTxt.textContent = `${iaReadCount} / 30 ${IS_EN ? 'guides read' : 'monografías leídas'}`;
+    if (homeFill) homeFill.style.width = `${Math.min(100, Math.round((iaReadCount / totalLessons) * 100))}%`;
+    if (homeTxt) homeTxt.textContent = `${iaReadCount} / ${totalLessons} ${IS_EN ? 'lessons completed' : 'lecciones completadas'}`;
   }
 
   // =========================================================================
-  // 3. DAILY CURATED AI MONOGRAPH SPOTLIGHT (Home)
+  // 3. DAILY CURATED AI LESSON SPOTLIGHT (Home)
   // =========================================================================
   function initDailyReadSpotlight() {
     const titleEl = document.getElementById('daily-ia-title');
-    if (!titleEl || !Array.isArray(window.ENCICLOPEDIA_IA_ARTICULOS) || !window.ENCICLOPEDIA_IA_ARTICULOS.length) return;
+    const list = getCourseList();
+    if (!titleEl || !list.length) return;
 
-    const list = window.ENCICLOPEDIA_IA_ARTICULOS;
     const tKey = todayKey();
     const parts = tKey.split('-').map(Number);
     const dayIndex = (parts[0] * 372 + parts[1] * 31 + parts[2]) % list.length;
     const pick = list[dayIndex];
 
-    const base = IS_EN ? '/encyclopedia/' : '/enciclopedia/';
+    const base = IS_EN ? '/courses/' : '/cursos/';
     const slug = IS_EN ? pick.enId : pick.id;
     const title = IS_EN ? pick.tituloEn : pick.titulo;
     const summary = IS_EN ? pick.resumenEn : pick.resumen;
     const cat = IS_EN ? pick.categoriaLabelEn : pick.categoriaLabel;
     const time = IS_EN ? pick.tiempoLecturaEn : pick.tiempoLectura;
+    const pickNum = typeof pick.lessonNum === 'number' && pick.lessonNum > 0 ? pad2(pick.lessonNum) : pad2(dayIndex + 1);
 
     const metaEl = document.getElementById('daily-ia-meta');
     const descEl = document.getElementById('daily-ia-desc');
     const ctaEl = document.getElementById('daily-ia-cta');
     const resumeEl = document.getElementById('daily-ia-resume');
 
-    if (metaEl) metaEl.textContent = `${cat} - ${time}`;
+    if (metaEl) {
+      metaEl.textContent = `${IS_EN ? 'Lesson' : 'Lección'} ${pickNum} - ${cat} - ${time}`;
+    }
     titleEl.textContent = title;
     if (descEl) descEl.textContent = summary;
     if (ctaEl) ctaEl.setAttribute('href', `${base}${slug}.html`);
 
-    const last = safeJson(KEYS.iaLastRead, null);
-    if (resumeEl && last && last.id) {
-      const match = list.find((a) => a.id === last.id);
+    const lastId = getLastVisitedId();
+    if (resumeEl && lastId) {
+      const matchIdx = list.findIndex((a) => a.id === lastId || a.enId === lastId);
+      const match = matchIdx >= 0 ? list[matchIdx] : null;
       if (match && match.id !== pick.id) {
         const mSlug = IS_EN ? match.enId : match.id;
         const mTitle = IS_EN ? match.tituloEn : match.titulo;
+        const mNum = typeof match.lessonNum === 'number' && match.lessonNum > 0 ? pad2(match.lessonNum) : pad2(matchIdx + 1);
         resumeEl.href = `${base}${mSlug}.html`;
-        resumeEl.textContent = `${IS_EN ? 'Continue:' : 'Continuar:'} ${mTitle}`;
+        resumeEl.textContent = `${IS_EN ? 'Continue Lesson' : 'Continuar Lección'} ${mNum}: ${mTitle}`;
         resumeEl.hidden = false;
       }
     }
   }
 
   // =========================================================================
-  // 4. AI ENCYCLOPEDIA READING TRACKER (Index & Monographs)
+  // 4. FREE AI COURSES PROGRESS TRACKER (Hub & Lesson Pages)
   // =========================================================================
+  function syncIndexCardsAndBar() {
+    const grid = document.getElementById('ia-articles-grid') || document.getElementById('academy-hub');
+    if (!grid) return;
+
+    const readSet = new Set(getReadIds());
+    const cards = grid.querySelectorAll('.course-lesson-card, .ia-article-card');
+    cards.forEach((c) => {
+      const cid = c.getAttribute('data-canonical-id') || c.getAttribute('data-article-id');
+      const aid = c.getAttribute('data-article-id');
+      const isDone = Boolean((cid && readSet.has(cid)) || (aid && readSet.has(aid)));
+      c.classList.toggle('is-completed', isDone);
+      c.classList.toggle('is-read', isDone);
+    });
+
+    const totalLessons = cards.length || getTotalLessons();
+    const fill = document.getElementById('ia-curriculum-fill');
+    const label = document.getElementById('ia-curriculum-text');
+    const count = Math.min(totalLessons, readSet.size);
+    if (fill) fill.style.width = `${Math.min(100, Math.round((count / totalLessons) * 100))}%`;
+    if (label) label.textContent = `${count} / ${totalLessons} ${IS_EN ? 'lessons completed' : 'lecciones completadas'}`;
+  }
+
   function initReadingTracker() {
     const article = document.getElementById('ia-static-article');
     if (article) {
       const canonicalId = article.getAttribute('data-canonical-id') || article.getAttribute('data-article-id');
       if (canonicalId) {
-        saveJson(KEYS.iaLastRead, { id: canonicalId, ts: Date.now() });
-        const markRead = () => {
-          const arr = safeJson(KEYS.iaRead, []);
-          const list = Array.isArray(arr) ? arr : [];
+        // Track lastVisited immediately for "Continue Lesson XX" buttons on /courses/ and /
+        saveLastVisited(canonicalId);
+
+        const markCompleted = () => {
+          if (article.dataset.manualUncompleted === '1') return;
+          const list = getReadIds();
           if (!list.includes(canonicalId)) {
             list.push(canonicalId);
             saveJson(KEYS.iaRead, list);
+            try {
+              window.dispatchEvent(
+                new CustomEvent('ruichis:lesson-progress-changed', {
+                  detail: { canonicalId, completed: true, list, source: 'scroll' }
+                })
+              );
+            } catch (e) {}
+            initRetentionProgress();
           }
         };
-        const onScroll = () => {
-          const docH = document.documentElement.scrollHeight - window.innerHeight;
-          const pct = docH > 0 ? (window.scrollY || 0) / docH : 1;
-          if (pct >= 0.35) {
-            markRead();
-            window.removeEventListener('scroll', onScroll);
-          }
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        setTimeout(markRead, 9000);
+
+        // Only attach 75% scroll completion if not already marked completed
+        if (!getReadIds().includes(canonicalId)) {
+          const onScroll = () => {
+            if (article.dataset.manualUncompleted === '1') {
+              window.removeEventListener('scroll', onScroll);
+              return;
+            }
+            const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+            if (scrollY < 120) return;
+
+            const rect = article.getBoundingClientRect();
+            const articleTop = scrollY + rect.top;
+            const articleHeight = article.offsetHeight || 0;
+            let pct = 0;
+            if (articleHeight > 0) {
+              pct = (scrollY + window.innerHeight - articleTop) / articleHeight;
+            } else {
+              const docH = document.documentElement.scrollHeight - window.innerHeight;
+              pct = docH > 0 ? scrollY / docH : 0;
+            }
+
+            if (pct >= 0.75) {
+              markCompleted();
+              window.removeEventListener('scroll', onScroll);
+            }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+        }
       }
     }
 
-    // Update Encyclopedia Index curriculum bar & read states
-    const grid = document.getElementById('ia-articles-grid');
-    if (grid) {
-      const readList = safeJson(KEYS.iaRead, []);
-      const readSet = new Set(Array.isArray(readList) ? readList : []);
-      const cards = grid.querySelectorAll('.ia-article-card');
-      cards.forEach((c) => {
-        const cid = c.getAttribute('data-canonical-id') || c.getAttribute('data-article-id');
-        if (cid && readSet.has(cid)) c.classList.add('is-read');
-      });
-      const fill = document.getElementById('ia-curriculum-fill');
-      const label = document.getElementById('ia-curriculum-text');
-      const count = readSet.size;
-      if (fill) fill.style.width = `${Math.min(100, Math.round((count / 30) * 100))}%`;
-      if (label) label.textContent = `${count} / 30 ${IS_EN ? 'monographs read' : 'monografías leídas'}`;
-    }
+    syncIndexCardsAndBar();
   }
 
   // =========================================================================
@@ -531,5 +637,17 @@
     initDailyReadSpotlight();
     initReadingTracker();
     initScrollReveal();
+
+    window.addEventListener('ruichis:lesson-progress-changed', () => {
+      initRetentionProgress();
+      syncIndexCardsAndBar();
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (!e || !e.key || e.key === KEYS.iaRead || e.key === KEYS.iaLast || e.key === KEYS.miniDaily || e.key === KEYS.sudokuDaily) {
+        initRetentionProgress();
+        syncIndexCardsAndBar();
+      }
+    });
   });
 })();

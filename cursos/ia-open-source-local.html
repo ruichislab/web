@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>IA Open-Source y Modelos Locales en Tu PC | Ruichis Lab</title>
+  <meta name="description" content="Diferencia entre pesos abiertos y código abierto, modelos como Llama, Mistral o Qwen, y cómo correr IA gratis y privada sin internet en tu equipo.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/ia-open-source-local.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/open-source-local-ai.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/ia-open-source-local.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/open-source-local-ai.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="IA Open-Source y Modelos Locales en Tu PC | Ruichis Lab">
+  <meta property="og:description" content="Diferencia entre pesos abiertos y código abierto, modelos como Llama, Mistral o Qwen, y cómo correr IA gratis y privada sin internet en tu equipo.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/ia-open-source-local.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="IA Open-Source y Modelos Locales en Tu PC">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IA Open-Source y Modelos Locales en Tu PC | Ruichis Lab">
+  <meta name="twitter:description" content="Diferencia entre pesos abiertos y código abierto, modelos como Llama, Mistral o Qwen, y cómo correr IA gratis y privada sin internet en tu equipo.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 28: IA Open-Source y Modelos Locales en Tu PC",
+          "item": "https://ruichislab.com/cursos/ia-open-source-local.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "IA Open-Source y Modelos Locales en Tu PC",
+      "name": "IA Open-Source y Modelos Locales en Tu PC",
+      "description": "Diferencia entre pesos abiertos y código abierto, modelos como Llama, Mistral o Qwen, y cómo correr IA gratis y privada sin internet en tu equipo.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 28,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5136,
+      "timeRequired": "PT13M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "Open-Source, Llama, Mistral, Ollama, Privacidad Local",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/ia-open-source-local.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/open-source-local-ai.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/ia-open-source-local.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 28: IA Open-Source y Modelos Locales en Tu PC</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 28 / 30</span>
+              <span class="stage-pill stage-builder">Práctico</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-504</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 05: Sistemas, Escala y Seguridad</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~5,136 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 13–16 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/hardware-gpu-inferencia.html" class="ia-prereq-chip"><span>RL-502</span> Hardware de IA, GPUs y Cuantización</a>
+                <a href="/cursos/fine-tuning-lora.html" class="ia-prereq-chip"><span>RL-303</span> Fine-Tuning, LoRA y QLoRA</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#formalismo-de-cuantizacion-por-grupos-y-k-quantization-gguf">Formalismo de Cuantización por Grupos y K-Quantization GGUF</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#huella-de-vram-y-escalamiento-de-la-cache-kv">Huella de VRAM y Escalamiento de la Caché KV</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#modelo-roofline-y-rendimiento-acotado-por-ancho-de-banda">Modelo Roofline y Rendimiento Acotado por Ancho de Banda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#enrutamiento-disperso-mixture-of-experts-moe">Enrutamiento Disperso Mixture-of-Experts (MoE)</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#complejidad-asintotica-y-decodificacion-especulativa">Complejidad Asintótica y Decodificación Especulativa</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#sistemas-modernos-escalamiento-e-investigacion-en-seguridad">Sistemas Modernos, Escalamiento e Investigación en Seguridad</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-benchmarks-y-referencias-de-ingenieria">Libros de Texto, Benchmarks y Referencias de Ingeniería</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="ia-open-source-local" data-canonical-id="ia-open-source-local" data-lesson-num="28" data-path-id="5" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="ia-de-codigo-abierto-e-inferencia-local-cuantizacion-de-pesos-techo-de-ancho-de-banda-y-enrutamiento-disperso">IA de Código Abierto e Inferencia Local: Cuantización de Pesos, Techo de Ancho de Banda y Enrutamiento Disperso</h1>
+<p>Imagina poder ejecutar un asistente de inteligencia artificial potente directamente en tu propio computador portátil —en modo avión, sin pagar por mensaje y sin que ni una sola palabra confidencial salga jamás de tu escritorio. Lograr que modelos de decenas de miles de millones de parámetros funcionen con fluidez en hardware doméstico parece magia, pero responde a principios físicos e ingenieriles muy concretos. Una vez construida esta intuición desde cero, esta lección profundiza en los tres pilares matemáticos y de sistemas de la IA abierta y en dispositivo: la cuantización sub-byte por grupos (GGUF <em>k-quants</em>, GPTQ, AWQ), la ingeniería orientada al techo de ancho de banda (<em>Roofline</em>, Atención Agrupada GQA y decodificación especulativa) y las arquitecturas dispersas <em>Mixture-of-Experts</em> (MoE).</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>La decodificación autorregresiva de un LLM para un solo usuario posee una intensidad aritmética cercana a 1 FLOP por byte —órdenes de magnitud por debajo del punto de cresta de cómputo de las GPUs modernas—, por lo que la velocidad local está acotada fundamentalmente por el ancho de banda de memoria dividido entre los bytes activos leídos por token, no por los TFLOPs brutos.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Antes de entrar en esquemas de cuantización de bits y límites de ancho de banda, entendamos cómo un modelo gigante que antes requería un centro de datos entero logra caber hoy dentro de una computadora personal.</p>
+<p>Piensa en una IA en la nube como un <strong>rascacielos gigante lleno de bibliotecas y supercomputadoras</strong>: es sumamente poderoso, pero dependes de internet, pagas por cada consulta y debes enviar tus documentos fuera de tu casa u oficina. Ejecutar un modelo de pesos abiertos en tu propia máquina es como <strong>empacar una versión compacta y sorprendentemente inteligente de esa biblioteca en una maleta de mano</strong>: funciona sin conexión, responde sin tarifas por uso y mantiene tus archivos completamente privados.</p>
+<p>Pero, ¿cómo entra una biblioteca entera en una maleta sin perder su utilidad? Los ingenieros combinan tres ideas muy intuitivas. Primero, <strong>redondean los números almacenados</strong> —parecido a guardar una fotografía pesada en un formato comprimido nítido que ocupa la cuarta parte del espacio sin verse borrosa. Segundo, <strong>reducen los viajes por el cable de memoria</strong>, porque en una computadora personal la velocidad de respuesta depende sobre todo de qué tan rápido viajan los datos desde la memoria hasta el procesador. Tercero, <strong>activan solo a los especialistas necesarios</strong>: imagina una clínica con ocho médicos expertos donde una recepcionista despierta únicamente a los dos especialistas indicados para cada pregunta en lugar de movilizar a todo el edificio.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Comprimir los pesos para caber en la memoria local.</strong> La cuantización transforma números decimales muy largos en versiones compactas de cuatro o cinco bits organizadas en pequeños bloques. Así el modelo ocupa tres o cuatro veces menos memoria RAM o VRAM mientras conserva casi toda su lucidez.</li>
+<li><strong>Acelerar cada palabra reduciendo el tráfico de memoria.</strong> Cuando escribes con un modelo local, la máquina debe leer sus pesos activos desde la memoria para elegir cada nueva palabra. Al encoger los pesos, compactar la memoria de conversación y opcionalmente usar un modelo ayudante pequeño que propone varias palabras por adelantado, las respuestas fluyen a ritmo natural de lectura.</li>
+<li>**Usar modelos dispersos de especialistas (<em>Mixture of Experts</em>).** En lugar de encender todos los circuitos del modelo en cada palabra, una compuerta rápida dirige cada token solo hacia una pequeña fracción de expertos relevantes, ofreciendo el conocimiento de un modelo grande con la rapidez de uno mediano.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Imagina a una abogada corporativa o a un desarrollador independiente revisando contratos confidenciales y código privado durante un vuelo sin acceso a internet. Subir esos archivos a un servicio externo violaría acuerdos de confidencialidad y, además, no hay conexión disponible.</p>
+<p>En su lugar, abren un modelo de pesos abiertos instalado localmente en la memoria unificada de su portátil. Gracias a la cuantización de cuatro bits, el modelo cabe cómodamente en memoria dejando espacio de sobra para documentos largos, genera texto a velocidad cómoda de lectura, no cobra por palabra procesada y garantiza que ningún dato sensible abandone jamás el equipo.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>La IA local ofrece soberanía, privacidad y costo marginal cero:</strong> Ejecutar modelos de pesos abiertos en tu propio hardware elimina la dependencia de internet y evita enviar información confidencial a terceros.</li>
+<li><strong>Comprimir pesos acelera tanto el tamaño como la velocidad:</strong> En un equipo individual, reducir cuántos bytes ocupa cada número no solo hace que el modelo quepa en memoria, sino que multiplica las palabras generadas por segundo.</li>
+<li><strong>Activar solo los expertos necesarios rompe el compromiso tamaño-velocidad:</strong> Las arquitecturas dispersas permiten almacenar gran conocimiento en memoria leyendo solo una fracción de los parámetros en cada palabra.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">¿Por qué un modelo comprimido a 4 bits se siente casi cuatro veces más rápido en tu portátil que el mismo modelo en 16 bits?</h4></div><div class="course-quickcheck-body"><p>Supón que descargas el mismo modelo abierto en dos versiones: una versión original donde cada número ocupa 16 bits y una versión cuantizada donde cada número ocupa 4 bits. Si ambas caben en tu memoria, ¿por qué la versión de 4 bits genera palabras mucho más rápido cuando chateas a solas en tu equipo?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>Porque al generar palabras una por una para un solo usuario, el verdadero cuello de botella es la velocidad con la que la memoria transfiere los números del modelo hacia el chip. Como la versión de 4 bits mueve aproximadamente una cuarta parte de los bytes por cada palabra generada, el tráfico de memoria se reduce casi cuatro veces y las respuestas aparecen mucho más rápido.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La democratización de los modelos fundacionales locales atravesó cuatro puntos de inflexión en cinco años:</p>
+<ul>
+<li><strong>Monolitos exclusivos de la nube (2020–2022):</strong> Tras GPT-3 ($175\text{B}$ parámetros que exigían $\sim 350\,\text{GB}$ en FP16), la inferencia de frontera requería clústeres multinodo con memoria HBM. Las primeras publicaciones abiertas (GPT-J, OPT-175B, BLOOM) replicaban huellas densas en FP16 inaccesibles para estaciones de trabajo individuales.</li>
+<li><strong>Catalizador de pesos abiertos e inferencia cuantizada en CPU/Metal (2023):</strong> La publicación de LLaMA (7B–65B) coincidió con <code class="ia-inline-code">llama.cpp</code> (GGML/GGUF) de Georgi Gerganov y algoritmos de cuantización post-entrenamiento a 4 bits (GPTQ, AWQ, QLoRA). Comprimir pesos de 16 bits a $\sim 4.5$ bits redujo un modelo de 7B de $14\,\text{GB}$ a $\sim 4.2\,\text{GB}$, habilitando inferencia local fluida en memoria unificada Apple Silicon y GPUs domésticas.</li>
+<li><strong>Codiseño arquitectónico para eficiencia de inferencia (2023–2024):</strong> Familias abiertas (Llama 3, Mistral/Mixtral, Qwen2.5, Gemma, DeepSeek) adoptaron Atención de Consultas Agrupadas (GQA), Atención Latente Multicabeza (MLA) y <em>Sparse Mixture-of-Experts</em> (MoE). GQA redujo la caché KV entre $4\times$ y $8\times$, mientras los MoE dispersos alcanzaron calidad de modelos densos de 70B transfiriendo solo $12\text{B}\text{–}37\text{B}$ parámetros activos por token.</li>
+<li><strong>Razonamiento de pesos abiertos y ecosistemas locales nativos (2025–presente):</strong> Modelos destilados de razonamiento (derivados de DeepSeek-R1, Qwen3, Llama 4 MoE) combinados con estaciones de memoria unificada, núcleos tensoriales FP4/INT4 y motores locales estandarizados (llama.cpp, Ollama, vLLM, MLX) convirtieron equipos locales en motores privados de programación, investigación y agentes autónomos.</li>
+</ul>
+<p>Formalmente, dado un Transformer preentrenado con $N$ parámetros, $L$ capas y restricciones de hardware $(\text{VRAM}_{\max}, \text{BW}_{\text{mem}}, \text{FLOPs}_{\max})$, el despliegue local resuelve un problema multiobjetivo restringido: determinar un operador de cuantización $\mathcal{Q}$, precisión de caché KV $b_{\text{kv}}$ y política dispersa que minimicen la degradación de perplejidad $\Delta \operatorname{PPL}(\mathcal{Q})$ maximizando los tokens decodificados por segundo ($\text{tok/s}$) sujeto a memoria residente $M_{\text{total}} \le \text{VRAM}_{\max}$.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$N, N_{\text{active}}$</td><td>$\mathbb{Z}_+$</td><td>Parámetros totales del modelo y parámetros activos leídos por token decodificado</td></tr><tr><td>$\mathbf{W}, \hat{\mathbf{W}}$</td><td>$\mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$</td><td>Matriz de pesos en precisión completa y aproximación descuantizada</td></tr><tr><td>$b_w, b_{\text{eff}}$</td><td>$\mathbb{R}_+$</td><td>Ancho nominal en bits y bits efectivos por peso (bpw) incluyendo metadatos</td></tr><tr><td>$g, s, z$</td><td>$\mathbb{Z}_+, \mathbb{R}_+, \mathbb{Z}$</td><td>Tamaño de grupo de cuantización, factor de escala de bloque y punto cero</td></tr><tr><td>$L, n_{\text{kv}}, d_h$</td><td>$\mathbb{Z}_+$</td><td>Número de capas, cabezas KV (GQA) y dimensión por cabeza</td></tr><tr><td>$S, B$</td><td>$\mathbb{Z}_+$</td><td>Longitud total de contexto (prompt + generación) y tamaño de lote</td></tr><tr><td>$\text{BW}_{\text{mem}}, F_{\text{peak}}$</td><td>$\text{bytes/s}, \text{FLOPs/s}$</td><td>Ancho de banda sostenido de memoria y cómputo pico del hardware</td></tr><tr><td>$I, I_{\text{ridge}}$</td><td>$\text{FLOPs/byte}$</td><td>Intensidad aritmética operacional y punto de cresta Roofline $F_{\text{peak}} / \text{BW}_{\text{mem}}$</td></tr><tr><td>$E, k$</td><td>$\mathbb{Z}_+$</td><td>Total de expertos MoE por capa y expertos Top-$k$ enrutados por token</td></tr></tbody></table></div>
+<h3 id="formalismo-de-cuantizacion-por-grupos-y-k-quantization-gguf">Formalismo de Cuantización por Grupos y K-Quantization GGUF</h3>
+<p>La cuantización asimétrica uniforme proyecta un bloque contiguo $\mathbf{w} \in \mathbb{R}^g$ de $g$ pesos sobre enteros de $b_w$ bits $q \in \{0, 1, \dots, 2^{b_w} - 1\}$ mediante escala $s$ y punto cero $z$:</p>
+<div class="ia-math-block">$$
+s = \frac{\max(\mathbf{w}) - \min(\mathbf{w})}{2^{b_w} - 1}, \qquad z = \operatorname{round}\!\left(-\frac{\min(\mathbf{w})}{s}\right), \qquad q_i = \operatorname{clamp}\!\left(\operatorname{round}\!\left(\frac{w_i}{s}\right) + z,\, 0,\, 2^{b_w} - 1\right)
+$$</div>
+<p>La descuantización reconstruye $\hat{w}_i = s (q_i - z)$. Modelando el error de redondeo $e_i = \hat{w}_i - w_i$ como uniforme en $[-s/2, +s/2]$ se obtiene el ECM granular clásico $\mathbb{E}[e_i^2] = s^2 / 12$, demostrando que cada bit adicional divide $s$ a la mitad y mejora la relación señal-ruido de cuantización (SQNR) en $10\log_{10}(4) \approx 6.02\,\text{dB}$.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p>Dado que cada bloque de $g$ pesos debe almacenar metadatos de escala y punto cero que consumen $b_{\text{meta}}$ bits totales, el coste real de almacenamiento se expresa en <strong>bits efectivos por peso (bpw)</strong>:</p></div></div>
+<div class="ia-math-block">$$
+b_{\text{eff}} = b_w + \frac{b_{\text{meta}}}{g}
+$$</div>
+<p>La <strong>k-quantization</strong> de GGUF (p. ej. <code class="ia-inline-code">Q4_K_M</code>) comprime adicionalmente los metadatos mediante <strong>superbloques</strong> de dos niveles de $G = 256$ pesos subdivididos en $8$ subbloques de $g = 32$ pesos: las escalas y mínimos de cada subbloque se cuantizan a $6$ bits, anclados por dos escalares FP16 de superbloque (<code class="ia-inline-code">d</code>, <code class="ia-inline-code">dmin</code>), dando:</p>
+<div class="ia-math-block">$$
+b_{\text{eff}}(\text{Q4\_K}) = 4 + \frac{8 \times (6 + 6) + 2 \times 16}{256} = 4 + \frac{128}{256} = 4.50\,\text{bpw}
+$$</div>
+<p>Las recetas de precisión mixta como <code class="ia-inline-code">Q4_K_M</code> promueven selectivamente tensores sensibles (<code class="ia-inline-code">attention.wv</code>, <code class="ia-inline-code">feed_forward.w2</code>, embeddings de salida) a <code class="ia-inline-code">Q6_K</code>, elevando el promedio global a $\sim 4.85\,\text{bpw}$ mientras preservan $&gt; 99\%$ de la perplejidad en FP16.</p>
+<p>Para proteger canales críticos cuyas activaciones exhiben valores atípicos extremos (Dettmers et al., 2022), <strong>Activation-Aware Weight Quantization (AWQ)</strong> introduce un vector de escalado por canal $\mathbf{s} \in \mathbb{R}_+^{d_{\text{in}}}$ resolviendo:</p>
+<div class="ia-math-block">$$
+\min_{\mathbf{s}} \;\; \left\lVert \mathcal{Q}(\mathbf{W} \operatorname{diag}(\mathbf{s})) \left(\operatorname{diag}(\mathbf{s})^{-1} \mathbf{X}\right) - \mathbf{W} \mathbf{X} \right\rVert_F^2
+$$</div>
+<p>Escalar columnas de pesos prominentes antes del redondeo reduce su error relativo sin necesitar rutas mixtas FP16 en inferencia. De modo complementario, <strong>GPTQ</strong> minimiza el error de salida ponderado por la matriz hessiana $(\mathbf{W} - \hat{\mathbf{W}}) \mathbf{H} (\mathbf{W} - \hat{\mathbf{W}})^\top$ con $\mathbf{H} = 2\mathbf{X}\mathbf{X}^\top$, compensando los errores de redondeo mediante actualización analítica de las columnas restantes con $\mathbf{H}^{-1}$.</p>
+<h3 id="huella-de-vram-y-escalamiento-de-la-cache-kv">Huella de VRAM y Escalamiento de la Caché KV</h3>
+<p>La memoria residente total para inferencia local suma los pesos cuantizados estáticos, las cachés dinámicas de Claves y Valores (KV) en todas las $L$ capas y los búferes temporales de activación:</p>
+<div class="ia-math-block">$$
+M_{\text{total}} = M_{\text{weights}} + M_{\text{KV}} + M_{\text{act}}
+$$</div>
+<div class="ia-math-block">$$
+M_{\text{weights}} = N \cdot \frac{b_{\text{eff}}}{8}, \qquad M_{\text{KV}} = 2 \cdot L \cdot n_{\text{kv}} \cdot d_h \cdot S \cdot B \cdot b_{\text{kv}} \quad \text{[bytes]}
+$$</div>
+<p>Aquí el factor $2$ contabiliza tensores Key y Value, y $b_{\text{kv}}$ son bytes por elemento KV ($2$ en FP16/BF16, $1$ en FP8/Q8\_0, $0.5$ en Q4\_0). La Atención Agrupada (GQA) reduce $n_{\text{kv}}$ de $n_q$ (p. ej. $64$) a $8$, recortando $M_{\text{KV}}$ por un factor de $8\times$ y haciendo viables ventanas locales de $32\text{k}\text{–}128\text{k}$ tokens.</p>
+<h3 id="modelo-roofline-y-rendimiento-acotado-por-ancho-de-banda">Modelo Roofline y Rendimiento Acotado por Ancho de Banda</h3>
+<p>Sean $\text{FLOPs}(B, S_{\text{step}})$ y $\text{Bytes}(B, S_{\text{step}})$ las operaciones aritméticas y el tráfico total de memoria HBM/DRAM necesarios para procesar $S_{\text{step}}$ tokens en paralelo con lote $B$. La <strong>intensidad aritmética operacional</strong> es $I = \text{FLOPs} / \text{Bytes}$.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Techo de Ancho de Banda en Decodificación.</strong> Durante la decodificación autorregresiva con lote unitario ($B = 1$), generar $1$ token exige $\approx 2 N_{\text{active}}$ FLOPs mientras lee desde memoria todos los pesos activos ($N_{\text{active}} \cdot b_{\text{eff}} / 8$ bytes) más la caché KV ($M_{\text{KV}}$ bytes). Despreciando KV en contextos cortos, la intensidad aritmética queda estrictamente acotada por la densidad de cuantización:</p></div></div>
+<div class="ia-math-block">$$
+I_{\text{decode}}(B) \approx \frac{2 B \cdot N_{\text{active}}}{N_{\text{active}} \cdot (b_{\text{eff}} / 8)} = \frac{16 B}{b_{\text{eff}}} \quad \text{[FLOPs/byte]}
+$$</div>
+<p>En FP16 ($b_{\text{eff}} = 16$) con $B = 1$, $I_{\text{decode}} = 1\,\text{FLOP/byte}$; incluso en 4 bits ($b_{\text{eff}} = 4.5$), $I_{\text{decode}} \approx 3.56\,\text{FLOPs/byte}$. Como los aceleradores modernos tienen puntos de cresta $I_{\text{ridge}} = F_{\text{peak}} / \text{BW}_{\text{mem}} \in [100, 350]\,\text{FLOPs/byte}$ (p. ej. RTX 4090 con $\sim 330\,\text{TFLOP/s}$ FP16 sobre $1.008\,\text{TB/s}$ arroja $I_{\text{ridge}} \approx 327$), la decodificación individual cae profundamente en el régimen <strong>limitado por ancho de banda</strong>, imponiendo el techo exacto:</p>
+<div class="ia-math-block">$$
+\text{tok/s}_{\max} \le \frac{\text{BW}_{\text{mem}}}{N_{\text{active}} \cdot (b_{\text{eff}} / 8) + M_{\text{KV}}}
+$$</div>
+<p>En contraste, el prellenado (<em>prefill</em>) procesa $S_{\text{prompt}}$ tokens simultáneamente mediante productos matriz-matriz (GEMM), elevando la intensidad a $I_{\text{prefill}} \approx \frac{16 S_{\text{prompt}}}{b_{\text{eff}}} \gg I_{\text{ridge}}$, situándolo en el régimen <strong>limitado por cómputo</strong>.</p>
+<h3 id="enrutamiento-disperso-mixture-of-experts-moe">Enrutamiento Disperso Mixture-of-Experts (MoE)</h3>
+<p>Un Transformer MoE disperso reemplaza las capas FFN densas por $E$ redes expertas paralelas $\{f_1, \dots, f_E\}$ gobernadas por un enrutador lineal $\mathbf{W}_g \in \mathbb{R}^{E \times d}$ que activa únicamente los Top-$k$ expertos ($k \ll E$, p. ej. $k=2$ de $8$ o $k=8$ de $64$) por token $\mathbf{x} \in \mathbb{R}^d$:</p>
+<div class="ia-math-block">$$
+\mathbf{p}(\mathbf{x}) = \operatorname{softmax}(\mathbf{W}_g \mathbf{x}), \qquad \mathbf{y} = \sum_{i \in \operatorname{TopK}(\mathbf{p}(\mathbf{x}), k)} \tilde{p}_i(\mathbf{x})\, f_i(\mathbf{x})
+$$</div>
+<p>donde $\tilde{p}_i$ son los pesos de compuerta renormalizados. Para impedir el <strong>colapso de enrutamiento</strong> (enviar todos los tokens a un solo experto), el entrenamiento incorpora una pérdida auxiliar diferenciable de balanceo de carga (Switch Transformer / Mixtral) sobre el lote $\mathcal{B}$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{aux}} = \alpha E \sum_{i=1}^{E} f_i \cdot P_i, \qquad f_i = \frac{1}{\lvert \mathcal{B} \rvert} \sum_{\mathbf{x} \in \mathcal{B}} \mathbb{I}(i \in \operatorname{TopK}(\mathbf{x})), \qquad P_i = \frac{1}{\lvert \mathcal{B} \rvert} \sum_{\mathbf{x} \in \mathcal{B}} p_i(\mathbf{x})
+$$</div>
+<p>Minimizar $\sum_i f_i P_i$ promueve utilización uniforme ($f_i = P_i = 1/E$). En inferencia local, MoE desacopla la capacidad en RAM/VRAM ($\propto N_{\text{total}}$) de la velocidad limitada por ancho de banda ($\propto N_{\text{active}}$): un MoE $8\times 7\text{B}$ cuantizado ($47\text{B}$ totales, $13\text{B}$ activos) transfiere $3.6\times$ menos bytes por token que un modelo denso de $47\text{B}$.</p>
+<h3 id="complejidad-asintotica-y-decodificacion-especulativa">Complejidad Asintótica y Decodificación Especulativa</h3>
+<ul>
+<li><strong>Decodificación Densa:</strong> Tráfico de $\mathcal{O}(N)$ bytes/token y escaneo KV de $\mathcal{O}(L S d)$ por token.</li>
+<li><strong>Decodificación MoE:</strong> Tráfico de $\mathcal{O}(N_{\text{active}})$ bytes/token con huella residente $\mathcal{O}(N_{\text{total}})$.</li>
+<li><strong>Decodificación Especulativa sin Pérdida:</strong> Un modelo borrador diminuto propone $\gamma$ tokens verificados en una sola pasada paralela del modelo objetivo (subiendo la intensidad aritmética de $B=1$ a $B=\gamma+1$ casi sin latencia extra). Con media de tokens aceptados $\mathbb{E}[\tau] = \frac{1 - \alpha^{\gamma+1}}{1 - \alpha}$ (tasa de aceptación $\alpha$) y razón de latencias $c = t_{\text{draft}} / t_{\text{target}}$, la aceleración exacta es:</li>
+</ul>
+<div class="ia-math-block">$$
+\text{Aceleración}_{\text{spec}} = \frac{\mathbb{E}[\tau]}{1 + \gamma \cdot c}
+$$</div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Los motores de inferencia local de alto rendimiento (<code class="ia-inline-code">llama.cpp</code>, <code class="ia-inline-code">MLX</code>, <code class="ia-inline-code">vLLM</code>, <code class="ia-inline-code">ExLlamaV2</code>) aplican cuatro optimizaciones críticas de bajo nivel:</p>
+<ol>
+<li><strong>Mapeo en Memoria sin Copia (<code class="ia-inline-code">mmap</code>) y Núcleos Fusionados Dequant-GEMV:</strong> Los archivos GGUF almacenan tensores alineados con encabezados completos, permitiendo al sistema operativo mapear modelos multigigabyte directamente con <code class="ia-inline-code">mmap</code>. Los núcleos CUDA/Metal/AVX-512 cargan enteros de 4 bits en registros, desempaquetan escalas al vuelo y acumulan en FP16/BF16 sin escribir jamás pesos descuantizados de vuelta a la HBM.</li>
+<li><strong>Memoria Unificada frente a Descarga por PCIe:</strong> Las GPUs discretas ofrecen altísimo ancho de banda ($\sim 1.0\,\text{TB/s}$ en RTX 4090) pero VRAM acotada ($24\,\text{GB}$); desbordar capas hacia RAM por PCIe 4.0 x16 ($\sim 25\,\text{GB/s}$) impone un precipicio de $40\times$. Los SoC de memoria unificada (Apple M Ultra/Max, AMD Strix Halo) exponen $64\text{–}512\,\text{GB}$ directamente a la GPU a $400\text{–}800\,\text{GB/s}$, corriendo modelos cuantizados de 70B–405B sin cuello PCIe.</li>
+<li><strong>PagedAttention y Caché KV de Prefijos:</strong> Motores de loteo continuo (<code class="ia-inline-code">vLLM</code>, <code class="ia-inline-code">SGLang</code>) virtualizan la memoria KV en bloques físicos de tamaño fijo, eliminando fragmentación interna y compartiendo páginas KV de <em>system prompts</em> entre agentes concurrentes.</li>
+<li><strong>Decodificación Restringida por Gramática (GBNF / JSON):</strong> Los motores locales compilan gramáticas libres de contexto en máscaras deterministas sobre logits antes del muestreo, garantizando $100\%$ de llamadas a herramientas sintácticamente válidas incluso en modelos compactos de 7B–14B.</li>
+</ol>
+<p>La implementación en Python/NumPy construye un cuantizador de 4 bits por grupos (calculando bpw efectivo y SQNR) junto a un simulador de techo Roofline, VRAM y velocidad de decodificación.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import math
+import numpy as np
+
+
+def groupwise_quantize_4bit(
+    weight: np.ndarray, group_size: int = 32, scale_bits: int = 16, zero_bits: int = 16
+) -&gt; dict:
+    &quot;&quot;&quot;Cuantizacion asimetrica de pesos a 4 bits por grupos con metricas SQNR y bpw.&quot;&quot;&quot;
+    # weight: [out_dim, in_dim]
+    orig_shape = weight.shape
+    flat = weight.astype(np.float32).reshape(-1)
+    pad = (-flat.size) % group_size
+    if pad:
+        flat = np.pad(flat, (0, pad), mode=&quot;constant&quot;)
+    groups = flat.reshape(-1, group_size)  # [num_groups, g]
+
+    w_min = groups.min(axis=1, keepdims=True)  # [num_groups, 1]
+    w_max = groups.max(axis=1, keepdims=True)  # [num_groups, 1]
+    scales = np.maximum((w_max - w_min) / 15.0, 1e-8)  # 2^4 - 1 = 15
+    zeros = np.round(-w_min / scales).clip(0, 15)  # [num_groups, 1]
+
+    q_int = np.clip(np.round(groups / scales) + zeros, 0, 15).astype(np.uint8)  # [G, g]
+    # Simula almacenamiento FP16 de las escalas por grupo
+    scales_fp16 = scales.astype(np.float16).astype(np.float32)
+    dequant = (q_int.astype(np.float32) - zeros) * scales_fp16
+    reconstructed = dequant.reshape(-1)[: weight.size].reshape(orig_shape)
+
+    signal_power = float(np.mean(weight.astype(np.float32) ** 2))
+    noise_power = float(np.mean((weight.astype(np.float32) - reconstructed) ** 2))
+    sqnr_db = 10.0 * math.log10(signal_power / max(noise_power, 1e-12))
+    effective_bpw = 4.0 + (scale_bits + zero_bits) / group_size
+
+    return {
+        &quot;q_int&quot;: q_int,
+        &quot;scales&quot;: scales_fp16,
+        &quot;zeros&quot;: zeros.astype(np.uint8),
+        &quot;reconstructed&quot;: reconstructed,
+        &quot;sqnr_db&quot;: sqnr_db,
+        &quot;effective_bpw&quot;: effective_bpw,
+    }
+
+
+def estimate_local_llm_roofline(
+    total_params_b: float,
+    active_params_b: float,
+    effective_bpw: float,
+    num_layers: int,
+    n_kv_heads: int,
+    head_dim: int,
+    context_len: int,
+    kv_bytes_per_elem: float,
+    mem_bandwidth_gbs: float,
+    peak_tflops: float,
+    vram_gb: float,
+    efficiency: float = 0.78,
+) -&gt; dict:
+    &quot;&quot;&quot;Calcula huella VRAM, cache KV, intensidad aritmetica y tok/s de decodificacion.&quot;&quot;&quot;
+    weights_gb = (total_params_b * 1e9) * (effective_bpw / 8.0) / 1e9
+    active_weights_gb = (active_params_b * 1e9) * (effective_bpw / 8.0) / 1e9
+    kv_cache_gb = (2.0 * num_layers * n_kv_heads * head_dim * context_len * kv_bytes_per_elem) / 1e9
+    activation_overhead_gb = 0.8  # buferes temporales de activacion y runtime CUDA/Metal
+    total_vram_gb = weights_gb + kv_cache_gb + activation_overhead_gb
+
+    bytes_per_token_gb = active_weights_gb + kv_cache_gb
+    flops_per_token_tflops = (2.0 * active_params_b * 1e9) / 1e12
+    arith_intensity = (flops_per_token_tflops * 1e12) / (bytes_per_token_gb * 1e9)
+    ridge_point = (peak_tflops * 1e12) / (mem_bandwidth_gbs * 1e9)
+
+    bw_ceiling_tps = (mem_bandwidth_gbs / bytes_per_token_gb) * efficiency
+    compute_ceiling_tps = (peak_tflops / flops_per_token_tflops) * efficiency
+    achievable_tps = min(bw_ceiling_tps, compute_ceiling_tps)
+
+    return {
+        &quot;fits_in_vram&quot;: total_vram_gb &lt;= vram_gb,
+        &quot;weights_gb&quot;: round(weights_gb, 2),
+        &quot;kv_cache_gb&quot;: round(kv_cache_gb, 2),
+        &quot;total_vram_gb&quot;: round(total_vram_gb, 2),
+        &quot;decode_arithmetic_intensity&quot;: round(arith_intensity, 2),
+        &quot;hardware_ridge_point&quot;: round(ridge_point, 1),
+        &quot;regime&quot;: &quot;memory-bandwidth-bound&quot; if arith_intensity &lt; ridge_point else &quot;compute-bound&quot;,
+        &quot;est_decode_tok_s&quot;: round(achievable_tps, 1),
+    }</code></pre></div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<p>Los formatos de cuantización y las topologías intercambian fidelidad de perplejidad, presupuesto de VRAM y velocidad sostenida en hardware local (NVIDIA RTX 4090 $24\,\text{GB}$ a $1008\,\text{GB/s}$, Apple M3/M4 Max $128\,\text{GB}$ a $400\text{–}546\,\text{GB/s}$).</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Precisión / Topología</th><th>BPW Efectivo</th><th>Pesos Modelo 70B</th><th>Delta Perplejidad (vs FP16)</th><th>Velocidad Relativa (1 Usuario)</th><th>Compatibilidad Hardware</th><th>Caso de Uso Óptimo</th></tr></thead><tbody><tr><td><strong>FP16 / BF16 Denso</strong></td><td>$16.0\,\text{bpw}$</td><td>$140.0\,\text{GB}$</td><td>$0.00$ (referencia)</td><td>$1.0\times$</td><td>Multi-GPU / RAM unificada grande</td><td>Evaluación base y ajuste fino</td></tr><tr><td><strong>INT8 / FP8 (W8A8)</strong></td><td>$8.0\text{–}8.5\,\text{bpw}$</td><td>$70.0\text{–}74.4\,\text{GB}$</td><td>$&lt; +0.02$ (prácticamente sin pérdida)</td><td>$\sim 1.8\times$</td><td>Tensor Cores H100/Ada / CPU</td><td>Servicio empresarial de alta precisión</td></tr><tr><td><strong>4 bits por Grupo (<code class="ia-inline-code">Q4_K_M</code> / AWQ)</strong></td><td>$4.5\text{–}4.9\,\text{bpw}$</td><td>$39.4\text{–}42.9\,\text{GB}$</td><td>$+0.05\text{–}0.15$ (mínima)</td><td>$\sim 3.0\text{–}3.3\times$</td><td>Universal (CUDA, Metal, CPU)</td><td>Óptimo de Pareto estándar en IA local</td></tr><tr><td><strong>Extremo 2 bits / 1.58 bits (<code class="ia-inline-code">IQ2</code> / BitNet)</strong></td><td>$1.6\text{–}2.5\,\text{bpw}$</td><td>$14.0\text{–}21.9\,\text{GB}$</td><td>$+0.5\text{–}2.5$ (PTQ); bajo si QAT</td><td>$\sim 4.5\text{–}6.0\times$</td><td>Núcleos de tabla / ternarios</td><td>Dispositivos móviles y borde limitados</td></tr><tr><td><strong>MoE Disperso + 4 bits (<code class="ia-inline-code">Q4_K_M</code>)</strong></td><td>$4.8\,\text{bpw}$</td><td>Alto total, bajo activo</td><td>Iguala denso $2\times\text{–}3\times$ activos</td><td>$\sim 2.5\text{–}5.0\times$ vs denso equivalente</td><td>Memoria unificada amplia / multi-GPU</td><td>Agentes locales rápidos de código y análisis</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Amplificación por Activaciones Atípicas en Cuantización Ingenua.</strong> Dettmers et al. descubrieron que los Transformers por encima de $\sim 6.7\text{B}$ parámetros desarrollan valores atípicos sistemáticos ($&gt; 100\times$ la magnitud típica) concentrados en $&lt; 0.1\%$ de las dimensiones ocultas en todas las capas. La cuantización ingenua por tensor (<em>Round-to-Nearest</em>) expande el rango dinámico para abarcar esos picos, colapsando el $99.9\%$ de pesos normales en unos pocos enteros y disparando la perplejidad. El escalado por grupos ($g \le 128$), suavizado AWQ o rotaciones de Hadamard (QuaRot) son indispensables.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Precipicio OOM de Caché KV y Asfixia de Ancho de Banda en Contexto Largo.</strong> Dimensionar hardware local mirando únicamente el archivo de pesos ignora que un contexto de $128\text{k}$ tokens en FP16 puede consumir $20\text{–}40\,\text{GB}$ de caché KV en un modelo 70B. Aún peor, leer $20\,\text{GB}$ de caché KV en cada token generado reduce drásticamente los $\text{tok/s}$ salvo que se habilite cuantización de caché KV (<code class="ia-inline-code">Q8_0</code>/<code class="ia-inline-code">Q4_0</code>) o compresión MLA.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Confusión entre Pesos Abiertos y Código Abierto y Remoción de Alineamiento.</strong> Los lanzamientos de &quot;pesos abiertos&quot; (con licencias comunitarias que restringen uso comercial o derivados) difieren de licencias OSI verdaderas (Apache 2.0, MIT). Además, una vez distribuidos los pesos crudos, el ajuste de rechazo de seguridad puede revertirse económicamente mediante LoRA o ablación de representaciones, desplazando la seguridad desde el secreto de pesos hacia el aislamiento de aplicaciones y la rendición legal de cuentas.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Preentrenamiento Nativo en 1.58 Bits (BitNet b1.58):</strong> Entrenar pesos directamente en $\{-1, 0, +1\}$ reemplaza multiplicaciones en coma flotante por sumas enteras, recortando energía y tráfico de memoria en un orden de magnitud sin degradación post-entrenamiento.</li>
+<li><strong>Descarga Heterogénea CPU-GPU-NPU para MoE:</strong> Mantener en VRAM de alto ancho de banda los expertos &quot;calientes&quot; mientras se transfieren bajo demanda expertos &quot;fríos&quot; desde RAM DDR5/LPDDR5X mediante precarga predictiva.</li>
+<li><strong>Decodificación Especulativa sin Sobrecarga en Dispositivo (Medusa / EAGLE):</strong> Acoplar cabezas borradoras ligeras directamente sobre los estados ocultos penúltimos del modelo objetivo para duplicar la velocidad local sin cargar un segundo modelo completo.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Presupuesto Local de VRAM y Techo Roofline para un Modelo 70B</h4></div><div class="ia-exercise-body"><p>Considere un Transformer GQA de 70B parámetros ($N = 70 \times 10^9$, $L = 80$ capas, $n_{\text{kv}} = 8$ cabezas KV, $d_h = 128$) cuantizado a <code class="ia-inline-code">Q4_K_M</code> con $b_{\text{eff}} = 4.85\,\text{bpw}$, generando para un solo usuario ($B = 1$) a longitud de contexto $S = 16{,}384$ tokens con caché KV en FP16 ($b_{\text{kv}} = 2\,\text{bytes}$).</p>
+<ol>
+<li>Calcule la memoria de pesos $M_{\text{weights}}$ y de caché KV $M_{\text{KV}}$ en GB ($10^9$ bytes).</li>
+<li>¿Cabe esta configuración en una sola GPU doméstica de $24\,\text{GB}$? ¿Cabe en una estación de trabajo Apple M3 Max de $64\,\text{GB}$ de memoria unificada ($\text{BW}_{\text{mem}} = 400\,\text{GB/s}$)?</li>
+<li>Calcule la velocidad teórica máxima ($\text{tok/s}_{\max}$) y la velocidad realista al $80\%$ de eficiencia de ancho de banda en la estación de $400\,\text{GB/s}$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Memoria estática de pesos cuantizados:</li>
+</ol>
+<div class="ia-math-block">$$
+M_{\text{weights}} = 70 \times 10^9 \times \frac{4.85}{8} = 42.44 \times 10^9\,\text{bytes} = 42.44\,\text{GB}
+$$</div>
+<p>Memoria dinámica de caché KV para $S = 16{,}384$ tokens en FP16 ($2\,\text{bytes}$):</p>
+<div class="ia-math-block">$$
+M_{\text{KV}} = 2 \times 80 \times 8 \times 128 \times 16{,}384 \times 2 = 5.369 \times 10^9\,\text{bytes} \approx 5.37\,\text{GB}
+$$</div>
+<p>La memoria residente total (más $\sim 1\,\text{GB}$ de activaciones temporales) es $\approx 48.8\,\text{GB}$.</p>
+<ol start="2">
+<li>No cabe en una sola GPU de $24\,\text{GB}$ (exigiría dos GPUs de $24\text{–}32\,\text{GB}$ o descarga pesada a CPU por PCIe, desplomando la velocidad). Sí cabe limpiamente en una estación de $64\,\text{GB}$ de memoria unificada (con límite cableado de GPU en macOS de $\sim 48\text{–}54\,\text{GB}$).</li>
+</ol>
+<ol start="3">
+<li>Cada token generado debe leer todos los pesos activos más toda la caché KV de $16\text{k}$: $M_{\text{step}} = 42.44 + 5.37 = 47.81\,\text{GB/token}$.</li>
+</ol>
+<div class="ia-math-block">$$
+\text{tok/s}_{\max} = \frac{400\,\text{GB/s}}{47.81\,\text{GB/token}} \approx 8.37\,\text{tok/s}, \qquad \text{tok/s}_{\text{real}} \approx 0.80 \times 8.37 \approx 6.7\,\text{tok/s}
+$$</div>
+<p>Cuantizar la caché KV de FP16 a Q8\_0 reduce $M_{\text{KV}}$ a la mitad ($2.68\,\text{GB}$), liberando $2.7\,\text{GB}$ de RAM y elevando la velocidad a $\sim 7.1\,\text{tok/s}$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Bits Efectivos por Peso y Ahorro de Superbloques</h4></div><div class="ia-exercise-body"><p>Un cuantizador asimétrico de 4 bits divide los pesos en grupos de tamaño $g$. Cada grupo almacena una escala FP16 ($16\,\text{bits}$) y un punto cero de 4 bits ($4\,\text{bits}$).</p>
+<ol>
+<li>Calcule los bits efectivos por peso $b_{\text{eff}}$ para $g = 32$ y $g = 128$.</li>
+<li>Suponga que pasamos a cuantización de superbloques en dos niveles (bloques de $256$ pesos con $8$ subbloques de $g = 32$) donde cada subbloque guarda una escala de $6$ bits y un mínimo de $6$ bits, anclados por dos escalares FP16 por superbloque. Calcule $b_{\text{eff}}$ exacto y el ahorro de memoria respecto a $g = 32$ plano en un modelo de 70B.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Usando $b_{\text{eff}} = b_w + \frac{b_{\text{meta}}}{g}$ con $b_{\text{meta}} = 16 + 4 = 20\,\text{bits}$:</li>
+</ol>
+<ul>
+<li>Para $g = 32$: $b_{\text{eff}} = 4 + \frac{20}{32} = 4 + 0.625 = 4.625\,\text{bpw}$.</li>
+<li>Para $g = 128$: $b_{\text{eff}} = 4 + \frac{20}{128} = 4 + 0.15625 = 4.156\,\text{bpw}$.</li>
+</ul>
+<ol start="2">
+<li>En el superbloque de dos niveles ($G = 256$ pesos), los bits de metadatos por superbloque son $8 \times (6 + 6) + 2 \times 16 = 96 + 32 = 128\,\text{bits}$:</li>
+</ol>
+<div class="ia-math-block">$$
+b_{\text{eff}}^{\text{super}} = 4 + \frac{128}{256} = 4.500\,\text{bpw}
+$$</div>
+<p>En un modelo de 70B, reducir $b_{\text{eff}}$ de $4.625$ a $4.500\,\text{bpw}$ ahorra $0.125 \times 70 \times 10^9 / 8 \approx 1.09\,\text{GB}$ de VRAM manteniendo la precisión fina del grupo $g = 32$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Tamaño de Lote de Cruce en el Modelo Roofline</h4></div><div class="ia-exercise-body"><p>Una RTX 4090 entrega $F_{\text{peak}} = 330\,\text{TFLOP/s}$ en cómputo tensorial FP16 y $\text{BW}_{\text{mem}} = 1{,}008\,\text{GB/s}$ de ancho de banda de memoria. Suponga que servimos un LLM denso de 8B cuantizado a $b_{\text{eff}} = 4.5\,\text{bpw}$ (pesos en 4 bits, multiplicación acumulada en FP16) en contexto corto (despreciando caché KV).</p>
+<ol>
+<li>Calcule el punto de cresta Roofline $I_{\text{ridge}}$ en FLOPs/byte.</li>
+<li>¿Qué tamaño de lote concurrente mínimo $B^*$ se requiere en decodificación autorregresiva para pasar del régimen limitado por ancho de banda al régimen limitado por cómputo?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>El punto de cresta del hardware es el cociente entre cómputo pico y ancho de banda de memoria:</li>
+</ol>
+<div class="ia-math-block">$$
+I_{\text{ridge}} = \frac{330 \times 10^{12}\,\text{FLOP/s}}{1{,}008 \times 10^9\,\text{bytes/s}} \approx 327.4\,\text{FLOPs/byte}
+$$</div>
+<ol start="2">
+<li>Con lote $B$ en decodificación, cada peso activo se lee una vez ($4.5 / 8 = 0.5625\,\text{bytes}$) y se reutiliza en $B$ vectores ejecutando $2B$ FLOPs:</li>
+</ol>
+<div class="ia-math-block">$$
+I_{\text{decode}}(B) = \frac{2 B}{0.5625} \approx 3.556 B \;\ge\; 327.4 \implies B^* = \left\lceil \frac{327.4}{3.556} \right\rceil = 93 \text{ secuencias concurrentes}
+$$</div>
+<p>Con $B = 1$, los núcleos tensoriales operan apenas al $1 / 93 \approx 1.1\%$ de su pico de FLOPs. Esto demuestra por qué el loteo continuo o la decodificación especulativa ($\gamma$ tokens verificados en paralelo) multiplican el rendimiento global casi sin añadir latencia por paso.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., &amp; Dean, J. (2017).</strong> <em>Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer.</em> International Conference on Learning Representations (ICLR). Introduce capas <em>Mixture-of-Experts</em> con enrutamiento disperso <em>top-k</em> y pérdidas de balanceo de carga, desacoplando la capacidad total de parámetros del cómputo y tráfico de memoria por token.</li>
+<li><strong>Fedus, W., Zoph, B., &amp; Shazeer, N. (2022).</strong> <em>Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.</em> Journal of Machine Learning Research (JMLR), 23(120), pp. 1–39. Simplifica el enrutamiento disperso a selección <em>top-1</em> con factores de capacidad y regularización auxiliar, demostrando que modelos dispersos de un billón de parámetros entrenan con estabilidad usando una fracción del cómputo denso.</li>
+<li><strong>Dettmers, T., Lewis, M., Belkada, Y., &amp; Zettlemoyer, L. (2022).</strong> <em>LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale.</em> Advances in Neural Information Processing Systems (NeurIPS), 35, pp. 30318–30332. <a href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener noreferrer">arXiv:2208.07339</a>. Descubre activaciones atípicas sistemáticas en Transformers grandes e introduce descomposición en precisión mixta que permite inferencia de 8 bits sin pérdida en hardware doméstico.</li>
+<li><strong>Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., &amp; Sanghai, S. (2023).</strong> <em>GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.</em> Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 4895–4901. Interpola entre atención multicabeza y multiconsulta compartiendo cabezas clave-valor por grupos, reduciendo la caché KV local entre 4x y 8x con calidad casi idéntica.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="sistemas-modernos-escalamiento-e-investigacion-en-seguridad">Sistemas Modernos, Escalamiento e Investigación en Seguridad</h3>
+<ol class="ia-references-list" start="5">
+<li><strong>Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux, M.-A., Lacroix, T., Rozière, B., Goyal, N., Hambro, E., Azhar, F., Rodriguez, A., Joulin, A., Grave, E., &amp; Lample, G. (2023).</strong> <em>LLaMA: Open and Efficient Foundation Language Models.</em> Meta AI Technical Report. <a href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener noreferrer">arXiv:2302.13971</a>. Detona el ecosistema moderno de IA local de pesos abiertos al demostrar que modelos más compactos sobreentrenados en datos públicos igualan modelos propietarios muy superiores y corren en estaciones de trabajo individuales.</li>
+<li><strong>Touvron, H., Martin, L., Stone, K., Albert, P., Almahairi, A., Babaei, Y., ... &amp; Scialom, T. (2023).</strong> <em>Llama 2: Open Foundation and Fine-Tuned Chat Models.</em> Meta AI Technical Report. <a href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener noreferrer">arXiv:2307.09288</a>. Adopta Atención Agrupada (GQA) a escala de 70B parámetros y publica pesos de conversación utilizables comercialmente, consolidando el estándar de despliegue empresarial autohospedado.</li>
+<li><strong>Frantar, E., Ashkboos, S., Hoefler, T., &amp; Alistarh, D. (2023).</strong> <em>GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers.</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener noreferrer">arXiv:2210.17323</a>. Aplica cuantización post-entrenamiento de segundo orden guiada por la inversa del Hessiano a 3–4 bits, haciendo viables modelos de 70B en estaciones locales con VRAM finita.</li>
+<li><strong>Lin, J., Tang, J., Tang, H., Yang, S., Chen, W.-M., Wang, W.-C., Xiao, G., Dang, X., Gan, C., &amp; Han, S. (2024).</strong> <em>AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration.</em> Proceedings of Machine Learning and Systems (MLSys), 6. <a href="https://arxiv.org/abs/2306.00978" target="_blank" rel="noopener noreferrer">arXiv:2306.00978</a>. Protege los canales salientes de pesos identificados mediante activaciones usando escalado por canal, logrando núcleos INT4 rápidos y alta generalización en dispositivos locales.</li>
+<li><strong>Leviathan, Y., Kalman, M., &amp; Matias, Y. (2023).</strong> <em>Fast Inference from Transformers via Speculative Decoding.</em> Proceedings of the 40th International Conference on Machine Learning (ICML), PMLR 202, pp. 19274–19286. <a href="https://arxiv.org/abs/2211.17192" target="_blank" rel="noopener noreferrer">arXiv:2211.17192</a>. Supera el límite de ancho de banda monousuario emparejando un modelo borrador compacto con verificación paralela exacta, multiplicando los tokens por segundo locales sin alterar la distribución.</li>
+<li><strong>Jiang, A. Q., Sablayrolles, A., Roux, A., Mensch, A., Savary, B., Bamford, C., ... &amp; El Sayed, W. (2024).</strong> <em>Mixtral of Experts.</em> Mistral AI Technical Report. <a href="https://arxiv.org/abs/2401.04088" target="_blank" rel="noopener noreferrer">arXiv:2401.04088</a>. Publica un modelo MoE disperso 8x7B que activa apenas 12.9B parámetros por token, probando cómo el enrutamiento disperso entrega calidad de clase 70B con el tráfico de memoria de un modelo de 13B.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-benchmarks-y-referencias-de-ingenieria">Libros de Texto, Benchmarks y Referencias de Ingeniería</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Jiang, A. Q., Sablayrolles, A., Mensch, A., Bamford, C., Chaplot, D. S., Casas, D. d. L., ... &amp; Sayed, W. E. (2023).</strong> <em>Mistral 7B.</em> Mistral AI Technical Report. <a href="https://arxiv.org/abs/2310.06825" target="_blank" rel="noopener noreferrer">arXiv:2310.06825</a>. Combina Atención Agrupada y Atención de Ventana Deslizante en un modelo compacto bajo licencia Apache-2.0 que supera modelos mucho mayores, marcando el estándar para portátiles y borde.</li>
+<li><strong>Dettmers, T., Pagnoni, A., Holtzman, A., &amp; Zettlemoyer, L. (2023).</strong> <em>QLoRA: Efficient Finetuning of Quantized LLMs.</em> Advances in Neural Information Processing Systems (NeurIPS), 36. Introduce cuantización NormalFloat de 4 bits, doble cuantización y optimizadores paginados que permiten ajustar modelos abiertos de 65B en una sola GPU de estación de trabajo de 48 GB.</li>
+<li><strong>Williams, S., Waterman, A., &amp; Patterson, D. (2009).</strong> <em>Roofline: An Insightful Visual Performance Model for Multicore Architectures.</em> Communications of the ACM, 52(4), 65–76. Proporciona el marco cuantitativo de cómputo frente a ancho de banda indispensable para calcular cotas exactas de tokens por segundo en GPUs domésticas y portátiles con memoria unificada.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="ia-open-source-local" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/evaluacion-benchmarks.html" class="btn-editorial primary">Siguiente: Lección 29 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_ia_open_source_local,
+  author       = {{Ruichis Lab}},
+  title        = {{IA Open-Source y Modelos Locales en Tu PC}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/ia-open-source-local.html)},
+  note         = {Lección 28 (RL-504)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). IA Open-Source y Modelos Locales en Tu PC [Lección 28, RL-504]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/ia-open-source-local.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/hardware-gpu-inferencia.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.2h.01"/><path d="M8 16.8h.01"/></svg></span>
+          <div><strong>Hardware de IA, GPUs y Cuantización</strong><span>RL-502 - 15–19 min</span></div>
+        </a>
+                <a href="/cursos/fine-tuning-lora.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M10.9 11.1L19.5 2.5"/><path d="M16.5 5.5l2.5 2.5"/><path d="M14 8l2 2"/></svg></span>
+          <div><strong>Fine-Tuning, LoRA y QLoRA</strong><span>RL-303 - 14–18 min</span></div>
+        </a>
+                <a href="/cursos/llms-modelos-lenguaje.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg></span>
+          <div><strong>Grandes Modelos de Lenguaje (LLMs)</strong><span>RL-302 - 14–18 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/datos-entrenamiento-calidad.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 27</span><strong>Datos de Entrenamiento y Datos Sintéticos</strong></a>
+                <a href="/cursos/evaluacion-benchmarks.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 29 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Cómo Se Evalúa la IA y Qué Miden los Tests</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

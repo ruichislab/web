@@ -1,8 +1,42 @@
 # Prompt Engineering and Inference-Time Reasoning
 
-Prompt engineering and inference-time reasoning constitute the discipline of steering pretrained autoregressive language models without modifying their parameters $\theta$. Rather than relying on gradient updates over curated datasets, these methods reshape the conditioning distribution $P_\theta(y \mid x)$ through structured in-context demonstrations, latent reasoning trajectories (Chain-of-Thought), constrained formal grammars, and verifier-guided search over test-time compute budgets. Recent theoretical and empirical advances establish that allocating computation dynamically during decoding alters both the effective circuit complexity of Transformer architectures and the compute-optimal frontier between model scale and reasoning depth.
+Have you ever asked an AI assistant for help and received a bland, unhelpful answer—only to watch someone else ask the same tool a slightly better question and get magic? The difference is **prompt engineering**: the practical skill of communicating clearly with AI so it understands your goal, matches your style, and works carefully through tricky problems. This lesson starts with simple, zero-math habits anyone can use today, and builds smoothly toward the formal theory, reasoning algorithms, and research techniques used to push modern language models to their limits.
 
 > **Key Insight:** A fixed-depth Transformer allocates constant sequential computation per emitted token. Generating explicit intermediate reasoning tokens externalizes working memory into the key-value (KV) cache, lifting bounded-depth neural networks from constant-depth threshold circuits ($\mathsf{TC}^0$) to polynomially bounded sequential computation.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+Imagine hiring a **brilliant new intern on their very first morning at work**. This intern has read millions of books, speaks dozens of languages, and types at lightning speed—but they have never met you, they do not know your customers, and they cannot read your mind.
+
+If you walk past their desk and mumble, *"Write a report for Friday,"* you will get something generic and slightly off-target. Not because the intern is incapable, but because your instructions left out everything that matters. Now imagine instead that you hand them a short brief: who the reader is, what tone to use, two examples of past reports you loved, and a note saying *"List the key facts first, double-check the numbers, and only then write the final summary."* Suddenly, the exact same intern delivers work that looks like it came from a seasoned teammate.
+
+That is what prompt engineering really is. You are not rebuilding or reprogramming the AI. You are simply steering what it already knows by giving it clear context, concrete examples, and room to think through a problem step by step.
+
+### How It Works in 3 Simple Steps
+
+1. **Set the role, goal, and format:** Tell the assistant who it is helping, what outcome you want, and how the answer should look (for instance, a five-bullet checklist, a polite three-sentence email, or a comparison table). Clear boundaries immediately cut out vague filler.
+2. **Show one or two examples instead of only describing:** Humans learn faster from examples, and modern AI assistants do too. Showing a short sample of the exact tone or structure you want locks the assistant onto your pattern far more reliably than a long paragraph of abstract adjectives.
+3. **Ask it to think step by step on harder tasks:** When a question involves planning, logic, or several moving parts, asking the AI to lay out its reasoning one step at a time acts like giving a person scratch paper. Working through the steps in order prevents rushed guesses and makes mistakes easy to spot.
+
+### Real-Life Everyday Example
+
+Suppose you have a big job interview next week and want to practice with an AI assistant. If you type *"Help me prepare for an interview,"* you will probably get a generic list of ten clichés you could find on any website.
+
+Instead, try a structured prompt: *"Act as a friendly hiring manager interviewing me for a customer operations lead role at a mid-sized software company. Ask me one realistic question at a time, wait for my reply, and then give me two things: one strength in my answer and one concrete way to make it sharper. Before asking your first question, outline the three skills you plan to test."* Within seconds, the assistant turns from a bland search engine into a focused, personalized interview coach—using the exact same model, just guided well.
+
+### What You Just Learned
+
+- **Clear instructions unlock hidden capability:** Better prompts do not change the AI itself; they simply point its existing knowledge in the right direction.
+- **Examples beat vague descriptions:** Including even one or two quick samples of your preferred tone or format dramatically improves consistency.
+- **Step-by-step thinking acts like scratch paper:** Giving the assistant space to break a hard problem into smaller pieces leads to far more accurate answers than demanding an instant one-line reply.
+
+:::quickcheck Fixing a Vague Request
+Carlos wants an AI assistant to help him save money each month, so he types: "Fix my budget." The assistant replies with generic tips like "make coffee at home" and "cancel unused subscriptions." What two details could Carlos add to turn his prompt into a genuinely helpful plan?
+:::answer
+He could share his real context (his monthly income, fixed bills, and savings goal) and specify the exact format he wants (for example, "Break down a realistic monthly spending plan into five categories and list three steps to review my biggest variable expenses first"). Giving concrete context and a clear output format immediately replaces generic advice with a tailored plan.
+:::
 
 ---
 
@@ -350,15 +384,50 @@ Sharing prefixes frees over 10 GB of HBM on a single query, directly expanding t
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei, D. (2020). Language Models are Few-Shot Learners. *Advances in Neural Information Processing Systems (NeurIPS)*, 33, 1877–1901. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165)
-2. Xie, S. M., Raghunathan, A., Liang, P., & Ma, T. (2022). An Explanation of In-context Learning as Implicit Bayesian Inference. *International Conference on Learning Representations (ICLR)*.
-3. Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 24824–24837. [arXiv:2201.11903](https://arxiv.org/abs/2201.11903)
-4. Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2022). Large Language Models are Zero-Shot Reasoners. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 22199–22213.
-5. Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., & Zhou, D. (2023). Self-Consistency Improves Chain of Thought Reasoning in Language Models. *International Conference on Learning Representations (ICLR)*.
-6. Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., & Narasimhan, K. (2023). Tree of Thoughts: Deliberate Problem Solving with Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 36. [arXiv:2305.10601](https://arxiv.org/abs/2305.10601)
-7. Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., & Cobbe, K. (2024). Let's Verify Step by Step. *International Conference on Learning Representations (ICLR)*.
-8. Feng, G., Zhang, B., Gu, Y., Ye, H., He, D., & Wang, L. (2023). Towards Revealing the Mystery behind Chain of Thought: A Theoretical Perspective. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
-9. Snell, C., Lee, J., Xu, K., & Kumar, A. (2024). Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters. *Preprint / ICLR 2025*.
-10. Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
+### Foundational & Seminal Works
+
+1. **Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S., Radford, A., Sutskever, I., & Amodei, D. (2020).** *Language Models are Few-Shot Learners.* Advances in Neural Information Processing Systems (NeurIPS), 33, 1877–1901. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165).
+   Demonstrates that scaling autoregressive transformers to 175 billion parameters unlocks in-context learning directly from prompt demonstrations without gradient updates. Establishes the empirical foundation of modern prompt engineering as a programmable task interface.
+
+2. **Xie, S. M., Raghunathan, A., Liang, P., & Ma, T. (2022).** *An Explanation of In-context Learning as Implicit Bayesian Inference.* International Conference on Learning Representations (ICLR).
+   Formalizes in-context learning as implicit Bayesian inference over latent document concepts inferred from prompt examples, even under distribution shift. Essential theoretical reading for understanding why demonstration structure and coherence govern prediction accuracy.
+
+3. **Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022).** *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 35, 24824–24837. [arXiv:2201.11903](https://arxiv.org/abs/2201.11903).
+   Shows that providing intermediate reasoning steps inside few-shot exemplars yields large performance breakthroughs on arithmetic, commonsense, and symbolic reasoning benchmarks. Launches the entire modern paradigm of explicit inference-time reasoning.
+
+4. **Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., & Iwasawa, Y. (2022).** *Large Language Models are Zero-Shot Reasoners.* Advances in Neural Information Processing Systems (NeurIPS), 35, 22199–22213.
+   Reveals that appending a single task-agnostic trigger ("Let's think step by step") elicits multi-step reasoning without any few-shot exemplars across diverse benchmarks. Highlights how minimal structural cues can redirect latent model trajectories toward systematic deduction.
+
+### Modern Architectures, Empirical Studies & Production Systems
+
+5. **Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., & Zhou, D. (2023).** *Self-Consistency Improves Chain of Thought Reasoning in Language Models.* International Conference on Learning Representations (ICLR).
+   Replaces greedy decoding with diverse sampling of multiple reasoning paths followed by majority aggregation over final answers. Proves that marginalizing over reasoning trajectories substantially reduces variance and error rates in mathematical and logical tasks.
+
+6. **Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2023).** *ReAct: Synergizing Reasoning and Acting in Language Models.* International Conference on Learning Representations (ICLR).
+   Interleaves natural-language reasoning traces with external tool and environment actions inside a unified loop. Serves as the foundational blueprint for grounded LLM agents that verify facts dynamically instead of hallucinating from parametric memory.
+
+7. **Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., & Narasimhan, K. (2023).** *Tree of Thoughts: Deliberate Problem Solving with Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 36. [arXiv:2305.10601](https://arxiv.org/abs/2305.10601).
+   Generalizes linear chain-of-thought into deliberate tree search (BFS/DFS) equipped with intermediate state self-evaluation and backtracking. Demonstrates how combining generative language models with classical search solves planning problems where left-to-right decoding fails.
+
+8. **Feng, G., Zhang, B., Gu, Y., Ye, H., He, D., & Wang, L. (2023).** *Towards Revealing the Mystery behind Chain of Thought: A Theoretical Perspective.* Advances in Neural Information Processing Systems (NeurIPS), 36.
+   Uses circuit complexity theory to prove that bounded-depth Transformers cannot solve general arithmetic or dynamic programming in a single forward pass, yet succeed when generating intermediate scratchpad tokens. Provides the rigorous computational explanation for why chain-of-thought expands expressive power.
+
+9. **Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., & Cobbe, K. (2024).** *Let's Verify Step by Step.* International Conference on Learning Representations (ICLR).
+   Compares outcome-supervised reward models (ORMs) against process-supervised reward models (PRMs) on competition mathematics, demonstrating clear advantages from step-level verification. Forms a technical cornerstone for verifier-guided search in frontier reasoning models.
+
+10. **Snell, C., Lee, J., Xu, K., & Kumar, A. (2025).** *Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters.* International Conference on Learning Representations (ICLR).
+    Derives compute-optimal test-time scaling policies combining verifier-guided search and iterative revision conditioned on prompt difficulty. Demonstrates regimes where allocating inference compute to a smaller model outperforms a substantially larger model using a single pass.
+
+### Textbooks, Surveys & Technical Standards
+
+11. **Liu, P., Yuan, W., Fu, J., Jiang, Z., Hayashi, H., & Neubig, G. (2023).** *Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing.* ACM Computing Surveys, 55(9), Article 195, 1–35.
+    Delivers the most comprehensive scholarly taxonomy of prompt-based learning, covering template engineering, continuous soft prompts, answer engineering, and multi-task prompting. Essential for grounding practical prompting workflows in formal NLP methodology.
+
+12. **Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023).** *Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting.* Advances in Neural Information Processing Systems (NeurIPS), 36.
+    Shows empirically that chain-of-thought rationales can systematically post-hoc justify biased predictions while omitting the true biasing features in the prompt. Critical reading to avoid mistaking fluent reasoning traces for faithful interpretability or safe auditing.
+
+13. **Qiao, S., Ou, Y., Zhang, N., Chen, X., Yao, Y., Deng, S., Tan, C., Huang, F., & Chen, H. (2023).** *Reasoning with Language Model Prompting: A Survey.* Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL), pp. 5368–5393.
+    Synthesizes the full landscape of reasoning elicitation, problem decomposition, external verification, and benchmark evaluation suites. Provides a structured map for selecting prompting architectures across mathematical, logical, symbolic, and commonsense domains.
+

@@ -1,8 +1,42 @@
 # Autonomous Agents, Tool-Augmented Policies, and the Model Context Protocol (MCP)
 
-Autonomous AI agents elevate foundation models from stateless text generators into closed-loop sequential decision-makers capable of perceiving external state, planning multi-step strategies, executing typed tool invocations, verifying outcomes, and adapting to environmental feedback. Formally, a tool-augmented LLM agent operates as a language-conditioned policy inside a Partially Observable Markov Decision Process (POMDP) whose action space combines internal latent reasoning traces with external API, filesystem, database, and code-execution calls. To move agents from brittle prototypes to reliable production software, modern engineering combines three pillars: structured execution loops (ReAct, Reflexion, bounded state graphs), standardized protocol interoperability via the **Model Context Protocol (MCP)** over JSON-RPC 2.0, and defense-in-depth runtime sandboxing against compounding errors and indirect prompt injection.
+Think of the difference between a **brilliant food critic locked in a room with only a notepad**—who can describe a delicious recipe in detail but can never touch a pan—versus a **head chef working in a real kitchen** who checks the pantry, picks up a thermometer, tastes the soup, and adjusts the seasoning on the fly. **Autonomous AI agents** make that exact leap, elevating foundation models from passive text generators into closed-loop sequential decision-makers that plan, execute typed tools, and verify real outcomes—connecting cleanly to external apps via the **Model Context Protocol (MCP)** like a universal USB-C plug. Starting from that clear everyday intuition, this lesson climbs into the graduate-level engineering of tool-augmented LLM agents as language-conditioned policies inside a Partially Observable Markov Decision Process (POMDP), uniting structured execution loops (ReAct, Reflexion, bounded state graphs), MCP interoperability over JSON-RPC 2.0, and defense-in-depth runtime sandboxing against compounding errors and indirect prompt injection.
 
 > **Key Insight:** Autonomy is governed by **compounding error dynamics and feedback-loop verifiability**: an unconstrained $H$-step agent fails exponentially as $1 - p^H$, whereas pairing structured tool calls with deterministic verifiers (compilers, unit tests, schema validators) and standardized MCP capability boundaries converts fragile open-loop generation into reliable closed-loop engineering.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+A standard chatbot is like a **brilliant food critic locked in a room with a pen and notepad**. You can ask it how to cook dinner for six guests and it will write an impressive recipe, yet it cannot open your refrigerator to check whether you actually have tomatoes, cannot turn on the stove, cannot taste the sauce, and cannot notice if something is burning. It produces words in a single pass and leaves every real-world action up to you.
+
+An **autonomous AI agent** flips that script completely: it is like a **head chef working inside a real kitchen**. You hand the chef a clear goal ("prepare dinner for six guests, two of whom have nut allergies") and the chef does far more than recite advice. The chef inspects the pantry, picks up specific kitchen tools—a digital scale, a meat thermometer, a timer—takes a real action, tastes the dish to check the result, and adapts the next step if the broth needs salt or an ingredient is missing. In software, those kitchen tools are calendars, databases, file folders, web browsers, and code runners.
+
+Yet a practical wiring headache shows up fast: imagine a kitchen where the blender, oven, scale, and fridge each used a strange proprietary wall plug. Every time you hired a new chef or bought a new appliance, an engineer would have to build a custom adapter cable by hand. The **Model Context Protocol (MCP)** solves that exact mess by acting as the **universal USB-C plug for AI tools**. Once a calendar, database, or document drive exposes a standard MCP port, any compatible AI agent can plug right in, discover what tools exist, and call them safely under clear permission boundaries.
+
+### How It Works in 3 Simple Steps
+
+1. **Think and plan the next move (Reasoning).** The agent reads your goal, reviews what it has learned so far, and chooses one concrete next step instead of trying to guess the entire final answer in one shot.
+2. **Use a connected tool and observe real facts (Action and Observation).** Using a structured call—often over a universal MCP connector—the agent checks a live calendar, runs a query, or executes code, receiving grounded real-world feedback rather than a guess.
+3. **Check the outcome and adjust course (Feedback Loop).** The agent inspects what the tool returned. If an error pops up or information is missing, it revises its plan and tries again within a strict step budget until the goal is verified as complete.
+
+### Real-Life Everyday Example
+
+Imagine telling your travel agent assistant: *"Move my Tuesday flight to Wednesday morning, notify the hotel, and update my calendar without spending more than two hundred extra dollars."*
+
+A regular chatbot can only give you tips on how to call the airline yourself. An autonomous agent connected through MCP acts like a careful coordinator step by step: first it checks your calendar to see when your Wednesday meetings start; next it searches live seats through the airline tool and confirms the fare difference is one hundred forty dollars; then it checks the hotel's date-change policy; and before charging your card or sending any final booking email, it shows you the exact summary and asks for your explicit approval.
+
+### What You Just Learned
+
+- **An agent moves from talking to doing and checking:** Like a chef in a kitchen, it alternates reasoning, tool use, and real-world verification rather than guessing blindly.
+- **MCP is the universal USB-C plug for AI:** It lets any AI agent connect to any tool or data source through one shared open standard instead of custom one-off glue code.
+- **Guardrails and verifiers make autonomy reliable:** Checking each step, requiring human approval for sensitive actions, and setting strict limits prevent small early mistakes from snowballing.
+
+:::quickcheck Why does an agent need both tool verification and permission boundaries?
+An online store connects an autonomous agent via MCP to handle customer returns. What is the key benefit of requiring the agent to check live shipping status with a tool and ask a human teammate for approval before issuing a large refund?
+:::answer
+Checking the live shipping tool prevents the agent from acting on guesses or outdated assumptions, while requiring human approval before moving money sets a hard safety boundary: even if a tricky customer message tried to mislead the agent, no irreversible financial action can happen without human sign-off.
+:::
 
 ---
 
@@ -340,13 +374,26 @@ A ReAct agent starts with $L_0 = 4{,}000$ tokens (system prompt + MCP tool schem
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. **Fikes, R. E., & Nilsson, N. J.** (1971). STRIPS: A new approach to the application of theorem proving to problem solving. *Artificial Intelligence*, 2(3–4), 189–208.
-2. **Kaelbling, L. P., Littman, M. L., & Cassandra, A. R.** (1998). Planning and acting in partially observable stochastic domains. *Artificial Intelligence*, 101(1–2), 99–134.
-3. **Russell, S., & Norvig, P.** (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson.
-4. **Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y.** (2023). ReAct: Synergizing reasoning and acting in language models. *International Conference on Learning Representations (ICLR)*. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629).
-5. **Schick, T., Dwivedi-Yu, J., Dessì, R., Raileanu, R., Lomeli, M., Hambro, E., Zettlemoyer, L., Cancedda, N., & Scialom, T.** (2023). Toolformer: Language models can teach themselves to use tools. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
-6. **Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., & Yao, S.** (2023). Reflexion: Language agents with verbal reinforcement learning. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
-7. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K.** (2024). SWE-bench: Can language models resolve real-world GitHub issues? *International Conference on Learning Representations (ICLR)*.
-8. **Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., & Press, O.** (2024). SWE-agent: Agent-computer interfaces enable automated software engineering. *Advances in Neural Information Processing Systems (NeurIPS)*, 37.
+### Foundational & Seminal Works
+
+1. **Fikes, R. E., & Nilsson, N. J.** (1971). STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving. *Artificial Intelligence*, 2(3–4), 189–208. — Established precondition-effect action schemas for automated symbolic planning, introducing the state-transition abstractions that still inspire typed tool contracts today. Study Section 2 on operator preconditions and add/delete lists as the ancestor of deterministic tool verification.
+2. **Kaelbling, L. P., Littman, M. L., & Cassandra, A. R.** (1998). Planning and Acting in Partially Observable Stochastic Domains. *Artificial Intelligence*, 101(1–2), 99–134. — Provided the canonical formalization of Partially Observable Markov Decision Processes (POMDPs) and belief-state updates when acting under incomplete information. Study Section 2 to frame LLM interaction histories as approximate belief states updated by tool observations.
+3. **Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y.** (2023). ReAct: Synergizing Reasoning and Acting in Language Models. *International Conference on Learning Representations (ICLR)*. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629). — Interleaved explicit chain-of-thought reasoning traces with external tool actions and grounded environment observations, sharply curbing hallucination and error propagation over open-loop reasoning. Study Section 2 on the thought-action-observation loop that became the canonical LLM agent architecture.
+4. **Schick, T., Dwivedi-Yu, J., Dessì, R., Raileanu, R., Lomeli, M., Hambro, E., Zettlemoyer, L., Cancedda, N., & Scialom, T.** (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. *Advances in Neural Information Processing Systems (NeurIPS)*, 36, 68539–68551. — Demonstrated self-supervised tool learning by filtering candidate API calls through a loss-reduction criterion retaining only invocations that genuinely lower next-token perplexity. Study Section 2 on self-generated tool trajectories for calculators, search engines, and calendars.
+5. **Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., & Yao, S.** (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. *Advances in Neural Information Processing Systems (NeurIPS)*, 36, 8634–8652. — Improved agent success across sequential trials by storing concise verbal self-critiques in episodic memory rather than updating model weights. Study Section 3 on coupling deterministic evaluators (unit tests, compilers) with episodic reflection to counter compounding trajectory errors.
+
+### Modern Architectures, Scaling & Systems
+
+1. **Willard, B. T., & Louf, R.** (2023). Efficient Guided Generation for Large Language Models. *Preprint*. — Introduced finite-state-machine indexing over token vocabularies to enforce regular-expression and JSON-Schema grammar constraints during autoregressive decoding with negligible per-token overhead. Study Section 3 on precomputing token-level logit masks to guarantee 100% syntactically valid tool calls.
+2. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K.** (2024). SWE-bench: Can Language Models Resolve Real-World GitHub Issues? *International Conference on Learning Representations (ICLR)*. — Replaced toy coding puzzles with 2,294 real GitHub issues verified by executable repository test suites, establishing the flagship benchmark for autonomous software engineering agents. Study the failure-mode taxonomy in Section 5 showing how multi-file navigation and test execution separate top agents from raw LLMs.
+3. **Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., & Press, O.** (2024). SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. *Advances in Neural Information Processing Systems (NeurIPS)*, 37. — Demonstrated that purposefully engineered Agent-Computer Interfaces (ACIs)—featuring windowed file viewers, syntax-checked edits, and concise feedback—deliver major reliability gains over raw shell access. Study Section 3 on interface ergonomics as a first-class systems multiplier for agent policies.
+4. **Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M.** (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. *Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec)*, 79–90. — Formalized indirect prompt injection attacks in which untrusted external tool outputs hijack an agent's control flow, exfiltrate secrets, or trigger unauthorized side effects. Study the threat taxonomy motivating privilege separation, human-in-the-loop approvals, and sandboxed execution.
+5. **Wang, G., Xie, Y., Jiang, Y., Mandlekar, A., Xiao, C., Zhu, Y., Fan, L., & Anandkumar, A.** (2024). Voyager: An Open-Ended Embodied Agent with Large Language Models. *Transactions on Machine Learning Research (TMLR)*. — Showed how an autonomous agent can accumulate a compositional, verified skill library of executable code modules guided by an automatic curriculum and iterative execution feedback. Study Section 2 on executable skill reuse as persistent procedural memory.
+
+### Textbooks, Surveys & Protocol Specifications
+
+1. **Russell, S., & Norvig, P.** (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson. — Provides the foundational textbook synthesis of rational agents, search, classical planning, uncertainty, and sequential decision-making under partial observability. Study Chapters 2, 11, and 17 to ground modern LLM agents in classical decision theory.
+2. **Anthropic & Model Context Protocol Maintainers.** (2024–2025). *Model Context Protocol (MCP) Specification*. Open Protocol Standard. [https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification). — Defines the open host-client-server architecture, capability negotiation lifecycle, typed `tools/list` and `tools/call` primitives, `resources`, `prompts`, and stdio/Streamable HTTP transports over JSON-RPC 2.0. Study the security and user-consent requirements alongside the initialization handshake.
+3. **JSON-RPC Working Group.** (2013). *JSON-RPC 2.0 Specification* & **JSON Schema Specification** (Draft 2020-12). [https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification) · [https://json-schema.org/specification](https://json-schema.org/specification). — Specify the stateless remote-procedure-call wire framing and declarative type-validation grammar underpinning MCP tool contracts and grammar-constrained structured decoding. Study request-response correlation IDs, structured error objects, and strict `additionalProperties: false` schema rules.

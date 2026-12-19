@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Cómo Se Evalúa la IA y Qué Miden los Tests | Ruichis Lab</title>
+  <meta name="description" content="Qué significan MMLU, HumanEval o SWE-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/evaluacion-benchmarks.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/ai-evaluation-benchmarks.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/evaluacion-benchmarks.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/ai-evaluation-benchmarks.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo Se Evalúa la IA y Qué Miden los Tests | Ruichis Lab">
+  <meta property="og:description" content="Qué significan MMLU, HumanEval o SWE-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/evaluacion-benchmarks.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Cómo Se Evalúa la IA y Qué Miden los Tests">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo Se Evalúa la IA y Qué Miden los Tests | Ruichis Lab">
+  <meta name="twitter:description" content="Qué significan MMLU, HumanEval o SWE-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 29: Cómo Se Evalúa la IA y Qué Miden los Tests",
+          "item": "https://ruichislab.com/cursos/evaluacion-benchmarks.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Cómo Se Evalúa la IA y Qué Miden los Tests",
+      "name": "Cómo Se Evalúa la IA y Qué Miden los Tests",
+      "description": "Qué significan MMLU, HumanEval o SWE-bench, cómo se detecta si un modelo hizo trampa memorizando el examen y el uso de jueces automáticos.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 29,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 4955,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "Benchmarks, SWE-bench, MMLU, Alucinaciones, Evaluación",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/evaluacion-benchmarks.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/ai-evaluation-benchmarks.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/evaluacion-benchmarks.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 29: Cómo Se Evalúa la IA y Qué Miden los Tests</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 29 / 30</span>
+              <span class="stage-pill stage-builder">Práctico</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-505</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 05: Sistemas, Escala y Seguridad</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~4,955 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/machine-learning.html" class="ia-prereq-chip"><span>RL-201</span> Machine Learning: Cómo Aprenden las Máquinas</a>
+                <a href="/cursos/llms-modelos-lenguaje.html" class="ia-prereq-chip"><span>RL-302</span> Grandes Modelos de Lenguaje (LLMs)</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#notacion">Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-1-estimador-insesgado-text-pass-k-para-generacion-estocastica">2.1 Estimador Insesgado pass@k para Generación Estocástica</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-2-modelo-de-habilidad-bradley-terry-y-arenas-controladas-por-estilo">2.2 Modelo de Habilidad Bradley-Terry y Arenas Controladas por Estilo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-3-calibracion-probabilistica-ece-y-reglas-de-puntuacion-propias">2.3 Calibración Probabilística: ECE y Reglas de Puntuación Propias</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-4-auditoria-estadistica-de-contaminacion-y-pruebas-pareadas">2.4 Auditoría Estadística de Contaminación y Pruebas Pareadas</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-5-complejidad-asintotica-exacta">2.5 Complejidad Asintótica Exacta</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#consideraciones-de-ingenieria-en-produccion">Consideraciones de Ingeniería en Producción</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#taxonomia-de-paradigmas-modernos-de-evaluacion-de-ia">Taxonomía de Paradigmas Modernos de Evaluación de IA</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#sistemas-modernos-escalamiento-e-investigacion-en-seguridad">Sistemas Modernos, Escalamiento e Investigación en Seguridad</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-benchmarks-y-referencias-de-ingenieria">Libros de Texto, Benchmarks y Referencias de Ingeniería</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="evaluacion-benchmarks" data-canonical-id="evaluacion-benchmarks" data-lesson-num="29" data-path-id="5" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="evaluacion-de-modelos-psicometria-estadistica-y-teoria-de-benchmarks">Evaluación de Modelos, Psicometría Estadística y Teoría de Benchmarks</h1>
+<p>Cuando un modelo nuevo anuncia un &quot;95 por ciento&quot; en una tabla de clasificación famosa, ¿significa realmente que es más inteligente —o simplemente que ya había visto las respuestas en internet antes del examen? Saber medir si una inteligencia artificial de verdad razona, si se equivoca con exceso de confianza o si solo escribe respuestas largas y vistosas es uno de los retos centrales de la IA moderna. Una vez construida esta intuición desde cero, esta lección profundiza en la teoría estadística de la medición de modelos fundacionales: estimadores insesgados de mínima varianza para código ($\text{pass@}k$), modelos psicométricos de rasgo latente (<strong>Bradley-Terry</strong> por máxima verosimilitud y arenas controladas por estilo), reglas de puntuación propias para calibración probabilística (<strong>ECE</strong> y <strong>puntuación de Brier</strong>) y auditorías estadísticas de contaminación.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>La puntuación en un benchmark no es una propiedad intrínseca del modelo, sino un estimador estadístico ruidoso cuya validez de constructo depende simultáneamente de ítems libres de contaminación, un agregador insesgado, intervalos de incertidumbre calibrados e inmunidad frente a factores de confusión superficiales como la verbosidad o el formato del prompt.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Antes de entrar en modelos psicométricos, puntuaciones propias y pruebas estadísticas, entendamos por qué evaluar a una inteligencia artificial es sorprendentemente parecido a examinar a un futuro médico o piloto.</p>
+<p>Imagina que debes calificar a dos estudiantes de medicina. Uno de ellos encontró en internet el examen exacto del año pasado y memorizó todas las respuestas palabra por palabra; el otro realmente comprende la medicina y además sabe reconocer cuándo debe pedir un análisis adicional antes de diagnosticar. Si les entregas el mismo examen reciclado de opción múltiple, el memorizador saca casi nota perfecta y luce brillante sobre el papel. Sin embargo, al enfrentarse a un paciente real en el hospital, comete errores graves hablando con total seguridad.</p>
+<p>Evaluar modelos de IA modernos cae exactamente en las mismas trampas. Como los modelos leen buena parte de internet durante su entrenamiento, pueden absorber sin querer exámenes públicos antiguos (<strong>contaminación de datos</strong>). Además, cuando jueces humanos o automáticos comparan respuestas abiertas, suelen dejarse impresionar por respuestas largas, amables y llenas de viñetas aunque contengan errores sutiles (<strong>sesgo de estilo</strong>). Y por último, muchos modelos expresan con enorme seguridad afirmaciones completamente inventadas (<strong>mala calibración</strong>).</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Crear pruebas nuevas y realistas que no estén memorizadas.</strong> En lugar de depender únicamente de cuestionarios públicos antiguos, las evaluaciones serias emplean preguntas privadas ocultas, retos renovados periódicamente o verificadores objetivos —como ejecutar suites reales de pruebas de software— donde memorizar respuestas no funciona.</li>
+<li><strong>Comparar modelos a ciegas y controlar los trucos de estilo.</strong> Cuando no existe una única respuesta exacta, los evaluadores leen dos respuestas sin saber qué modelo escribió cada una y eligen la mejor. Luego aplican controles estadísticos para separar la calidad real de trucos superficiales como alargar innecesariamente la respuesta o usar formato llamativo.</li>
+<li><strong>Medir tanto el margen de error como la honestidad de la confianza.</strong> Un solo porcentaje sin barra de error no revela si dos puntos de ventaja son una mejora genuina o simple azar. Una buena evaluación incluye intervalos de confianza y revisa la calibración: si un modelo afirma estar seguro en un ochenta por ciento, debería acertar aproximadamente ocho de cada diez veces.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Imagina una empresa de comercio electrónico que desea elegir entre dos modelos de IA para redactar respuestas de soporte sobre facturación y reembolsos. En un tablero público muy conocido, el Modelo A supera al Modelo B por tres puntos.</p>
+<p>Antes de firmar un contrato anual, el equipo reúne doscientos casos reales de clientes que nunca se han publicado en internet y organiza una prueba ciega lado a lado. Pronto descubren la trampa: el Modelo A escribe párrafos extensos y corteses que impresionan a primera vista, pero inventa políticas de devolución cuando no está seguro. El Modelo B es un poco más conciso, respeta las reglas de la empresa con mayor precisión y señala claramente los casos ambiguos para que intervenga una persona. Evaluar con datos privados y medir la calibración evitó un error muy costoso.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>Un puntaje alto en un examen público puede ocultar memorización:</strong> Si las preguntas ya aparecían en internet durante el entrenamiento, el puntaje mide memoria y no razonamiento genuino.</li>
+<li><strong>El estilo vistoso puede engañar a los jueces:</strong> Sin comparaciones ciegas ni controles de longitud y formato, las tablas de clasificación premian respuestas largas y adornadas sobre respuestas breves y exactas.</li>
+<li><strong>Confiar en un modelo exige barras de error y calibración:</strong> Un buen evaluador pregunta no solo cuánto acierta el modelo, sino cuán estable es esa ventaja y si el modelo sabe distinguir cuándo está adivinando.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">¿Por qué un modelo con 95 por ciento en un examen público puede fallar en las tareas diarias de tu empresa?</h4></div><div class="course-quickcheck-body"><p>Supón que un modelo de IA alcanza 95 por ciento en un cuestionario famoso publicado hace cuatro años en internet, pero al probarlo en documentos internos nuevos de tu equipo comete errores frecuentes. ¿Cuál es la explicación más probable?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>El modelo probablemente vio esas preguntas públicas —o versiones muy parecidas— dentro de sus datos de entrenamiento, logrando una nota alta por memorización (contaminación de datos) en lugar de verdadera comprensión. Además, los exámenes estáticos de opción múltiple rara vez capturan el contexto ambiguo y las reglas específicas del trabajo real.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La metodología de evaluación en IA atravesó cuatro cambios de paradigma impulsados por la rápida saturación de benchmarks:</p>
+<ol>
+<li><strong>Métricas de Solapamiento Superficial y Conjuntos Discriminativos (2002–2020):</strong> Las métricas iniciales medían coincidencia de $n$-gramas frente a referencias (BLEU, ROUGE), mientras GLUE y SuperGLUE agregaban tareas de clasificación. Ambos colapsaron en cuanto los Transformers preentrenados superaron las marcas humanas explotando artefactos estadísticos de los conjuntos de datos.</li>
+<li><strong>Conocimiento Amplio y Evaluación Holística Multimétrica (2021–2023):</strong> <strong>MMLU</strong> (Hendrycks et al., 2021) abarcó 57 disciplinas académicas en formato de opción múltiple, mientras <strong>HELM</strong> (Liang et al., 2023) estableció que la precisión aislada resulta insuficiente y exigió reportar simultáneamente calibración, robustez, equidad, eficiencia y toxicidad.</li>
+<li><strong>Verificación Basada en Ejecución (2021–2024):</strong> Para erradicar la calificación subjetiva en programación, <strong>HumanEval</strong> (Chen et al., 2021) evaluó funciones sintetizadas frente a pruebas unitarias ocultas mediante el estimador insesgado $\text{pass@}k$, escalado luego a resolución de incidentes reales en repositorios GitHub con <strong>SWE-bench</strong> (Jimenez et al., 2024).</li>
+<li><strong>Arenas Ciegas de Preferencia Humana y Benchmarks Dinámicos (2023–presente):</strong> Al comprobar que la opción múltiple estática no refleja la utilidad conversacional real, <strong>Chatbot Arena</strong> (Chiang et al., 2024) recopiló millones de duelos humanos ciegos agregados con el modelo de Bradley-Terry, mientras <strong>GPQA</strong> (Rein et al., 2024) y <strong>LiveBench</strong> combatieron la contaminación mediante preguntas de posgrado a prueba de búsqueda web e ítems renovados continuamente.</li>
+</ol>
+<p>Formalmente, sea $\mathcal{M} = \{m_1, \dots, m_M\}$ un conjunto de modelos candidatos evaluados sobre una distribución de tareas $\mathcal{D}$ con ítems $x \sim \mathcal{D}$, política de muestreo estocástica $\pi_m(y \mid x)$ y funcional de calificación $g(x, y) \in [0, 1]$ (u oráculo de preferencia por pares $O(x, y_A, y_B) \in \{0, 1\}$). El problema de evaluación consiste en construir un estimador $\hat{\theta}_m$ de la capacidad real fuera de distribución $\theta_m = \mathbb{E}_{x \sim \mathcal{D}, y \sim \pi_m}[g(x, y)]$ acompañado de un intervalo de confianza válido $(1 - \alpha)$, minimizando sesgos de muestreo finito, sesgos de jueces y contaminación de entrenamiento.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="notacion">Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$n, c, k$</td><td>$\mathbb{N}^3$ ($k \le n, c \le n$)</td><td>Muestras totales generadas, muestras exitosas y presupuesto por problema</td></tr><tr><td>$\text{pass@}k$</td><td>$[0, 1]$</td><td>Probabilidad de que al menos una de $k$ muestras independientes supere las pruebas</td></tr><tr><td>$\xi \in \mathbb{R}^M$</td><td>$\mathbb{R}^M$</td><td>Vector latente de habilidad Bradley-Terry para $M$ modelos</td></tr><tr><td>$R_i$</td><td>$\mathbb{R}$</td><td>Puntuación en escala Elo del modelo $i$ ($R_i = \frac{400}{\ln 10} \xi_i + R_0$)</td></tr><tr><td>$P(i \succ j)$</td><td>$(0, 1)$</td><td>Probabilidad de que el modelo $i$ venza al modelo $j$ en un duelo ciego</td></tr><tr><td>$z_t$</td><td>$\mathbb{R}^p$</td><td>Vector de diferencias de covariables estilísticas (longitud, encabezados, listas)</td></tr><tr><td>$\hat{p}_i, y_i$</td><td>$[0, 1], \{0, 1\}$</td><td>Confianza probabilística predicha y etiqueta binaria de acierto</td></tr><tr><td>$I_b$</td><td>Subconjunto de $\{1, \dots, N\}$</td><td>Índices asignados al intervalo de confianza $b \in \{1, \dots, B\}$</td></tr><tr><td>$\operatorname{ECE}$</td><td>$[0, 1]$</td><td>Error de Calibración Esperado (<em>Expected Calibration Error</em>)</td></tr><tr><td>$\Delta_{\text{order}}$</td><td>$\mathbb{R}$</td><td>Brecha de log-verosimilitud entre el orden canónico y permutaciones aleatorias</td></tr></tbody></table></div>
+<h3 id="2-1-estimador-insesgado-text-pass-k-para-generacion-estocastica">2.1 Estimador Insesgado $\text{pass@}k$ para Generación Estocástica</h3>
+<p>Al evaluar síntesis de código o matemáticas con muestreo estocástico ($\tau &gt; 0$), la métrica natural es la probabilidad de que al menos una de $k$ soluciones independientes resuelva el problema. Si la probabilidad real de éxito por muestra en el problema $x$ es $p \in [0, 1]$, entonces $\text{pass@}k(x) = 1 - (1 - p)^k$.</p>
+<p>El estimador ingenuo genera $n$ muestras, observa $c$ aciertos, calcula $\hat{p} = c/n$ y sustituye $1 - (1 - \hat{p})^k$. Al ser $f(p) = 1 - (1 - p)^k$ estrictamente cóncava para $k \ge 2$, la desigualdad de Jensen garantiza $\mathbb{E}[1 - (1 - \hat{p})^k] &lt; 1 - (1 - p)^k$: el estimador por sustitución sufre un <strong>sesgo sistemático a la baja</strong> y elevada varianza.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Estimador Insesgado de Mínima Varianza de $\text{pass@}k$ (Chen et al., 2021).</strong> Extraiga $n \ge k$ muestras independientes de $\pi_m(\cdot \mid x)$ y sea $c \in \{0, \dots, n\}$ el número de soluciones correctas. El estimador:</p>
+<div class="ia-math-block">$$
+\widehat{\text{pass@}k}(n, c) = 1 - \frac{\binom{n - c}{k}}{\binom{n}{k}} = 1 - \prod_{j=0}^{k-1} \left(1 - \frac{c}{n - j}\right)
+$$</div>
+<p>(definido como $1$ siempre que $n - c &lt; k$) es un estimador <strong>insesgado</strong> de $1 - (1 - p)^k$ con varianza estrictamente menor que tomar una sola muestra de tamaño $k$.</p></div></div>
+<p><strong>Demostración:</strong> Condicionado a $c$, elegir $k$ muestras uniformemente sin reemplazo entre las $n$ muestras i.i.d. produce un subconjunto idénticamente distribuido a $k$ muestras nuevas independientes. La indicadora $Z$ de que las $k$ muestras elegidas fallen tiene esperanza condicional $\mathbb{E}[Z \mid c] = \frac{\binom{n-c}{k}}{\binom{n}{k}}$. Por la ley de esperanza iterada, $\mathbb{E}\!\left[1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}\right] = 1 - \mathbb{E}[Z] = 1 - (1 - p)^k$. Además, por el teorema de Rao-Blackwell, condicionar sobre el estadístico suficiente y completo $c$ minimiza la varianza de forma óptima. $\blacksquare$</p>
+<h3 id="2-2-modelo-de-habilidad-bradley-terry-y-arenas-controladas-por-estilo">2.2 Modelo de Habilidad Bradley-Terry y Arenas Controladas por Estilo</h3>
+<p>Las actualizaciones Elo secuenciales dependen del orden de llegada de los duelos y presentan alta varianza. Las arenas modernas (Chiang et al., 2024) ajustan en su lugar el modelo estático de <strong>Bradley-Terry (BT)</strong> por máxima verosimilitud sobre $T$ comparaciones observadas $\{(i_t, j_t, y_t)\}_{t=1}^T$, donde $y_t = 1$ si el modelo $i_t$ vence a $j_t$ y $0$ en caso contrario.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Modelo de Preferencia de Bradley-Terry (Bradley &amp; Terry, 1952).</strong> Asignando a cada modelo $i \in \{1, \dots, M\}$ una habilidad logarítmica latente $\xi_i \in \mathbb{R}$, la probabilidad de victoria por pares es logística en la diferencia de habilidades:</p>
+<div class="ia-math-block">$$
+P(i \succ j) = \sigma(\xi_i - \xi_j) = \frac{1}{1 + \exp\!\left(-(\xi_i - \xi_j)\right)}.
+$$</div>
+<p>La conversión a escala Elo estándar de 400 puntos emplea $R_i = \frac{400}{\ln 10} \xi_i + R_0 \approx 173.718\,\xi_i + R_0$, de modo que una ventaja de $400$ puntos Elo equivale a una razón de victoria $10:1$ ($P = 10/11 \approx 90.9\%$).</p></div></div>
+<p>Maximizar la log-verosimilitud sobre $T$ duelos minimiza una entropía cruzada <strong>estrictamente convexa</strong> (anclando $\xi_1 = 0$ o $\sum_i \xi_i = 0$):</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{BT}}(\xi) = -\sum_{t=1}^{T} \left[ y_t \log \sigma(\xi_{i_t} - \xi_{j_t}) + (1 - y_t) \log \sigma(\xi_{j_t} - \xi_{i_t}) \right].
+$$</div>
+<p>Dado que los evaluadores humanos muestran sesgos estilísticos pronunciados (prefiriendo respuestas largas y profusamente formateadas en Markdown), el modelo <strong>Bradley-Terry Controlado por Estilo</strong> incorpora covariables de estilo estandarizadas $z_t \in \mathbb{R}^p$:</p>
+<div class="ia-math-block">$$
+P(i_t \succ j_t \mid z_t) = \sigma\!\left(\xi_{i_t} - \xi_{j_t} + \beta^\top z_t\right).
+$$</div>
+<p>Estimar conjuntamente $(\hat{\xi}, \hat{\beta})$ separa la calidad intrínseca de razonamiento $\hat{\xi}$ de la ganancia cosmética por verbosidad $\hat{\beta}^\top z_t$. Los intervalos de confianza se obtienen mediante <em>bootstrap</em> no paramétrico sobre los $T$ duelos o invirtiendo la matriz de información de Fisher $\mathcal{I}(\hat{\xi})^{-1}$.</p>
+<h3 id="2-3-calibracion-probabilistica-ece-y-reglas-de-puntuacion-propias">2.3 Calibración Probabilística: ECE y Reglas de Puntuación Propias</h3>
+<p>Un modelo está <strong>perfectamente calibrado</strong> cuando su confianza declarada coincide con su tasa empírica de acierto: $P(Y = 1 \mid \hat{P} = p) = p$ para todo $p \in [0, 1]$. Particionando $N$ ítems en $B$ intervalos disjuntos $I_b = \left(\frac{b-1}{B}, \frac{b}{B}\right]$:</p>
+<div class="ia-math-block">$$
+\operatorname{ECE} = \sum_{b=1}^{B} \frac{|I_b|}{N} \left| \operatorname{acc}(I_b) - \operatorname{conf}(I_b) \right|,
+$$</div>
+<p>donde $\operatorname{acc}(I_b) = \frac{1}{|I_b|}\sum_{i \in I_b} y_i$ y $\operatorname{conf}(I_b) = \frac{1}{|I_b|}\sum_{i \in I_b} \hat{p}_i$. Complementariamente, la <strong>Puntuación de Brier</strong> es una regla de puntuación estrictamente propia que admite la descomposición exacta de <strong>Murphy</strong>:</p>
+<div class="ia-math-block">$$
+\operatorname{Brier} = \frac{1}{N} \sum_{i=1}^{N} (\hat{p}_i - y_i)^2 = \underbrace{\sum_{b=1}^{B} \frac{|I_b|}{N}\left(\operatorname{conf}(I_b) - \operatorname{acc}(I_b)\right)^2}_{\text{Fiabilidad (Error de Calibración)}} - \underbrace{\sum_{b=1}^{B} \frac{|I_b|}{N}\left(\operatorname{acc}(I_b) - \bar{y}\right)^2}_{\text{Resolución}} + \underbrace{\bar{y}(1 - \bar{y})}_{\text{Incertidumbre}}.
+$$</div>
+<p>Aunque el posentrenamiento por RLHF suele elevar la precisión (mayor resolución), colapsa la entropía de los logits empujando $\hat{p}_i \to 0.99$ incluso en respuestas erróneas, disparando tanto el ECE como el término de fiabilidad de Brier (Kadavath et al., 2022).</p>
+<h3 id="2-4-auditoria-estadistica-de-contaminacion-y-pruebas-pareadas">2.4 Auditoría Estadística de Contaminación y Pruebas Pareadas</h3>
+<ol>
+<li><strong>Prueba de Intercambiabilidad para Contaminación (Oren et al., 2024):</strong> Bajo un modelo no contaminado, una partición de prueba no ordenada $X = (x_1, \dots, x_m)$ es intercambiable: el modelo debería asignar igual log-verosimilitud promedio al orden canónico publicado $X_{\text{canon}}$ que a permutaciones aleatorias $X_\pi$. Observar una ventaja sistemática $\Delta_{\text{order}} = \log P_\theta(X_{\text{canon}}) - \frac{1}{K}\sum_{r=1}^K \log P_\theta(X_{\pi_r}) &gt; 0$ provee un $p$-valor exacto de memorización literal.</li>
+<li><strong>Reducción de Varianza por Emparejamiento (Miller, 2024):</strong> Al comparar dos modelos $A$ y $B$ sobre exactamente las mismas $N$ preguntas, tratar sus precisiones como independientes sobreestima severamente el error estándar. Definiendo $d_i = g(x_i, y_i^A) - g(x_i, y_i^B) \in \{-1, 0, +1\}$, el error estándar pareado exacto es:</li>
+</ol>
+<div class="ia-math-block">$$
+   \operatorname{SE}_{\text{pareado}}(\bar{d}) = \sqrt{\frac{1}{N(N-1)} \sum_{i=1}^{N} (d_i - \bar{d})^2},
+$$</div>
+<p>reduciendo habitualmente el tamaño de muestra $N$ requerido entre $3\times$ y $5\times$ a igual potencia estadística cuando ambos modelos correlacionan sobre ítems difíciles.</p>
+<h3 id="2-5-complejidad-asintotica-exacta">2.5 Complejidad Asintótica Exacta</h3>
+<ul>
+<li><strong>$\text{pass@}k$ Numéricamente Estable:</strong> Evaluar el producto $\prod_{j=0}^{k-1}(1 - \frac{c}{n-j})$ cuesta tiempo $O(k)$ y memoria $O(1)$ sin desbordamiento de factoriales.</li>
+<li><strong>MLE de Bradley-Terry:</strong> Cada iteración de Newton-Raphson ensambla el Hessiano $M \times M$ en $O(T + M^2)$ y resuelve el sistema lineal en $O(M^3)$; para arenas típicas ($M \le 500, T \approx 10^6$), converge en $&lt; 10$ iteraciones ($&lt; 0.5\text{ s}$).</li>
+<li><strong>Emparejamiento Adaptativo en Torneos:</strong> Ordenar $M$ modelos con precisión $\varepsilon$ mediante todos los pares cuesta $O(M^2 / \varepsilon^2)$ duelos, mientras el emparejamiento activo por ganancia de información alcanza $O((M \log M) / \varepsilon^2)$.</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Las plataformas empresariales de evaluación integran tres capas críticas: (1) <strong>Ejecución Hermética en Sandbox</strong> (microVMs como Firecracker o contenedores gVisor sin salida a red) para pruebas deterministas de código y agentes; (2) <strong>Pipelines de Jueces Automatizados sin Sesgo</strong> con intercambio bidireccional de posiciones ($(A, B)$ y $(B, A)$) y regresión Bradley-Terry controlada por longitud; y (3) <strong>Motores de Reporte Estadístico</strong> que calculan intervalos pareados, diagramas de fiabilidad ECE y alertas de contaminación en cada checkpoint.</p>
+<p>A continuación se presenta una implementación de referencia en NumPy que abarca <code class="ia-inline-code">pass@k</code> insesgado, ajuste MLE de Bradley-Terry con covariables estilísticas mediante Newton-Raphson y métricas ECE/Brier.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+from typing import Dict, Optional, Tuple
+import numpy as np
+
+
+def pass_at_k(n: int, c: int, k: int) -&gt; float:
+    &quot;&quot;&quot;
+    Estimador insesgado de mínima varianza de pass@k (Chen et al., 2021).
+    Usa producto estable para evitar desbordamiento combinatorio con n grande.
+    &quot;&quot;&quot;
+    if not (0 &lt;= c &lt;= n and 1 &lt;= k &lt;= n):
+        raise ValueError(f&quot;Parámetros inválidos: n={n}, c={c}, k={k}&quot;)
+    if n - c &lt; k:
+        return 1.0
+    denom = np.arange(n - c + 1, n + 1, dtype=np.float64)                 # (c,)
+    return float(1.0 - np.prod(1.0 - k / denom))
+
+
+def fit_bradley_terry_mle(
+    model_a: np.ndarray,           # Forma: (T,), índices enteros en [0, M-1]
+    model_b: np.ndarray,           # Forma: (T,), índices enteros en [0, M-1]
+    outcomes: np.ndarray,          # Forma: (T,), float en {0.0, 0.5, 1.0} (1 = gana A)
+    num_models: int,
+    style_diffs: Optional[np.ndarray] = None,  # Forma: (T, P), covariables de estilo
+    l2_reg: float = 1e-4,
+    max_iter: int = 50,
+    tol: float = 1e-8,
+) -&gt; Tuple[np.ndarray, Optional[np.ndarray], np.ndarray]:
+    &quot;&quot;&quot;
+    Ajusta el modelo Bradley-Terry (opcionalmente controlado por estilo) vía Newton-Raphson.
+    Ancla el modelo 0 en xi_0 = 0 para identificabilidad y centra Elo en 1000.
+
+    Retorna:
+        elo_ratings: Forma (M,), puntuaciones Elo centradas.
+        beta_style:  Forma (P,) o None, pesos estimados de sesgos de estilo.
+        se_elo:      Forma (M,), errores estándar asintóticos vía inversa de Fisher.
+    &quot;&quot;&quot;
+    T = outcomes.shape[0]
+    P = 0 if style_diffs is None else style_diffs.shape[1]
+    X = np.zeros((T, (num_models - 1) + P), dtype=np.float64)            # (T, M-1+P)
+    idx_t = np.arange(T)
+
+    mask_a = model_a &gt; 0
+    mask_b = model_b &gt; 0
+    X[idx_t[mask_a], model_a[mask_a] - 1] += 1.0
+    X[idx_t[mask_b], model_b[mask_b] - 1] -= 1.0
+    if style_diffs is not None:
+        X[:, num_models - 1 :] = style_diffs                              # (T, P)
+
+    dim = X.shape[1]
+    params = np.zeros(dim, dtype=np.float64)                              # (M-1+P,)
+
+    for _ in range(max_iter):
+        logits = np.clip(X @ params, -30.0, 30.0)                         # (T,)
+        probs = 1.0 / (1.0 + np.exp(-logits))                             # (T,)
+        grad = X.T @ (probs - outcomes) + l2_reg * params                 # (dim,)
+        weights = probs * (1.0 - probs)                                   # (T,)
+        hess = (X.T * weights) @ X + l2_reg * np.eye(dim)                 # (dim, dim)
+
+        step = np.linalg.solve(hess, grad)                                # (dim,)
+        params -= step
+        if np.linalg.norm(step, ord=np.inf) &lt; tol:
+            break
+
+    cov = np.linalg.inv(hess)                                             # (dim, dim)
+    xi = np.zeros(num_models, dtype=np.float64)
+    xi[1:] = params[: num_models - 1]
+    xi -= xi.mean()
+
+    scale = 400.0 / np.log(10.0)
+    elo_ratings = 1000.0 + scale * xi                                     # (M,)
+
+    se_xi = np.zeros(num_models, dtype=np.float64)
+    se_xi[1:] = np.sqrt(np.maximum(np.diag(cov)[: num_models - 1], 0.0))
+    se_elo = scale * se_xi                                                # (M,)
+    beta_style = None if P == 0 else params[num_models - 1 :]
+    return elo_ratings, beta_style, se_elo
+
+
+def calibration_metrics(
+    confidences: np.ndarray,       # Forma: (N,), probabilidades predichas en [0, 1]
+    correctness: np.ndarray,       # Forma: (N,), etiquetas binarias en {0, 1}
+    num_bins: int = 15,
+) -&gt; Dict[str, float]:
+    &quot;&quot;&quot;Calcula el Error de Calibración Esperado (ECE) y la Puntuación de Brier.&quot;&quot;&quot;
+    N = confidences.shape[0]
+    assert correctness.shape == (N,)
+    brier = float(np.mean((confidences - correctness) ** 2))
+
+    bin_edges = np.linspace(0.0, 1.0, num_bins + 1)
+    ece = 0.0
+    for b in range(num_bins):
+        lo, hi = bin_edges[b], bin_edges[b + 1]
+        in_bin = (confidences &gt;= lo) &amp; (confidences &lt;= hi if b == num_bins - 1 else confidences &lt; hi)
+        count = int(np.sum(in_bin))
+        if count &gt; 0:
+            acc = float(np.mean(correctness[in_bin]))
+            conf = float(np.mean(confidences[in_bin]))
+            ece += (count / N) * abs(acc - conf)
+
+    return {&quot;ece&quot;: ece, &quot;brier&quot;: brier, &quot;accuracy&quot;: float(np.mean(correctness))}</code></pre></div>
+<h3 id="consideraciones-de-ingenieria-en-produccion">Consideraciones de Ingeniería en Producción</h3>
+<ul>
+<li><strong>Mitigación de Sesgos en LLM-como-Juez:</strong> Zheng et al. (2023) documentaron tres distorsiones sistemáticas cuando un LLM evalúa a otro: <strong>sesgo posicional</strong> (favorecer la primera respuesta mostrada), <strong>sesgo de verbosidad</strong> (premiar respuestas extensas aunque vacías) y <strong>sesgo de autopreferencia</strong> (favorecer salidas de su misma familia). En producción se exige evaluación bidireccional intercambiada (declarando victoria solo si $A$ vence a $B$ en ambos órdenes), rúbricas explícitas y auditoría periódica con evaluadores humanos ciegos.</li>
+<li>**Errores Estándar Agrupados (<em>Clustered SEs</em>):** Cuando varias preguntas comparten un mismo pasaje de lectura o repositorio de código (como incidentes de un mismo proyecto en SWE-bench), los aciertos están correlacionados; ignorarlo subestima los intervalos de confianza, por lo que los evaluadores rigurosos calculan errores estándar agrupados a nivel de pasaje o repositorio (Miller, 2024).</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<h3 id="taxonomia-de-paradigmas-modernos-de-evaluacion-de-ia">Taxonomía de Paradigmas Modernos de Evaluación de IA</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Familia de Benchmark</th><th>Ejemplos Canónicos</th><th>Mecanismo de Verificación</th><th>Riesgo de Contaminación</th><th>Margen Discriminativo</th><th>Punto Ciego Principal</th></tr></thead><tbody><tr><td>Opción Múltiple Estática</td><td>MMLU, MMLU-Pro, ARC</td><td>Coincidencia exacta de opción</td><td>Alto (web pública)</td><td>Saturando ($&gt; 90\%$ en MMLU)</td><td>Memorización y sensibilidad al prompt</td></tr><tr><td>Razonamiento de Posgrado</td><td>GPQA Diamond, AIME, FrontierMath</td><td>Exactitud numérica/simbólica</td><td>Bajo–Moderado (restringido)</td><td>Alto</td><td>Cobertura estrecha (STEM/matemáticas)</td></tr><tr><td>Código con Ejecución</td><td>HumanEval, LiveCodeBench, SWE-bench</td><td>Pruebas unitarias en sandbox ($\text{pass@}k$)</td><td>Bajo (continuo / privado)</td><td>Alto (repositorios reales)</td><td>Pruebas inestables, sobreajuste a suite</td></tr><tr><td>Arena Humana Ciega</td><td>Chatbot Arena (LMSYS)</td><td>MLE Bradley-Terry masivo</td><td>Muy Bajo (prompts vivos)</td><td>Alto en chat general</td><td>Sesgo de estilo/longitud, jueces no expertos</td></tr><tr><td>Juez LLM Automatizado</td><td>MT-Bench, AlpacaEval 2.0 (LC)</td><td>Juez frontera + control longitud</td><td>Moderado</td><td>Moderado</td><td>Fallos del juez en lógica/matemática dura</td></tr><tr><td>Suites Holísticas Multimétricas</td><td>HELM (Liang et al., 2023)</td><td>Precisión + ECE + Equidad + Costo</td><td>Moderado</td><td>Perfil integral</td><td>Alto costo de cómputo por modelo</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Contaminación Silenciosa e Ilusión de Generalización.</strong> Los corpus de preentrenamiento de más de 15 billones de tokens absorben inevitablemente repositorios públicos de benchmarks y soluciones parafraseadas. Un modelo puede superar el $85\%$ en un benchmark contaminado y desplomarse entre 15 y 65 puntos porcentuales ante reformulaciones isomórficas triviales donde solo cambian los valores numéricos o se agrega una cláusula irrelevante (GSM-Symbolic, Mirzadeh et al., 2024).</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Ley de Goodhart y Manipulación de Tablas de Clasificación.</strong> <em>&quot;Cuando una métrica se convierte en objetivo, deja de ser una buena métrica.&quot;</em> Optimizar modelos de recompensa o mezclas SFT específicamente para ganar en arenas públicas produce modelos que dominan el estilo superficial (exceso de listas Markdown, tono adulador) mientras retroceden en fiabilidad empresarial y uso preciso de herramientas.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Colapso de Calibración Tras Posentrenamiento.</strong> Los modelos base entrenados solo con entropía cruzada (regla de puntuación estrictamente propia) exhiben un ECE notablemente bajo ($\approx 0.02\text{--}0.05$). Tras RLHF/DPO, las distribuciones de probabilidad se agudizan drásticamente, multiplicando el ECE por $3\times\text{--}5\times$ y produciendo confianzas superiores al $95\%$ sobre citas fabricadas o errores aritméticos.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Evaluación Adaptativa por Teoría de Respuesta al Ítem (IRT):</strong> Modelar dificultad $b_j$ y discriminación $a_j$ de cada pregunta mediante IRT logística de dos parámetros $P(y_{ij} = 1) = \sigma(a_j(\theta_i - b_j))$ para estimar la habilidad de un modelo con $10\times$ menos consultas.</li>
+<li><strong>Benchmarks Procedimentales y Dinámicos:</strong> Generar programáticamente instancias matemáticas, algorítmicas y agénticas inéditas posteriores a la fecha de corte de cada modelo (GSM-Symbolic, LiveCodeBench, LiveBench) para bloquear estructuralmente la memorización estática.</li>
+<li><strong>Verificación Agéntica de Trayectorias Completas:</strong> Evaluar agentes de uso de computador, descubrimiento científico e ingeniería de software dentro de entornos virtuales con estado (OSWorld, WebArena, SWE-bench Verified) mediante aserciones deterministas sobre el estado final del entorno.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Estimación Insesgada $\text{pass@}k$ frente al Estimador Ingenuo</h4></div><div class="ia-exercise-body"><p>En un problema algorítmico difícil, un modelo genera $n = 20$ soluciones independientes, de las cuales $c = 4$ aprueban todas las pruebas unitarias ocultas.</p>
+<ol>
+<li>Calcule los estimadores insesgados exactos $\widehat{\text{pass@}1}$ y $\widehat{\text{pass@}5}$.</li>
+<li>Calcule el estimador ingenuo $\tilde{p}_5 = 1 - (1 - c/n)^5$ y cuantifique su sesgo absoluto y relativo respecto a $\widehat{\text{pass@}5}$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Estimadores insesgados $\widehat{\text{pass@}1}$ y $\widehat{\text{pass@}5}$:</strong></li>
+</ol>
+<ul>
+<li>Para $k = 1$:</li>
+</ul>
+<div class="ia-math-block">$$
+\widehat{\text{pass@}1} = 1 - \frac{\binom{16}{1}}{\binom{20}{1}} = 1 - \frac{16}{20} = 0.2000.
+$$</div>
+<ul>
+<li>Para $k = 5$: aplicando la forma de producto $\widehat{\text{pass@}5} = 1 - \prod_{j=0}^{4}\left(1 - \frac{4}{20 - j}\right) = 1 - \frac{16 \times 15 \times 14 \times 13 \times 12}{20 \times 19 \times 18 \times 17 \times 16}$:</li>
+</ul>
+<div class="ia-math-block">$$
+\frac{15 \times 14 \times 13 \times 12}{20 \times 19 \times 18 \times 17} = \frac{32{,}760}{116{,}280} \approx 0.281734.
+$$</div>
+<p>Por tanto:</p>
+<div class="ia-math-block">$$
+\widehat{\text{pass@}5} = 1 - 0.281734 = 0.7183 \quad (71.83\%).
+$$</div>
+<ol start="2">
+<li><strong>Estimador ingenuo:</strong> Con $\hat{p} = 4/20 = 0.20$:</li>
+</ol>
+<div class="ia-math-block">$$
+\tilde{p}_5 = 1 - (1 - 0.20)^5 = 1 - (0.80)^5 = 1 - 0.32768 = 0.6723 \quad (67.23\%).
+$$</div>
+<p>El estimador por sustitución subestima $\widehat{\text{pass@}5}$ en $-4.60$ puntos porcentuales (sesgo relativo del $-6.4\%$), porque el muestreo implícito <em>con</em> reemplazo en $(1 - c/n)^k$ permite volver a extraer la misma muestra fallida, mientras el estimador insesgado muestrea <em>sin</em> reemplazo entre los $n$ resultados observados.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Probabilidad de Victoria Bradley-Terry y Potencia Estadística en una Arena</h4></div><div class="ia-exercise-body"><p>En una arena de preferencia ciega, el Modelo A tiene una puntuación Elo $R_A = 1{,}320$ y el Modelo B tiene $R_B = 1{,}240$.</p>
+<ol>
+<li>Calcule la probabilidad exacta de victoria $p = P(A \succ B)$ según el modelo de Bradley-Terry.</li>
+<li>Asumiendo ausencia de empates, aproxime el número mínimo de duelos independientes $T$ necesarios para rechazar $H_0 : p = 0.50$ a nivel bilateral $\alpha = 0.05$ ($z_{0.975} = 1.96$) con una potencia del $80\%$ ($z_{0.80} = 0.842$).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Probabilidad de victoria:</strong> Con brecha $\Delta R = R_A - R_B = 80$:</li>
+</ol>
+<div class="ia-math-block">$$
+P(A \succ B) = \frac{1}{1 + 10^{-80 / 400}} = \frac{1}{1 + 10^{-0.2}} \approx \frac{1}{1 + 0.63096} \approx 0.6131.
+$$</div>
+<ol start="2">
+<li><strong>Tamaño de muestra para potencia del $80\%$:</strong> Bajo aproximación normal para contrastar $p_0 = 0.50$ contra $p_1 = 0.6131$:</li>
+</ol>
+<div class="ia-math-block">$$
+T \ge \left(\frac{z_{1-\alpha/2}\sqrt{p_0(1-p_0)} + z_{1-\beta}\sqrt{p_1(1-p_1)}}{p_1 - p_0}\right)^2.
+$$</div>
+<p>Evaluando cada término:</p>
+<ul>
+<li>$\sqrt{p_0(1-p_0)} = 0.5000 \implies 1.96 \times 0.5000 = 0.9800$</li>
+<li>$\sqrt{p_1(1-p_1)} = \sqrt{0.6131 \times 0.3869} \approx 0.4870 \implies 0.842 \times 0.4870 \approx 0.4101$</li>
+<li>Tamaño de efecto $p_1 - p_0 = 0.1131$</li>
+</ul>
+<p>Sustituyendo:</p>
+<div class="ia-math-block">$$
+T \ge \left(\frac{0.9800 + 0.4101}{0.1131}\right)^2 = (12.29)^2 \approx 151.1 \implies T = 152 \text{ duelos.}
+$$</div>
+<p>Si la brecha se estrecha a $\Delta R = 20$ puntos Elo ($p_1 \approx 0.5288$), el tamaño de efecto cae $\approx 4\times$, multiplicando por $16\times$ los duelos necesarios hasta $T \approx 2{,}370$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Paradoja entre Precisión y Calibración tras el Posentrenamiento</h4></div><div class="ia-exercise-body"><p>Considere dos modelos evaluados sobre $N = 1{,}000$ preguntas binarias agrupadas en dos intervalos de confianza:</p>
+<ul>
+<li><strong>Modelo Base:</strong> Declara confianza $0.60$ en $500$ ítems (acierto empírico $60\%$) y confianza $0.80$ en $500$ ítems (acierto empírico $80\%$).</li>
+<li><strong>Modelo RLHF:</strong> Declara confianza $0.98$ en los $1{,}000$ ítems, logrando una precisión global superior del $75\%$.</li>
+</ul>
+<p>Calcule Precisión, ECE y Puntuación de Brier para ambos modelos e interprete el compromiso.</p></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Modelo Base:</strong></li>
+</ol>
+<ul>
+<li><strong>Precisión Global:</strong> $0.5(0.60) + 0.5(0.80) = 0.700$ ($70\%$).</li>
+<li><strong>ECE:</strong> Ambos intervalos cumplen $\operatorname{acc}(I_b) = \operatorname{conf}(I_b)$, por lo que $\operatorname{ECE}_{\text{base}} = 0.000$.</li>
+<li><strong>Puntuación de Brier:</strong></li>
+<li>Intervalo 1 ($\hat{p} = 0.60$, $60\%$ aciertos): $0.60(0.60 - 1)^2 + 0.40(0.60)^2 = 0.096 + 0.144 = 0.240$.</li>
+<li>Intervalo 2 ($\hat{p} = 0.80$, $80\%$ aciertos): $0.80(0.80 - 1)^2 + 0.20(0.80)^2 = 0.032 + 0.128 = 0.160$.</li>
+<li>Global: $\operatorname{Brier}_{\text{base}} = 0.5(0.240) + 0.5(0.160) = 0.200$.</li>
+</ul>
+<ol start="2">
+<li><strong>Modelo RLHF:</strong></li>
+</ol>
+<ul>
+<li><strong>Precisión Global:</strong> $0.750$ ($75\%$, $+5$ puntos superior).</li>
+<li><strong>ECE:</strong> Un único intervalo activo con $\operatorname{conf} = 0.98$ y $\operatorname{acc} = 0.75$: $\operatorname{ECE}_{\text{RLHF}} = |0.75 - 0.98| = 0.230$.</li>
+<li><strong>Puntuación de Brier:</strong> $75\%$ con $(0.98 - 1)^2 = 0.0004$ y $25\%$ con $(0.98 - 0)^2 = 0.9604$: $\operatorname{Brier}_{\text{RLHF}} = 0.75(0.0004) + 0.25(0.9604) = 0.0003 + 0.2401 = 0.2404$.</li>
+</ul>
+<p><strong>Interpretación:</strong> Aunque el modelo RLHF eleva la precisión del $70\%$ al $75\%$, su severo exceso de confianza dispara el ECE de $0.00$ a $0.23$ y empeora la puntuación de Brier de $0.200$ a $0.2404$. En flujos clínicos o financieros de alto riesgo que dependen de abstención selectiva (derivar a humanos consultas de baja confianza), el modelo base calibrado resulta estrictamente más seguro hasta restaurar la calibración mediante escalado de temperatura post-hoc.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Brier, G. W. (1950).</strong> <em>Verification of Forecasts Expressed in Terms of Probability.</em> Monthly Weather Review, 78(1), 1–3. Introduce la puntuación de Brier como regla de puntuación estrictamente propia para pronósticos probabilísticos, estableciendo la base matemática para verificar si las confianzas reportadas coinciden con las frecuencias reales.</li>
+<li><strong>Bradley, R. A., &amp; Terry, M. E. (1952).</strong> <em>Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons.</em> Biometrika, 39(3/4), 324–345. Formula el modelo probabilístico de habilidad latente por comparaciones pareadas que sustenta las arenas modernas de preferencia humana y la estimación por máxima verosimilitud de puntuaciones Elo.</li>
+<li><strong>Guo, C., Pleiss, G., Sun, Y., &amp; Weinberger, K. Q. (2017).</strong> <em>On Calibration of Modern Neural Networks.</em> Proceedings of the 34th International Conference on Machine Learning (ICML), PMLR 70, pp. 1321–1330. <a href="https://arxiv.org/abs/1706.04599" target="_blank" rel="noopener noreferrer">arXiv:1706.04599</a>. Demuestra el sobreajuste sistemático de confianza en redes profundas modernas, populariza el Error Esperado de Calibración (ECE) e introduce el escalado por temperatura posterior al entrenamiento.</li>
+<li><strong>Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., &amp; Steinhardt, J. (2021).</strong> <em>Measuring Massive Multitask Language Understanding.</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener noreferrer">arXiv:2009.03300</a>. Presenta MMLU a lo largo de 57 disciplinas académicas y profesionales, convirtiéndose en el estándar histórico de conocimiento amplio y motivando evaluaciones sucesoras más resistentes a la saturación.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="sistemas-modernos-escalamiento-e-investigacion-en-seguridad">Sistemas Modernos, Escalamiento e Investigación en Seguridad</h3>
+<ol class="ia-references-list" start="5">
+<li><strong>Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... &amp; Zaremba, W. (2021).</strong> <em>Evaluating Large Language Models Trained on Code.</em> OpenAI Technical Report. <a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener noreferrer">arXiv:2107.03374</a>. Deriva el estimador hipergeométrico insesgado pass@k y consagra la evaluación basada en ejecución determinista para modelos generativos estocásticos.</li>
+<li><strong>Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., ... &amp; Koreeda, Y. (2023).</strong> <em>Holistic Evaluation of Language Models.</em> Transactions on Machine Learning Research (TMLR). <a href="https://arxiv.org/abs/2211.09110" target="_blank" rel="noopener noreferrer">arXiv:2211.09110</a>. Formaliza la evaluación holística multimétrica mediante HELM, demostrando que reportar exactitud de manera aislada oculta compromisos críticos en calibración, robustez, equidad, eficiencia y toxicidad.</li>
+<li><strong>Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., &amp; Stoica, I. (2023).</strong> <em>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.</em> Advances in Neural Information Processing Systems (NeurIPS), 36. <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener noreferrer">arXiv:2306.05685</a>. Cuantifica el acuerdo entre jueces LLM y evaluadores humanos y documenta sesgos sistemáticos de posición, verbosidad y autofavoritismo que deben mitigarse en evaluación automatizada.</li>
+<li><strong>Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M., Gonzalez, J. E., &amp; Stoica, I. (2024).</strong> <em>Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference.</em> Proceedings of the 41st International Conference on Machine Learning (ICML). <a href="https://arxiv.org/abs/2403.04132" target="_blank" rel="noopener noreferrer">arXiv:2403.04132</a>. Escala los duelos humanos ciegos a millones de comparaciones mediante estimación Bradley-Terry, intervalos de confianza <em>bootstrap</em> y covariables de control de estilo.</li>
+<li><strong>Oren, Y., Meister, N., Chatterji, N., Ladhak, F., &amp; Hashimoto, T. B. (2024).</strong> <em>Proving Test Set Contamination in Black-Box Language Models.</em> International Conference on Learning Representations (ICLR). Desarrolla pruebas estadísticas de permutación sobre benchmarks intercambiables con control formal de falsos positivos para auditar contaminación en modelos de caja negra.</li>
+<li><strong>Kadavath, S., Conerly, T., Askell, A., Henighan, T., Drain, D., Perez, E., ... &amp; Kaplan, J. (2022).</strong> <em>Language Models (Mostly) Know What They Know.</em> Anthropic Technical Report. Examina la calibración verbalizada y por probabilidades logarítmicas en LLMs de frontera, mostrando cómo el preentrenamiento calibra bien mientras el posentrenamiento RLHF suele deformar la confianza.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-benchmarks-y-referencias-de-ingenieria">Libros de Texto, Benchmarks y Referencias de Ingeniería</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., &amp; Narasimhan, K. (2024).</strong> <em>SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/2310.06770" target="_blank" rel="noopener noreferrer">arXiv:2310.06770</a>. Ejemplifica la evaluación realista verificada por ejecución sobre incidencias reales de ingeniería de software donde el emparejamiento de texto falla por completo.</li>
+<li><strong>Rein, D., Hou, B. L., Stickland, A. C., Petty, J., Pang, R. Y., Dirani, J., Michael, J., &amp; Bowman, S. R. (2024).</strong> <em>GPQA: A Graduate-Level Google-Proof Q&amp;A Benchmark.</em> Conference on Language Modeling (COLM). Construye preguntas científicas de nivel doctoral resistentes a búsquedas rápidas en la web, combatiendo la saturación de benchmarks y sirviendo de banco de pruebas para supervisión escalable.</li>
+<li><strong>Miller, E. (2024).</strong> <em>Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations.</em> Anthropic Technical Note. Guía práctica de ingeniería estadística sobre errores estándar agrupados, pruebas pareadas y análisis de potencia para evitar optimizar sobre ruido en suites pequeñas.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="evaluacion-benchmarks" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/alineamiento-seguridad.html" class="btn-editorial primary">Siguiente: Lección 30 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_evaluacion_benchmarks,
+  author       = {{Ruichis Lab}},
+  title        = {{Cómo Se Evalúa la IA y Qué Miden los Tests}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/evaluacion-benchmarks.html)},
+  note         = {Lección 29 (RL-505)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Cómo Se Evalúa la IA y Qué Miden los Tests [Lección 29, RL-505]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/evaluacion-benchmarks.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/rag-generacion-aumentada.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg></span>
+          <div><strong>RAG: Conectar la IA a Tus Documentos</strong><span>RL-305 - 14–17 min</span></div>
+        </a>
+                <a href="/cursos/alineamiento-seguridad.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span>
+          <div><strong>Seguridad, Alineamiento e Interpretabilidad</strong><span>RL-506 - 15–19 min</span></div>
+        </a>
+                <a href="/cursos/datos-entrenamiento-calidad.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8V6"/><path d="M5 12v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg></span>
+          <div><strong>Datos de Entrenamiento y Datos Sintéticos</strong><span>RL-503 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/ia-open-source-local.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 28</span><strong>IA Open-Source y Modelos Locales en Tu PC</strong></a>
+                <a href="/cursos/alineamiento-seguridad.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 30 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Seguridad, Alineamiento e Interpretabilidad</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Deep Learning y Leyes de Escalamiento | Ruichis Lab</title>
+  <meta name="description" content="Por qué las redes profundas superaron a los métodos clásicos, qué hacen AdamW y las conexiones residuales, y cómo crece la calidad con más datos.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/deep-learning.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/deep-learning.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/deep-learning.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/deep-learning.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Deep Learning y Leyes de Escalamiento | Ruichis Lab">
+  <meta property="og:description" content="Por qué las redes profundas superaron a los métodos clásicos, qué hacen AdamW y las conexiones residuales, y cómo crece la calidad con más datos.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/deep-learning.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Deep Learning y Leyes de Escalamiento">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deep Learning y Leyes de Escalamiento | Ruichis Lab">
+  <meta name="twitter:description" content="Por qué las redes profundas superaron a los métodos clásicos, qué hacen AdamW y las conexiones residuales, y cómo crece la calidad con más datos.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 09: Deep Learning y Leyes de Escalamiento",
+          "item": "https://ruichislab.com/cursos/deep-learning.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Deep Learning y Leyes de Escalamiento",
+      "name": "Deep Learning y Leyes de Escalamiento",
+      "description": "Por qué las redes profundas superaron a los métodos clásicos, qué hacen AdamW y las conexiones residuales, y cómo crece la calidad con más datos.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 9,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5162,
+      "timeRequired": "PT15M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "AdamW, ResNet, Normalización, Chinchilla, Escalamiento",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/deep-learning.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/deep-learning.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/deep-learning.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 09: Deep Learning y Leyes de Escalamiento</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 09 / 30</span>
+              <span class="stage-pill stage-builder">Práctico</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-203</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 02: Machine Learning y Deep Learning</span>
+            <span class="ia-math-depth-pill">Rigor: Posgrado</span>
+            <span class="ia-meta-stat">~5,162 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 14 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/redes-neuronales.html" class="ia-prereq-chip"><span>RL-202</span> Redes Neuronales y Backpropagation</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#formulacion-formal-del-problema">Formulación Formal del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-1-expresividad-exponencial-de-la-profundidad">2.1 Expresividad Exponencial de la Profundidad</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-2-redes-residuales-y-autopistas-de-gradiente-sin-obstrucciones">2.2 Redes Residuales y Autopistas de Gradiente sin Obstrucciones</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-3-operadores-de-normalizacion-e-invariancia-a-escala">2.3 Operadores de Normalización e Invariancia a Escala</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-4-neural-tangent-kernel-y-leyes-de-escalado-optimas-en-computo">2.4 Neural Tangent Kernel y Leyes de Escalado Óptimas en Cómputo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#complejidad-del-checkpointing-de-activaciones-rematerializacion">Complejidad del Checkpointing de Activaciones (Rematerialización)</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#notas-de-sistemas-distribuidos-y-hardware">Notas de Sistemas Distribuidos y Hardware</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#arquitecturas-modernas-teoria-y-escalamiento-empirico">Arquitecturas Modernas, Teoría y Escalamiento Empírico</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-revisiones-y-monografias-de-referencia">Libros de Texto, Revisiones y Monografías de Referencia</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="deep-learning" data-canonical-id="deep-learning" data-lesson-num="9" data-path-id="2" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="deep-learning-como-las-maquinas-aprenden-por-capas">Deep Learning: Cómo las Máquinas Aprenden por Capas</h1>
+<p>¿Cómo logra tu teléfono entender lo que dices en un lugar ruidoso, traducir un letrero en tiempo real o reconocer el rostro de un amigo con poca luz? El secreto es el **Aprendizaje Profundo (<em>Deep Learning</em>)<strong>: apilar muchas capas sencillas de aprendizaje una encima de otra para que una máquina construya comprensión paso a paso, igual que pasamos de letras a palabras y de palabras a historias completas. Partiendo de una intuición cotidiana y avanzando de forma gradual hacia el rigor de posgrado, este módulo explica por qué apilar capas funciona tan bien y cómo la ingeniería moderna mantiene estables redes ultraprofundas. Formalmente, el aprendizaje profundo es la subdisciplina del aprendizaje automático centrada en entrenar arquitecturas composicionales de gran profundidad con decenas o cientos de capas capaces de extraer abstracciones jerárquicas directamente a partir de datos crudos de alta dimensión —píxeles, ondas acústicas, secuencias de tokens o grafos moleculares—, logrando una </strong>ventaja exponencial en eficiencia representacional<strong> regida por cuatro principios fundamentales: la </strong>expresividad por separación de profundidad<strong>, la </strong>propagación residual de señal y gradiente<strong>, la </strong>dinámica de normalización invariante a escala<strong> y las </strong>leyes empíricas de escalado** que vinculan parámetros, datos y presupuesto de cómputo.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>La profundidad no es simplemente capacidad apilada: es un sesgo inductivo hacia la <strong>jerarquía composicional</strong>. Entrenar modelos muy profundos funciona porque las autopistas de identidad residuales, la pre-normalización y la optimización adaptativa estabilizan el espectro de los jacobianos a través de cientos de capas.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Imagina intentar descifrar una fotografía llena de detalles dentro de una sola sala gigante con cientos de ayudantes gritando a la vez: el trabajo se vuelve caótico e ineficiente de inmediato. Ahora imagina una agencia de detectives en un edificio alto donde cada piso tiene una tarea sencilla y pasa sus notas al piso de arriba. El piso 1 solo detecta pistas básicas como bordes brillantes, sombras y líneas cortas. El piso 2 agrupa esas líneas en formas simples como círculos, arcos y franjas. El piso 3 combina esas formas en piezas reconocibles como ojos, pelaje o ruedas de bicicleta. Al llegar al último piso, el equipo reúne todas las piezas y anuncia: &quot;Es un perro sentado junto a una bicicleta roja&quot;.</p>
+<p>Esa cadena de montaje piso por piso es el <strong>Aprendizaje Profundo</strong>. La palabra &quot;profundo&quot; simplemente significa que la red tiene muchas capas apiladas entre los datos crudos de la planta baja y la decisión final en la cima. En vez de obligar a una persona a inventar pistas complicadas a mano, cada capa descubre bloques reutilizables para el piso superior, igual que leer progresa naturalmente de trazos a letras, luego a palabras y finalmente a ideas completas.</p>
+<p>Sin embargo, aparece un obstáculo famoso: ¿qué sucede cuando el edificio crece hasta 100 pisos? Si cada corrección desde el último piso tuviera que susurrarse escalera por escalera hacia abajo —como en el juego del teléfono roto—, el mensaje se volvería puro ruido mucho antes de llegar a la entrada. El aprendizaje profundo moderno resuelve esto añadiendo un <strong>ascensor exprés</strong> junto a las escaleras. Ese atajo lleva una copia limpia de la señal directamente entre pisos, de modo que cada capa solo necesita sumar pequeños ajustes en lugar de cargar todo el mensaje desde cero.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Apilar especialistas sencillos en capas:</strong> En lugar de pedirle a una sola capa plana que resuelva de golpe un problema complejo del mundo real, el aprendizaje profundo coloca muchas capas pequeñas en secuencia para que los primeros pisos aprendan piezas universales y los pisos superiores las combinen en conceptos completos.</li>
+<li><strong>Mantener las señales claras en cada piso:</strong> Los atajos directos y los controles constantes de equilibrio evitan que las señales y las correcciones de error se desvanezcan o se desborden al viajar a través de decenas de capas.</li>
+<li><strong>Crecer con previsibilidad al sumar datos y práctica:</strong> Una cualidad notable del aprendizaje profundo es su escalado constante: darle a un modelo profundo bien construido más ejemplos, más capas y más tiempo de entrenamiento mejora de forma continua sus habilidades en lugar de estancarse pronto.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Piensa en tocar el micrófono de tu teléfono para dictar un mensaje dentro de una cafetería ruidosa. El audio crudo entra por los pisos inferiores como pequeñas vibraciones de sonido. Las primeras capas separan los tonos de voz humana del tintineo de tazas y las conversaciones de fondo; las capas intermedias agrupan esos tonos en sílabas y palabras cotidianas; las capas superiores analizan toda la frase para entender que dijiste &quot;nos vemos en la casa&quot; y no &quot;nos vemos en la caza&quot;. Nadie programó a mano reglas de acentos ni filtros de cafetería: las capas apiladas aprendieron toda esa escalera de comprensión directamente a partir de miles de horas de habla grabada.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>La profundidad construye comprensión paso a paso:</strong> Apilar capas permite transformar píxeles o sonidos crudos en partes simples, luego en objetos y finalmente en significado completo.</li>
+<li><strong>Los atajos hacen posibles modelos muy profundos:</strong> Los caminos directos mantienen claras las señales y las correcciones incluso a través de cientos de pisos apilados.</li>
+<li><strong>Las capas reutilizables superan la fuerza bruta:</strong> Combinar bloques compartidos piso por piso resuelve problemas complejos con mucha mayor eficiencia que intentar memorizar cada caso en una sola capa plana.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">Por Qué el Teléfono Roto Frena a los Equipos Largos</h4></div><div class="course-quickcheck-body"><p>Imagina una fila de 50 personas que intenta pasar una corrección desde la última persona hasta la primera susurrando de oído en oído, y cada susurro pierde claridad. Cuando el mensaje llega a la persona 1, ya no se entiende nada. ¿Cómo resuelve un &quot;atajo exprés&quot; este problema dentro de una red profunda?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>Un atajo exprés ofrece a la señal y a su corrección un carril directo y limpio junto a las capas apiladas, permitiendo que el mensaje llegue intacto a los primeros pisos sin distorsionarse tras cincuenta relevos. Así, cada piso solo tiene que añadir un ajuste pequeño y útil sobre esa señal clara.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>Aunque las arquitecturas conexionistas jerárquicas se remontan al Neocognitron de Kunihiko Fukushima (1980) y a la red convolucional LeNet-5 de Yann LeCun (1998), las redes profundas siguieron siendo imprácticas durante las décadas de 1990 y 2000 por tres barreras entrelazadas: el desvanecimiento de gradientes en composiciones profundas, la escasez de datos etiquetados y el bajo rendimiento de multiplicación matricial en CPUs.</p>
+<p>La revolución moderna del aprendizaje profundo cristalizó en cuatro hitos sucesivos:</p>
+<ol>
+<li><strong>Visión Profunda Acelerada por GPU (2012):</strong> Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton entrenaron <strong>AlexNet</strong> (8 capas, 60M de parámetros, ReLU, Dropout) en dos GPUs CUDA, reduciendo el error top-5 en ImageNet ILSVRC del $26.2\%$ al $15.3\%$ y demostrando que las jerarquías aprendidas de extremo a extremo superan ampliamente a los descriptores diseñados a mano (SIFT/HOG).</li>
+<li><strong>Aprendizaje Residual y Normalización (2015–2016):</strong> Batch Normalization (Ioffe y Szegedy, 2015), Layer Normalization (Ba et al., 2016) y las <strong>Redes Residuales</strong> (He et al., 2016) resolvieron el <em>problema de degradación</em> —en el cual redes ingenuas de 56 capas exhibían mayor error <em>de entrenamiento</em> que redes de 20 capas—, habilitando optimización estable a profundidades superiores a $100$–$1{,}000$ capas.</li>
+<li><strong>Fundamentos Teóricos de Profundidad y Sobrepamaretrización (2016–2019):</strong> Telgarsky (2016) demostró la separación exponencial por profundidad para redes ReLU; Zhang et al. (2017) probaron que las redes profundas sobreparametrizadas pueden memorizar etiquetas aleatorias y aun así generalizar en distribuciones reales; y Jacot et al. (2018) introdujeron el <strong>Neural Tangent Kernel (NTK)</strong> para analizar el flujo de gradiente en el límite de ancho infinito.</li>
+<li><strong>Leyes de Escalado Óptimas en Cómputo (2020–Presente):</strong> Kaplan et al. (2020) y Hoffmann et al. (2022, Chinchilla) descubrieron que la pérdida de entropía cruzada en prueba sigue leyes de potencia suaves a lo largo de más de seis órdenes de magnitud en parámetros $N$, tokens de entrenamiento $D$ y FLOPs de cómputo $C$, transformando el deep learning en una ingeniería cuantitativa de escalado.</li>
+</ol>
+<h3 id="formulacion-formal-del-problema">Formulación Formal del Problema</h3>
+<p>Dadas entradas crudas $x \in \mathbb{R}^{d_0}$ extraídas de una variedad estructurada de alta dimensión (imágenes naturales o secuencias lingüísticas), el aprendizaje profundo busca una composición de $L$ capas $f_\theta = T_L \circ T_{L-1} \circ \dots \circ T_1$ que simultáneamente: (i) mantenga activaciones hacia adelante y jacobianos hacia atrás bien condicionados a través de toda la profundidad $L$, (ii) ajuste la distribución de datos dentro de un presupuesto fijo de cómputo $C$ (FLOPs) y memoria $M$ (bytes de HBM), y (iii) minimice el error de generalización fuera de muestra $L(N, D)$.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$x_\ell$</td><td>$\mathbb{R}^{B \times d}$</td><td>Estado oculto del flujo residual al entrar a la capa $\ell \in \{0, \dots, L-1\}$</td></tr><tr><td>$\mathcal{F}_\ell(\cdot; \theta_\ell)$</td><td>$\mathbb{R}^d \to \mathbb{R}^d$</td><td>Sub-bloque residual parametrizado (Atención, Convolución o MLP SwiGLU)</td></tr><tr><td>$\text{RMSNorm}(x)$</td><td>$\mathbb{R}^d \to \mathbb{R}^d$</td><td>Operador de normalización Root Mean Square con escala $\gamma \in \mathbb{R}^d$</td></tr><tr><td>$\Theta_t(x, x')$</td><td>$\mathbb{R}^{d_L \times d_L}$</td><td>Neural Tangent Kernel empírico $\nabla_\theta f_{\theta_t}(x) \nabla_\theta f_{\theta_t}(x')^\top$</td></tr><tr><td>$N, D, C$</td><td>$\mathbb{R}_{&gt; 0}$</td><td>Parámetros sin embeddings, tamaño del corpus (tokens) y FLOPs totales</td></tr><tr><td>$E, A, B, \alpha, \beta$</td><td>$\mathbb{R}_{&gt; 0}$</td><td>Piso de entropía irreducible y coeficientes/exponentes empíricos de escalado</td></tr><tr><td>$M_{\text{act}}, k$</td><td>$\mathbb{Z}_{&gt; 0}$</td><td>Pico de memoria de activaciones y número de segmentos con <em>checkpointing</em></td></tr></tbody></table></div>
+<h3 id="2-1-expresividad-exponencial-de-la-profundidad">2.1 Expresividad Exponencial de la Profundidad</h3>
+<p>Una red neuronal ReLU particiona su espacio de entrada $\mathbb{R}^{d_0}$ en politopos convexos sobre cada uno de los cuales $f_\theta$ es afín. ¿Cuántas regiones lineales distintas puede generar la profundidad frente a la anchura?</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Separación Exponencial por Profundidad (Montúfar et al., 2014; Telgarsky, 2016).</strong></p>
+<ol>
+<li><em>(Conteo de regiones lineales)</em> Una red ReLU de profundidad $L$ y ancho uniforme $m \ge d_0$ puede expresar funciones con al menos $\Omega\!\left(\left(\frac{m}{d_0}\right)^{d_0 (L - 1)} m^{d_0}\right)$ regiones lineales distintas —crecimiento <strong>exponencial en la profundidad $L$</strong>—, mientras que una sola capa oculta con presupuesto total de $m L$ neuronas genera a lo sumo $O((m L)^{d_0})$ regiones (<strong>polinómico en la anchura</strong>).</li>
+<li><em>(Separación de Telgarsky)</em> Para todo entero $k \ge 1$, existe una red ReLU de profundidad $O(k^3)$ y ancho constante $g_k: [0,1] \to [0,1]$ (una onda diente de sierra con $2^{k^3}$ segmentos) tal que <em>cualquier</em> red más superficial de profundidad $O(k)$ requiere ancho $\Omega(2^k)$ para aproximar $g_k$ con error $L_1$ constante.</li>
+</ol></div></div>
+<h3 id="2-2-redes-residuales-y-autopistas-de-gradiente-sin-obstrucciones">2.2 Redes Residuales y Autopistas de Gradiente sin Obstrucciones</h3>
+<p>En una cadena profunda ingenua $x_{\ell+1} = \mathcal{F}_\ell(x_\ell)$, el gradiente retropropagado multiplica $L$ jacobianos secuencialmente, induciendo decaimiento o explosión exponencial. Una <strong>Red Residual Pre-Norm</strong> reformula cada capa como una perturbación aditiva sobre una autopista de identidad:</p>
+<div class="ia-math-block">$$
+x_{\ell+1} = x_\ell + \mathcal{F}_\ell\big(\text{Norm}(x_\ell); \theta_\ell\big)
+$$</div>
+<p>Desplegar esta recursión desde cualquier capa $\ell$ hasta la capa final $L$ produce una suma telescópica exacta:</p>
+<div class="ia-math-block">$$
+x_L = x_\ell + \sum_{k = \ell}^{L - 1} \mathcal{F}_k\big(\text{Norm}(x_k); \theta_k\big)
+$$</div>
+<p>Diferenciando la pérdida escalar $\mathcal{L}$ respecto a $x_\ell$ por regla de la cadena se obtiene la <strong>identidad fundamental del gradiente residual</strong>:</p>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial x_\ell} = \frac{\partial \mathcal{L}}{\partial x_L} \frac{\partial x_L}{\partial x_\ell} = \frac{\partial \mathcal{L}}{\partial x_L} \left( I_d + \frac{\partial}{\partial x_\ell} \sum_{k = \ell}^{L - 1} \mathcal{F}_k\big(\text{Norm}(x_k); \theta_k\big) \right)
+$$</div>
+<p>Dado que el término identidad $I_d$ transporta $\frac{\partial \mathcal{L}}{\partial x_L}$ directamente hasta cualquier capa previa $\ell$ independientemente de $L$, los gradientes no pueden desvanecerse aunque los pesos de la rama residual sean arbitrariamente pequeños. No obstante, obsérvese la varianza hacia adelante: si cada rama aporta varianza independiente $\sigma_F^2$, entonces $\text{Var}(x_L) = \text{Var}(x_0) + L \sigma_F^2$, creciendo linealmente con $L$. Escalar la proyección de salida de cada rama residual por $\frac{1}{\sqrt{2L}}$ (convención de GPT-2 y Llama para $2L$ sub-bloques: $L$ de atención + $L$ MLP) mantiene la varianza del flujo residual en $O(1)$ sin depender de la profundidad $L$.</p>
+<h3 id="2-3-operadores-de-normalizacion-e-invariancia-a-escala">2.3 Operadores de Normalización e Invariancia a Escala</h3>
+<p>Para un vector de activaciones $x \in \mathbb{R}^d$, <strong>LayerNorm</strong> (Ba et al., 2016) centra y reescala a través de las características, mientras que <strong>RMSNorm</strong> (Zhang y Sennrich, 2019) elimina el centrado de la media ahorrando una pasada de reducción en memoria mientras preserva la invariancia al reescalado:</p>
+<div class="ia-math-block">$$
+\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta, \qquad \text{RMSNorm}(x) = \gamma \odot \frac{x}{\sqrt{\frac{1}{d}\sum_{i=1}^d x_i^2 + \epsilon}}
+$$</div>
+<p>donde $\mu = \frac{1}{d}\sum_i x_i$ y $\sigma^2 = \frac{1}{d}\sum_i (x_i - \mu)^2$. Ambos operadores satisfacen invariancia a escala positiva $\text{Norm}(\alpha x) = \text{Norm}(x)$ para $\alpha &gt; 0$. En consecuencia, para toda matriz $W$ que precede a la normalización, $\nabla_{\alpha W} \mathcal{L} = \frac{1}{\alpha} \nabla_W \mathcal{L}$, estabilizando automáticamente el tamaño efectivo de paso frente a derivas en la norma de los pesos. Ubicar la normalización <strong>dentro</strong> de la rama residual (<strong>Pre-Norm</strong>: $x + \mathcal{F}(\text{Norm}(x))$) conserva limpia la ruta de identidad $I_d$, mientras que <strong>Post-Norm</strong> ($\text{Norm}(x + \mathcal{F}(x))$) atenúa el atajo residual a través del jacobiano de cada normalización y exige un calentamiento (<em>warmup</em>) delicado de la tasa de aprendizaje para no diverger.</p>
+<h3 id="2-4-neural-tangent-kernel-y-leyes-de-escalado-optimas-en-computo">2.4 Neural Tangent Kernel y Leyes de Escalado Óptimas en Cómputo</h3>
+<p>En el límite de flujo de gradiente en tiempo continuo $\frac{d\theta_t}{dt} = -\eta \nabla_\theta \mathcal{L}(\theta_t)$ bajo error cuadrático sobre las entradas $\mathcal{X}$, las predicciones $f_t = f_{\theta_t}(\mathcal{X})$ evolucionan según:</p>
+<div class="ia-math-block">$$
+\frac{d f_t}{dt} = -\eta\, \Theta_t(\mathcal{X}, \mathcal{X})\, (f_t - y), \qquad \Theta_t(x, x') = \nabla_\theta f_{\theta_t}(x)\, \nabla_\theta f_{\theta_t}(x')^\top
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposición</div><div class="ia-callout-body"><p><strong>Límite del Neural Tangent Kernel (Jacot, Gabriel y Hongler, 2018).</strong> Bajo parametrización NTK estándar cuando el ancho oculto $m \to \infty$, $\Theta_t$ converge en probabilidad a un núcleo determinista invariante en el tiempo $\Theta_\infty$ durante todo el entrenamiento, reduciendo el entrenamiento profundo no lineal a regresión lineal con kernel; sin embargo, las redes reales de ancho finito escapan de este régimen perezoso (<em>lazy regime</em>) para ejecutar aprendizaje no lineal de características.</p></div></div>
+<p>A escala macroscópica, la pérdida empírica de entropía cruzada en prueba $L(N, D)$ de modelos autorregresivos profundos obedece la <strong>ley paramétrica de escalado Chinchilla</strong> (Hoffmann et al., 2022):</p>
+<div class="ia-math-block">$$
+L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}, \qquad \text{sujeta a } C \approx 6 N D
+$$</div>
+<p>Formando el lagrangiano $\mathcal{J}(N, D, \lambda) = E + A N^{-\alpha} + B D^{-\beta} + \lambda(6 N D - C)$ e igualando $\frac{\partial \mathcal{J}}{\partial N} = \frac{\partial \mathcal{J}}{\partial D} = 0$ resulta $\alpha A N^{-\alpha} = \beta B D^{-\beta}$. Resolviendo junto con $6 N D = C$ obtenemos la asignación óptima en cómputo:</p>
+<div class="ia-math-block">$$
+N_{\text{opt}}(C) = G \left(\frac{C}{6}\right)^{a}, \qquad D_{\text{opt}}(C) = G^{-1} \left(\frac{C}{6}\right)^{b}, \qquad a = \frac{\beta}{\alpha + \beta}, \quad b = \frac{\alpha}{\alpha + \beta}
+$$</div>
+<p>donde $G = \left(\frac{\alpha A}{\beta B}\right)^{\frac{1}{\alpha + \beta}}$. Empíricamente, Hoffmann et al. midieron $\alpha \approx 0.34$ y $\beta \approx 0.28$, produciendo $a \approx 0.45$–$0.50$ y $b \approx 0.50$–$0.55$: el tamaño del modelo $N$ y los tokens de entrenamiento $D$ deben escalar <strong>aproximadamente en la misma proporción</strong> ($\approx 20$ tokens por parámetro para optimalidad estricta en cómputo de entrenamiento).</p>
+<h3 id="complejidad-del-checkpointing-de-activaciones-rematerializacion">Complejidad del Checkpointing de Activaciones (Rematerialización)</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Estrategia de Entrenamiento</th><th>Pico de Memoria de Activaciones</th><th>FLOPs Totales de Entrenamiento</th><th>Caso de Uso Práctico</th></tr></thead><tbody><tr><td>Retropropagación estándar ($L$ capas guardadas)</td><td>$O(L \cdot B d)$</td><td>$6 B P$ ($1\times$ fwd + $2\times$ bwd)</td><td>Modelos pequeños/medianos con VRAM holgada</td></tr><tr><td>Checkpointing total (cada bloque)</td><td>$O(B d)$ por bloque activo</td><td>$8 B P$ ($2\times$ fwd + $2\times$ bwd, $+33\%$)</td><td>Transformers profundos y contextos largos</td></tr><tr><td>Checkpointing óptimo en $\sqrt{L}$ segmentos</td><td>$O(\sqrt{L} \cdot B d)$</td><td>$\le 8 B P$ (memoria sublineal)</td><td>Redes ultraprofundas ($L &gt; 100$)</td></tr></tbody></table></div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Entrenar redes profundas en producción exige gestionar simultáneamente la <strong>estabilidad numérica</strong> (<code class="ia-inline-code">bfloat16</code> con <em>autocast</em>, Pre-RMSNorm, proyecciones residuales escaladas por profundidad), el <strong>muro de memoria HBM</strong> (<em>activation checkpointing</em>) y los <strong>calendarios de optimización</strong> (<em>warmup</em> lineal + decaimiento coseno). La siguiente implementación de referencia en PyTorch muestra una pila profunda Pre-RMSNorm con bloques SwiGLU, escalado $1/\sqrt{2L}$, <em>checkpointing</em> selectivo y entrenamiento en precisión mixta.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+
+import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
+
+
+class RMSNorm(nn.Module):
+    &quot;&quot;&quot;RMSNorm de produccion con reduccion en FP32 para estabilidad numerica en bf16.&quot;&quot;&quot;
+
+    def __init__(self, dim: int, eps: float = 1e-6) -&gt; None:
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))              # [D]
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        # Elevar a fp32 antes del cuadrado medio para evitar perdida de precision en bf16
+        x_fp32 = x.float()                                       # [B, ..., D]
+        inv_rms = torch.rsqrt(x_fp32.pow(2).mean(dim=-1, keepdim=True) + self.eps)
+        out = (x_fp32 * inv_rms).type_as(x)                      # [B, ..., D]
+        return out * self.weight                                 # [B, ..., D]
+
+
+class PreNormSwiGLUResidualBlock(nn.Module):
+    &quot;&quot;&quot;
+    Bloque residual profundo Pre-RMSNorm con MLP compuerta SwiGLU.
+    La proyeccion de salida W_down se escala por 1 / sqrt(2 * num_layers)
+    para acotar la varianza del flujo residual a O(1) a cualquier profundidad L.
+    &quot;&quot;&quot;
+
+    def __init__(self, dim: int, hidden_dim: int, num_layers: int) -&gt; None:
+        super().__init__()
+        self.norm = RMSNorm(dim)
+        self.w_gate = nn.Linear(dim, hidden_dim, bias=False)     # [H, D]
+        self.w_up = nn.Linear(dim, hidden_dim, bias=False)       # [H, D]
+        self.w_down = nn.Linear(hidden_dim, dim, bias=False)     # [D, H]
+
+        nn.init.normal_(self.w_gate.weight, mean=0.0, std=1.0 / math.sqrt(dim))
+        nn.init.normal_(self.w_up.weight, mean=0.0, std=1.0 / math.sqrt(dim))
+        residual_std = 1.0 / math.sqrt(hidden_dim * 2.0 * num_layers)
+        nn.init.normal_(self.w_down.weight, mean=0.0, std=residual_std)
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        &quot;&quot;&quot;Args: x [B, T, D] -&gt; Devuelve: [B, T, D].&quot;&quot;&quot;
+        h = self.norm(x)                                         # [B, T, D]
+        gated = F.silu(self.w_gate(h)) * self.w_up(h)            # [B, T, H]
+        delta = self.w_down(gated)                               # [B, T, D]
+        return x + delta                                         # [B, T, D]
+
+
+class DeepResidualStack(nn.Module):
+    &quot;&quot;&quot;Pila profunda Pre-Norm de L capas con soporte de activation checkpointing.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        d_in: int,
+        dim: int,
+        d_out: int,
+        num_layers: int = 24,
+        use_checkpoint: bool = True,
+    ) -&gt; None:
+        super().__init__()
+        self.use_checkpoint = use_checkpoint
+        hidden_dim = int(8 * dim / 3)                            # equivalente en parametros a MLP 4*D
+        self.in_proj = nn.Linear(d_in, dim, bias=False)          # [D, D_in]
+        self.blocks = nn.ModuleList(
+            [PreNormSwiGLUResidualBlock(dim, hidden_dim, num_layers) for _ in range(num_layers)]
+        )
+        self.final_norm = RMSNorm(dim)
+        self.out_proj = nn.Linear(dim, d_out, bias=False)        # [C, D]
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        &quot;&quot;&quot;Args: x [B, T, D_in] -&gt; Devuelve: logits [B, T, C].&quot;&quot;&quot;
+        h = self.in_proj(x)                                      # [B, T, D]
+        for block in self.blocks:
+            if self.use_checkpoint and self.training:
+                # Recomputa activaciones del bloque durante backward para ahorrar VRAM
+                h = checkpoint(block, h, use_reentrant=False)    # [B, T, D]
+            else:
+                h = block(h)                                     # [B, T, D]
+        h = self.final_norm(h)                                   # [B, T, D]
+        return self.out_proj(h)                                  # [B, T, C]
+
+
+def train_step_bf16(
+    model: nn.Module,
+    optimizer: torch.optim.Optimizer,
+    x_batch: torch.Tensor,   # [B, T, D_in]
+    y_batch: torch.Tensor,   # [B, T] etiquetas enteras
+    max_grad_norm: float = 1.0,
+) -&gt; float:
+    &quot;&quot;&quot;Paso unico de entrenamiento en precision mixta bf16 con recorte global de gradiente.&quot;&quot;&quot;
+    optimizer.zero_grad(set_to_none=True)
+    device_type = x_batch.device.type
+    with torch.amp.autocast(device_type=device_type, dtype=torch.bfloat16):
+        logits = model(x_batch)                                  # [B, T, C]
+        loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), y_batch.reshape(-1))
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=max_grad_norm)
+    optimizer.step()
+    return float(loss.detach().item())</code></pre></div>
+<h3 id="notas-de-sistemas-distribuidos-y-hardware">Notas de Sistemas Distribuidos y Hardware</h3>
+<ol>
+<li><strong>Acumulación en FP32 dentro de Normalización y Softmax:</strong> Convertir temporalmente a <code class="ia-inline-code">float32</code> dentro de <code class="ia-inline-code">RMSNorm</code> (<code class="ia-inline-code">x.float()</code>) añade FLOPs despreciables (la normalización está limitada por ancho de banda de memoria, no por cómputo) y elimina errores graves de redondeo al elevar al cuadrado y sumar sobre dimensiones ocultas grandes ($D \ge 4{,}096$) en <code class="ia-inline-code">bfloat16</code>.</li>
+<li><strong>Paralelismo en Entrenamiento Distribuido:</strong> Cuando el estado del modelo excede la HBM de una GPU ($80$ GB en H100), los sistemas combinan <strong>FSDP / ZeRO-3</strong> (particionando parámetros, gradientes y momentos de AdamW entre $P_{\text{data}}$ GPUs) con <strong>Paralelismo Tensorial (TP)</strong> (dividiendo matrices de peso dentro del nodo vía NVLink) y <strong>Paralelismo en Tubería (PP)</strong> (repartiendo capas entre nodos con planificación de micro-lotes 1F1B).</li>
+<li><strong>Sobreentrenamiento Óptimo para Inferencia:</strong> Aunque Chinchilla prescribe $\approx 20$ tokens por parámetro para optimizar el cómputo de <em>entrenamiento</em>, en producción se entrenan modelos compactos con $10\times$–$100\times$ más tokens (p. ej., 8B parámetros sobre 15T tokens $\approx 1{,}875$ tokens/parámetro) para amortizar el costo de entrenamiento en miles de millones de consultas de inferencia de baja latencia.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Decisión de Diseño</th><th>Opción A</th><th>Opción B</th><th>Compromiso Cuantitativo y Práctica Recomendada</th></tr></thead><tbody><tr><td>Tipo de Normalización</td><td>BatchNorm (estadísticas de lote)</td><td>RMSNorm / LayerNorm (por token)</td><td>BatchNorm falla con lotes pequeños o secuencias variables; RMSNorm es $10$–$15\%$ más rápida que LayerNorm con igual calidad</td></tr><tr><td>Ubicación Residual</td><td>Post-Norm: $\text{Norm}(x + \mathcal{F}(x))$</td><td>Pre-Norm: $x + \mathcal{F}(\text{Norm}(x))$</td><td>Pre-Norm entrena establemente en $L &gt; 100$ sin <em>warmup</em> frágil; Post-Norm ofrece representaciones levemente más agudas si converge</td></tr><tr><td>Gestión de Memoria</td><td>Backprop estándar ($O(L)$ VRAM)</td><td>Activation Checkpointing ($O(\sqrt{L})$ VRAM)</td><td>Checkpointing intercambia $\sim 33\%$ de FLOPs extra por $4\times$–$10\times$ mayor tamaño de lote o longitud de contexto</td></tr><tr><td>Particionado Multi-GPU</td><td>DDP (replica todo el estado)</td><td>FSDP / ZeRO-3 (particiona pesos/grads/opt)</td><td>DDP minimiza comunicación; FSDP reduce la memoria por GPU en $N_{\text{GPU}}\times$ usando <code class="ia-inline-code">AllGather</code> + <code class="ia-inline-code">ReduceScatter</code></td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Picos de Pérdida (<em>Loss Spikes</em>) e Inestabilidad Representacional a Gran Escala.** En modelos profundos ($L \ge 48$, $N \ge 10^{10}$), picos súbitos de norma de gradiente ($10\times$–$100\times$ sobre la base) contaminan el segundo momento $v_t$ de AdamW y degradan irreversiblemente la pérdida de validación. Sus causas incluyen el crecimiento descontrolado de logits de atención, explosión de varianza residual y lotes corruptos o repetitivos. Se mitiga con QK-Norm, inicialización escalada por profundidad, regularización <code class="ia-inline-code">z-loss</code> y reversión automática de <em>checkpoints</em>.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Aprendizaje de Atajos (<em>Shortcut Learning</em>) y Olvido Catastrófico.<strong> Las redes profundas minimizan el riesgo empírico explotando las correlaciones predictivas más simples disponibles —como clasificar radiografías por la tipografía del hospital en lugar de la patología (</strong>aprendizaje de atajos<strong>)—. Además, actualizar pesos compartidos secuencialmente en una nueva tarea sobreescribe representaciones críticas de tareas anteriores (</strong>olvido catastrófico**) salvo que se apliquen búferes de repetición, adaptadores de bajo rango o consolidación elástica de pesos.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Grokking (Generalización Retardada):</strong> En tareas algorítmicas, redes profundas con <em>weight decay</em> pueden memorizar el conjunto de entrenamiento en cientos de pasos (pérdida de entrenamiento casi nula, precisión en prueba aleatoria) y luego saltar bruscamente al $100\%$ de precisión en prueba decenas de miles de pasos después, cuando la regularización poda los circuitos memorizadores en favor de algoritmos compactos generalizadores.</li>
+<li><strong>Más Allá de Chinchilla — Muro de Datos y Escalado Sintético:</strong> A medida que se agota el texto web público de alta calidad ($\sim 10^{13}$–$10^{14}$ tokens), la investigación pivota hacia leyes de escalado restringidas por datos repetidos, datos sintéticos filtrados por verificadores y escalado del cómputo en tiempo de inferencia.</li>
+<li><strong>Aprendizaje Continuo y en Tiempo de Prueba:</strong> Diseñar arquitecturas profundas capaces de adaptar pesos o estados rápidos de memoria en línea sin olvido catastrófico sigue siendo un desafío abierto clave para pasar de modelos estáticos a aprendices permanentes.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Derivación Lagrangiana de los Exponentes de Escalado Chinchilla</h4></div><div class="ia-exercise-body"><p>Suponga que la pérdida de entropía cruzada en prueba sigue $L(N, D) = E + \frac{A}{N^\alpha} + \frac{B}{D^\beta}$ con $\alpha, \beta, A, B &gt; 0$, sujeta a un presupuesto fijo de cómputo $C = 6 N D$.</p>
+<ol>
+<li>Emplee multiplicadores de Lagrange para derivar los exponentes óptimos $a$ y $b$ tales que $N_{\text{opt}}(C) \propto C^a$ y $D_{\text{opt}}(C) \propto C^b$.</li>
+<li>Evalúe $a$ y $b$ para $\alpha = 0.34$ y $\beta = 0.28$. Si su presupuesto de cómputo aumenta $100\times$, ¿por qué factores multiplicativos debe escalar $N$ y $D$?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Definimos el lagrangiano $\mathcal{J}(N, D, \lambda) = E + A N^{-\alpha} + B D^{-\beta} + \lambda(6 N D - C)$. Igualando las derivadas parciales a cero:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{J}}{\partial N} = -\alpha A N^{-\alpha - 1} + 6 \lambda D = 0 \implies 6 \lambda N D = \alpha A N^{-\alpha}
+$$</div>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{J}}{\partial D} = -\beta B D^{-\beta - 1} + 6 \lambda N = 0 \implies 6 \lambda N D = \beta B D^{-\beta}
+$$</div>
+<p>Igualando ambas expresiones obtenemos $\alpha A N^{-\alpha} = \beta B D^{-\beta}$. Sustituyendo $D = \frac{C}{6 N}$:</p>
+<div class="ia-math-block">$$
+\alpha A N^{-\alpha} = \beta B \left(\frac{C}{6}\right)^{-\beta} N^{\beta} \implies N^{\alpha + \beta} = \frac{\alpha A}{\beta B} \left(\frac{C}{6}\right)^{\beta}
+$$</div>
+<p>Extrayendo la raíz $(\alpha + \beta)$-ésima resulta $N_{\text{opt}}(C) \propto C^a$ con $a = \frac{\beta}{\alpha + \beta}$, y simétricamente $D_{\text{opt}}(C) = \frac{C}{6 N_{\text{opt}}(C)} \propto C^{1 - a} = C^b$ con $b = \frac{\alpha}{\alpha + \beta}$.</p>
+<ol start="2">
+<li>Sustituyendo $\alpha = 0.34$ y $\beta = 0.28$:</li>
+</ol>
+<div class="ia-math-block">$$
+a = \frac{0.28}{0.34 + 0.28} = \frac{0.28}{0.62} \approx 0.4516, \qquad b = \frac{0.34}{0.62} \approx 0.5484
+$$</div>
+<p>Al multiplicar el cómputo por $100\times$:</p>
+<ul>
+<li>El número de parámetros debe escalar por $100^{0.4516} \approx 8.00\times$.</li>
+<li>Los tokens de entrenamiento deben escalar por $100^{0.5484} \approx 12.50\times$.</li>
+</ul>
+<p>(Verificación: $8.00 \times 12.50 = 100.0\times$ de cómputo total.)</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Control de la Varianza del Flujo Residual a Profundidad $L$</h4></div><div class="ia-exercise-body"><p>Considere una red residual Pre-Norm $x_{\ell+1} = x_\ell + c \cdot \mathcal{F}_\ell(\text{RMSNorm}(x_\ell))$ para $\ell = 0, \dots, L - 1$, donde $x_0$ tiene varianza $1$ por coordenada y cada rama sin escalar $\mathcal{F}_\ell(\text{RMSNorm}(x_\ell))$ tiene media cero, varianza $1$ por coordenada y no está correlacionada con $x_\ell$ al inicio.</p>
+<ol>
+<li>Calcule $\text{Var}(x_L)$ en función de $L$ y la constante de escalado $c$.</li>
+<li>Elija $c$ tal que $\text{Var}(x_L) = 2$ (acotada en $O(1)$ independientemente de $L$). ¿Qué ocurre con $\text{Var}(x_L)$ en $L = 96$ capas (192 sub-bloques) si $c = 1$?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Como $\mathcal{F}_\ell(\text{RMSNorm}(x_\ell))$ tiene media cero y es no correlacionada con $x_\ell$ al inicio:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Var}(x_{\ell+1}) = \text{Var}(x_\ell) + c^2\, \text{Var}\big(\mathcal{F}_\ell(\text{RMSNorm}(x_\ell))\big) = \text{Var}(x_\ell) + c^2
+$$</div>
+<p>Desplegando desde $\ell = 0$ hasta $L$ con $\text{Var}(x_0) = 1$:</p>
+<div class="ia-math-block">$$
+\text{Var}(x_L) = 1 + L c^2
+$$</div>
+<ol start="2">
+<li>Imponiendo $1 + L c^2 = 2$ resulta $c = \frac{1}{\sqrt{L}}$ (o $\frac{1}{\sqrt{2L}}$ cuando cada capa contiene dos sub-bloques residuales: Atención y MLP). Si en cambio $c = 1$ con $L = 96$ capas (192 sub-bloques), $\text{Var}(x_L) = 1 + 192 = 193$, inflando la desviación estándar de las activaciones casi $14\times$ en la parte superior de la red y distorsionando la escala de los logits.</li>
+</ol></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Número Óptimo de Segmentos en Gradient Checkpointing</h4></div><div class="ia-exercise-body"><p>Suponga una red uniforme de $L$ capas que requiere $m$ bytes de memoria de activaciones por capa durante la retropropagación. Dividimos las $L$ capas en $k$ segmentos contiguos de longitud $L / k$, guardando únicamente el tensor de entrada en el límite de cada segmento durante la pasada hacia adelante ($k$ tensores) y recomputando las $L / k$ activaciones de un segmento activo a la vez durante la pasada hacia atrás.</p>
+<ol>
+<li>Exprese el pico total de memoria de activaciones $M(k)$ en función de $L$, $m$ y $k$.</li>
+<li>Minimice $M(k)$ respecto a $k$ para hallar el intervalo óptimo de <em>checkpointing</em> y la reducción exacta de memoria para $L = 100$ capas.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>En el pico de memoria durante la retropropagación de cualquier segmento activo, almacenamos (i) los $k$ límites de segmento guardados y (ii) las $L / k$ activaciones recomputadas dentro del segmento activo:</li>
+</ol>
+<div class="ia-math-block">$$
+M(k) = m \left(k + \frac{L}{k}\right)
+$$</div>
+<ol start="2">
+<li>Derivando respecto a $k$ e igualando a cero (o aplicando la desigualdad MA–MG):</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{d M}{d k} = m \left(1 - \frac{L}{k^2}\right) = 0 \implies k^* = \sqrt{L}
+$$</div>
+<p>En $k^* = \sqrt{L}$, el pico de memoria es $M(k^*) = 2 m \sqrt{L} = O(\sqrt{L})$. Para $L = 100$ capas, la retropropagación estándar requiere $100 m$ bytes, mientras que el <em>checkpointing</em> óptimo ($k^* = 10$ segmentos de 10 capas) requiere solo $20 m$ bytes: una <strong>reducción de $5\times$ en VRAM</strong> a cambio de una pasada adicional hacia adelante ($+33\%$ de FLOPs totales).</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012).</strong> <em>ImageNet Classification with Deep Convolutional Neural Networks.</em> Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105. Demuestra mediante AlexNet que las redes convolucionales profundas aceleradas por GPU con ReLU y <em>dropout</em> reducen drásticamente el error en ImageNet, inaugurando la era moderna del aprendizaje profundo a gran escala.</li>
+<li><strong>Ioffe, S., &amp; Szegedy, C. (2015).</strong> <em>Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift.</em> Proceedings of the 32nd International Conference on Machine Learning (ICML), PMLR 37, 448–456. <a href="https://arxiv.org/abs/1502.03167" target="_blank" rel="noopener noreferrer">arXiv:1502.03167</a>. Introduce la normalización de activaciones por mini-lote con parámetros afines aprendibles, suavizando el paisaje de optimización y permitiendo tasas de aprendizaje significativamente mayores en redes profundas.</li>
+<li><strong>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016).</strong> <em>Deep Residual Learning for Image Recognition.</em> Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 770–778. <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">arXiv:1512.03385</a>. Formula las conexiones residuales $x + \mathcal{F}(x)$ que eliminan el problema de degradación en redes de cientos de capas al preservar una autopista de identidad para el flujo del gradiente; una de las ideas arquitectónicas más influyentes de la historia de la IA.</li>
+<li><strong>Ba, J. L., Kiros, J. R., &amp; Hinton, G. E. (2016).</strong> <em>Layer Normalization.</em> <a href="https://arxiv.org/abs/1607.06450" target="_blank" rel="noopener noreferrer">arXiv:1607.06450</a>. Normaliza las activaciones a lo largo de la dimensión de características por cada ejemplo individual, eliminando la dependencia del tamaño de lote y estabilizando redes recurrentes y Transformers profundos.</li>
+<li><strong>Telgarsky, M. (2016).</strong> <em>Benefits of Depth in Neural Networks.</em> Proceedings of the 29th Annual Conference on Learning Theory (COLT), PMLR 49, 1517–1539. <a href="https://arxiv.org/abs/1602.04485" target="_blank" rel="noopener noreferrer">arXiv:1602.04485</a>. Demuestra un teorema formal de separación por profundidad: existen funciones composicionales representables por una red ReLU de profundidad $\Theta(k^3)$ que requieren anchura exponencial $\Omega(2^k)$ en redes menos profundas.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="arquitecturas-modernas-teoria-y-escalamiento-empirico">Arquitecturas Modernas, Teoría y Escalamiento Empírico</h3>
+<ol class="ia-references-list" start="6">
+<li><strong>Zhang, C., Bengio, S., Hardt, M., Recht, B., &amp; Vinyals, O. (2017).</strong> <em>Understanding Deep Learning Requires Rethinking Generalization.</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/1611.03530" target="_blank" rel="noopener noreferrer">arXiv:1611.03530</a>. Demuestra mediante pruebas de aleatorización que las redes profundas estándar memorizan fácilmente etiquetas completamente aleatorias con pérdida cero, desafiando las explicaciones clásicas basadas únicamente en capacidad uniforme y motivando el estudio de la regularización implícita.</li>
+<li><strong>Jacot, A., Gabriel, F., &amp; Hongler, C. (2018).</strong> <em>Neural Tangent Kernel: Convergence and Generalization in Neural Networks.</em> Advances in Neural Information Processing Systems (NeurIPS), 31, 8571–8580. <a href="https://arxiv.org/abs/1806.07572" target="_blank" rel="noopener noreferrer">arXiv:1806.07572</a>. Prueba que, en el límite de anchura infinita, el entrenamiento por flujo de gradiente sigue un descenso lineal respecto al Núcleo Tangente Neuronal (NTK) constante, proporcionando un marco analítico exacto para convergencia global y dinámica en régimen perezoso.</li>
+<li><strong>Frankle, J., &amp; Carbin, M. (2019).</strong> <em>The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks.</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/1803.03635" target="_blank" rel="noopener noreferrer">arXiv:1803.03635</a>. Muestra empíricamente que las redes densas inicializadas aleatoriamente contienen subredes dispersas (&quot;boletos ganadores&quot;) capaces de igualar el desempeño completo al entrenarse desde sus pesos iniciales; clave para entender la sobreparametrización y la poda estructurada.</li>
+<li><strong>Zhang, B., &amp; Sennrich, R. (2019).</strong> <em>Root Mean Square Layer Normalization.</em> Advances in Neural Information Processing Systems (NeurIPS), 32, 12381–12392. <a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noopener noreferrer">arXiv:1910.07467</a>. Propone RMSNorm, simplificando LayerNorm al prescindir del recentrado de media y conservar únicamente la invarianza de escala; reduce sobrecarga de memoria y latencia y es estándar en LLMs modernos.</li>
+<li><strong>Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., &amp; Amodei, D. (2020).</strong> <em>Scaling Laws for Neural Language Models.</em> <a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener noreferrer">arXiv:2001.08361</a>. Descubre leyes de potencia suaves que gobiernan la pérdida de entropía cruzada en función del tamaño del modelo, volumen de datos y presupuesto de cómputo a lo largo de varios órdenes de magnitud.</li>
+<li><strong>Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., et al. (2022).</strong> <em>Training Compute-Optimal Large Language Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 35, 30016–30030. <a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener noreferrer">arXiv:2203.15556</a>. Establece las leyes de escala de Chinchilla, demostrando que bajo presupuesto fijo de FLOPs los parámetros y los tokens de entrenamiento deben escalar proporcionalmente ($\approx 20$ tokens por parámetro) para minimizar la pérdida.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-revisiones-y-monografias-de-referencia">Libros de Texto, Revisiones y Monografías de Referencia</h3>
+<ol class="ia-references-list" start="12">
+<li><strong>LeCun, Y., Bengio, Y., &amp; Hinton, G. (2015).</strong> <em>Deep Learning.</em> Nature, 521(7553), 436–444. Síntesis histórica y conceptual de los tres pioneros del área que articula el aprendizaje de representaciones distribuidas, redes convolucionales y modelos secuenciales para audiencias científicas amplias.</li>
+<li><strong>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016).</strong> <em>Deep Learning.</em> MIT Press. Monografía clásica de nivel posgrado que cubre teoría de optimización, regularización profunda, convoluciones, modelado de secuencias y modelos generativos profundos con rigor matemático sistemático.</li>
+<li><strong>Prince, S. J. D. (2023).</strong> <em>Understanding Deep Learning.</em> MIT Press. Texto contemporáneo excepcionalmente claro que integra redes residuales, normalización, Transformers, teoría del paisaje de pérdida, difusión y aprendizaje por refuerzo con derivaciones visuales y analíticas actualizadas.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="deep-learning" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/aprendizaje-por-refuerzo.html" class="btn-editorial primary">Siguiente: Lección 10 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_deep_learning,
+  author       = {{Ruichis Lab}},
+  title        = {{Deep Learning y Leyes de Escalamiento}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/deep-learning.html)},
+  note         = {Lección 09 (RL-203)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Deep Learning y Leyes de Escalamiento [Lección 09, RL-203]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/deep-learning.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/redes-neuronales.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M9.5 4.2a3 3 0 0 0-3 3c0 .3 0 .6.1.9A3.2 3.2 0 0 0 5 13.7 3.4 3.4 0 0 0 7.6 19a2.8 2.8 0 0 0 4.4-2.3V5.8a2.5 2.5 0 0 0-2.5-1.6Z"/><path d="M14.5 4.2a3 3 0 0 1 3 3c0 .3 0 .6-.1.9A3.2 3.2 0 0 1 19 13.7a3.4 3.4 0 0 1-2.6 5.3 2.8 2.8 0 0 1-4.4-2.3V5.8a2.5 2.5 0 0 1 2.5-1.6Z"/></svg></span>
+          <div><strong>Redes Neuronales y Backpropagation</strong><span>RL-202 - 14–17 min</span></div>
+        </a>
+                <a href="/cursos/transformers-atencion.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg></span>
+          <div><strong>Arquitectura Transformer y Auto-Atención</strong><span>RL-301 - 15–19 min</span></div>
+        </a>
+                <a href="/cursos/hardware-gpu-inferencia.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.2h.01"/><path d="M8 16.8h.01"/></svg></span>
+          <div><strong>Hardware de IA, GPUs y Cuantización</strong><span>RL-502 - 15–19 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/redes-neuronales.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 08</span><strong>Redes Neuronales y Backpropagation</strong></a>
+                <a href="/cursos/aprendizaje-por-refuerzo.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 10 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Aprendizaje por Refuerzo, RLHF y DPO</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

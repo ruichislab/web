@@ -1,8 +1,42 @@
 # Model Evaluation, Statistical Psychometrics, and Benchmark Theory
 
-Measuring the true capabilities of foundation models is one of the central scientific bottlenecks in modern artificial intelligence. Unlike classical supervised classifiers evaluated on clean i.i.d. test splits, frontier language and multimodal models exhibit open-ended generative behavior, absorb vast portions of the public internet during pretraining (invalidating static test sets via **data contamination**), and display systematic discrepancies between surface fluency and factual reliability. Rigorous evaluation therefore requires statistical measurement theory: minimum-variance unbiased estimators for stochastic code synthesis ($\text{pass@}k$), latent-trait psychometric models (**Bradley-Terry** maximum likelihood and style-controlled preference arenas), proper scoring rules for probability calibration (**ECE** and **Brier score**), and paired hypothesis testing with contamination audits.
+When a brand-new AI model announces a "95 percent" score on a famous leaderboard, does that prove it is genuinely smarter—or simply that it already saw the answer key somewhere on the internet before test day? Knowing how to tell whether an AI truly reasons, bluffs with overconfidence, or merely dazzles judges with polished prose is one of the defining scientific challenges of modern AI. Once we build that plain-language intuition from scratch, this lesson climbs into the statistical measurement theory behind foundation-model evaluation: minimum-variance unbiased estimators for stochastic code synthesis ($\text{pass@}k$), latent-trait psychometric models (**Bradley-Terry** maximum likelihood and style-controlled preference arenas), proper scoring rules for probability calibration (**ECE** and **Brier score**), and paired hypothesis testing with contamination audits.
 
 > **Key Insight:** A benchmark score is not an intrinsic property of a model; it is a noisy statistical estimator whose construct validity depends jointly on uncontaminated test items, an unbiased aggregation metric, calibrated uncertainty intervals, and immunity to surface-level confounders such as response verbosity or prompt formatting.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+Before diving into psychometric models, proper scoring rules, and statistical tests, let us understand why grading an AI system feels remarkably like licensing a new doctor or airline pilot.
+
+Picture evaluating two medical students. One student quietly found last year's exact exam online and memorized every answer key word for word; the other genuinely understands medicine and knows when to pause and order another lab test before making a call. If you hand both students the exact same recycled multiple-choice quiz, the memorizer scores nearly 100 percent and looks brilliant on paper. Yet on a real hospital floor with an unfamiliar patient, they make dangerous mistakes while sounding completely certain.
+
+Evaluating modern AI models falls into the exact same traps. Because models read huge swaths of the public internet during training, they can accidentally absorb public test questions beforehand (**data contamination**). Furthermore, when human or automated judges compare open-ended essays, they are easily swayed by longer, friendlier, nicely bulleted replies even when those replies contain subtle mistakes (**style bias**). Finally, many models deliver fabricated facts with sky-high confidence (**poor calibration**).
+
+### How It Works in 3 Simple Steps
+
+1. **Build fresh, realistic tests that cannot be memorized.** Instead of leaning solely on stale public quizzes, rigorous evaluations rely on private holdout exams, continuously refreshed questions, or objective execution checks—like running real software test suites—where memorizing text cannot fool the grader.
+2. **Compare models blind and control for surface polish.** When tasks have no single exact answer, evaluators read two side-by-side replies without knowing which model wrote which and pick the winner. Statistical controls then separate genuine substance from superficial habits like excessive length or flashy formatting.
+3. **Report both uncertainty bars and honest confidence.** A bare percentage hides whether a two-point lead is meaningful progress or coin-flip luck. Sound evaluation adds confidence intervals and measures calibration: whenever an AI claims to be 80 percent sure, it should actually be right roughly eight times out of ten.
+
+### Real-Life Everyday Example
+
+Imagine an e-commerce company choosing between two AI models to draft customer-support replies on billing and refunds. On a widely publicized leaderboard, Model A beats Model B by three points.
+
+Before signing an annual contract, the team gathers two hundred real past support tickets that have never been posted online and runs blind side-by-side evaluations. They quickly uncover the catch: Model A writes longer, warm-sounding paragraphs that look impressive at a glance, yet quietly invents refund rules whenever it is unsure. Model B is slightly briefer, follows company policy accurately, and flags ambiguous edge cases for a human agent. Testing on uncontaminated private tasks and auditing calibration saved the company from a costly rollout mistake.
+
+### What You Just Learned
+
+- **High scores on public quizzes can mask memorization:** If test questions appeared on the open web before training, a benchmark may measure memory rather than genuine reasoning.
+- **Flashy style can fool evaluators:** Without blind comparisons and controls for length and formatting, leaderboards often reward wordy polish over concise accuracy.
+- **Trustworthy evaluation requires error bars and calibration:** Rigorous benchmarks measure not just how often a model gets the answer right, but whether score gaps are statistically real and whether the model knows when it is guessing.
+
+:::quickcheck Why can an AI model score 95 percent on a famous public exam and still fail on your team's real daily questions?
+Suppose an AI model achieves 95 percent on a well-known quiz published online four years ago, yet frequently stumbles when answering fresh internal questions from your team's own documents. What is the most likely explanation?
+:::answer
+The model likely encountered those public questions—or close paraphrases of them—during training, earning an inflated score through memorization (data contamination) rather than true understanding. In addition, static multiple-choice exams rarely capture the messy context and domain-specific rules of everyday work.
+:::
 
 ---
 
@@ -10,7 +44,7 @@ Measuring the true capabilities of foundation models is one of the central scien
 
 Evaluation methodology in NLP and AI evolved through four paradigm shifts driven by rapid benchmark saturation:
 1. **Surface-Overlap Metrics and Discriminative Suites (2002–2020):** Early generation benchmarks relied on $n$-gram overlap against reference strings (BLEU, ROUGE), while understanding suites (GLUE, SuperGLUE) aggregated classification tasks. Both broke down once pretrained Transformers surpassed human baseline scores via spurious dataset artifacts.
-2. **Broad Knowledge and Holistic Multi-Metric Evaluation (2021–2023):** **MMLU** (Hendrycks et al., 2021) spanned 57 academic subjects in multiple-choice format, while Stanford's **HELM** (Liang et al., 2023) established that accuracy alone is insufficient—requiring simultaneous reporting of calibration, robustness, fairness, efficiency, and toxicity across standardized scenarios.
+2. **Broad Knowledge and Holistic Multi-Metric Evaluation (2021–2023):** **MMLU** (Hendrycks et al., 2021) spanned 57 academic subjects in multiple-choice format, while **HELM** (Liang et al., 2023) established that accuracy alone is insufficient—requiring simultaneous reporting of calibration, robustness, fairness, efficiency, and toxicity across standardized scenarios.
 3. **Execution-Based Verification (2021–2024):** To eliminate subjective grading in software engineering, **HumanEval** (Chen et al., 2021) evaluated synthesized Python functions against hidden unit tests via the unbiased $\text{pass@}k$ estimator, later scaled to full GitHub repository issue resolution in **SWE-bench** (Jimenez et al., 2024).
 4. **Blind Human Preference Arenas and Dynamic Benchmarks (2023–present):** Recognizing that static multiple-choice tests fail to capture real-world conversational utility, **Chatbot Arena** (Chiang et al., 2024) crowdsourced millions of blind pairwise human battles aggregated via the Bradley-Terry model, while **GPQA** (Rein et al., 2024) and **LiveBench** countered contamination using graduate-level "Google-proof" questions and continuously refreshed test items.
 
@@ -237,7 +271,7 @@ def calibration_metrics(
 | Execution-Based Coding | HumanEval, LiveCodeBench, SWE-bench | Unit-test sandbox ($\text{pass@}k$) | Low (rolling / private) | High (repo-scale SWE) | Flaky tests, benchmark-specific overfitting |
 | Blind Human Preference Arena | Chatbot Arena (LMSYS) | Crowdsourced BT MLE | Very Low (live prompts) | High for general chat | Style/verbosity bias, non-expert raters |
 | Automated LLM-as-a-Judge | MT-Bench, AlpacaEval 2.0 (LC) | Frontier judge + length control | Moderate | Moderate | Judge blind spots on hard logic/math |
-| Holistic Multi-Metric Suites | Stanford HELM | Accuracy + ECE + Fairness + Cost | Moderate | Comprehensive profile | High compute cost per model run |
+| Holistic Multi-Metric Suites | HELM (Liang et al., 2023) | Accuracy + ECE + Fairness + Cost | Moderate | Comprehensive profile | High compute cost per model run |
 
 > **Failure Mode:** **Silent Benchmark Contamination and Memorization Illusion.** Training corpora exceeding 15 trillion web tokens inevitably ingest public benchmark repositories, blog discussions, and paraphrased solutions. Models can score $> 85\%$ on contaminated suites while failing trivial isomorphic rephrasings (e.g., GSM-Symbolic, Mirzadeh et al., 2024, where changing numerical values or adding a single irrelevant clause drops reasoning accuracy by 15%–65%).
 
@@ -334,15 +368,27 @@ Compute Accuracy, ECE, and Brier Score for both models and interpret the trade-o
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... & Zaremba, W. (2021). Evaluating Large Language Models Trained on Code. *OpenAI Technical Report*. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374)
-2. Bradley, R. A., & Terry, M. E. (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. *Biometrika*, 39(3/4), 324–345.
-3. Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M., Gonzalez, J. E., & Stoica, I. (2024). Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference. *International Conference on Machine Learning (ICML)*.
-4. Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
-5. Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., ... & Koreeda, Y. (2023). Holistic Evaluation of Language Models. *Transactions on Machine Learning Research (TMLR)*.
-6. Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024). SWE-bench: Can Language Models Resolve Real-World GitHub Issues? *International Conference on Learning Representations (ICLR)*.
-7. Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., & Steinhardt, J. (2021). Measuring Massive Multitask Language Understanding. *International Conference on Learning Representations (ICLR)*.
-8. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. *International Conference on Machine Learning (ICML)*, 1321–1330.
-9. Oren, Y., Meister, N., Chatterji, N., Ladhak, F., & Hashimoto, T. B. (2024). Proving Test Set Contamination in Black-Box Language Models. *International Conference on Learning Representations (ICLR)*.
-10. Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. *Anthropic Technical Note*.
+### Foundational & Seminal Works
+
+1. **Brier, G. W. (1950).** *Verification of Forecasts Expressed in Terms of Probability.* Monthly Weather Review, 78(1), 1–3. Introduces the strictly proper Brier score for probabilistic predictions, establishing the mathematical basis for verifying whether reported confidence matches empirical accuracy.
+2. **Bradley, R. A., & Terry, M. E. (1952).** *Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons.* Biometrika, 39(3/4), 324–345. Formulates the probabilistic paired-comparison latent-skill model that underpins modern human-preference LLM arenas and maximum-likelihood Elo leaderboards.
+3. **Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017).** *On Calibration of Modern Neural Networks.* Proceedings of the 34th International Conference on Machine Learning (ICML), PMLR 70, pp. 1321–1330. [arXiv:1706.04599](https://arxiv.org/abs/1706.04599). Reveals systematic overconfidence in modern deep networks, popularizes Expected Calibration Error (ECE), and introduces post-hoc temperature scaling.
+4. **Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., & Steinhardt, J. (2021).** *Measuring Massive Multitask Language Understanding.* International Conference on Learning Representations (ICLR). [arXiv:2009.03300](https://arxiv.org/abs/2009.03300). Introduces MMLU spanning 57 academic and professional subjects, establishing the canonical broad-knowledge benchmark while motivating contamination-resistant successor suites.
+
+### Modern Systems, Scaling & Safety Research
+
+5. **Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... & Zaremba, W. (2021).** *Evaluating Large Language Models Trained on Code.* OpenAI Technical Report. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374). Derives the exact unbiased hypergeometric pass@k estimator and anchors execution-verified evaluation for stochastic generative models.
+6. **Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., ... & Koreeda, Y. (2023).** *Holistic Evaluation of Language Models.* Transactions on Machine Learning Research (TMLR). [arXiv:2211.09110](https://arxiv.org/abs/2211.09110). Formalizes holistic multi-metric evaluation via HELM, demonstrating that accuracy alone hides critical trade-offs in calibration, robustness, fairness, efficiency, and toxicity.
+7. **Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023).** *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* Advances in Neural Information Processing Systems (NeurIPS), 36. [arXiv:2306.05685](https://arxiv.org/abs/2306.05685). Quantifies agreement between frontier LLM judges and human raters while documenting position, verbosity, and self-enhancement biases that automated evaluation pipelines must control.
+8. **Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M., Gonzalez, J. E., & Stoica, I. (2024).** *Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference.* Proceedings of the 41st International Conference on Machine Learning (ICML). [arXiv:2403.04132](https://arxiv.org/abs/2403.04132). Scales blind crowdsourced pairwise human battles via Bradley-Terry maximum likelihood, bootstrap confidence intervals, and style-control covariates.
+9. **Oren, Y., Meister, N., Chatterji, N., Ladhak, F., & Hashimoto, T. B. (2024).** *Proving Test Set Contamination in Black-Box Language Models.* International Conference on Learning Representations (ICLR). Develops statistically rigorous permutation tests for exchangeable benchmarks with provable false-positive control when auditing black-box LLMs for test-set leakage.
+10. **Kadavath, S., Conerly, T., Askell, A., Henighan, T., Drain, D., Perez, E., ... & Kaplan, J. (2022).** *Language Models (Mostly) Know What They Know.* Anthropic Technical Report. Examines verbalized and log-probability calibration in frontier LLMs, showing that pretraining yields strong calibration while RLHF post-training can distort confidence estimates.
+
+### Textbooks, Benchmarks & Engineering References
+
+11. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024).** *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* International Conference on Learning Representations (ICLR). [arXiv:2310.06770](https://arxiv.org/abs/2310.06770). Exemplifies execution-verified, repository-scale evaluation grounded in real software engineering issues where string similarity breaks down.
+12. **Rein, D., Hou, B. L., Stickland, A. C., Petty, J., Pang, R. Y., Dirani, J., Michael, J., & Bowman, S. R. (2024).** *GPQA: A Graduate-Level Google-Proof Q&A Benchmark.* Conference on Language Modeling (COLM). Constructs expert-written doctoral-level science questions resistant to quick web search, countering benchmark saturation and enabling scalable oversight research.
+13. **Miller, E. (2024).** *Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations.* Anthropic Technical Note. Practical statistical engineering reference covering clustered standard errors, paired significance tests, and power calculations to keep teams from chasing noise on small eval suites.
+

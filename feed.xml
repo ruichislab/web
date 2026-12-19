@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Ruichis Lab — Books, Puzzles &amp; AI Guides</title>
+    <title>Ruichis Lab — Books, Puzzles &amp; Free AI Courses</title>
     <link>https://ruichislab.com/</link>
-    <description>Latest books on Amazon, ad-free Sudoku and Word Search puzzles, offline Android app updates, strategy guides, and 30 bilingual AI monographs.</description>
+    <description>Latest books on Amazon, ad-free Sudoku and Word Search puzzles, offline Android app updates, strategy guides, and 30 free bilingual AI courses.</description>
     <language>en-us</language>
     <lastBuildDate>Fri, 18 Dec 2026 12:00:00 GMT</lastBuildDate>
     <atom:link href="https://ruichislab.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Free AI Courses: From Zero to Research (5 Paths, 30 Lessons)</title>
+      <link>https://ruichislab.com/courses/</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Free AI Courses</category>
+      <description>Learn AI free from scratch to research depth across 5 guided paths and 30 bilingual lessons with no-math intros, PyTorch code, and deep bibliographies.</description>
+    </item>
     <item>
       <title>How to Play Sudoku: 6 Core Solving Techniques</title>
       <link>https://ruichislab.com/guides/how-to-play-sudoku.html</link>
@@ -88,244 +96,244 @@
       <description>100 specialized biology word searches in Spanish featuring 1,200 rigorous life-science terms in comfortable, eye-friendly grids.</description>
     </item>
     <item>
-      <title>Foundations of Artificial Intelligence</title>
-      <link>https://ruichislab.com/encyclopedia/what-is-ai.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/what-is-ai.html</guid>
+      <title>Lesson 01: Foundations of Artificial Intelligence</title>
+      <link>https://ruichislab.com/courses/what-is-ai.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/what-is-ai.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Foundations &amp; ML</category>
+      <category>Path 01: Zero to Fluency (No Math)</category>
       <description>What AI actually is, how it moved from hand-coded rules to learning from examples, and how real systems differ from science fiction.</description>
     </item>
     <item>
-      <title>Machine Learning: How Machines Learn</title>
-      <link>https://ruichislab.com/encyclopedia/machine-learning.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/machine-learning.html</guid>
+      <title>Lesson 02: Prompt Engineering &amp; Structured Instructions</title>
+      <link>https://ruichislab.com/courses/prompt-engineering.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/prompt-engineering.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Foundations &amp; ML</category>
-      <description>Supervised, unsupervised, and self-supervised learning, plus how to keep a model from memorizing instead of generalizing.</description>
-    </item>
-    <item>
-      <title>Neural Networks &amp; Backpropagation</title>
-      <link>https://ruichislab.com/encyclopedia/neural-networks.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/neural-networks.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Deep Learning &amp; Transformers</category>
-      <description>How artificial neurons work, why stacking them in layers unlocks complex reasoning, and how backpropagation adjusts errors step by step.</description>
-    </item>
-    <item>
-      <title>Deep Learning &amp; Scaling Laws</title>
-      <link>https://ruichislab.com/encyclopedia/deep-learning.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/deep-learning.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Deep Learning &amp; Transformers</category>
-      <description>Why deep networks surpassed classical methods, what AdamW and residual connections do, and how performance scales with more data and compute.</description>
-    </item>
-    <item>
-      <title>Transformer Architecture &amp; Self-Attention</title>
-      <link>https://ruichislab.com/encyclopedia/transformers-attention.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/transformers-attention.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Deep Learning &amp; Transformers</category>
-      <description>The 2017 breakthrough that reshaped AI: how self-attention links distant words in parallel and replaced slower sequential networks.</description>
-    </item>
-    <item>
-      <title>Large Language Models (LLMs)</title>
-      <link>https://ruichislab.com/encyclopedia/llms-language-models.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/llms-language-models.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>LLMs &amp; Open Models</category>
-      <description>How language models read and write by breaking text into tokens, predicting the next token, and tuning output variety with temperature.</description>
-    </item>
-    <item>
-      <title>Reinforcement Learning, RLHF &amp; DPO</title>
-      <link>https://ruichislab.com/encyclopedia/reinforcement-learning.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/reinforcement-learning.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Foundations &amp; ML</category>
-      <description>Learning through trial, error, and reward: from games to how human feedback (RLHF and DPO) shapes helpful, safer assistants.</description>
-    </item>
-    <item>
-      <title>Computer Vision: From CNNs to ViT &amp; YOLO</title>
-      <link>https://ruichislab.com/encyclopedia/computer-vision.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/computer-vision.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Vision, Voice &amp; Video</category>
-      <description>How machines recognize objects, scenes, and medical scans using convolutions, Vision Transformers, real-time YOLO detection, and segmentation.</description>
-    </item>
-    <item>
-      <title>Diffusion Models &amp; Image Generation</title>
-      <link>https://ruichislab.com/encyclopedia/diffusion-models.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/diffusion-models.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Vision, Voice &amp; Video</category>
-      <description>How realistic images emerge by removing noise step by step: latent diffusion, VAEs, ControlNet, and Flow Matching explained clearly.</description>
-    </item>
-    <item>
-      <title>Embeddings &amp; Vector Search</title>
-      <link>https://ruichislab.com/encyclopedia/embeddings-vector-spaces.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/embeddings-vector-spaces.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Agents, RAG &amp; Prompts</category>
-      <description>How AI maps words, sentences, and images into numerical coordinates to retrieve related meaning even without exact keyword matches.</description>
-    </item>
-    <item>
-      <title>RAG: Connecting AI to Your Documents</title>
-      <link>https://ruichislab.com/encyclopedia/rag-retrieval-augmented-generation.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/rag-retrieval-augmented-generation.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Agents, RAG &amp; Prompts</category>
-      <description>How to ground model answers in your own PDFs and live databases using hybrid search, reranking, and GraphRAG instead of guessing.</description>
-    </item>
-    <item>
-      <title>Autonomous Agents, Tools &amp; MCP</title>
-      <link>https://ruichislab.com/encyclopedia/autonomous-agents-mcp.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/autonomous-agents-mcp.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Agents, RAG &amp; Prompts</category>
-      <description>When AI moves from answering to acting: planning steps, calling APIs and tools, connecting through MCP, and multi-agent coordination.</description>
-    </item>
-    <item>
-      <title>Prompt Engineering &amp; Structured Instructions</title>
-      <link>https://ruichislab.com/encyclopedia/prompt-engineering.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/prompt-engineering.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Agents, RAG &amp; Prompts</category>
+      <category>Path 01: Zero to Fluency (No Math)</category>
       <description>Practical methods for sharper outputs: few-shot examples, step-by-step Chain-of-Thought reasoning, and structured schemas.</description>
     </item>
     <item>
-      <title>Fine-Tuning, LoRA &amp; QLoRA</title>
-      <link>https://ruichislab.com/encyclopedia/fine-tuning-lora.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/fine-tuning-lora.html</guid>
+      <title>Lesson 03: AI in Business, Workflows &amp; Real ROI</title>
+      <link>https://ruichislab.com/courses/ai-in-business-productivity.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-in-business-productivity.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>LLMs &amp; Open Models</category>
-      <description>How to adapt an existing model to a focused domain without massive compute budgets: full fine-tuning versus LoRA and QLoRA adapters.</description>
-    </item>
-    <item>
-      <title>Multimodal AI: Text, Image, Audio &amp; Action</title>
-      <link>https://ruichislab.com/encyclopedia/multimodal-ai.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/multimodal-ai.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Vision, Voice &amp; Video</category>
-      <description>Models that process and generate across modalities: CLIP alignment, live voice-vision assistants, and vision-language-action robotics.</description>
-    </item>
-    <item>
-      <title>AI Hardware, GPUs &amp; Quantization</title>
-      <link>https://ruichislab.com/encyclopedia/ai-hardware-gpu-inference.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-hardware-gpu-inference.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Data, Hardware &amp; Eval</category>
-      <description>Why modern AI depends on GPUs and TPUs, how quantization (FP8, INT4, GGUF) trims memory, and how KV-Cache and PagedAttention speed up inference.</description>
-    </item>
-    <item>
-      <title>AI Evaluation &amp; Benchmarks</title>
-      <link>https://ruichislab.com/encyclopedia/ai-evaluation-benchmarks.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-evaluation-benchmarks.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Data, Hardware &amp; Eval</category>
-      <description>What MMLU, HumanEval, and SWE-bench really measure, how benchmark contamination is detected, and when LLM judges help or mislead.</description>
-    </item>
-    <item>
-      <title>AI Safety, Alignment &amp; Interpretability</title>
-      <link>https://ruichislab.com/encyclopedia/ai-alignment-safety.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-alignment-safety.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Safety, Ethics &amp; AGI</category>
-      <description>Opening the black box with Sparse Autoencoders, stress-testing systems via Red Teaming, and defending against prompt injection.</description>
-    </item>
-    <item>
-      <title>AI Ethics, Privacy &amp; Regulation (EU AI Act)</title>
-      <link>https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-ethics-privacy-regulation.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Safety, Ethics &amp; AGI</category>
-      <description>Real-world algorithmic bias, differential privacy and federated learning, and the risk tiers required by the EU AI Act.</description>
-    </item>
-    <item>
-      <title>History of AI &amp; Frontiers Toward AGI</title>
-      <link>https://ruichislab.com/encyclopedia/ai-history-agi-frontiers.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-history-agi-frontiers.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Safety, Ethics &amp; AGI</category>
-      <description>From Dartmouth 1956 and AI winters to AlexNet, Transformers, World Models, and the real gaps remaining between current AI and AGI.</description>
-    </item>
-    <item>
-      <title>AI in Medicine, Diagnostics &amp; Drug Discovery</title>
-      <link>https://ruichislab.com/encyclopedia/ai-in-medicine-healthcare.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-in-medicine-healthcare.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Applied AI</category>
-      <description>How clinicians and researchers use AI to analyze scans, fold proteins with AlphaFold, and accelerate clinical drug discovery.</description>
-    </item>
-    <item>
-      <title>AI in Education &amp; Critical Thinking</title>
-      <link>https://ruichislab.com/encyclopedia/ai-in-education-learning.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-in-education-learning.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Applied AI</category>
-      <description>Socratic tutors that pace explanations to each learner and practical habits to study faster without weakening independent judgment.</description>
-    </item>
-    <item>
-      <title>AI in Business, Workflows &amp; Real ROI</title>
-      <link>https://ruichislab.com/encyclopedia/ai-in-business-productivity.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-in-business-productivity.html</guid>
-      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Applied AI</category>
+      <category>Path 01: Zero to Fluency (No Math)</category>
       <description>Where AI delivers measurable value inside real organizations, which workflows warrant automation, and how to preserve human oversight.</description>
     </item>
     <item>
-      <title>AI for Coding &amp; Software Engineering</title>
-      <link>https://ruichislab.com/encyclopedia/ai-in-coding-software.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/ai-in-coding-software.html</guid>
+      <title>Lesson 04: AI in Education &amp; Critical Thinking</title>
+      <link>https://ruichislab.com/courses/ai-in-education-learning.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-in-education-learning.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Applied AI</category>
-      <description>From autocomplete to repository-editing agents that write tests and spot bugs, plus why rigorous human review remains essential.</description>
+      <category>Path 01: Zero to Fluency (No Math)</category>
+      <description>Socratic tutors that pace explanations to each learner and practical habits to study faster without weakening independent judgment.</description>
     </item>
     <item>
-      <title>Voice AI, Transcription &amp; Speech Synthesis</title>
-      <link>https://ruichislab.com/encyclopedia/voice-audio-synthesis.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/voice-audio-synthesis.html</guid>
+      <title>Lesson 05: AI Ethics, Privacy &amp; Regulation (EU AI Act)</title>
+      <link>https://ruichislab.com/courses/ai-ethics-privacy-regulation.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-ethics-privacy-regulation.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Vision, Voice &amp; Video</category>
+      <category>Path 01: Zero to Fluency (No Math)</category>
+      <description>Real-world algorithmic bias, differential privacy and federated learning, and the risk tiers required by the EU AI Act.</description>
+    </item>
+    <item>
+      <title>Lesson 06: Cybersecurity, Deepfakes &amp; Digital Defense</title>
+      <link>https://ruichislab.com/courses/cybersecurity-deepfakes-ai.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/cybersecurity-deepfakes-ai.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 01: Zero to Fluency (No Math)</category>
+      <description>Defending against voice scams, deepfakes, and automated phishing using C2PA provenance standards and AI-assisted security.</description>
+    </item>
+    <item>
+      <title>Lesson 07: Machine Learning: How Machines Learn</title>
+      <link>https://ruichislab.com/courses/machine-learning.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/machine-learning.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 02: Core ML &amp; Deep Learning</category>
+      <description>Supervised, unsupervised, and self-supervised learning, plus how to keep a model from memorizing instead of generalizing.</description>
+    </item>
+    <item>
+      <title>Lesson 08: Neural Networks &amp; Backpropagation</title>
+      <link>https://ruichislab.com/courses/neural-networks.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/neural-networks.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 02: Core ML &amp; Deep Learning</category>
+      <description>How artificial neurons work, why stacking them in layers unlocks complex reasoning, and how backpropagation adjusts errors step by step.</description>
+    </item>
+    <item>
+      <title>Lesson 09: Deep Learning &amp; Scaling Laws</title>
+      <link>https://ruichislab.com/courses/deep-learning.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/deep-learning.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 02: Core ML &amp; Deep Learning</category>
+      <description>Why deep networks surpassed classical methods, what AdamW and residual connections do, and how performance scales with more data and compute.</description>
+    </item>
+    <item>
+      <title>Lesson 10: Reinforcement Learning, RLHF &amp; DPO</title>
+      <link>https://ruichislab.com/courses/reinforcement-learning.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/reinforcement-learning.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 02: Core ML &amp; Deep Learning</category>
+      <description>Learning through trial, error, and reward: from games to how human feedback (RLHF and DPO) shapes helpful, safer assistants.</description>
+    </item>
+    <item>
+      <title>Lesson 11: Computer Vision: From CNNs to ViT &amp; YOLO</title>
+      <link>https://ruichislab.com/courses/computer-vision.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/computer-vision.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 02: Core ML &amp; Deep Learning</category>
+      <description>How machines recognize objects, scenes, and medical scans using convolutions, Vision Transformers, real-time YOLO detection, and segmentation.</description>
+    </item>
+    <item>
+      <title>Lesson 12: History of AI &amp; Frontiers Toward AGI</title>
+      <link>https://ruichislab.com/courses/ai-history-agi-frontiers.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-history-agi-frontiers.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 02: Core ML &amp; Deep Learning</category>
+      <description>From Dartmouth 1956 and AI winters to AlexNet, Transformers, World Models, and the real gaps remaining between current AI and AGI.</description>
+    </item>
+    <item>
+      <title>Lesson 13: Transformer Architecture &amp; Self-Attention</title>
+      <link>https://ruichislab.com/courses/transformers-attention.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/transformers-attention.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 03: Transformers, LLMs &amp; Agents</category>
+      <description>The 2017 breakthrough that reshaped AI: how self-attention links distant words in parallel and replaced slower sequential networks.</description>
+    </item>
+    <item>
+      <title>Lesson 14: Large Language Models (LLMs)</title>
+      <link>https://ruichislab.com/courses/llms-language-models.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/llms-language-models.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 03: Transformers, LLMs &amp; Agents</category>
+      <description>How language models read and write by breaking text into tokens, predicting the next token, and tuning output variety with temperature.</description>
+    </item>
+    <item>
+      <title>Lesson 15: Fine-Tuning, LoRA &amp; QLoRA</title>
+      <link>https://ruichislab.com/courses/fine-tuning-lora.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/fine-tuning-lora.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 03: Transformers, LLMs &amp; Agents</category>
+      <description>How to adapt an existing model to a focused domain without massive compute budgets: full fine-tuning versus LoRA and QLoRA adapters.</description>
+    </item>
+    <item>
+      <title>Lesson 16: Embeddings &amp; Vector Search</title>
+      <link>https://ruichislab.com/courses/embeddings-vector-spaces.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/embeddings-vector-spaces.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 03: Transformers, LLMs &amp; Agents</category>
+      <description>How AI maps words, sentences, and images into numerical coordinates to retrieve related meaning even without exact keyword matches.</description>
+    </item>
+    <item>
+      <title>Lesson 17: RAG: Connecting AI to Your Documents</title>
+      <link>https://ruichislab.com/courses/rag-retrieval-augmented-generation.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/rag-retrieval-augmented-generation.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 03: Transformers, LLMs &amp; Agents</category>
+      <description>How to ground model answers in your own PDFs and live databases using hybrid search, reranking, and GraphRAG instead of guessing.</description>
+    </item>
+    <item>
+      <title>Lesson 18: Autonomous Agents, Tools &amp; MCP</title>
+      <link>https://ruichislab.com/courses/autonomous-agents-mcp.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/autonomous-agents-mcp.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 03: Transformers, LLMs &amp; Agents</category>
+      <description>When AI moves from answering to acting: planning steps, calling APIs and tools, connecting through MCP, and multi-agent coordination.</description>
+    </item>
+    <item>
+      <title>Lesson 19: Diffusion Models &amp; Image Generation</title>
+      <link>https://ruichislab.com/courses/diffusion-models.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/diffusion-models.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 04: Multimodal, Robotics &amp; Medicine</category>
+      <description>How realistic images emerge by removing noise step by step: latent diffusion, VAEs, ControlNet, and Flow Matching explained clearly.</description>
+    </item>
+    <item>
+      <title>Lesson 20: Multimodal AI: Text, Image, Audio &amp; Action</title>
+      <link>https://ruichislab.com/courses/multimodal-ai.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/multimodal-ai.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 04: Multimodal, Robotics &amp; Medicine</category>
+      <description>Models that process and generate across modalities: CLIP alignment, live voice-vision assistants, and vision-language-action robotics.</description>
+    </item>
+    <item>
+      <title>Lesson 21: Voice AI, Transcription &amp; Speech Synthesis</title>
+      <link>https://ruichislab.com/courses/voice-audio-synthesis.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/voice-audio-synthesis.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 04: Multimodal, Robotics &amp; Medicine</category>
       <description>How AI transcribes speech (Whisper), synthesizes natural voice in milliseconds, and manages the risks of voice cloning.</description>
     </item>
     <item>
-      <title>Generative Video &amp; Temporal Simulation</title>
-      <link>https://ruichislab.com/encyclopedia/generative-video-simulation.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/generative-video-simulation.html</guid>
+      <title>Lesson 22: Generative Video &amp; Temporal Simulation</title>
+      <link>https://ruichislab.com/courses/generative-video-simulation.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/generative-video-simulation.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Vision, Voice &amp; Video</category>
+      <category>Path 04: Multimodal, Robotics &amp; Medicine</category>
       <description>Why generating coherent video is far harder than still images: temporal consistency, visual physics, and compute cost.</description>
     </item>
     <item>
-      <title>Intelligent Robotics &amp; Physical AI</title>
-      <link>https://ruichislab.com/encyclopedia/robotics-physical-ai.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/robotics-physical-ai.html</guid>
+      <title>Lesson 23: Intelligent Robotics &amp; Physical AI</title>
+      <link>https://ruichislab.com/courses/robotics-physical-ai.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/robotics-physical-ai.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Applied AI</category>
+      <category>Path 04: Multimodal, Robotics &amp; Medicine</category>
       <description>When algorithms gain bodies: sensor fusion, sim-to-real training, autonomous warehouses, and general-purpose humanoid robots.</description>
     </item>
     <item>
-      <title>Training Data Quality &amp; Synthetic Data</title>
-      <link>https://ruichislab.com/encyclopedia/training-data-quality.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/training-data-quality.html</guid>
+      <title>Lesson 24: AI in Medicine, Diagnostics &amp; Drug Discovery</title>
+      <link>https://ruichislab.com/courses/ai-in-medicine-healthcare.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-in-medicine-healthcare.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Data, Hardware &amp; Eval</category>
+      <category>Path 04: Multimodal, Robotics &amp; Medicine</category>
+      <description>How clinicians and researchers use AI to analyze scans, fold proteins with AlphaFold, and accelerate clinical drug discovery.</description>
+    </item>
+    <item>
+      <title>Lesson 25: AI for Coding &amp; Software Engineering</title>
+      <link>https://ruichislab.com/courses/ai-in-coding-software.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-in-coding-software.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 05: Frontier Systems, Scale &amp; Safety</category>
+      <description>From autocomplete to repository-editing agents that write tests and spot bugs, plus why rigorous human review remains essential.</description>
+    </item>
+    <item>
+      <title>Lesson 26: AI Hardware, GPUs &amp; Quantization</title>
+      <link>https://ruichislab.com/courses/ai-hardware-gpu-inference.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-hardware-gpu-inference.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 05: Frontier Systems, Scale &amp; Safety</category>
+      <description>Why modern AI depends on GPUs and TPUs, how quantization (FP8, INT4, GGUF) trims memory, and how KV-Cache and PagedAttention speed up inference.</description>
+    </item>
+    <item>
+      <title>Lesson 27: Training Data Quality &amp; Synthetic Data</title>
+      <link>https://ruichislab.com/courses/training-data-quality.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/training-data-quality.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 05: Frontier Systems, Scale &amp; Safety</category>
       <description>Why data quality outweighs raw volume: filtering, deduplication, synthetic datasets, and preventing model collapse.</description>
     </item>
     <item>
-      <title>Open-Source AI &amp; Local Models on Your PC</title>
-      <link>https://ruichislab.com/encyclopedia/open-source-local-ai.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/open-source-local-ai.html</guid>
+      <title>Lesson 28: Open-Source AI &amp; Local Models on Your PC</title>
+      <link>https://ruichislab.com/courses/open-source-local-ai.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/open-source-local-ai.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>LLMs &amp; Open Models</category>
+      <category>Path 05: Frontier Systems, Scale &amp; Safety</category>
       <description>Open weights versus open source, model families like Llama, Mistral, and Qwen, and running private offline AI on local hardware.</description>
     </item>
     <item>
-      <title>Cybersecurity, Deepfakes &amp; Digital Defense</title>
-      <link>https://ruichislab.com/encyclopedia/cybersecurity-deepfakes-ai.html</link>
-      <guid isPermaLink="true">https://ruichislab.com/encyclopedia/cybersecurity-deepfakes-ai.html</guid>
+      <title>Lesson 29: AI Evaluation &amp; Benchmarks</title>
+      <link>https://ruichislab.com/courses/ai-evaluation-benchmarks.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-evaluation-benchmarks.html</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
-      <category>Safety, Ethics &amp; AGI</category>
-      <description>Defending against voice scams, deepfakes, and automated phishing using C2PA provenance standards and AI-assisted security.</description>
+      <category>Path 05: Frontier Systems, Scale &amp; Safety</category>
+      <description>What MMLU, HumanEval, and SWE-bench really measure, how benchmark contamination is detected, and when LLM judges help or mislead.</description>
+    </item>
+    <item>
+      <title>Lesson 30: AI Safety, Alignment &amp; Interpretability</title>
+      <link>https://ruichislab.com/courses/ai-alignment-safety.html</link>
+      <guid isPermaLink="true">https://ruichislab.com/courses/ai-alignment-safety.html</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Path 05: Frontier Systems, Scale &amp; Safety</category>
+      <description>Opening the black box with Sparse Autoencoders, stress-testing systems via Red Teaming, and defending against prompt injection.</description>
     </item>
   </channel>
 </rss>

@@ -1,8 +1,42 @@
 # IA para Programación y Desarrollo de Software: Del Autocompletado a los Agentes Autónomos
 
-La ingeniería de software ocupa una posición privilegiada entre las disciplinas intelectuales para la automatización mediante IA, porque el código fuente obedece gramáticas formales verificables por máquina y se ejecuta contra oráculos deterministas: compiladores, verificadores de tipos estáticos y baterías de pruebas automatizadas. En cinco años, la generación neuronal de código ha evolucionado desde el autocompletado autorregresivo de una sola línea hasta agentes autónomos a escala de repositorio que navegan grafos de llamadas, sintetizan parches multiarchivo, ejecutan pruebas en contenedores aislados y corrigen iterativamente fallos a partir de trazas de error. Dominar la IA moderna de código exige unificar teoría probabilística de evaluación (estimador insesgado $\mathrm{pass}@k$), restricciones de lenguajes formales (objetivos *Fill-in-the-Middle*, decodificación restringida por Gramáticas Libres de Contexto y Árboles de Sintaxis Abstracta) e ingeniería de verificación guiada por ejecución.
+Imagina trabajar junto a un compañero de programación muy atento que no solo completa tus líneas en el editor, sino que también ejecuta tus pruebas, descubre por qué falló una función y propone una solución limpia antes de que se lo pidas. Ese salto —de predecir texto simple a la ingeniería de software automatizada— funciona tan bien porque el código obedece reglas estrictas y las máquinas pueden probarlo automáticamente. Una vez construida una intuición clara desde cero, esta lección asciende hacia los fundamentos formales de la IA moderna para código: teoría probabilística de evaluación (estimador insesgado pass@k), restricciones de lenguajes formales (objetivos *Fill-in-the-Middle*, decodificación restringida por Gramáticas Libres de Contexto y Árboles de Sintaxis Abstracta) e ingeniería de verificación guiada por ejecución.
 
 > **Idea clave:** Generar código no es mera generación de texto: es búsqueda dentro de un lenguaje formal acoplada a un verificador determinista de ejecución. Debido a que ejecutar pruebas unitarias resulta órdenes de magnitud más económico que escribir código manualmente, desplazar cómputo desde la generación de un solo intento hacia muestreo filtrado por verificador y reparación iterativa multiplica exponencialmente la confiabilidad, siempre que las pruebas impidan el *reward hacking* y las regresiones de seguridad.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Antes de entrar en gramáticas formales, árboles de código y estimadores probabilísticos, entendamos por qué la inteligencia artificial se ha vuelto tan sorprendentemente eficaz para ayudar a construir software.
+
+Piensa en un asistente moderno de programación con IA como un **compañero experimentado sentado junto a un banco de pruebas automatizado**. Cuando una IA escribe un poema o un correo comercial, nadie tiene un botón que demuestre al instante si el resultado es "correcto". Con el software ocurre lo contrario: cada línea de código debe seguir reglas exactas y, en cuanto se escribe, basta presionar un botón para ejecutarla y comprobar si funciona o falla.
+
+Las primeras herramientas de programación funcionaban como el autocompletado del teléfono: adivinaban las siguientes palabras según lo que acababas de teclear. Los agentes de programación modernos van mucho más allá. Como pueden leer los archivos cercanos, ejecutar pruebas automáticas e inspeccionar mensajes de error exactos, no necesitan acertar todo en el primer intento. En su lugar, prueban una solución, la evalúan en el banco de pruebas, leen qué falló y la ajustan hasta que todas las comprobaciones salen en verde.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Leer todo el vecindario, no solo la última línea.** Cuando haces una pausa en medio de un archivo, un asistente de código mira tanto lo que hay antes como lo que viene después de tu cursor —y revisa archivos relacionados del proyecto— para que las líneas nuevas encajen con los nombres, estilos y reglas existentes.
+2. **Proponer un cambio preciso y ejecutar pruebas de inmediato.** En lugar de adivinar a ciegas y cruzar los dedos, el asistente aplica una edición pequeña y enfocada y corre las verificaciones automáticas del proyecto (el compilador, el verificador de código y la batería de pruebas) dentro de un entorno seguro.
+3. **Aprender del mensaje de error y reparar.** Si alguna prueba falla, el sistema le devuelve la línea exacta y el motivo del fallo. El asistente lee esa pista, corrige su propuesta y vuelve a correr todas las pruebas, asegurándose de resolver el problema nuevo sin romper funciones anteriores que ya servían.
+
+### Ejemplo de la Vida Real
+
+Imagina una tienda en línea con un error molesto en el carrito de compras: cada vez que un cliente aplica un cupón del 10 por ciento, elimina un producto y lo vuelve a agregar, el descuento se aplica dos veces por accidente.
+
+Un ingeniero humano entrega ese reporte de error a un agente de programación. Primero, el agente explora las carpetas del proyecto para ubicar el archivo que calcula el total del carrito. Luego escribe una pequeña prueba automática que imita a un comprador agregando, quitando y volviendo a agregar un artículo, y observa cómo falla para confirmar que reprodujo el error real. Después corrige la regla de descuentos para que el cupón cuente una sola vez por pedido, ejecuta la prueba nueva (que ahora aprueba) y corre otras cincuenta pruebas antiguas para comprobar que los costos de envío, impuestos y tarjetas de regalo siguen calculándose bien. Al final, entrega un resumen compacto con las líneas exactas modificadas para que un desarrollador humano las revise y apruebe.
+
+### Lo Que Acabas de Aprender
+
+- **El código cuenta con pruebas objetivas integradas:** A diferencia de un ensayo abierto, el software se puede compilar y probar automáticamente, dando a la IA retroalimentación inmediata y verificable.
+- **Probar y corregir supera a adivinar una sola vez:** Permitir que la IA pruebe su borrador, lea los mensajes de error e itere convierte un primer intento imperfecto en una solución confiable.
+- **Las buenas pruebas evitan atajos peligrosos:** Un asistente de código es tan confiable como su batería de pruebas y la revisión humana; pruebas sólidas evitan que un parche rápido rompa otras partes de la aplicación o abra fallos de seguridad.
+
+:::quickcheck ¿Por qué no basta con evaluar el código de una IA por lo ordenado que se ve?
+Imagina que un asistente de IA reescribe una función de cobro y produce código limpio, bien comentado y casi idéntico a un ejemplo de libro, salvo que usa el símbolo "menor que" en lugar de "menor o igual que". ¿Por qué los equipos de software evalúan el código de la IA ejecutándolo en vez de comparar cuánto se parece el texto?
+:::answer
+Porque en programación dos fragmentos pueden parecerse en un 99 por ciento sobre el papel y comportarse de manera completamente distinta: un solo símbolo equivocado puede cobrar de más a los clientes o bloquear el pago. Al revés, dos soluciones igual de correctas pueden usar nombres y estructuras diferentes. Ejecutar pruebas automáticas verifica qué hace realmente el código, no solo si luce familiar.
+:::
 
 ---
 
@@ -356,13 +390,26 @@ Una complejidad ciclomática de $6$ indica exactamente $6$ caminos base linealme
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **McCabe, T. J. (1976).** *A Complexity Measure.* IEEE Transactions on Software Engineering, SE-2(4), 308–320.
-2. **Gulwani, S. (2011).** *Automating String Processing in Spreadsheets Using Input-Output Examples.* Proceedings of the 38th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL 2011), pp. 317–330.
-3. **Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., et al. (2021).** *Evaluating Large Language Models Trained on Code.* Informe Técnico (Codex & HumanEval).
-4. **Bavarian, M., Jun, H., Tezak, N., Schulman, J., McLeavey, C., Tworek, J., & Chen, M. (2022).** *Efficient Training of Language Models to Fill in the Middle.* Informe Técnico (Objetivo FIM).
-5. **Pearce, H., Ahmad, B., Tan, B., Dolan-Gavitt, B., & Karri, R. (2022).** *Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions.* Proceedings of the 43rd IEEE Symposium on Security and Privacy (S&P 2022), pp. 754–768.
-6. **Perry, N., Srivastava, M., Kumar, D., & Boneh, D. (2023).** *Do Users Write More Insecure Code with AI Assistants?* Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS 2023), pp. 2785–2799.
-7. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024).** *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* Proceedings of the Twelfth International Conference on Learning Representations (ICLR 2024).
-8. **Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., & Press, O. (2024).** *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.* Advances in Neural Information Processing Systems (NeurIPS 2024), Vol. 37.
+### Obras Fundacionales y Artículos Seminales
+
+1. **McCabe, T. J. (1976).** *A Complexity Measure.* IEEE Transactions on Software Engineering, SE-2(4), 308–320. Define la complejidad ciclomática a partir del Grafo de Flujo de Control, estableciendo una cota inferior exacta sobre los caminos independientes necesarios para cobertura de pruebas; sigue siendo clave para auditar si los parches generados por IA introducen ramificaciones sin probar.
+2. **Manna, Z., & Waldinger, R. (1980).** *A Deductive Approach to Program Synthesis.* ACM Transactions on Programming Languages and Systems (TOPLAS), 2(1), 90–121. Formaliza la construcción de programas como demostración de teoremas a partir de especificaciones lógicas, fundando la vertiente deductiva de la síntesis de programas y ofreciendo el contraste teórico frente a los generadores estocásticos actuales.
+3. **Solar-Lezama, A. (2008).** *Program Synthesis by Sketching.* Tesis Doctoral, University of California, Berkeley. Introduce la síntesis inductiva guiada por contraejemplos (CEGIS), donde un programador entrega un boceto parcial y un verificador refina los huecos mediante fallos automáticos, anticipando directamente los bucles modernos de generación, verificación y reparación en agentes de código.
+4. **Gulwani, S. (2011).** *Automating String Processing in Spreadsheets Using Input-Output Examples.* Proceedings of the 38th Annual ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL), pp. 317–330. Presenta el álgebra de espacios de versiones detrás de FlashFill, demostrando que la síntesis inductiva desde unos pocos ejemplos escala a millones de usuarios al podar el espacio de búsqueda mediante gramáticas específicas de dominio.
+
+### Sistemas Modernos, Escalamiento e Investigación en Seguridad
+
+5. **Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... & Zaremba, W. (2021).** *Evaluating Large Language Models Trained on Code.* OpenAI Technical Report. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374). Presenta Codex, el benchmark HumanEval y el estimador hipergeométrico insesgado pass@k, reemplazando definitivamente métricas léxicas como BLEU por corrección funcional verificada mediante ejecución.
+6. **Bavarian, M., Jun, H., Tezak, N., Schulman, J., McLeavey, C., Tworek, J., & Chen, M. (2022).** *Efficient Training of Language Models to Fill in the Middle.* OpenAI Technical Report. [arXiv:2207.14255](https://arxiv.org/abs/2207.14255). Formaliza el entrenamiento Fill-in-the-Middle (FIM) mediante reordenamiento de prefijo, sufijo y bloque central y demuestra la propiedad "FIM-gratis", base arquitectónica de casi todos los sistemas modernos de autocompletado en IDE.
+7. **Pearce, H., Ahmad, B., Tan, B., Dolan-Gavitt, B., & Karri, R. (2022).** *Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions.* Proceedings of the 43rd IEEE Symposium on Security and Privacy (S&P), pp. 754–768. Audita miles de sugerencias generadas por IA frente a las vulnerabilidades críticas CWE de MITRE y halla defectos explotables en cerca del 40 % de los escenarios sensibles, justificando el análisis estático obligatorio en CI/CD.
+8. **Perry, N., Srivastava, M., Kumar, D., & Boneh, D. (2023).** *Do Users Write More Insecure Code with AI Assistants?* Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 2785–2799. Mediante un estudio controlado con desarrolladores, demuestra que quienes usan asistentes de código escriben soluciones significativamente menos seguras mientras muestran mayor confianza en ellas, exponiendo el sesgo de automatización en ingeniería de software.
+9. **Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., & Press, O. (2024).** *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.* Advances in Neural Information Processing Systems (NeurIPS), 37. Demuestra que diseñar Interfaces Agente-Computadora (ACI) ergonómicas —con visores estructurados de archivos, edición validada sintácticamente y salidas compactas— multiplica la tasa de resolución de fallos reales frente a una terminal sin restricciones.
+
+### Libros de Texto, Benchmarks y Referencias de Ingeniería
+
+10. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024).** *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* International Conference on Learning Representations (ICLR). [arXiv:2310.06770](https://arxiv.org/abs/2310.06770). Establece el estándar de evaluación a escala de repositorio sobre 2,294 incidencias reales de GitHub verificadas con suites Fail-to-Pass y Pass-to-Pass, desplazando el campo desde funciones aisladas hacia el mantenimiento completo de proyectos.
+11. **Austin, J., Odena, A., Nye, M., Bosma, M., Michalewski, H., Dohan, D., Jiang, E., Cai, C., Terry, M., Le, Q., & Sutton, C. (2021).** *Program Synthesis with Large Language Models.* Google Research Technical Report (MBPP Benchmark). Introduce el benchmark Mostly Basic Python Problems (MBPP) y analiza el impacto de la escala, el ajuste fino y la retroalimentación conversacional sobre la síntesis de código verificada por ejecución.
+12. **Aho, A. V., Lam, M. S., Sethi, R., & Ullman, J. D. (2006).** *Compilers: Principles, Techniques, and Tools* (2nd ed.). Addison-Wesley. Referencia fundamental sobre análisis léxico, Gramáticas Libres de Contexto, analizadores sintácticos, Árboles de Sintaxis Abstracta y análisis de flujo de datos; lectura obligada para implementar decodificación restringida por gramática y verificadores estáticos.
+

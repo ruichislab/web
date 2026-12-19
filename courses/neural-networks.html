@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Neural Networks &amp; Backpropagation | Ruichis Lab</title>
+  <meta name="description" content="How artificial neurons work, why stacking them in layers unlocks complex reasoning, and how backpropagation adjusts errors step by step.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/courses/neural-networks.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/neural-networks.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/redes-neuronales.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/neural-networks.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Books, Puzzles &amp; Free AI Courses" href="https://ruichislab.com/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Neural Networks &amp; Backpropagation | Ruichis Lab">
+  <meta property="og:description" content="How artificial neurons work, why stacking them in layers unlocks complex reasoning, and how backpropagation adjusts errors step by step.">
+  <meta property="og:url" content="https://ruichislab.com/courses/neural-networks.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Neural Networks &amp; Backpropagation">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neural Networks &amp; Backpropagation | Ruichis Lab">
+  <meta name="twitter:description" content="How artificial neurons work, why stacking them in layers unlocks complex reasoning, and how backpropagation adjusts errors step by step.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ruichislab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free AI Courses",
+          "item": "https://ruichislab.com/courses/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lesson 08: Neural Networks & Backpropagation",
+          "item": "https://ruichislab.com/courses/neural-networks.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Neural Networks & Backpropagation",
+      "name": "Neural Networks & Backpropagation",
+      "description": "How artificial neurons work, why stacking them in layers unlocks complex reasoning, and how backpropagation adjusts errors step by step.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "position": 8,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
+      "wordCount": 4892,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free AI Courses: From Zero to Research",
+        "url": "https://ruichislab.com/courses/"
+      },
+      "keywords": "Perceptron, Backpropagation, ReLU, Gradient, Layers",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/courses/neural-networks.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Skip to main content</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTA, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <a href="/courses/neural-networks.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
+          <a href="/cursos/redes-neuronales.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/" class="brand-identity" aria-label="Ruichis Lab Home">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">BOOKS - PUZZLES - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link"><span class="nav-text">HOME</span></a></li>
+          <li><a href="/books/" class="nav-link"><span class="nav-text">BOOKS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/mental-gym/" class="nav-link nav-pill-games"><span class="nav-text">MENTAL GYM</span><span class="nav-free-badge">FREE</span></a></li>
+          <li><a href="/games/ruichis-lab-mental-games.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/courses/" class="nav-link active"><span class="nav-text">COURSES</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/about/" class="nav-link"><span class="nav-text">STUDIO</span></a></li>
+          <li><a href="/contact/" class="nav-link"><span class="nav-text">CONTACT</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/courses/">Free AI Courses</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lesson 08: Neural Networks &amp; Backpropagation</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/courses/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Lessons</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lesson 08 / 30</span>
+              <span class="stage-pill stage-zero">From Zero</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Save</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Link</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Reading depth mode">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> READING DEPTH</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Complete (Zero -&gt; Research)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Start Simple (No Math)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Research Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Lesson curriculum metadata">
+            <span class="ia-course-code">RL-202</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Path 02: Core ML &amp; Deep Learning</span>
+            <span class="ia-math-depth-pill">Depth: Graduate</span>
+            <span class="ia-meta-stat">~4,892 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 References</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/courses/machine-learning.html" class="ia-prereq-chip"><span>RL-201</span> Machine Learning: How Machines Learn</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Table of Contents">
+              <div class="ia-toc-title">LESSON OUTLINE</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#real-life-everyday-example">Real-Life Everyday Example</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#what-you-just-learned">What You Just Learned</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#formal-problem-statement">Formal Problem Statement</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-1-forward-recursion-and-universal-approximation">2.1 Forward Recursion and Universal Approximation</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-2-reverse-mode-backpropagation-and-jacobian-propagation">2.2 Reverse-Mode Backpropagation and Jacobian Propagation</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-3-variance-preserving-initialization-glorot-kaiming">2.3 Variance-Preserving Initialization (Glorot &amp; Kaiming)</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#computational-and-memory-complexity">Computational and Memory Complexity</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#hardware-and-numerical-precision-trade-offs">Hardware and Numerical Precision Trade-offs</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#open-research-frontiers">Open Research Frontiers</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#foundational-seminal-works">Foundational &amp; Seminal Works</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#modern-architectures-theory-empirical-scaling">Modern Architectures, Theory &amp; Empirical Scaling</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#textbooks-surveys-reference-monographs">Textbooks, Surveys &amp; Reference Monographs</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="neural-networks" data-canonical-id="redes-neuronales" data-lesson-num="8" data-path-id="2" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="artificial-neural-networks-the-mathematical-engine-of-machine-learning">Artificial Neural Networks: The Mathematical Engine of Machine Learning</h1>
+<p>At first glance, an artificial neural network sounds mysterious, almost like a glowing digital brain—yet underneath, it is built from something surprisingly down-to-earth: rows of tiny decision-makers linked together like a team tuning dials on a giant mixing board. Each unit listens to incoming clues, weighs how much each clue matters, and passes its signal onward until the whole network reaches a verdict. Starting from plain everyday intuition and climbing smoothly to graduate-level rigor, this module unpacks how those simple interconnected pieces become the mathematical engine behind modern AI. Formally, Artificial Neural Networks (ANNs) are parameterized, differentiable computational graphs formed by composing affine linear transformations with pointwise or structured nonlinearities, learning hierarchical feature representations jointly with the decision boundary via reverse-mode automatic differentiation (<strong>backpropagation</strong>) and stochastic first-order optimization, governed by functional approximation theory, exact matrix-calculus Jacobian propagation, variance-preserving initialization dynamics, and the numerical and hardware realities of training non-convex parameterizations at scale.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>A neural network's power arises not from biological fidelity, but from composing differentiable matrix multiplications with nonlinear activations so that <strong>representation learning and task optimization occur simultaneously</strong> via exact reverse-mode chain-rule gradients.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">LEVEL 01 · FROM ZERO (NO MATH)</span>
+<h2 id="0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</h2>
+<p>Imagine standing in front of a massive recording-studio mixing board covered with hundreds of small volume dials arranged in rows. Sound from the instruments enters the first row of dials, flows through middle rows that blend harmonies and tone, and finally comes out of the studio speakers. At the beginning, every dial is twisted to a random position, so the song coming out of the speakers sounds like harsh noise. You listen carefully, hear that the drums are drowning out the voice, and trace backward from the speakers to the exact dials responsible, nudging each one a tiny fraction of a turn. After listening to hundreds of takes and making thousands of tiny adjustments, the entire wall of dials works in harmony and produces crisp, studio-quality audio automatically.</p>
+<p>An <strong>artificial neural network</strong> works in that exact same way. Despite the brain-inspired name, there is no mystical thinking happening inside. Each &quot;neuron&quot; is simply a tiny checkpoint that listens to incoming clues, gives each clue an importance level (its dial setting, called a <strong>weight</strong>), adds a personal threshold for how eager it is to speak up, and then passes a signal along to the next row. Crucially, each unit has a simple built-in switch—if the combined clues are weak, it stays quiet; once they cross a threshold, it speaks up. Stacking rows of these tiny switches lets the network capture wonderfully curved, flexible patterns that a single straight rule could never describe.</p>
+<h3 id="how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</h3>
+<ol>
+<li><strong>Send the clues forward:</strong> Raw information—such as the tiny brightness dots of a photo or facts about a weather forecast—enters the first row of units. Each unit blends its clues using its current dial settings, decides how strongly to fire, and hands its signal to the next row until a final verdict comes out the end.</li>
+<li><strong>Score the mistake:</strong> At the exit, the network states its best guess—for instance, &quot;80 percent sure this handwritten number is a 7.&quot; We compare that guess with the true answer to measure how far off the network was.</li>
+<li><strong>Trace the blame backward and nudge the dials:</strong> Starting from the mistake at the exit, the network works backward row by row, asking each dial: &quot;If you had been turned a tiny bit higher or lower, would our final guess have been closer to the truth?&quot; Every dial shifts by a small notch in the helpful direction, and repeating this loop across thousands of examples tunes the whole board.</li>
+</ol>
+<h3 id="real-life-everyday-example">Real-Life Everyday Example</h3>
+<p>Think about your banking app reading the handwritten dollar amount on a paper check. No two people write the digit &quot;4&quot; or &quot;9&quot; the exact same way—some slant it, some add loops, and some scribble in a hurry. A neural network receives the tiny light-and-dark squares of the camera image at its entrance. Early units respond to tiny slanted strokes and curves; middle units recognize corners, loops, and crossed lines; and final units combine those clues to vote for the right digit. Even with messy handwriting, a well-tuned network reads it accurately in a split second.</p>
+<h3 id="what-you-just-learned">What You Just Learned</h3>
+<ul>
+<li><strong>Simple pieces build smart behavior:</strong> A neural network is layers of small units turning adjustable dials to weigh clues and pass signals from start to finish.</li>
+<li><strong>Thresholds unlock complex patterns:</strong> Letting each unit stay quiet or switch on allows layers of simple units to draw curved, subtle boundaries rather than rigid straight lines.</li>
+<li><strong>Feedback flows backward:</strong> Training works by checking the final error and tracing backward so every single dial learns which tiny turn improves the next guess.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">QUICK CHECK · NO MATH</span><h4 class="course-quickcheck-title">Why Huge Adjustments Backfire</h4></div><div class="course-quickcheck-body"><p>Imagine trying to get warm water from a sensitive shower faucet, but instead of making gentle tweaks, you yank the handle all the way from freezing cold to scalding hot every time the temperature feels wrong. What happens—and how does that mirror tuning the dials inside a neural network?</p></div><details class="course-quickcheck-answer"><summary>Check Answer</summary><div class="course-quickcheck-answer-body"><p>You keep overshooting the sweet spot, swinging endlessly between freezing and burning without ever settling on warm water. In a neural network, turning the dials by too large a step causes the exact same wild overshooting; steady learning depends on taking <strong>small, careful nudges</strong> so the dials smoothly settle on the right settings.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">LEVEL 02 · ENGINEERING &amp; RESEARCH DEPTH</div><h3 class="course-bridge-title">From Everyday Intuition to Formal Foundations</h3><p class="course-bridge-desc">You now have the clear mental model. From here onward, this lesson climbs smoothly into formal history, mathematical derivations, production code, seminar exercises, and annotated research literature.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · CONTEXT &amp; FORMULATION</span>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>The mathematical abstraction of a neuron originated with Warren McCulloch and Walter Pitts (1943), who showed that networks of binary threshold units can compute arbitrary Boolean logic circuits. Frank Rosenblatt (1958) introduced the <strong>Perceptron</strong>, equipping the threshold unit with an iterative weight-update rule proven to converge whenever training classes are linearly separable. However, Marvin Minsky and Seymour Papert's rigorous geometric analysis in <em>Perceptrons</em> (1969) demonstrated that single-layer perceptrons cannot represent non-linearly separable predicates such as parity (<code class="ia-inline-code">XOR</code>), triggering the first major contraction in connectionist research.</p>
+<p>The field broke through this impasse via two theoretical and algorithmic milestones. First, Rumelhart, Hinton, and Williams (1986) popularized <strong>backpropagation</strong>—applying reverse-mode automatic differentiation (earlier derived by Linnainmaa, 1970, and Werbos, 1974) to train hidden representations in multilayer networks. Second, George Cybenko (1989) and Kurt Hornik (1991) proved <strong>Universal Approximation Theorems</strong>, establishing that even a single sufficiently wide hidden layer with a non-polynomial activation is dense in the space of continuous functions on compact subsets of $\mathbb{R}^d$. Yet scaling networks beyond two or three layers remained notoriously brittle until Glorot and Bengio (2010) and He et al. (2015) analyzed forward activation and backward gradient variance propagation, establishing principled initialization schemes alongside non-saturating activations (ReLU, GELU, SiLU) and adaptive optimizers (Kingma &amp; Ba, 2014; Loshchilov &amp; Hutter, 2019).</p>
+<h3 id="formal-problem-statement">Formal Problem Statement</h3>
+<p>Let $x \in \mathbb{R}^{d_0}$ be an input vector and $y \in \mathcal{Y}$ a target. An $L$-layer feedforward neural network (Multilayer Perceptron, MLP) defines a parameterized family of functions $f_\theta: \mathbb{R}^{d_0} \to \mathbb{R}^{d_L}$, where $\theta = \{(W^{(\ell)}, b^{(\ell)})\}_{\ell=1}^L$ collects all weight matrices and bias vectors. Given a training dataset $\{(x_i, y_i)\}_{i=1}^N$ and differentiable per-example loss $\ell(f_\theta(x), y)$, training solves the generally non-convex empirical risk minimization problem:</p>
+<div class="ia-math-block">$$
+\hat{\theta} \in \arg\min_{\theta \in \mathbb{R}^P} \mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \ell\big(f_\theta(x_i), y_i\big) + \frac{\lambda}{2} \sum_{\ell=1}^{L} \|W^{(\ell)}\|_F^2
+$$</div>
+<p>where $P = \sum_{\ell=1}^L (d_\ell d_{\ell-1} + d_\ell)$ is the total parameter count and $\|\cdot\|_F$ denotes the Frobenius norm.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · FORMAL MATH &amp; COMPLEXITY</span>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$X$</td><td>$\mathbb{R}^{B \times d_0}$</td><td>Mini-batch of $B$ input vectors of dimension $d_0$</td></tr><tr><td>$W^{(\ell)}, b^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell \times d_{\ell-1}}, \mathbb{R}^{d_\ell}$</td><td>Weight matrix and bias vector of layer $\ell \in \{1, \dots, L\}$</td></tr><tr><td>$z^{(\ell)}, a^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell}$</td><td>Pre-activation and post-activation vector at layer $\ell$ ($a^{(0)} = x$)</td></tr><tr><td>$Z^{(\ell)}, A^{(\ell)}$</td><td>$\mathbb{R}^{B \times d_\ell}$</td><td>Batched pre-activations and post-activations across $B$ samples</td></tr><tr><td>$\phi(\cdot), \phi'(\cdot)$</td><td>$\mathbb{R} \to \mathbb{R}$</td><td>Elementwise nonlinear activation function and its derivative</td></tr><tr><td>$\delta^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell}$</td><td>Local error sensitivity (adjoint) $\nabla_{z^{(\ell)}} \mathcal{L}$</td></tr><tr><td>$J^{(\ell)}$</td><td>$\mathbb{R}^{d_\ell \times d_{\ell-1}}$</td><td>Layer-to-layer Jacobian $\frac{\partial a^{(\ell)}}{\partial a^{(\ell-1)}}$</td></tr><tr><td>$\odot$</td><td>Binary operator</td><td>Elementwise Hadamard product</td></tr><tr><td>$\mathcal{L}(\theta)$</td><td>$\mathbb{R}$</td><td>Scalar mini-batch objective (loss + regularization)</td></tr></tbody></table></div>
+<h3 id="2-1-forward-recursion-and-universal-approximation">2.1 Forward Recursion and Universal Approximation</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p><strong>$L$-Layer Feedforward Neural Network.</strong> Starting from $a^{(0)} = x \in \mathbb{R}^{d_0}$, the network computes recursively for $\ell = 1, \dots, L - 1$:</p>
+<div class="ia-math-block">$$
+z^{(\ell)} = W^{(\ell)} a^{(\ell-1)} + b^{(\ell)}, \qquad a^{(\ell)} = \phi\big(z^{(\ell)}\big)
+$$</div>
+<p>followed by the output affine readout $f_\theta(x) = z^{(L)} = W^{(L)} a^{(L-1)} + b^{(L)} \in \mathbb{R}^{d_L}$ (with task-specific output map such as softmax applied inside the loss for numerical stability).</p></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem</div><div class="ia-callout-body"><p><strong>Universal Approximation Theorem (Cybenko, 1989; Hornik, 1991; Leshno et al., 1993).</strong> Let $K \subset \mathbb{R}^{d_0}$ be a compact set and $\phi: \mathbb{R} \to \mathbb{R}$ be any continuous, non-polynomial activation function. Then for every continuous function $g \in C(K)$ and every tolerance $\varepsilon &gt; 0$, there exists a finite width $m \in \mathbb{Z}_{&gt; 0}$ and parameters $\{w_j \in \mathbb{R}^{d_0}, b_j \in \mathbb{R}, v_j \in \mathbb{R}\}_{j=1}^m$ such that:</p>
+<div class="ia-math-block">$$
+\sup_{x \in K} \left| g(x) - \sum_{j=1}^{m} v_j\, \phi\big(w_j^\top x + b_j\big) \right| &lt; \varepsilon
+$$</div></div></div>
+<p>Crucially, this theorem guarantees <em>existence</em> of a shallow approximator, not <em>efficiency</em>: achieving $\varepsilon$-accuracy on generic Lipschitz functions in $\mathbb{R}^{d_0}$ with a single hidden layer requires width $m = \Omega(\varepsilon^{-d_0})$—an exponential curse of dimensionality that motivates deep compositional architectures.</p>
+<h3 id="2-2-reverse-mode-backpropagation-and-jacobian-propagation">2.2 Reverse-Mode Backpropagation and Jacobian Propagation</h3>
+<p>Computing $\nabla_\theta \mathcal{L}$ via finite differences requires $O(P)$ forward passes, which is completely intractable when $P \ge 10^6$. Reverse-mode automatic differentiation computes all $P$ partial derivatives in <strong>one forward pass plus one backward pass</strong> by caching intermediate activations and propagating adjoint vectors $\delta^{(\ell)} = \frac{\partial \mathcal{L}}{\partial z^{(\ell)}} \in \mathbb{R}^{d_\ell}$ from output to input.</p>
+<p>At the output layer $L$, $\delta^{(L)} = \frac{\partial \mathcal{L}}{\partial z^{(L)}}$ (for cross-entropy with softmax probabilities $p = \text{softmax}(z^{(L)})$ and one-hot target $y$, this simplifies cleanly to $\delta^{(L)} = p - y$). For every hidden layer $\ell = L - 1, \dots, 1$, applying the multivariate chain rule across $z^{(\ell)} \to a^{(\ell)} \to z^{(\ell+1)}$ yields:</p>
+<div class="ia-math-block">$$
+\delta^{(\ell)} = \frac{\partial \mathcal{L}}{\partial z^{(\ell)}} = \left(\frac{\partial a^{(\ell)}}{\partial z^{(\ell)}}\right)^\top \left(\frac{\partial z^{(\ell+1)}}{\partial a^{(\ell)}}\right)^\top \frac{\partial \mathcal{L}}{\partial z^{(\ell+1)}} = \Big((W^{(\ell+1)})^\top \delta^{(\ell+1)}\Big) \odot \phi'\big(z^{(\ell)}\big)
+$$</div>
+<p>Once $\delta^{(\ell)}$ is available, the parameter gradients for a single example follow immediately:</p>
+<div class="ia-math-block">$$
+\frac{\partial \mathcal{L}}{\partial W^{(\ell)}} = \delta^{(\ell)} \big(a^{(\ell-1)}\big)^\top \in \mathbb{R}^{d_\ell \times d_{\ell-1}}, \qquad \frac{\partial \mathcal{L}}{\partial b^{(\ell)}} = \delta^{(\ell)} \in \mathbb{R}^{d_\ell}
+$$</div>
+<p>In batched matrix notation with $A^{(\ell-1)} \in \mathbb{R}^{B \times d_{\ell-1}}$ and $\Delta^{(\ell)} \in \mathbb{R}^{B \times d_\ell}$ (where each row is $\frac{\partial \mathcal{L}}{\partial z_b^{(\ell)}}$ already averaged over $B$):</p>
+<div class="ia-math-block">$$
+\nabla_{W^{(\ell)}} \mathcal{L} = \big(\Delta^{(\ell)}\big)^\top A^{(\ell-1)}, \qquad \nabla_{b^{(\ell)}} \mathcal{L} = \mathbf{1}_B^\top \Delta^{(\ell)}, \qquad \Delta^{(\ell-1)} = \Big(\Delta^{(\ell)} W^{(\ell)}\Big) \odot \phi'\big(Z^{(\ell-1)}\big)
+$$</div>
+<p>Inspecting the end-to-end input-output Jacobian reveals why naive deep networks fail to train:</p>
+<div class="ia-math-block">$$
+\frac{\partial a^{(L-1)}}{\partial a^{(0)}} = \prod_{\ell = L-1}^{1} J^{(\ell)}, \qquad J^{(\ell)} = \text{diag}\!\Big(\phi'\big(z^{(\ell)}\big)\Big) W^{(\ell)}
+$$</div>
+<p>If the typical singular values of $J^{(\ell)}$ average $\gamma \neq 1$, then the gradient norm scales exponentially with depth as $\gamma^L$—vanishing to floating-point zero if $\gamma &lt; 1$ or exploding to <code class="ia-inline-code">Inf</code>/<code class="ia-inline-code">NaN</code> if $\gamma &gt; 1$.</p>
+<h3 id="2-3-variance-preserving-initialization-glorot-kaiming">2.3 Variance-Preserving Initialization (Glorot &amp; Kaiming)</h3>
+<p>To keep both forward signal variance and backward gradient variance $O(1)$ at initialization (dynamical isometry), assume weights $W_{ij}^{(\ell)}$ are initialized i.i.d. with zero mean and variance $\sigma_W^2$, biases $b^{(\ell)} = 0$, and inputs $a_j^{(\ell-1)}$ are independent of $W^{(\ell)}$ with identical second moment:</p>
+<div class="ia-math-block">$$
+\text{Var}\big(z_i^{(\ell)}\big) = \text{Var}\!\left(\sum_{j=1}^{d_{\ell-1}} W_{ij}^{(\ell)} a_j^{(\ell-1)}\right) = d_{\ell-1}\, \text{Var}\big(W_{ij}^{(\ell)}\big)\, \mathbb{E}\!\left[\big(a_j^{(\ell-1)}\big)^2\right]
+$$</div>
+<ol>
+<li><strong>Linear / Symmetric Activations (Glorot / Xavier, 2010):</strong> Near zero, $\tanh(z) \approx z$, so $\mathbb{E}[(a_j^{(\ell-1)})^2] \approx \text{Var}(z_j^{(\ell-1)})$. Requiring $\text{Var}(z^{(\ell)}) = \text{Var}(z^{(\ell-1)})$ sets $\sigma_W^2 = \frac{1}{d_{\ell-1}}$ for the forward pass and $\sigma_W^2 = \frac{1}{d_\ell}$ for the backward pass; Glorot compromises with the harmonic mean:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Var}\big(W_{ij}^{(\ell)}\big) = \frac{2}{d_{\ell-1} + d_\ell}
+$$</div>
+<ol start="2">
+<li><strong>Rectified Linear Units (He / Kaiming, 2015):</strong> For $a = \text{ReLU}(z) = \max(0, z)$ with symmetric zero-mean $z$, exactly half the distribution is zeroed out, yielding $\mathbb{E}[(a_j^{(\ell-1)})^2] = \frac{1}{2}\text{Var}(z_j^{(\ell-1)})$. Preserving variance across layers therefore requires:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{1}{2}\, d_{\ell-1}\, \text{Var}\big(W_{ij}^{(\ell)}\big) = 1 \implies \text{Var}\big(W_{ij}^{(\ell)}\big) = \frac{2}{d_{\ell-1}}
+$$</div>
+<h3 id="computational-and-memory-complexity">Computational and Memory Complexity</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Operation / State</th><th>Asymptotic Complexity</th><th>Practical Accounting (Dense MLP, $P$ parameters, batch $B$)</th></tr></thead><tbody><tr><td>Forward pass (GEMMs)</td><td>$O\!\left(B \sum_{\ell=1}^L d_{\ell-1} d_\ell\right)$</td><td>$\approx 2 B P$ FLOPs ($1$ multiply + $1$ add per weight)</td></tr><tr><td>Backward pass (data + weight grads)</td><td>$O\!\left(B \sum_{\ell=1}^L d_{\ell-1} d_\ell\right)$</td><td>$\approx 4 B P$ FLOPs ($2\times$ forward: $\Delta W$ and $\Delta^\top A$)</td></tr><tr><td>Total training step (fwd + bwd)</td><td>$O(B P)$</td><td>$\approx 6 B P$ FLOPs per optimization step</td></tr><tr><td>Activation cache (for backprop)</td><td>$O\!\left(B \sum_{\ell=1}^{L-1} d_\ell\right)$</td><td>Scales linearly with depth $L$ and batch size $B$</td></tr><tr><td>Mixed-precision AdamW states</td><td>$O(P)$</td><td>$16P$ bytes ($2P$ bf16 weights + $2P$ grads + $4P$ fp32 master + $8P$ Adam $m,v$)</td></tr></tbody></table></div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · SYSTEMS &amp; PRODUCTION CODE</span>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Production neural network libraries (PyTorch, JAX, Triton) execute forward and backward matrix multiplications on GPU tensor cores in <code class="ia-inline-code">bfloat16</code>/<code class="ia-inline-code">fp16</code> while maintaining master parameters and optimizer moments in <code class="ia-inline-code">float32</code> to prevent small gradient updates from rounding to zero. Structurally, modern MLPs stabilize gradient flow using <strong>Pre-RMSNorm</strong>, <strong>smooth gated or GELU activations</strong>, <strong>global gradient-norm clipping</strong>, and <strong>decoupled weight decay (AdamW)</strong>.</p>
+<p>The reference NumPy implementation below exposes the exact analytical forward and backward matrix calculus of a 2-layer Pre-RMSNorm MLP with GELU, Kaiming/Xavier initialization, log-sum-exp cross-entropy, global gradient clipping, and AdamW—verified against numerical gradients.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">from __future__ import annotations
+
+from typing import Dict, List, Tuple
+import numpy as np
+
+
+def gelu_forward_backward(z: np.ndarray) -&gt; Tuple[np.ndarray, np.ndarray]:
+    &quot;&quot;&quot;
+    Tanh-approximation GELU and exact analytical derivative.
+    Args:
+        z: [B, D] pre-activation tensor.
+    Returns:
+        (out [B, D], d_out_dz [B, D])
+    &quot;&quot;&quot;
+    c = np.sqrt(2.0 / np.pi)
+    inner = c * (z + 0.044715 * (z ** 3))                        # [B, D]
+    t = np.tanh(inner)                                           # [B, D]
+    out = 0.5 * z * (1.0 + t)                                    # [B, D]
+    sech2 = 1.0 - t * t                                          # [B, D]
+    d_inner = c * (1.0 + 3.0 * 0.044715 * (z ** 2))              # [B, D]
+    d_out_dz = 0.5 * (1.0 + t) + 0.5 * z * sech2 * d_inner       # [B, D]
+    return out, d_out_dz
+
+
+class RMSNorm:
+    &quot;&quot;&quot;Root Mean Square Layer Normalization with exact backward Jacobian.&quot;&quot;&quot;
+
+    def __init__(self, dim: int, eps: float = 1e-6) -&gt; None:
+        self.gamma = np.ones((1, dim), dtype=np.float64)         # [1, D]
+        self.eps = eps
+        self._cache: Tuple[np.ndarray, np.ndarray] = (np.empty(0), np.empty(0))
+
+    def forward(self, x: np.ndarray) -&gt; np.ndarray:
+        &quot;&quot;&quot;Normalize along last axis: [B, D] -&gt; [B, D].&quot;&quot;&quot;
+        inv_rms = 1.0 / np.sqrt(np.mean(x * x, axis=-1, keepdims=True) + self.eps)  # [B, 1]
+        self._cache = (x, inv_rms)
+        return (x * inv_rms) * self.gamma                        # [B, D]
+
+    def backward(self, dout: np.ndarray) -&gt; Tuple[np.ndarray, np.ndarray]:
+        &quot;&quot;&quot;Compute (dx [B, D], dgamma [1, D]) from upstream dout [B, D].&quot;&quot;&quot;
+        x, inv_rms = self._cache
+        D = x.shape[-1]
+        x_hat = x * inv_rms                                      # [B, D]
+        dgamma = np.sum(dout * x_hat, axis=0, keepdims=True)     # [1, D]
+        dy = dout * self.gamma                                   # [B, D]
+        # d(x * inv_rms)/dx applied to dy:
+        proj = np.sum(dy * x_hat, axis=-1, keepdims=True) / D    # [B, 1]
+        dx = inv_rms * (dy - x_hat * proj)                       # [B, D]
+        return dx, dgamma
+
+
+class AnalyticalMLP:
+    &quot;&quot;&quot;
+    Production-patterned 2-layer Pre-RMSNorm MLP with analytical backpropagation,
+    decoupled AdamW, and global L2 gradient-norm clipping.
+    &quot;&quot;&quot;
+
+    def __init__(self, d_in: int, d_hidden: int, d_out: int, seed: int = 42) -&gt; None:
+        rng = np.random.default_rng(seed)
+        self.norm = RMSNorm(d_in)
+        # He-scaled initialization for GELU/ReLU hidden layer; Glorot for output readout
+        self.W1 = rng.normal(0.0, np.sqrt(2.0 / d_in), size=(d_hidden, d_in))       # [H, D]
+        self.b1 = np.zeros((1, d_hidden), dtype=np.float64)                         # [1, H]
+        self.W2 = rng.normal(0.0, np.sqrt(1.0 / d_hidden), size=(d_out, d_hidden))  # [C, H]
+        self.b2 = np.zeros((1, d_out), dtype=np.float64)                            # [1, C]
+
+        # AdamW first and second moment buffers (FP32/FP64 master state)
+        self.step_count = 0
+        self.m: Dict[str, np.ndarray] = {}
+        self.v: Dict[str, np.ndarray] = {}
+        for name, param in self.named_params().items():
+            self.m[name] = np.zeros_like(param)
+            self.v[name] = np.zeros_like(param)
+
+    def named_params(self) -&gt; Dict[str, np.ndarray]:
+        return {
+            &quot;gamma&quot;: self.norm.gamma,
+            &quot;W1&quot;: self.W1,
+            &quot;b1&quot;: self.b1,
+            &quot;W2&quot;: self.W2,
+            &quot;b2&quot;: self.b2,
+        }
+
+    def forward_backward(
+        self, X: np.ndarray, y: np.ndarray
+    ) -&gt; Tuple[float, Dict[str, np.ndarray]]:
+        &quot;&quot;&quot;
+        Args:
+            X: [B, D] input features.
+            y: [B] integer class labels in [0, C-1].
+        Returns:
+            (cross_entropy_loss, parameter_gradients)
+        &quot;&quot;&quot;
+        B = X.shape[0]
+        # --- Forward pass ---
+        x_norm = self.norm.forward(X)                            # [B, D]
+        z1 = x_norm @ self.W1.T + self.b1                        # [B, H]
+        a1, dgelu = gelu_forward_backward(z1)                    # [B, H], [B, H]
+        logits = a1 @ self.W2.T + self.b2                        # [B, C]
+
+        # Numerically stable log-softmax &amp; NLL loss
+        shifted = logits - np.max(logits, axis=1, keepdims=True) # [B, C]
+        log_z = np.log(np.sum(np.exp(shifted), axis=1, keepdims=True))
+        log_probs = shifted - log_z                              # [B, C]
+        probs = np.exp(log_probs)                                # [B, C]
+        loss = -float(np.mean(log_probs[np.arange(B), y]))
+
+        # --- Reverse-mode backward pass ---
+        dlogits = probs.copy()                                   # [B, C]
+        dlogits[np.arange(B), y] -= 1.0
+        dlogits /= float(B)                                      # [B, C]
+
+        dW2 = dlogits.T @ a1                                     # [C, H]
+        db2 = np.sum(dlogits, axis=0, keepdims=True)             # [1, C]
+        da1 = dlogits @ self.W2                                  # [B, H]
+
+        dz1 = da1 * dgelu                                        # [B, H]
+        dW1 = dz1.T @ x_norm                                     # [H, D]
+        db1 = np.sum(dz1, axis=0, keepdims=True)                 # [1, H]
+        dx_norm = dz1 @ self.W1                                  # [B, D]
+        _, dgamma = self.norm.backward(dx_norm)                  # [1, D]
+
+        grads = {&quot;gamma&quot;: dgamma, &quot;W1&quot;: dW1, &quot;b1&quot;: db1, &quot;W2&quot;: dW2, &quot;b2&quot;: db2}
+        return loss, grads
+
+    def adamw_step(
+        self,
+        grads: Dict[str, np.ndarray],
+        lr: float = 3e-4,
+        weight_decay: float = 0.01,
+        max_grad_norm: float = 1.0,
+        beta1: float = 0.9,
+        beta2: float = 0.999,
+        eps: float = 1e-8,
+    ) -&gt; float:
+        &quot;&quot;&quot;Apply global L2 gradient clipping and decoupled AdamW update.&quot;&quot;&quot;
+        self.step_count += 1
+        total_norm_sq = sum(float(np.sum(g * g)) for g in grads.values())
+        grad_norm = float(np.sqrt(total_norm_sq))
+        clip_coef = min(1.0, max_grad_norm / (grad_norm + 1e-12))
+
+        params = self.named_params()
+        for name, p in params.items():
+            g = grads[name] * clip_coef
+            # Apply decoupled weight decay to 2D weight matrices only (not biases or RMSNorm)
+            if p.ndim == 2 and name.startswith(&quot;W&quot;):
+                p -= lr * weight_decay * p
+            self.m[name] = beta1 * self.m[name] + (1.0 - beta1) * g
+            self.v[name] = beta2 * self.v[name] + (1.0 - beta2) * (g * g)
+            m_hat = self.m[name] / (1.0 - beta1 ** self.step_count)
+            v_hat = self.v[name] / (1.0 - beta2 ** self.step_count)
+            p -= lr * m_hat / (np.sqrt(v_hat) + eps)
+        return grad_norm</code></pre></div>
+<h3 id="hardware-and-numerical-precision-trade-offs">Hardware and Numerical Precision Trade-offs</h3>
+<ol>
+<li><strong><code class="ia-inline-code">bfloat16</code> vs. <code class="ia-inline-code">float16</code> Mixed Precision:</strong> In GPU training, <code class="ia-inline-code">fp16</code> (5 exponent bits, max value $65{,}504$) frequently overflows or underflows during backpropagation, requiring dynamic loss scaling. Modern accelerators (NVIDIA Ampere/Hopper, Google TPU) prefer <code class="ia-inline-code">bfloat16</code> (8 exponent bits, matching <code class="ia-inline-code">fp32</code> dynamic range up to $\approx 3.4 \times 10^{38}$ with 7 mantissa bits), eliminating loss-scaling instability while retaining $2\times$ memory bandwidth savings.</li>
+<li><strong>Decoupled Weight Decay (AdamW):</strong> In standard Adam with $\ell_2$ penalty added to the loss, the decay term is divided by $\sqrt{\hat{v}_t}$, weakening regularization on parameters with large historical gradients. Loshchilov and Hutter (2019) proved that decoupling weight decay ($W \leftarrow (1 - \eta \lambda) W - \eta \frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}$) restores proper isotropic shrinkage and substantially improves generalization.</li>
+<li><strong>Selective Weight Decay:</strong> Norms (<code class="ia-inline-code">RMSNorm</code>/<code class="ia-inline-code">LayerNorm</code> scale $\gamma$) and bias vectors are excluded from weight decay so normalization layers can freely adjust output scales without fighting regularization.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<p>Activation function geometry directly dictates gradient flow, representation smoothness, and hardware throughput.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Activation Function</th><th>Formula $\phi(z)$</th><th>Derivative Range $\phi'(z)$</th><th>Zero-Centered?</th><th>Dead-Neuron Risk</th><th>Primary Modern Role</th></tr></thead><tbody><tr><td>Sigmoid</td><td>$\frac{1}{1 + e^{-z}}$</td><td>$(0, 0.25]$</td><td>No</td><td>Severe saturation</td><td>Binary probabilities / gating only</td></tr><tr><td>Tanh</td><td>$\frac{e^z - e^{-z}}{e^z + e^{-z}}$</td><td>$(0, 1]$</td><td>Yes</td><td>Saturation for $\lvert z \rvert &gt; 3$</td><td>Recurrent gates, bounded control actions</td></tr><tr><td>ReLU</td><td>$\max(0, z)$</td><td>$\{0, 1\}$</td><td>No</td><td>Moderate–High (dying ReLU)</td><td>Legacy CNNs, ultra-fast inference</td></tr><tr><td>LeakyReLU ($\alpha$)</td><td>$\max(\alpha z, z)$</td><td>$\{\alpha, 1\}$</td><td>Near-zero</td><td>Eliminated</td><td>GAN discriminators, tabular MLPs</td></tr><tr><td>GELU</td><td>$z \cdot \Phi(z)$</td><td>$[-0.17, 1.17]$</td><td>Near-zero</td><td>Eliminated</td><td>BERT, ViT, GPT-2/GPT-3 MLPs</td></tr><tr><td>SwiGLU</td><td>$\text{SiLU}(x W_1) \odot (x W_2)$</td><td>Smooth, unbounded positive</td><td>Near-zero</td><td>Eliminated</td><td>Frontier LLMs (PaLM, Llama, Qwen)</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Vanishing/Exploding Gradients and Dying ReLU.</strong> When deep networks stack saturating activations (such as Sigmoid, where $\max_z \sigma'(z) = 0.25$) without normalization or residual connections, backpropagated gradients decay by at least $4^{-L}$—vanishing below <code class="ia-inline-code">fp32</code> precision within 15 layers. Conversely, with ReLU and an excessively large learning rate, a single large gradient step can push a neuron's bias negative enough that $z_i &lt; 0$ across the entire dataset; since $\phi'(z) = 0$ for $z &lt; 0$, the unit receives zero gradient permanently (&quot;dying ReLU&quot;).</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Rank Collapse and Representation Bottlenecks.</strong> In deep MLPs initialized poorly or trained without residual pathways, pairwise cosine similarities between distinct inputs converge toward $1$ as depth $L \to \infty$ (all inputs map to a rank-1 subspace). Even when training loss decreases initially, rank collapse destroys gradient signal diversity across classes and prevents generalization.</p></div></div>
+<h3 id="open-research-frontiers">Open Research Frontiers</h3>
+<ol>
+<li><strong>Maximal Update Parameterization ($\mu$P) vs. NTK Regime:</strong> In the infinite-width Neural Tangent Kernel (NTK) limit under standard parameterization, weights barely move during training and networks degenerate into fixed kernel machines without feature learning. Tensor Programs / $\mu$P (Yang et al., 2021) derives exact layerwise width-scaling rules for initialization and learning rates that preserve genuine feature learning across widths and allow zero-shot hyperparameter transfer from small to massive models.</li>
+<li><strong>Superposition and Mechanistic Interpretability:</strong> Neural networks frequently encode more independent semantic features than they have neurons ($M \gg d$) by arranging feature vectors in nearly orthogonal polytopes (superposition), explaining why individual neurons are polysemantic and motivating sparse dictionary learning to disentangle internal circuits.</li>
+<li><strong>Linear Mode Connectivity and Lottery Tickets:</strong> Empirically, two independently trained neural networks often lie in the same low-loss basin up to neuron permutation symmetry, challenging classical intuitions about isolated local minima in high-dimensional non-convex optimization.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · SEMINAR PROBLEMS</span>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Variance-Preserving Initialization for LeakyReLU</h4></div><div class="ia-exercise-body"><p>Consider a layer $z^{(\ell)} = W^{(\ell)} a^{(\ell-1)}$ with $a^{(\ell-1)} = \text{LeakyReLU}_\alpha(z^{(\ell-1)})$, where $\text{LeakyReLU}_\alpha(z) = z$ for $z &gt; 0$ and $\alpha z$ for $z \le 0$ ($\alpha \in [0, 1]$). Assume $z^{(\ell-1)}$ has symmetric zero-mean distribution with variance $v$, and weights $W_{ij}^{(\ell)}$ are i.i.d. with mean $0$ and variance $\sigma_W^2$, independent of $a^{(\ell-1)}$.</p>
+<ol>
+<li>Compute $\mathbb{E}\big[(a_j^{(\ell-1)})^2\big]$ in terms of $v$ and $\alpha$.</li>
+<li>Derive the exact initialization variance $\sigma_W^2$ that preserves $\text{Var}(z_i^{(\ell)}) = v$, and verify that it reduces to He initialization at $\alpha = 0$ and linear initialization at $\alpha = 1$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>By symmetry of the zero-mean distribution of $z = z_j^{(\ell-1)}$, $\mathbb{P}(z &gt; 0) = \mathbb{P}(z \le 0) = \frac{1}{2}$ and $\mathbb{E}[z^2 \mid z &gt; 0] = \mathbb{E}[z^2 \mid z \le 0] = v$. Computing the second moment of $a = \text{LeakyReLU}_\alpha(z)$ by the law of total expectation:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathbb{E}[a^2] = \frac{1}{2}\mathbb{E}[z^2 \mid z &gt; 0] + \frac{1}{2}\mathbb{E}[\alpha^2 z^2 \mid z \le 0] = \frac{1 + \alpha^2}{2}\, v
+$$</div>
+<ol start="2">
+<li>Since $W_{ij}^{(\ell)}$ has mean $0$ and is independent of $a_j^{(\ell-1)}$, $\mathbb{E}[z_i^{(\ell)}] = 0$ and:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Var}(z_i^{(\ell)}) = d_{\ell-1}\, \sigma_W^2\, \mathbb{E}[(a_j^{(\ell-1)})^2] = d_{\ell-1}\, \sigma_W^2\, \frac{1 + \alpha^2}{2}\, v
+$$</div>
+<p>Setting $\text{Var}(z_i^{(\ell)}) = v$ yields the exact Kaiming LeakyReLU initialization variance:</p>
+<div class="ia-math-block">$$
+\sigma_W^2 = \frac{2}{(1 + \alpha^2)\, d_{\ell-1}}
+$$</div>
+<p>Checking boundary cases: at $\alpha = 0$ (ReLU), $\sigma_W^2 = \frac{2}{d_{\ell-1}}$; at $\alpha = 1$ (identity/linear), $\sigma_W^2 = \frac{1}{d_{\ell-1}}$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Exact FLOP Accounting for Forward and Backward Passes</h4></div><div class="ia-exercise-body"><p>Consider a batched linear layer $Y = X W^\top + \mathbf{1}_B b^\top$ with $X \in \mathbb{R}^{B \times d_{\text{in}}}$, $W \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$, and $b \in \mathbb{R}^{d_{\text{out}}}$.</p>
+<ol>
+<li>Write the exact backward matrix multiplications for $\nabla_X \mathcal{L}$ and $\nabla_W \mathcal{L}$ given upstream gradient $G = \nabla_Y \mathcal{L} \in \mathbb{R}^{B \times d_{\text{out}}}$.</li>
+<li>Count the exact floating-point operations (multiply-add = 2 FLOPs) for the forward GEMM and for both backward GEMMs, proving why a full training step costs approximately $6 B d_{\text{in}} d_{\text{out}}$ FLOPs (neglecting bias additions).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Given $G = \frac{\partial \mathcal{L}}{\partial Y} \in \mathbb{R}^{B \times d_{\text{out}}}$:</li>
+</ol>
+<ul>
+<li>Input gradient (propagated to previous layer): $\nabla_X \mathcal{L} = G W \in \mathbb{R}^{B \times d_{\text{in}}}$.</li>
+<li>Weight gradient (accumulated for optimizer): $\nabla_W \mathcal{L} = G^\top X \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$.</li>
+</ul>
+<ol start="2">
+<li>Multiplying an $(m \times k)$ matrix by a $(k \times n)$ matrix requires $m \cdot n \cdot k$ multiplications and $m \cdot n \cdot (k - 1) \approx m n k$ additions, i.e., $2 m n k$ FLOPs:</li>
+</ol>
+<ul>
+<li>Forward $X W^\top$: $(B \times d_{\text{in}}) \cdot (d_{\text{in}} \times d_{\text{out}}) \implies 2 B d_{\text{in}} d_{\text{out}}$ FLOPs.</li>
+<li>Backward input gradient $G W$: $(B \times d_{\text{out}}) \cdot (d_{\text{out}} \times d_{\text{in}}) \implies 2 B d_{\text{in}} d_{\text{out}}$ FLOPs.</li>
+<li>Backward weight gradient $G^\top X$: $(d_{\text{out}} \times B) \cdot (B \times d_{\text{in}}) \implies 2 B d_{\text{in}} d_{\text{out}}$ FLOPs.</li>
+</ul>
+<p>Summing all three GEMMs yields $2 + 2 + 2 = 6 B d_{\text{in}} d_{\text{out}}$ FLOPs, or $6 B$ FLOPs per weight parameter. (Note: the first layer does not require $\nabla_X \mathcal{L}$ unless differentiating with respect to inputs, saving $2 B d_0 d_1$ FLOPs.)</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Quantifying Exponential Gradient Vanishing in Deep Sigmoid Networks</h4></div><div class="ia-exercise-body"><p>Suppose an $L = 20$-layer scalar chain network computes $a^{(\ell)} = \sigma(w_\ell a^{(\ell-1)})$ with standard sigmoid $\sigma(z) = (1 + e^{-z})^{-1}$ and bounded weights $|w_\ell| \le 1$ for all $\ell = 1, \dots, 20$.</p>
+<ol>
+<li>Prove that $\sup_{z \in \mathbb{R}} \sigma'(z) = \frac{1}{4}$.</li>
+<li>Derive an upper bound on $\left|\frac{\partial a^{(20)}}{\partial a^{(0)}}\right|$ and interpret what happens to the gradient signal in IEEE-754 single precision (<code class="ia-inline-code">fp32</code>, smallest normal positive number $\approx 1.18 \times 10^{-38}$, machine epsilon $\approx 1.19 \times 10^{-7}$).</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li>Differentiating $\sigma(z) = (1 + e^{-z})^{-1}$ gives $\sigma'(z) = \sigma(z)(1 - \sigma(z))$. Setting $p = \sigma(z) \in (0, 1)$, the quadratic $p(1 - p) = \frac{1}{4} - \left(p - \frac{1}{2}\right)^2$ attains its strict global maximum of $\frac{1}{4}$ at $p = \frac{1}{2}$ (i.e., $z = 0$).</li>
+<li>Applying the chain rule across all $L = 20$ layers:</li>
+</ol>
+<div class="ia-math-block">$$
+\left|\frac{\partial a^{(20)}}{\partial a^{(0)}}\right| = \prod_{\ell=1}^{20} \left|w_\ell\, \sigma'(z^{(\ell)})\right| \le \prod_{\ell=1}^{20} \left(1 \cdot \frac{1}{4}\right) = 4^{-20} = 2^{-40} \approx 9.09 \times 10^{-13}
+$$</div>
+<p>Even under the best possible operating point ($z^{(\ell)} = 0$ at every single layer), early-layer gradients are attenuated by over 12 orders of magnitude relative to output-layer gradients. In <code class="ia-inline-code">fp32</code>, adding an update of magnitude $10^{-13}$ to a parameter of magnitude $O(1)$ falls five orders of magnitude below machine epsilon ($1.19 \times 10^{-7}$), rounding to <strong>exact zero</strong> so early layers never learn.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · PRIMARY LITERATURE &amp; BIBLIOGRAPHY</span>
+<h2 id="6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</h2>
+<div class="ia-bib-group">
+<h3 id="foundational-seminal-works">Foundational &amp; Seminal Works</h3>
+<ol class="ia-references-list">
+<li><strong>McCulloch, W. S., &amp; Pitts, W. (1943).</strong> <em>A Logical Calculus of the Ideas Immanent in Nervous Activity.</em> Bulletin of Mathematical Biophysics, 5(4), 115–133. Proposes the first formal mathematical model of a linear-threshold neuron and shows that networks of binary units can compute arbitrary propositional logic formulas; the conceptual origin of computational connectionism.</li>
+<li><strong>Rosenblatt, F. (1958).</strong> <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.</em> Psychological Review, 65(6), 386–408. Introduces the Perceptron mistake-driven learning rule for linear classification, laying the geometric groundwork for separating hyperplanes and finite-step convergence proofs.</li>
+<li><strong>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986).</strong> <em>Learning Representations by Back-Propagating Errors.</em> Nature, 323(6088), 533–536. Popularizes reverse-mode automatic differentiation (backpropagation) for training multilayer perceptrons with hidden units, demonstrating that internal feature representations can be learned end-to-end via the chain rule.</li>
+<li><strong>Cybenko, G. (1989).</strong> <em>Approximation by Superpositions of a Sigmoidal Function.</em> Mathematics of Control, Signals and Systems, 2(4), 303–314. Uses the Hahn–Banach and Riesz representation theorems to prove that single-hidden-layer sigmoidal networks are dense in the space of continuous functions on compact subsets of $\mathbb{R}^d$; the classic first proof of universal approximation.</li>
+<li><strong>Hornik, K. (1991).</strong> <em>Approximation Capabilities of Multilayer Feedforward Networks.</em> Neural Networks, 4(2), 251–257. Generalizes universal approximation by proving that expressivity stems from the multilayer feedforward architecture rather than sigmoid activations specifically, holding for any continuous, bounded, non-constant activation (and later any non-polynomial function).</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="modern-architectures-theory-empirical-scaling">Modern Architectures, Theory &amp; Empirical Scaling</h3>
+<ol class="ia-references-list" start="6">
+<li><strong>Glorot, X., &amp; Bengio, Y. (2010).</strong> <em>Understanding the Difficulty of Training Deep Feedforward Neural Networks.</em> Proceedings of the 13th International Conference on Artificial Intelligence and Statistics (AISTATS), PMLR 9, 249–256. Analyzes activation and gradient variance collapse across depth, deriving Xavier/Glorot initialization to preserve signal norms across layers with symmetric activations.</li>
+<li><strong>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2015).</strong> <em>Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.</em> Proceedings of the IEEE International Conference on Computer Vision (ICCV), 1026–1034. <a href="https://arxiv.org/abs/1502.01852" target="_blank" rel="noopener noreferrer">arXiv:1502.01852</a>. Derives Kaiming/He initialization ($\text{Var}(W) = 2 / d_{\text{in}}$) to account for the $1/2$ variance attenuation of ReLU and introduces PReLU, enabling stable from-scratch training of deep rectified networks.</li>
+<li><strong>Kingma, D. P., &amp; Ba, J. (2015).</strong> <em>Adam: A Method for Stochastic Optimization.</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener noreferrer">arXiv:1412.6980</a>. Proposes a first-order stochastic optimizer combining exponential moving averages of first and second gradient moments with bias correction; the standard workhorse for training modern neural networks.</li>
+<li><strong>Hendrycks, D., &amp; Gimpel, K. (2016).</strong> <em>Gaussian Error Linear Units (GELUs).</em> <a href="https://arxiv.org/abs/1606.08415" target="_blank" rel="noopener noreferrer">arXiv:1606.08415</a>. Introduces the smooth, non-monotonic activation $\text{GELU}(x) = x\Phi(x)$, weighting inputs by their standard Gaussian cumulative probability to prevent dead neurons; widely adopted in modern Transformer feedforward blocks.</li>
+<li><strong>Loshchilov, I., &amp; Hutter, F. (2019).</strong> <em>Decoupled Weight Decay Regularization.</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/1711.05101" target="_blank" rel="noopener noreferrer">arXiv:1711.05101</a>. Proves that $\ell_2$ regularization and weight decay are not equivalent in adaptive optimizers and formulates <strong>AdamW</strong>, decoupling multiplicative weight shrinkage from second-moment preconditioning to substantially improve generalization.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="textbooks-surveys-reference-monographs">Textbooks, Surveys &amp; Reference Monographs</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Goodfellow, I., Bengio, Y., &amp; Courville, A. (2016).</strong> <em>Deep Learning.</em> MIT Press. Seminal graduate textbook unifying linear algebra, non-convex optimization, computational-graph backpropagation, regularization, and distributed representations in neural networks.</li>
+<li><strong>Baydin, A. G., Pearlmutter, B. A., Radul, A. A., &amp; Siskind, J. M. (2018).</strong> <em>Automatic Differentiation in Machine Learning: A Survey.</em> Journal of Machine Learning Research (JMLR), 18(153), 1–43. <a href="https://arxiv.org/abs/1502.05767" target="_blank" rel="noopener noreferrer">arXiv:1502.05767</a>. Rigorous survey distinguishing symbolic, numerical, and forward/reverse-mode automatic differentiation, clarifying the differentiable-programming principles powering PyTorch and JAX.</li>
+<li><strong>Bishop, C. M., &amp; Bishop, H. (2024).</strong> <em>Deep Learning: Foundations and Concepts.</em> Springer. Modern treatise connecting classical neural networks, matrix-calculus gradient derivations, regularization, contemporary deep architectures, and probabilistic inference in a self-contained graduate exposition.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">READY FOR FULL DEPTH?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Unlock Formal Math, Production Code & Annotated References</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">You completed the zero-math foundation. Switch back to Complete Mode to explore equations, implementations, seminar problems, and primary papers.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Unlock Full Research View</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="redes-neuronales" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Mark as Completed</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/courses/deep-learning.html" class="btn-editorial primary">Next: Lesson 09 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this lesson">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Lesson</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_neural_networks,
+  author       = {{Ruichis Lab}},
+  title        = {{Neural Networks &amp; Backpropagation}},
+  year         = {2026},
+  howpublished = {Free AI Courses: From Zero to Research — Ruichis Lab (https://ruichislab.com/courses/neural-networks.html)},
+  note         = {Lesson 08 (RL-202)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Neural Networks &amp; Backpropagation [Lesson 08, RL-202]. Free AI Courses: From Zero to Research. https://ruichislab.com/courses/neural-networks.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Related Lessons</h3><div class="ia-related-grid"><a href="/courses/deep-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3L3 7.8l9 4.7 9-4.7L12 3Z"/><path d="M3 12.2l9 4.7 9-4.7"/><path d="M3 16.6l9 4.7 9-4.7"/></svg></span>
+          <div><strong>Deep Learning &amp; Scaling Laws</strong><span>RL-203 - 15–18 min</span></div>
+        </a>
+                <a href="/courses/machine-learning.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 20h16"/><rect x="6" y="12" width="3" height="6" rx="0.5"/><rect x="10.5" y="7" width="3" height="11" rx="0.5"/><rect x="15" y="10" width="3" height="8" rx="0.5"/></svg></span>
+          <div><strong>Machine Learning: How Machines Learn</strong><span>RL-201 - 14–17 min</span></div>
+        </a>
+                <a href="/courses/transformers-attention.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg></span>
+          <div><strong>Transformer Architecture &amp; Self-Attention</strong><span>RL-301 - 15–19 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/courses/machine-learning.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lesson 07</span><strong>Machine Learning: How Machines Learn</strong></a>
+                <a href="/courses/deep-learning.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lesson 09 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Deep Learning &amp; Scaling Laws</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">KEEP EXPLORING</span>
+    <div class="retention-next-grid">
+      <a href="/games/free-online-sudoku.html" class="retention-next-card">
+        <span class="retention-next-kicker">3-MINUTE FOCUS RESET</span>
+        <h3>Play Free 9x9 Sudoku</h3>
+        <p>Clear attention residue after studying with one quick ad-free puzzle.</p>
+      </a>
+      <a href="/books/asymmetric-productivity-en.html" class="retention-next-card">
+        <span class="retention-next-kicker">FROM RUICHIS LAB PRESS</span>
+        <h3>Asymmetric Productivity</h3>
+        <p>Learn the 2-hour deep execution system on Amazon Kindle and paperback.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Independent studio publishing deep-focus books, large-print puzzle collections, ad-free web games, and offline Android apps designed to protect your attention.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Available on Amazon, Google Play & Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORE</h3>
+          <p><a href="/books/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Books Catalog (5 Titles)</a></p>
+          <p><a href="/games/free-online-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Free Online Sudoku</a></p>
+          <p><a href="/games/free-word-search.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Free Word Search</a></p>
+          <p><a href="/guides/how-to-play-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> How to Play Sudoku Guide</a></p>
+          <p><a href="/guides/offline-brain-training-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Offline Brain Games Guide</a></p>
+          <p><a href="/games/ruichis-lab-mental-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Mental Games Android App</a></p>
+          <p><a href="/courses/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Free AI Courses (30 Lessons)</a></p>
+          <p><a href="/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software & Privacy</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACT & STORES</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogota, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. All rights reserved. Bogota, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

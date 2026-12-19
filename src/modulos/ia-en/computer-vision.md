@@ -1,8 +1,38 @@
 # Computer Vision: From Convolutional Networks to Vision Transformers and Real-Time Detection
 
-Computer vision formalizes visual perception as a high-dimensional inverse inference problem: recovering structured semantic, geometric, and physical representations from raw photon-intensity arrays captured by optical sensors. Because natural images live on low-dimensional manifolds embedded within $\mathbb{R}^{C \times H \times W}$ while exhibiting severe nuisance variability across illumination, pose, scale, and occlusion, architectural inductive biases govern both sample efficiency and asymptotic performance. Over the past decade, the field has progressed from hand-engineered local descriptors to hierarchically equivariant Convolutional Neural Networks (CNNs), globally attentive Vision Transformers (ViTs), anchor-free single-stage detectors (YOLO), set-prediction transformers (DETR), and promptable foundation segmentation models (SAM).
+When you glance at a photograph of a dog sprinting across a park, your brain recognizes the dog, the ball, and the grass in less than a blink—yet to a computer, that exact same photo is nothing more than a massive spreadsheet filled with millions of numbers recording the brightness of tiny colored dots. **Computer Vision** is the field that teaches machines to turn raw grids of color numbers into real visual understanding: recognizing what is in a scene, locating every object, and tracing exact boundaries in real time. Starting from everyday intuition and climbing smoothly to graduate-level rigor, this module formalizes visual perception as a high-dimensional inverse inference problem: recovering structured semantic, geometric, and physical representations from raw photon-intensity arrays captured by optical sensors. Because natural images live on low-dimensional manifolds embedded within million-dimensional pixel spaces while exhibiting severe nuisance variability across illumination, pose, scale, and occlusion, architectural inductive biases govern both sample efficiency and asymptotic performance. Over the past decade, the field has progressed from hand-engineered local descriptors to hierarchically equivariant Convolutional Neural Networks (CNNs), globally attentive Vision Transformers (ViTs), anchor-free single-stage detectors (YOLO), set-prediction transformers (DETR), and promptable foundation segmentation models (SAM).
 
 > **Key Insight:** The central architectural axis in modern computer vision is the trade-off between **built-in geometric inductive bias** (spatial locality and translation equivariance in convolutions, optimal in low-to-medium data regimes) and **content-adaptive global routing** (self-attention over image patches, which scales superiorly with massive pretraining datasets and multimodal alignment).
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+Imagine a friend hands you a giant paint-by-numbers sheet containing millions of tiny numbered squares and asks you to name what the picture shows without stepping back from the page. Staring at individual squares one by one looks like meaningless noise. The moment you step back, however, your eyes group neighboring dots into light and dark edges, those edges combine into pointed ears and a snout, and suddenly you effortlessly see a dog playing on a lawn.
+
+That is the core magic of **Computer Vision**. Inside a digital camera, a photograph does not contain "people," "traffic lights," or "bicycles"—it contains only an ordered grid of tiny colored dots called **pixels**, each storing how much red, green, and blue light hit the sensor. Computer vision builds systems capable of taking that "step back" automatically, moving from raw pixels to shapes, objects, and entire scenes—even when lighting changes, the camera tilts, or part of an object is hidden behind something else.
+
+### How It Works in 3 Simple Steps
+
+1. **Read the pixel grid:** The camera converts light from the world into a vast table of color and brightness values. Small clusters of neighboring pixels carry local clues about contrast, lines, and surface textures.
+2. **Build meaning from simple clues to full scenes:** Classic vision models slide small magnifying glasses called filters across the image—early stages detect edges and corners, middle stages recognize parts like wheels or windows, and deeper stages recognize a complete car. Newer architectures can also slice the photo into square tiles and compare every tile with every other tile at once to grasp the global context of the entire scene.
+3. **Answer what is there and where it is:** Depending on the job, the system produces different outputs: a single label for the whole photo (classification), boxes drawn around every object with its name (object detection), or a precise pixel-by-pixel outline separating every object from the background (segmentation).
+
+### Real-Life Everyday Example
+
+Think about your smartphone camera when you snap a portrait photo. In a fraction of a second, a computer vision model scans the raw pixel grid, locates the person's face and silhouette—even around stray strands of hair or warm sunset shadows—carefully marks every pixel belonging to the person versus the background, and applies a smooth blur only behind them. The exact same family of techniques helps driver-assistance cameras spot pedestrians and lane markings in real time, assists radiologists in flagging subtle lesions on medical scans, and lets mobile apps read documents and street signs from almost any angle.
+
+### What You Just Learned
+
+- **Computers see numbers, not objects:** Every digital image is a grid of color pixels; computer vision translates those raw numbers into visual meaning.
+- **Vision builds from local clues to global context:** Models combine fine details like edges and textures with broad scene relationships so they still recognize objects across changes in lighting or angle.
+- **Three core visual tasks:** Classification names *what* is in an image, detection locates *where* each object sits inside a box, and segmentation traces exact pixel-level boundaries.
+
+:::quickcheck Classification vs. Detection vs. Segmentation
+A driver-assistance system monitors the front camera of a car. It needs to know how many cyclists are ahead, exactly where each cyclist is positioned, and precisely which stretch of pavement is clear and drivable. Would a simple image classification model be enough? Why or why not?
+:::answer
+No, classification alone would not be enough. An **image classification** model only outputs a single overall label for the whole frame (such as "cyclist present") without telling the car how many cyclists exist or where they are. Safe driving requires **object detection** to place a real-time bounding box around every cyclist and **segmentation** to trace the exact pixel-by-pixel boundaries of the open road surface.
+:::
 
 ---
 
@@ -326,13 +356,27 @@ Consider a predicted bounding box $B = [0, 0, 2, 2]$ and ground-truth box $B^* =
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. **LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P.** (1998). Gradient-based learning applied to document recognition. *Proceedings of the IEEE*, 86(11), 2278–2324.
-2. **Krizhevsky, A., Sutskever, I., & Hinton, G. E.** (2012). ImageNet classification with deep convolutional neural networks. *Advances in Neural Information Processing Systems (NeurIPS)*, 25, 1097–1105.
-3. **He, K., Zhang, X., Ren, S., & Sun, J.** (2016). Deep residual learning for image recognition. *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 770–778. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385).
-4. **Redmon, J., Divvala, S., Girshick, R., & Farhadi, A.** (2016). You only look once: Unified, real-time object detection. *IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 779–788.
-5. **Lin, T.-Y., Goyal, P., Girshick, R., He, K., & Dollár, P.** (2017). Focal loss for dense object detection. *IEEE/CVF International Conference on Computer Vision (ICCV)*, 2980–2988.
-6. **Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., & Zagoruyko, S.** (2020). End-to-end object detection with transformers. *European Conference on Computer Vision (ECCV)*, 213–229.
-7. **Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., ... & Houlsby, N.** (2021). An image is worth 16x16 words: Transformers for image recognition at scale. *International Conference on Learning Representations (ICLR)*. [arXiv:2010.11929](https://arxiv.org/abs/2010.11929).
-8. **Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., ... & Girshick, R.** (2023). Segment anything. *IEEE/CVF International Conference on Computer Vision (ICCV)*, 4015–4026.
+### Foundational & Seminal Works
+
+1. **Hubel, D. H., & Wiesel, T. N. (1959).** *Receptive Fields of Single Neurones in the Cat's Striate Cortex.* Journal of Physiology, 148(3), 574–591. Discovers orientation- and position-selective simple and complex cells in mammalian visual cortex, directly inspiring local receptive field hierarchies and spatial pooling in convolutional networks.
+2. **LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998).** *Gradient-Based Learning Applied to Document Recognition.* Proceedings of the IEEE, 86(11), 2278–2324. Formalizes LeNet-5 and demonstrates that weight-shared convolutions, subsampling, and end-to-end backpropagation learn translation-equivariant visual features superior to hand-engineered pipelines.
+3. **Lowe, D. G. (2004).** *Distinctive Image Features from Scale-Invariant Keypoints.* International Journal of Computer Vision (IJCV), 60(2), 91–110. Introduces SIFT for detecting and matching local image descriptors invariant to scale, rotation, and illumination shifts; the pinnacle of classical geometric vision and essential for 3D correspondence.
+4. **Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012).** *ImageNet Classification with Deep Convolutional Neural Networks.* Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105. Shows with AlexNet that GPU-trained deep CNNs on over one million labeled images dramatically slash visual classification error, triggering the decisive deep learning revolution in computer vision.
+
+### Modern Architectures, Theory & Empirical Scaling
+
+5. **He, K., Zhang, X., Ren, S., & Sun, J. (2016).** *Deep Residual Learning for Image Recognition.* Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 770–778. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385). Introduces identity skip connections in ResNet, eliminating gradient degradation in ultra-deep CNNs and establishing the standard visual backbone for classification, detection, and segmentation.
+6. **Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016).** *You Only Look Once: Unified, Real-Time Object Detection.* Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 779–788. [arXiv:1506.02640](https://arxiv.org/abs/1506.02640). Reframes object detection as a single-pass dense regression over bounding boxes and class probabilities, enabling real-time inference for robotics and edge vision systems.
+7. **Lin, T.-Y., Goyal, P., Girshick, R., He, K., & Dollár, P. (2017).** *Focal Loss for Dense Object Detection.* Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2980–2988. [arXiv:1708.02002](https://arxiv.org/abs/1708.02002). Diagnoses extreme foreground–background class imbalance in one-stage detectors and introduces Focal Loss $(1 - p_t)^\gamma$, allowing dense single-stage detectors like RetinaNet to match or surpass two-stage architectures.
+8. **Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., & Zagoruyko, S. (2020).** *End-to-End Object Detection with Transformers.* European Conference on Computer Vision (ECCV), 213–229. [arXiv:2005.12872](https://arxiv.org/abs/2005.12872). Formulates DETR as direct set prediction via Hungarian bipartite matching and learned object queries, eliminating hand-tuned anchor boxes and non-maximum suppression (NMS).
+9. **Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., et al. (2021).** *An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.* International Conference on Learning Representations (ICLR). [arXiv:2010.11929](https://arxiv.org/abs/2010.11929). Demonstrates that a pure Transformer operating on sequences of flattened image patches surpasses CNNs when pretrained at scale, unifying vision and language backbones.
+10. **Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., et al. (2023).** *Segment Anything.* Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 4015–4026. [arXiv:2304.02643](https://arxiv.org/abs/2304.02643). Introduces the promptable Segment Anything Model (SAM) and the SA-1B data engine of over one billion masks, enabling general-purpose zero-shot interactive segmentation.
+11. **Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec, M., Khalidov, V., et al. (2024).** *DINOv2: Learning Robust Visual Features without Supervision.* Transactions on Machine Learning Research (TMLR). [arXiv:2304.07193](https://arxiv.org/abs/2304.07193). Demonstrates that large-scale discriminative self-distillation on curated image data yields general-purpose ViT representations excelling at depth estimation, segmentation, and dense correspondence without manual labels.
+
+### Textbooks, Surveys & Reference Monographs
+
+12. **Hartley, R., & Zisserman, A. (2004).** *Multiple View Geometry in Computer Vision* (2nd ed.). Cambridge University Press. The definitive mathematical treatise on projective geometry, camera calibration, epipolar geometry, and 3D reconstruction, indispensable for geometric and spatial vision.
+13. **Forsyth, D. A., & Ponce, J. (2011).** *Computer Vision: A Modern Approach* (2nd ed.). Pearson. Classic graduate textbook rigorously covering image formation, linear filtering, stereopsis, optical flow, and statistical visual recognition.
+14. **Szeliski, R. (2022).** *Computer Vision: Algorithms and Applications* (2nd ed.). Springer. Comprehensive modern reference bridging classical image processing, multi-view geometry, and deep visual architectures with a strong algorithmic and systems perspective.

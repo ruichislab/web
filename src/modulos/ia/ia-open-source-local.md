@@ -1,8 +1,42 @@
 # IA de Código Abierto e Inferencia Local: Cuantización de Pesos, Techo de Ancho de Banda y Enrutamiento Disperso
 
-Ejecutar Modelos de Lenguaje Grandes de frontera en estaciones de trabajo domésticas, portátiles y servidores empresariales aislados transforma la IA de una API en la nube tarifada por token en cómputo local soberano sin fuga de datos. Lograr que Transformers de decenas de miles de millones de parámetros operen de forma interactiva sobre RAM y VRAM finitas descansa en tres avances matemáticos y de sistemas: la cuantización sub-byte por grupos (GGUF *k-quants*, GPTQ, AWQ), la ingeniería orientada al techo de ancho de banda (*Roofline*, Atención Agrupada GQA, núcleos fusionados de descuantización y decodificación especulativa) y las arquitecturas dispersas *Mixture-of-Experts* (MoE) que desacoplan la capacidad almacenada del tráfico de memoria por token. Esta monografía desarrolla el formalismo matemático, la arquitectura de inferencia local, los compromisos empíricos y los modos de fallo de la IA abierta y en dispositivo.
+Imagina poder ejecutar un asistente de inteligencia artificial potente directamente en tu propio computador portátil —en modo avión, sin pagar por mensaje y sin que ni una sola palabra confidencial salga jamás de tu escritorio. Lograr que modelos de decenas de miles de millones de parámetros funcionen con fluidez en hardware doméstico parece magia, pero responde a principios físicos e ingenieriles muy concretos. Una vez construida esta intuición desde cero, esta lección profundiza en los tres pilares matemáticos y de sistemas de la IA abierta y en dispositivo: la cuantización sub-byte por grupos (GGUF *k-quants*, GPTQ, AWQ), la ingeniería orientada al techo de ancho de banda (*Roofline*, Atención Agrupada GQA y decodificación especulativa) y las arquitecturas dispersas *Mixture-of-Experts* (MoE).
 
 > **Idea clave:** La decodificación autorregresiva de un LLM para un solo usuario posee una intensidad aritmética cercana a 1 FLOP por byte —órdenes de magnitud por debajo del punto de cresta de cómputo de las GPUs modernas—, por lo que la velocidad local está acotada fundamentalmente por el ancho de banda de memoria dividido entre los bytes activos leídos por token, no por los TFLOPs brutos.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Antes de entrar en esquemas de cuantización de bits y límites de ancho de banda, entendamos cómo un modelo gigante que antes requería un centro de datos entero logra caber hoy dentro de una computadora personal.
+
+Piensa en una IA en la nube como un **rascacielos gigante lleno de bibliotecas y supercomputadoras**: es sumamente poderoso, pero dependes de internet, pagas por cada consulta y debes enviar tus documentos fuera de tu casa u oficina. Ejecutar un modelo de pesos abiertos en tu propia máquina es como **empacar una versión compacta y sorprendentemente inteligente de esa biblioteca en una maleta de mano**: funciona sin conexión, responde sin tarifas por uso y mantiene tus archivos completamente privados.
+
+Pero, ¿cómo entra una biblioteca entera en una maleta sin perder su utilidad? Los ingenieros combinan tres ideas muy intuitivas. Primero, **redondean los números almacenados** —parecido a guardar una fotografía pesada en un formato comprimido nítido que ocupa la cuarta parte del espacio sin verse borrosa. Segundo, **reducen los viajes por el cable de memoria**, porque en una computadora personal la velocidad de respuesta depende sobre todo de qué tan rápido viajan los datos desde la memoria hasta el procesador. Tercero, **activan solo a los especialistas necesarios**: imagina una clínica con ocho médicos expertos donde una recepcionista despierta únicamente a los dos especialistas indicados para cada pregunta en lugar de movilizar a todo el edificio.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Comprimir los pesos para caber en la memoria local.** La cuantización transforma números decimales muy largos en versiones compactas de cuatro o cinco bits organizadas en pequeños bloques. Así el modelo ocupa tres o cuatro veces menos memoria RAM o VRAM mientras conserva casi toda su lucidez.
+2. **Acelerar cada palabra reduciendo el tráfico de memoria.** Cuando escribes con un modelo local, la máquina debe leer sus pesos activos desde la memoria para elegir cada nueva palabra. Al encoger los pesos, compactar la memoria de conversación y opcionalmente usar un modelo ayudante pequeño que propone varias palabras por adelantado, las respuestas fluyen a ritmo natural de lectura.
+3. **Usar modelos dispersos de especialistas (*Mixture of Experts*).** En lugar de encender todos los circuitos del modelo en cada palabra, una compuerta rápida dirige cada token solo hacia una pequeña fracción de expertos relevantes, ofreciendo el conocimiento de un modelo grande con la rapidez de uno mediano.
+
+### Ejemplo de la Vida Real
+
+Imagina a una abogada corporativa o a un desarrollador independiente revisando contratos confidenciales y código privado durante un vuelo sin acceso a internet. Subir esos archivos a un servicio externo violaría acuerdos de confidencialidad y, además, no hay conexión disponible.
+
+En su lugar, abren un modelo de pesos abiertos instalado localmente en la memoria unificada de su portátil. Gracias a la cuantización de cuatro bits, el modelo cabe cómodamente en memoria dejando espacio de sobra para documentos largos, genera texto a velocidad cómoda de lectura, no cobra por palabra procesada y garantiza que ningún dato sensible abandone jamás el equipo.
+
+### Lo Que Acabas de Aprender
+
+- **La IA local ofrece soberanía, privacidad y costo marginal cero:** Ejecutar modelos de pesos abiertos en tu propio hardware elimina la dependencia de internet y evita enviar información confidencial a terceros.
+- **Comprimir pesos acelera tanto el tamaño como la velocidad:** En un equipo individual, reducir cuántos bytes ocupa cada número no solo hace que el modelo quepa en memoria, sino que multiplica las palabras generadas por segundo.
+- **Activar solo los expertos necesarios rompe el compromiso tamaño-velocidad:** Las arquitecturas dispersas permiten almacenar gran conocimiento en memoria leyendo solo una fracción de los parámetros en cada palabra.
+
+:::quickcheck ¿Por qué un modelo comprimido a 4 bits se siente casi cuatro veces más rápido en tu portátil que el mismo modelo en 16 bits?
+Supón que descargas el mismo modelo abierto en dos versiones: una versión original donde cada número ocupa 16 bits y una versión cuantizada donde cada número ocupa 4 bits. Si ambas caben en tu memoria, ¿por qué la versión de 4 bits genera palabras mucho más rápido cuando chateas a solas en tu equipo?
+:::answer
+Porque al generar palabras una por una para un solo usuario, el verdadero cuello de botella es la velocidad con la que la memoria transfiere los números del modelo hacia el chip. Como la versión de 4 bits mueve aproximadamente una cuarta parte de los bytes por cada palabra generada, el tráfico de memoria se reduce casi cuatro veces y las respuestas aparecen mucho más rápido.
+:::
 
 ---
 
@@ -324,13 +358,27 @@ Con $B = 1$, los núcleos tensoriales operan apenas al $1 / 93 \approx 1.1\%$ de
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., & Dean, J. (2017).** *Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer.* International Conference on Learning Representations (ICLR).
-2. **Fedus, W., Zoph, B., & Shazeer, N. (2022).** *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.* Journal of Machine Learning Research (JMLR), 23(120), pp. 1–39.
-3. **Dettmers, T., Lewis, M., Belkada, Y., & Zettlemoyer, L. (2022).** *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale.* Advances in Neural Information Processing Systems (NeurIPS), 35, pp. 30318–30332.
-4. **Frantar, E., Ashkboos, S., Hoefler, T., & Alistarh, D. (2023).** *GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers.* International Conference on Learning Representations (ICLR).
-5. **Leviathan, Y., Kalman, M., & Matias, Y. (2023).** *Fast Inference from Transformers via Speculative Decoding.* Proceedings of the 40th International Conference on Machine Learning (ICML), PMLR 202, pp. 19274–19286.
-6. **Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., & Sanghai, S. (2023).** *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.* Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 4895–4901.
-7. **Lin, J., Tang, J., Tang, H., Yang, S., Chen, W.-M., Wang, W.-C., Xiao, G., Dang, X., Gan, C., & Han, S. (2024).** *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration.* Proceedings of Machine Learning and Systems (MLSys), 6.
-8. **Jiang, A. Q., Sablayrolles, A., Roux, A., Mensch, A., Savary, B., Bamford, C., Chaplot, D. S., Casas, D. d. L., Hanna, E. B., Bressand, F., Lengyel, G., Bour, G., Lample, G., Lavaud, L. R., Saulnier, L., Lachaux, M.-A., Stock, P., Subramanian, S., Yang, S., Antoniak, S., Le Scao, T., Gervet, T., Lavril, T., Wang, T., Lacroix, T., & El Sayed, W. (2024).** *Mixtral of Experts.* [arXiv:2401.04088](https://arxiv.org/abs/2401.04088).
+### Obras Fundacionales y Artículos Seminales
+
+1. **Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., & Dean, J. (2017).** *Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer.* International Conference on Learning Representations (ICLR). Introduce capas *Mixture-of-Experts* con enrutamiento disperso *top-k* y pérdidas de balanceo de carga, desacoplando la capacidad total de parámetros del cómputo y tráfico de memoria por token.
+2. **Fedus, W., Zoph, B., & Shazeer, N. (2022).** *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.* Journal of Machine Learning Research (JMLR), 23(120), pp. 1–39. Simplifica el enrutamiento disperso a selección *top-1* con factores de capacidad y regularización auxiliar, demostrando que modelos dispersos de un billón de parámetros entrenan con estabilidad usando una fracción del cómputo denso.
+3. **Dettmers, T., Lewis, M., Belkada, Y., & Zettlemoyer, L. (2022).** *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale.* Advances in Neural Information Processing Systems (NeurIPS), 35, pp. 30318–30332. [arXiv:2208.07339](https://arxiv.org/abs/2208.07339). Descubre activaciones atípicas sistemáticas en Transformers grandes e introduce descomposición en precisión mixta que permite inferencia de 8 bits sin pérdida en hardware doméstico.
+4. **Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., & Sanghai, S. (2023).** *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.* Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 4895–4901. Interpola entre atención multicabeza y multiconsulta compartiendo cabezas clave-valor por grupos, reduciendo la caché KV local entre 4x y 8x con calidad casi idéntica.
+
+### Sistemas Modernos, Escalamiento e Investigación en Seguridad
+
+5. **Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux, M.-A., Lacroix, T., Rozière, B., Goyal, N., Hambro, E., Azhar, F., Rodriguez, A., Joulin, A., Grave, E., & Lample, G. (2023).** *LLaMA: Open and Efficient Foundation Language Models.* Meta AI Technical Report. [arXiv:2302.13971](https://arxiv.org/abs/2302.13971). Detona el ecosistema moderno de IA local de pesos abiertos al demostrar que modelos más compactos sobreentrenados en datos públicos igualan modelos propietarios muy superiores y corren en estaciones de trabajo individuales.
+6. **Touvron, H., Martin, L., Stone, K., Albert, P., Almahairi, A., Babaei, Y., ... & Scialom, T. (2023).** *Llama 2: Open Foundation and Fine-Tuned Chat Models.* Meta AI Technical Report. [arXiv:2307.09288](https://arxiv.org/abs/2307.09288). Adopta Atención Agrupada (GQA) a escala de 70B parámetros y publica pesos de conversación utilizables comercialmente, consolidando el estándar de despliegue empresarial autohospedado.
+7. **Frantar, E., Ashkboos, S., Hoefler, T., & Alistarh, D. (2023).** *GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers.* International Conference on Learning Representations (ICLR). [arXiv:2210.17323](https://arxiv.org/abs/2210.17323). Aplica cuantización post-entrenamiento de segundo orden guiada por la inversa del Hessiano a 3–4 bits, haciendo viables modelos de 70B en estaciones locales con VRAM finita.
+8. **Lin, J., Tang, J., Tang, H., Yang, S., Chen, W.-M., Wang, W.-C., Xiao, G., Dang, X., Gan, C., & Han, S. (2024).** *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration.* Proceedings of Machine Learning and Systems (MLSys), 6. [arXiv:2306.00978](https://arxiv.org/abs/2306.00978). Protege los canales salientes de pesos identificados mediante activaciones usando escalado por canal, logrando núcleos INT4 rápidos y alta generalización en dispositivos locales.
+9. **Leviathan, Y., Kalman, M., & Matias, Y. (2023).** *Fast Inference from Transformers via Speculative Decoding.* Proceedings of the 40th International Conference on Machine Learning (ICML), PMLR 202, pp. 19274–19286. [arXiv:2211.17192](https://arxiv.org/abs/2211.17192). Supera el límite de ancho de banda monousuario emparejando un modelo borrador compacto con verificación paralela exacta, multiplicando los tokens por segundo locales sin alterar la distribución.
+10. **Jiang, A. Q., Sablayrolles, A., Roux, A., Mensch, A., Savary, B., Bamford, C., ... & El Sayed, W. (2024).** *Mixtral of Experts.* Mistral AI Technical Report. [arXiv:2401.04088](https://arxiv.org/abs/2401.04088). Publica un modelo MoE disperso 8x7B que activa apenas 12.9B parámetros por token, probando cómo el enrutamiento disperso entrega calidad de clase 70B con el tráfico de memoria de un modelo de 13B.
+
+### Libros de Texto, Benchmarks y Referencias de Ingeniería
+
+11. **Jiang, A. Q., Sablayrolles, A., Mensch, A., Bamford, C., Chaplot, D. S., Casas, D. d. L., ... & Sayed, W. E. (2023).** *Mistral 7B.* Mistral AI Technical Report. [arXiv:2310.06825](https://arxiv.org/abs/2310.06825). Combina Atención Agrupada y Atención de Ventana Deslizante en un modelo compacto bajo licencia Apache-2.0 que supera modelos mucho mayores, marcando el estándar para portátiles y borde.
+12. **Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. (2023).** *QLoRA: Efficient Finetuning of Quantized LLMs.* Advances in Neural Information Processing Systems (NeurIPS), 36. Introduce cuantización NormalFloat de 4 bits, doble cuantización y optimizadores paginados que permiten ajustar modelos abiertos de 65B en una sola GPU de estación de trabajo de 48 GB.
+13. **Williams, S., Waterman, A., & Patterson, D. (2009).** *Roofline: An Insightful Visual Performance Model for Multicore Architectures.* Communications of the ACM, 52(4), 65–76. Proporciona el marco cuantitativo de cómputo frente a ancho de banda indispensable para calcular cotas exactas de tokens por segundo en GPUs domésticas y portátiles con memoria unificada.
+

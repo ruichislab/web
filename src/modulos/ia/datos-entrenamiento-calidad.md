@@ -1,8 +1,42 @@
 # Ingeniería de Datos de Entrenamiento: Leyes de Escala, Deduplicación Masiva y Dinámica de Datos Sintéticos
 
-A escala de frontera, las capacidades, fiabilidad factual y fronteras de seguridad de un modelo fundacional dependen tanto de la geometría estadística de su corpus de entrenamiento como de su arquitectura neuronal. La ingeniería moderna de datos formula la construcción de corpus como un problema de optimización que abarca leyes de escala óptimas en cómputo, deduplicación subcuadrática mediante *Locality-Sensitive Hashing*, filtrado educativo por clasificadores y estabilidad estocástica bajo generación recursiva de datos sintéticos. Esta monografía desarrolla los fundamentos matemáticos, las tuberías distribuidas a escala de petabytes, los compromisos empíricos y los modos de fallo estadísticos de la curación de datos masivos.
+Si alguna vez te has preguntado por qué dos modelos de inteligencia artificial del mismo tamaño pueden rendir de formas radicalmente distintas —uno claro y riguroso, otro repetitivo e impreciso—, la respuesta casi siempre está en lo que leyeron antes de nacer. Así como un estudiante aprende mejor con pocos libros claros y bien editados que con montañas de folletos repetidos, la calidad de los datos de entrenamiento define el techo real de cualquier modelo moderno. Una vez construida esta intuición desde cero, esta lección profundiza en la ingeniería formal de corpus a escala de frontera: leyes de escala óptimas en cómputo, deduplicación subcuadrática mediante *Locality-Sensitive Hashing*, filtrado educativo por clasificadores y estabilidad estocástica bajo generación recursiva de datos sintéticos.
 
 > **Idea clave:** Bajo las leyes de escala óptimas en cómputo, el número de parámetros y los tokens únicos deben crecer proporcionalmente ($N \propto C^{0.5}, D \propto C^{0.5}$); al saturarse el texto humano público de alta calidad, las mejoras dependen de maximizar la densidad informativa por token mediante deduplicación rigurosa, optimización de mezclas y datos sintéticos anclados en verificadores que eviten el colapso de modelos.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Antes de explorar leyes de escala y algoritmos para filtrar billones de páginas web, entendamos por qué la dieta informativa de una inteligencia artificial importa tanto como el tamaño de su cerebro.
+
+Imagina que estás formando a un aprendiz brillante que aprenderá todo lo que sabe exclusivamente de los libros que coloques en su biblioteca. Si llenas los estantes con millones de volantes publicitarios, páginas web rotas y cien fotocopias exactas del mismo anuncio, el aprendiz pasará semanas leyendo basura una y otra vez. En lugar de comprender principios generales, terminará memorizando frases repetidas y absorbiendo errores. En cambio, si curas una biblioteca más pequeña pero impecable —libros de texto claros, enciclopedias verificadas, buenos artículos y código bien escrito—, el aprendiz se volverá mucho más capaz en la mitad del tiempo.
+
+Con los datos sintéticos ocurre algo igual de intuitivo. Imagina sacar una fotocopia de una foto nítida, luego fotocopiar la fotocopia, y repetir el proceso diez veces seguidas. En cada ronda se pierden los detalles finos y las sombras raras hasta que solo queda una mancha borrosa. Cuando los modelos de IA se entrenan una y otra vez únicamente sobre texto generado por otros modelos de IA, sufren un desgaste parecido llamado **colapso de modelo**: olvidan los matices poco frecuentes y producen respuestas cada vez más planas y erróneas.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Equilibrar el tamaño del cerebro con la cantidad de lectura.** Un modelo gigante entrenado con pocos textos desperdicia su capacidad, mientras que un modelo diminuto no logra absorber una biblioteca entera. Los equipos planifican el entrenamiento para que el tamaño del modelo y la cantidad de texto único y variado crezcan en equilibrio.
+2. **Eliminar copias repetidas y ruido antes de entrenar.** Los ingenieros pasan el texto bruto de internet por filtros rápidos que detectan páginas idénticas o casi iguales usando huellas digitales compactas, borran publicidad o menús repetitivos y conservan los documentos más claros, informativos y educativos.
+3. **Combinar datos sintéticos verificados con textos humanos reales.** Cuando ya no queda suficiente texto humano nuevo, los equipos generan ejercicios y explicaciones sintéticas —especialmente en matemáticas y programación, donde un programa puede comprobar si la respuesta es correcta— y siempre los mezclan con datos humanos reales en lugar de reemplazarlos.
+
+### Ejemplo de la Vida Real
+
+Piensa en un equipo que quiere entrenar un asistente educativo abierto usando páginas descargadas de toda la web. El archivo inicial pesa varios terabytes, pero al revisarlo descubren que una enorme parte son avisos de cookies repetidos millones de veces, descripciones de productos copiadas en cientos de tiendas y textos traducidos de forma automática y confusa.
+
+Al aplicar deduplicación automática y un clasificador entrenado para reconocer explicaciones claras, el equipo descarta más de tres cuartas partes del material bruto. Aunque el conjunto final es mucho más pequeño, el modelo entrenado con esa biblioteca limpia aprende más rápido, comete menos errores factuales y cuesta menos energía entrenar. Después añaden problemas de matemáticas sintéticos cuyas soluciones fueron verificadas paso a paso por una calculadora automática, manteniéndolos siempre combinados con textos humanos auténticos para preservar la riqueza y diversidad del lenguaje.
+
+### Lo Que Acabas de Aprender
+
+- **Más datos sucios no vencen a menos datos limpios:** Eliminar repeticiones, spam y ruido hace que un modelo aprenda mejor, más rápido y memorice menos fragmentos textuales por accidente.
+- **El tamaño del modelo y la lectura deben crecer juntos:** Invertir todo el presupuesto en un modelo enorme sin suficiente texto único desaprovecha tanto el cómputo como el potencial del modelo.
+- **Los datos sintéticos necesitan verificación y mezcla real:** Entrenar en cadena solo sobre texto artificial degrada el modelo como una fotocopia repetida, pero filtrar ejemplos sintéticos con verificadores objetivos y mezclarlos con datos humanos reales impulsa el rendimiento de forma segura.
+
+:::quickcheck ¿Por qué borrar millones de páginas repetidas hace que una IA sea mejor y no peor?
+Supón que tienes un archivo gigante de internet para entrenar un modelo de lenguaje y descubres que el mismo artículo de noticias aparece copiado doscientas veces en distintos sitios web. Si eliminas ciento noventa y nueve copias y dejas una sola, ¿el modelo perderá conocimiento valioso o aprenderá mejor?
+:::answer
+Aprenderá mejor. Las copias repetidas no añaden información nueva: desperdician tiempo de entrenamiento, distraen al modelo frente a temas más diversos y lo empujan a memorizar párrafos palabra por palabra en lugar de comprender ideas generales. Conservar una sola versión limpia libera presupuesto para leer mucho más conocimiento distinto.
+:::
 
 ---
 
@@ -375,13 +409,26 @@ En general, para $M$ grande se cumple $n_{1/2} \approx M \ln 2 \approx 0.693 M$.
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **Broder, A. Z. (1997).** *On the Resemblance and Containment of Documents.* Proceedings of Compression and Complexity of SEQUENCES 1997, IEEE, pp. 21–29.
-2. **Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., & Amodei, D. (2020).** *Scaling Laws for Neural Language Models.* [arXiv:2001.08361](https://arxiv.org/abs/2001.08361).
-3. **Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., & Carlini, N. (2022).** *Deduplicating Training Data Makes Language Models Better.* Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL), Vol. 1, pp. 8424–8445.
-4. **Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., Casas, D. d. L., Hendricks, L. A., Welbl, J., Clark, A., Hennigan, T., Noland, E., Millican, K., van den Driessche, G., Damoc, B., Guy, A., Osindero, S., Simonyan, K., Elsen, E., Rae, J. W., Vinyals, O., & Sifre, L. (2022).** *Training Compute-Optimal Large Language Models (Chinchilla).* Advances in Neural Information Processing Systems (NeurIPS), 35, [arXiv:2203.15556](https://arxiv.org/abs/2203.15556).
-5. **Muennighoff, N., Rush, A. M., Barak, B., Le Scao, T., Tazi, N., Piktus, A., Pyysalo, S., Wolf, T., & Raffel, C. (2023).** *Scaling Data-Constrained Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 36.
-6. **Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2024).** *AI Models Collapse When Trained on Recursively Generated Data.* Nature, 631, pp. 755–759.
-7. **Penedo, G., Kydlíček, H., Ben Allal, L., Lozhkov, A., Mitchell, M., Raffel, C., von Werra, L., & Wolf, T. (2024).** *The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale.* Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track.
-8. **Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Korbak, T., Sleight, H., Agrawal, R., Hughes, J., Pai, D. B., Gromov, A., Roberts, D., Yang, D., Donoho, D. L., & Koyejo, S. (2024).** *Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data.* Conference on Language Modeling (COLM).
+### Obras Fundacionales y Artículos Seminales
+
+1. **Broder, A. Z. (1997).** *On the Resemblance and Containment of Documents.* Proceedings of Compression and Complexity of SEQUENCES 1997, IEEE, pp. 21–29. Introduce los *shingles* y las firmas MinHash para aproximar la similitud de Jaccard en tiempo subcuadrático; constituye la piedra angular algorítmica de la deduplicación web a escala de petabytes.
+2. **Indyk, P., & Motwani, R. (1998).** *Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality.* Proceedings of the 30th Annual ACM Symposium on Theory of Computing (STOC), pp. 604–613. Formaliza el *Locality-Sensitive Hashing* (LSH) y el análisis de curvas S por bandas, haciendo viable detectar documentos casi duplicados entre miles de millones de páginas sin comparaciones por pares.
+3. **Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., & Amodei, D. (2020).** *Scaling Laws for Neural Language Models.* OpenAI Technical Report. [arXiv:2001.08361](https://arxiv.org/abs/2001.08361). Demuestra leyes de potencia suaves que enlazan pérdida de entropía cruzada, parámetros, datos y cómputo a lo largo de varios órdenes de magnitud, inaugurando el análisis predictivo de escala.
+4. **Lee, K., Ippolito, D., Nystrom, A., Zhang, C., Eck, D., Callison-Burch, C., & Carlini, N. (2022).** *Deduplicating Training Data Makes Language Models Better.* Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (ACL), Vol. 1, pp. 8424–8445. [arXiv:2107.06499](https://arxiv.org/abs/2107.06499). Comprueba empíricamente que la deduplicación exacta y aproximada reduce la perplejidad, acelera la convergencia y disminuye hasta 10 veces la memorización literal del corpus.
+
+### Sistemas Modernos, Escalamiento e Investigación en Seguridad
+
+5. **Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., ... & Sifre, L. (2022).** *Training Compute-Optimal Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 35. [arXiv:2203.15556](https://arxiv.org/abs/2203.15556). El estudio Chinchilla demuestra que los modelos previos estaban severamente subentrenados y establece que parámetros y tokens únicos deben escalar proporcionalmente (cerca de 20 tokens por parámetro) para ser óptimos en cómputo.
+6. **Muennighoff, N., Rush, A. M., Barak, B., Le Scao, T., Tazi, N., Piktus, A., Pyysalo, S., Wolf, T., & Raffel, C. (2023).** *Scaling Data-Constrained Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 36. Extiende las leyes de escala de Chinchilla a regímenes con datos finitos, demostrando que repetir datos hasta unas 4 épocas conserva casi todo su valor antes de sufrir rendimientos decrecientes exponenciales.
+7. **Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2024).** *AI Models Collapse When Trained on Recursively Generated Data.* Nature, 631, pp. 755–759. Demuestra analítica y empíricamente que sustituir textos humanos por salidas recursivas de modelos elimina las colas poco frecuentes de la distribución y produce colapso irreversible de varianza.
+8. **Gerstgrasser, M., Schaeffer, R., Dey, A., Rafailov, R., Korbak, T., Sleight, H., Agrawal, R., Hughes, J., Pai, D. B., Gromov, A., Roberts, D., Yang, D., Donoho, D. L., & Koyejo, S. (2024).** *Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data.* Conference on Language Modeling (COLM). Demuestra que acumular datos sintéticos junto con el corpus real —en lugar de sobrescribirlo— evita la divergencia asintótica del error de prueba y estabiliza el entrenamiento iterativo.
+9. **Xie, S. M., Pham, H., Dong, X., Du, N., Liu, H., Lu, Y., Liang, P., Le, Q. V., Ma, T., & Yu, A. W. (2023).** *DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining.* Advances in Neural Information Processing Systems (NeurIPS), 36. Aplica optimización distribucionalmente robusta por grupos con un modelo auxiliar pequeño para aprender pesos óptimos de mezcla entre dominios, acelerando notablemente el preentrenamiento a gran escala.
+
+### Libros de Texto, Benchmarks y Referencias de Ingeniería
+
+10. **Penedo, G., Kydlíček, H., Ben Allal, L., Lozhkov, A., Mitchell, M., Raffel, C., von Werra, L., & Wolf, T. (2024).** *The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale.* Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track. Documenta la ingeniería completa de un corpus abierto de 15 billones de tokens y del filtro educativo FineWeb-Edu, aportando ablaciones rigurosas sobre heurísticas, deduplicación y calidad.
+11. **Soldaini, L., Kinney, R., Bhagia, A., Schwenk, D., Atkinson, D., Authur, R., ... & Lo, K. (2024).** *Dolma: An Open Corpus of Three Trillion Tokens for Language Model Pretraining Research.* Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL), Vol. 1. Publica un corpus transparente de 3 billones de tokens junto con herramientas abiertas en Rust para anonimización de PII, filtrado de toxicidad y deduplicación reproducible.
+12. **Leskovec, J., Rajaraman, A., & Ullman, J. D. (2020).** *Mining of Massive Datasets* (3rd ed.). Cambridge University Press. Texto clásico de posgrado que desarrolla con rigor *shingling*, MinHash, curvas S de LSH, filtros de Bloom y algoritmos de flujo empleados directamente en la curación de corpus masivos.
+

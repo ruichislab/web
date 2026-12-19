@@ -79,6 +79,18 @@ function fitDescription(raw, max = 158) {
   return cut.replace(/[,;:\s—–-]+$/, '') + '.';
 }
 
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function ensureDescRange(raw, padText, min = 120, max = 158) {
+  let clean = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (clean.length < min && padText) {
+    clean = `${clean}${/[.!?]$/.test(clean) ? '' : '.'} ${padText}`.replace(/\s+/g, ' ').trim();
+  }
+  return fitDescription(clean, max);
+}
+
 function parseMinutesToIso(str) {
   const m = String(str || '').match(/(\d+)/);
   return `PT${m ? m[1] : '5'}M`;
@@ -87,7 +99,7 @@ function parseMinutesToIso(str) {
 function countWords(md) {
   return String(md || '')
     .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/^:::(?:exercise|solution)?[^\n]*/gim, ' ')
+    .replace(/^:::(?:quickcheck|answer|exercise|solution)?[^\n]*/gim, ' ')
     .replace(/[#>*_`[\]()|—–-]/g, ' ')
     .split(/\s+/)
     .filter((w) => w.length > 0).length;
@@ -147,6 +159,7 @@ const APPS = catalogo.apps;
 const JM = APPS.juegosMentales;
 const ED = catalogo.editorialInfo;
 const IA_CATS = encData.categorias;
+const IA_RUTAS = encData.rutas || [];
 const IA_ARTS = encData.articulos;
 const IA_BY_ID = Object.fromEntries(IA_ARTS.map((a) => [a.id, a]));
 const LEGAL_PAGES = legalData.pages || [];
@@ -239,7 +252,16 @@ function classifyCallout(kind) {
 }
 
 function parseBlocks(lines, opts) {
-  const { copyLabel, lang, toc, usedIds, collectToc } = opts;
+  const {
+    copyLabel,
+    lang,
+    toc,
+    usedIds,
+    collectToc,
+    currentDepth = 'builder',
+    inReferencesSection: initRefSec = false,
+    refCounter = null
+  } = opts;
   const isEn = lang !== 'es';
   const html = [];
   let inCode = false;
@@ -251,7 +273,7 @@ function parseBlocks(lines, opts) {
   let listTag = 'ul';
   let inTable = false;
   let tableRows = [];
-  let inReferencesSection = false;
+  let inReferencesSection = Boolean(initRefSec);
 
   const uniqueId = (raw) => {
     const base = slugify(raw);
@@ -380,7 +402,50 @@ function parseBlocks(lines, opts) {
       continue;
     }
 
-    // 3. Collapsible graduate seminar exercises (:::exercise ... :::solution ... :::)
+    // 3A. Plain-language intuition checks (:::quickcheck ... :::answer ... :::)
+    if (/^:::quickcheck\b/i.test(trimmed)) {
+      flushList();
+      flushTable();
+      const qcTitle = trimmed.replace(/^:::quickcheck\b/i, '').trim()
+        || (isEn ? '1-Minute Intuition Check' : 'Comprobación Rápida');
+      const promptLines = [];
+      const answerLines = [];
+      let inAns = false;
+      let nestedCode = false;
+      i++;
+      while (i < lines.length) {
+        const cur = lines[i];
+        const curT = cur.trim();
+        if (curT.startsWith('```')) nestedCode = !nestedCode;
+        if (!nestedCode && /^:::answer\b/i.test(curT)) {
+          inAns = true;
+          i++;
+          continue;
+        }
+        if (!nestedCode && /^:::\s*$/.test(curT)) {
+          break;
+        }
+        if (inAns) answerLines.push(cur);
+        else promptLines.push(cur);
+        i++;
+      }
+      const promptHtml = parseBlocks(promptLines, { copyLabel, lang, toc, usedIds, collectToc: false, currentDepth });
+      const answerHtml = answerLines.length
+        ? parseBlocks(answerLines, { copyLabel, lang, toc, usedIds, collectToc: false, currentDepth })
+        : '';
+      html.push(
+        `<div class="course-quickcheck">` +
+        `<div class="course-quickcheck-header"><span class="course-quickcheck-label">${isEn ? 'QUICK CHECK · NO MATH' : 'COMPROBACIÓN · SIN MATEMÁTICAS'}</span><h4 class="course-quickcheck-title">${inlineMd(qcTitle)}</h4></div>` +
+        `<div class="course-quickcheck-body">${promptHtml}</div>` +
+        (answerHtml
+          ? `<details class="course-quickcheck-answer"><summary>${isEn ? 'Check Answer' : 'Ver Respuesta'}</summary><div class="course-quickcheck-answer-body">${answerHtml}</div></details>`
+          : '') +
+        `</div>`
+      );
+      continue;
+    }
+
+    // 3B. Collapsible seminar exercises (:::exercise ... :::solution ... :::)
     if (/^:::exercise\b/i.test(trimmed)) {
       flushList();
       flushTable();
@@ -407,9 +472,9 @@ function parseBlocks(lines, opts) {
         else promptLines.push(cur);
         i++;
       }
-      const promptHtml = parseBlocks(promptLines, { copyLabel, lang, toc, usedIds, collectToc: false });
+      const promptHtml = parseBlocks(promptLines, { copyLabel, lang, toc, usedIds, collectToc: false, currentDepth });
       const solutionHtml = solutionLines.length
-        ? parseBlocks(solutionLines, { copyLabel, lang, toc, usedIds, collectToc: false })
+        ? parseBlocks(solutionLines, { copyLabel, lang, toc, usedIds, collectToc: false, currentDepth })
         : '';
       html.push(
         `<div class="ia-exercise">` +
@@ -424,11 +489,18 @@ function parseBlocks(lines, opts) {
     }
 
     // Guard against stray fence lines
-    if (/^:::(?:solution|end)?\s*$/i.test(trimmed)) {
+    if (/^:::(?:solution|answer|quickcheck|exercise|end)?\s*$/i.test(trimmed)) {
       continue;
     }
 
     if (!trimmed) {
+      if (inList && listTag === 'ol' && inReferencesSection) {
+        let nextIdx = i + 1;
+        while (nextIdx < lines.length && !lines[nextIdx].trim()) nextIdx++;
+        if (nextIdx < lines.length && /^\d+\.\s+/.test(lines[nextIdx].trim())) {
+          continue;
+        }
+      }
       flushList();
       flushTable();
       continue;
@@ -453,13 +525,29 @@ function parseBlocks(lines, opts) {
       flushList();
       const lvl = hMatch[1].length;
       const rawText = hMatch[2].trim();
-      if (lvl === 2) {
-        inReferencesSection = /references|referencias|literatura|bibliography/i.test(rawText);
+      if (lvl === 2 && !initRefSec) {
+        inReferencesSection = /references|referencias|literatura|bibliography|bibliograf/i.test(rawText);
       }
       const hid = uniqueId(rawText);
       html.push(`<h${lvl} id="${hid}">${inlineMd(rawText)}</h${lvl}>`);
       if (collectToc && (lvl === 2 || lvl === 3)) {
-        toc.push({ id: hid, text: rawText, level: lvl });
+        const tocText = rawText
+          .replace(/\$\$([^$]+)\$\$/g, '$1')
+          .replace(/\$([^$]+)\$/g, (_, inner) =>
+            inner
+              .replace(/\\(?:text|mathrm|mathbf|mathcal|mathbb)\{([^}]*)\}/g, '$1')
+              .replace(/\\ell_(\d+)/g, 'L$1')
+              .replace(/\\ell\b/g, 'L')
+              .replace(/\^\{\*\}/g, '*')
+              .replace(/\^\*/g, '*')
+              .replace(/[{}\\]/g, '')
+          )
+          .replace(/\*\*([^*]+)\*\*/g, '$1')
+          .replace(/\*([^*]+)\*/g, '$1')
+          .replace(/`([^`]+)`/g, '$1')
+          .replace(/\s+/g, ' ')
+          .trim();
+        toc.push({ id: hid, text: tocText, level: lvl, depth: currentDepth });
       }
       continue;
     }
@@ -486,7 +574,7 @@ function parseBlocks(lines, opts) {
         for (let q = firstIdx + 1; q < quoteLines.length; q++) {
           bodyLines.push(quoteLines[q]);
         }
-        const innerHtml = parseBlocks(bodyLines, { copyLabel, lang, toc, usedIds, collectToc: false });
+        const innerHtml = parseBlocks(bodyLines, { copyLabel, lang, toc, usedIds, collectToc: false, currentDepth });
         html.push(
           `<div class="ia-callout ${calloutCls}">` +
           `<div class="ia-callout-title">${esc(labelText)}</div>` +
@@ -494,7 +582,7 @@ function parseBlocks(lines, opts) {
           `</div>`
         );
       } else if (quoteLines.some((ql) => ql.trim().startsWith('$$'))) {
-        const innerHtml = parseBlocks(quoteLines, { copyLabel, lang, toc, usedIds, collectToc: false });
+        const innerHtml = parseBlocks(quoteLines, { copyLabel, lang, toc, usedIds, collectToc: false, currentDepth });
         html.push(`<blockquote>${innerHtml}</blockquote>`);
       } else {
         html.push(`<blockquote>${quoteLines.map(inlineMd).join('<br>')}</blockquote>`);
@@ -503,7 +591,7 @@ function parseBlocks(lines, opts) {
     }
 
     const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
-    const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+    const olMatch = trimmed.match(/^(\d+)\.\s+(.+)$/);
     if (ulMatch || olMatch) {
       const nextTag = ulMatch ? 'ul' : 'ol';
       if (!inList || listTag !== nextTag) {
@@ -511,9 +599,40 @@ function parseBlocks(lines, opts) {
         inList = true;
         listTag = nextTag;
         const listCls = inReferencesSection ? ' class="ia-references-list"' : '';
-        html.push(`<${listTag}${listCls}>`);
+        const startNum = olMatch ? parseInt(olMatch[1], 10) : 1;
+        const startAttr = nextTag === 'ol' && startNum > 1 ? ` start="${startNum}"` : '';
+        html.push(`<${listTag}${listCls}${startAttr}>`);
       }
-      html.push(`<li>${inlineMd((ulMatch || olMatch)[1])}</li>`);
+      if (nextTag === 'ol' && inReferencesSection && refCounter) {
+        refCounter.count++;
+      }
+      const contLines = [];
+      while (i + 1 < lines.length) {
+        const peekRaw = lines[i + 1];
+        const peekTrim = peekRaw.trim();
+        if (!peekTrim) break;
+        if (
+          /^(?: {2,}|\t)/.test(peekRaw) &&
+          !/^[-*]\s+/.test(peekTrim) &&
+          !/^\d+\.\s+/.test(peekTrim) &&
+          !/^(?:#{1,4}\s+|```|:::|>|\||\$\$)/.test(peekTrim)
+        ) {
+          contLines.push(peekTrim);
+          i++;
+        } else {
+          break;
+        }
+      }
+      const mainText = inlineMd(ulMatch ? ulMatch[1] : olMatch[2]);
+      let itemBody = mainText;
+      if (contLines.length) {
+        const contHtml = inlineMd(contLines.join(' '));
+        itemBody =
+          nextTag === 'ol' && inReferencesSection
+            ? `${mainText}<span class="ia-bib-note">${contHtml}</span>`
+            : `${mainText} ${contHtml}`;
+      }
+      html.push(`<li>${itemBody}</li>`);
       continue;
     }
 
@@ -528,12 +647,182 @@ function parseBlocks(lines, opts) {
   return html.join('\n');
 }
 
-function parseMarkdown(md, copyLabel, lang = 'en') {
+function trimTrailingDividers(arr) {
+  const out = [...arr];
+  while (out.length && (!out[out.length - 1].trim() || /^([-*_])\1{2,}$/.test(out[out.length - 1].trim()))) {
+    out.pop();
+  }
+  return out;
+}
+
+function splitByHeadingLevel(lines, hashes) {
+  const prefixRe = new RegExp(`^${hashes}\\s+`);
+  const lead = [];
+  const groups = [];
+  let current = null;
+  let inCode = false;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('```')) inCode = !inCode;
+    if (!inCode && prefixRe.test(trimmed)) {
+      current = { headingLine: line, bodyLines: [] };
+      groups.push(current);
+    } else if (current) {
+      current.bodyLines.push(line);
+    } else {
+      lead.push(line);
+    }
+  }
+  return { lead, groups };
+}
+
+function parseMarkdown(md, copyLabel, lang = 'en', options = {}) {
   const lines = String(md).replace(/\r\n/g, '\n').split('\n');
   const toc = [];
   const usedIds = new Map();
-  const html = parseBlocks(lines, { copyLabel, lang, toc, usedIds, collectToc: true });
-  return { html, toc };
+  const refCounter = { count: 0 };
+  const isEn = lang !== 'es';
+
+  if (!options.courseLayers) {
+    const html = parseBlocks(lines, { copyLabel, lang, toc, usedIds, collectToc: true, refCounter });
+    return { html, toc, refCount: refCounter.count };
+  }
+
+  const { lead: introLines, groups: h2Groups } = splitByHeadingLevel(lines, '##');
+  const parts = [];
+  let bridgeEmitted = false;
+
+  const cleanIntro = trimTrailingDividers(introLines);
+  if (cleanIntro.length) {
+    const introHtml = parseBlocks(cleanIntro, {
+      copyLabel,
+      lang,
+      toc,
+      usedIds,
+      collectToc: false,
+      currentDepth: 'zero'
+    });
+    parts.push(`<div class="course-lesson-intro">\n${introHtml}\n</div>`);
+  }
+
+  const emitDepthBridge = () => {
+    if (bridgeEmitted) return;
+    bridgeEmitted = true;
+    parts.push(
+      `<div id="course-depth-bridge" class="course-depth-bridge">` +
+      `<div class="course-bridge-kicker">${isEn ? 'LEVEL 02 · ENGINEERING &amp; RESEARCH DEPTH' : 'NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN'}</div>` +
+      `<h3 class="course-bridge-title">${isEn ? 'From Everyday Intuition to Formal Foundations' : 'De la Intuición Cotidiana a los Fundamentos Formales'}</h3>` +
+      `<p class="course-bridge-desc">${isEn
+        ? 'You now have the clear mental model. From here onward, this lesson climbs smoothly into formal history, mathematical derivations, production code, seminar exercises, and annotated research literature.'
+        : 'Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.'}</p>` +
+      `</div>`
+    );
+  };
+
+  for (const grp of h2Groups) {
+    const hTrim = grp.headingLine.trim();
+    const numMatch = hTrim.match(/^##\s+(\d+)\./);
+    const secNum = numMatch ? Number(numMatch[1]) : null;
+    const isBib = secNum === 6 || /references|referencias|literatura|bibliography|bibliograf/i.test(hTrim);
+    const cleanBody = trimTrailingDividers(grp.bodyLines);
+
+    if (secNum === 0) {
+      const innerHtml = parseBlocks([grp.headingLine, ...cleanBody], {
+        copyLabel,
+        lang,
+        toc,
+        usedIds,
+        collectToc: true,
+        currentDepth: 'zero'
+      });
+      parts.push(
+        `<section class="course-layer course-layer-zero" data-depth="zero">\n` +
+        `<span class="course-tier-badge tier-zero">${isEn ? 'LEVEL 01 · FROM ZERO (NO MATH)' : 'NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)'}</span>\n` +
+        `${innerHtml}\n</section>`
+      );
+      continue;
+    }
+
+    if (!bridgeEmitted) {
+      emitDepthBridge();
+    }
+
+    if (isBib) {
+      const headHtml = parseBlocks([grp.headingLine], {
+        copyLabel,
+        lang,
+        toc,
+        usedIds,
+        collectToc: true,
+        currentDepth: 'research',
+        inReferencesSection: true,
+        refCounter
+      });
+      const { lead: bibLead, groups: bibSubgroups } = splitByHeadingLevel(cleanBody, '###');
+      const bibInner = [headHtml];
+      if (bibLead.some((l) => l.trim())) {
+        bibInner.push(
+          parseBlocks(bibLead, {
+            copyLabel,
+            lang,
+            toc,
+            usedIds,
+            collectToc: false,
+            currentDepth: 'research',
+            inReferencesSection: true,
+            refCounter
+          })
+        );
+      }
+      if (bibSubgroups.length) {
+        for (const sub of bibSubgroups) {
+          const subHtml = parseBlocks([sub.headingLine, ...trimTrailingDividers(sub.bodyLines)], {
+            copyLabel,
+            lang,
+            toc,
+            usedIds,
+            collectToc: true,
+            currentDepth: 'research',
+            inReferencesSection: true,
+            refCounter
+          });
+          bibInner.push(`<div class="ia-bib-group">\n${subHtml}\n</div>`);
+        }
+      }
+      parts.push(
+        `<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">\n` +
+        `<span class="course-tier-badge tier-research">${isEn ? 'RESEARCH PRO · PRIMARY LITERATURE &amp; BIBLIOGRAPHY' : 'INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA'}</span>\n` +
+        `${bibInner.join('\n')}\n</section>`
+      );
+      continue;
+    }
+
+    const isResearch = secNum === 2 || secNum === 5;
+    const depth = isResearch ? 'research' : 'builder';
+    const layerCls = isResearch ? 'course-layer course-layer-research' : 'course-layer course-layer-builder';
+    let badgeHtml = '';
+    if (secNum === 1) {
+      badgeHtml = `<span class="course-tier-badge tier-builder">${isEn ? 'BUILDER · CONTEXT &amp; FORMULATION' : 'PRÁCTICO · CONTEXTO Y FORMULACIÓN'}</span>\n`;
+    } else if (secNum === 2) {
+      badgeHtml = `<span class="course-tier-badge tier-research">${isEn ? 'RESEARCH PRO · FORMAL MATH &amp; COMPLEXITY' : 'INVESTIGACIÓN PRO · MATEMÁTICA FORMAL'}</span>\n`;
+    } else if (secNum === 3) {
+      badgeHtml = `<span class="course-tier-badge tier-builder">${isEn ? 'BUILDER · SYSTEMS &amp; PRODUCTION CODE' : 'PRÁCTICO · SISTEMAS Y CÓDIGO'}</span>\n`;
+    } else if (secNum === 5) {
+      badgeHtml = `<span class="course-tier-badge tier-research">${isEn ? 'RESEARCH PRO · SEMINAR PROBLEMS' : 'INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO'}</span>\n`;
+    }
+
+    const innerHtml = parseBlocks([grp.headingLine, ...cleanBody], {
+      copyLabel,
+      lang,
+      toc,
+      usedIds,
+      collectToc: true,
+      currentDepth: depth
+    });
+    parts.push(`<section class="${layerCls}" data-depth="${depth}">\n${badgeHtml}${innerHtml}\n</section>`);
+  }
+
+  return { html: parts.join('\n'), toc, refCount: refCounter.count };
 }
 
 function orgJsonLd() {
@@ -583,7 +872,7 @@ function navLinks(lang, activeNav) {
       { id: 'gym', href: '/mental-gym/', label: 'MENTAL GYM', pill: 'FREE', cls: 'nav-pill-games' },
       { id: 'android', href: '/games/ruichis-lab-mental-games.html', label: 'ANDROID' },
       { id: 'software', href: '/software/', label: 'SOFTWARE' },
-      { id: 'encyclopedia', href: '/encyclopedia/', label: 'ENCYCLOPEDIA' },
+      { id: 'courses', href: '/courses/', label: 'COURSES', badge: String(IA_ARTS.length) },
       { id: 'about', href: '/about/', label: 'STUDIO' },
       { id: 'contact', href: '/contact/', label: 'CONTACT' }
     ].map((item) => {
@@ -602,7 +891,7 @@ function navLinks(lang, activeNav) {
     { id: 'gym', href: '/gimnasio-mental/', label: 'GIMNASIO', pill: 'GRATIS', cls: 'nav-pill-games' },
     { id: 'android', href: '/juegos/ruichis-lab-juegos-mentales.html', label: 'ANDROID' },
     { id: 'software', href: '/es/software/', label: 'SOFTWARE' },
-    { id: 'encyclopedia', href: '/enciclopedia/', label: 'ENCICLOPEDIA' },
+    { id: 'courses', href: '/cursos/', label: 'CURSOS', badge: String(IA_ARTS.length) },
     { id: 'about', href: '/estudio/', label: 'ESTUDIO' },
     { id: 'contact', href: '/contacto/', label: 'CONTACTO' }
   ].map((item) => {
@@ -646,7 +935,7 @@ function renderShell(opts) {
   const esUrl = `${SITE}${esPath}`;
   const canonicalUrl = `${SITE}${canonicalPath || (isEn ? enPath : esPath)}`;
   const rssHref = isEn ? '/feed.xml' : '/es/feed.xml';
-  const rssTitle = isEn ? 'Ruichis Lab — Books, Puzzles & AI Guides' : 'Ruichis Lab — Libros, Retos y Guías IA';
+  const rssTitle = isEn ? 'Ruichis Lab — Books, Puzzles & Free AI Courses' : 'Ruichis Lab — Libros, Retos y Cursos Gratis de IA';
 
   if (registerSitemap) {
     sitemapEntries.push({
@@ -789,7 +1078,7 @@ ${ld}
           <p><a href="${isEn ? '/guides/how-to-play-sudoku.html' : '/guias/como-jugar-sudoku.html'}">${ic('book', 'rl-icon-xs')} ${isEn ? 'How to Play Sudoku Guide' : 'Guía: Cómo Jugar Sudoku'}</a></p>
           <p><a href="${isEn ? '/guides/offline-brain-training-games.html' : '/guias/juegos-mentales-sin-internet.html'}">${ic('wifi-off', 'rl-icon-xs')} ${isEn ? 'Offline Brain Games Guide' : 'Juegos Mentales sin Internet'}</a></p>
           <p><a href="${isEn ? '/games/ruichis-lab-mental-games.html' : '/juegos/ruichis-lab-juegos-mentales.html'}">${ic('android', 'rl-icon-xs')} ${isEn ? 'Mental Games Android App' : 'App Android: Juegos mentales'}</a></p>
-          <p><a href="${isEn ? '/encyclopedia/' : '/enciclopedia/'}">${ic('brain', 'rl-icon-xs')} ${isEn ? 'AI Encyclopedia (30 Guides)' : 'Enciclopedia IA (30 Monografías)'}</a></p>
+          <p><a href="${isEn ? '/courses/' : '/cursos/'}">${ic('graduation-cap', 'rl-icon-xs')} ${isEn ? 'Free AI Courses (30 Lessons)' : 'Cursos Gratis de IA (30 Lecciones)'}</a></p>
           <p><a href="${isEn ? '/software/' : '/es/software/'}">${ic('shield-lock', 'rl-icon-xs')} ${isEn ? 'Software & Privacy' : 'Software y Privacidad'}</a></p>
         </div>
 
@@ -962,7 +1251,8 @@ function buildHome(lang) {
           '#gimnasio-mental': '/mental-gym/',
           '#sudoku': '/games/free-online-sudoku.html',
           '#sopa': '/games/free-word-search.html',
-          '#enciclopedia-ia': '/encyclopedia/',
+          '#enciclopedia-ia': '/courses/',
+          '#cursos-ia': '/courses/',
           '#contacto': '/contact/',
           '#ruichis-lock': '/software/ruichis-lock.html',
           '#filosofia': '/about/',
@@ -990,7 +1280,8 @@ function buildHome(lang) {
           '#gimnasio-mental': '/gimnasio-mental/',
           '#sudoku': '/juegos/sudoku-online-gratis.html',
           '#sopa': '/juegos/sopas-de-letras-gratis.html',
-          '#enciclopedia-ia': '/enciclopedia/',
+          '#enciclopedia-ia': '/cursos/',
+          '#cursos-ia': '/cursos/',
           '#contacto': '/contacto/',
           '#ruichis-lock': '/es/software/ruichis-lock.html',
           '#filosofia': '/estudio/',
@@ -1032,7 +1323,7 @@ function buildHome(lang) {
                 <span class="hero-proof-item">${ic('book', 'rl-icon-xs')} ${isEn ? '5 Amazon Books' : '5 Libros en Amazon'}</span>
                 <span class="hero-proof-item">${ic('wifi-off', 'rl-icon-xs')} ${isEn ? '6 MB Offline Android App' : 'App Android 6 MB Offline'}</span>
                 <span class="hero-proof-item">${ic('shield-lock', 'rl-icon-xs')} ${isEn ? 'Zero Ads & Tracking' : 'Cero Anuncios'}</span>
-                <span class="hero-proof-item">${ic('brain', 'rl-icon-xs')} ${isEn ? '30 AI Guides' : '30 Monografías IA'}</span>
+                <span class="hero-proof-item">${ic('graduation-cap', 'rl-icon-xs')} ${isEn ? '30 Free AI Courses' : '30 Cursos Gratis IA'}</span>
               </div>
             </div>
 
@@ -1087,8 +1378,8 @@ function buildHome(lang) {
                   <span class="ritual-check-left"><span class="ritual-status-dot"></span>${isEn ? 'Full 9x9 Daily Sudoku' : 'Sudoku 9x9 Reto del Día'}</span>
                   <span class="ritual-status-meta" id="ritual-meta-sudoku">${isEn ? 'PLAY 9x9' : 'JUGAR 9x9'}</span>
                 </a>
-                <a href="${isEn ? '/encyclopedia/' : '/enciclopedia/'}" class="ritual-check-row" id="ritual-row-ia">
-                  <span class="ritual-check-left"><span class="ritual-status-dot"></span>${isEn ? 'AI Encyclopedia Progress' : 'Progreso Enciclopedia IA'}</span>
+                <a href="${isEn ? '/courses/' : '/cursos/'}" class="ritual-check-row" id="ritual-row-ia">
+                  <span class="ritual-check-left"><span class="ritual-status-dot"></span>${isEn ? 'AI Courses Progress' : 'Progreso Cursos IA'}</span>
                   <span class="ritual-status-meta" id="ritual-meta-ia">0 / 30</span>
                 </a>
               </div>
@@ -1192,23 +1483,23 @@ function buildHome(lang) {
 
       <section id="ecosistema-digital" class="editorial-section" style="border-bottom:none;">
         <div class="container">
-          ${renderSectionMarker('04', isEn ? 'DAILY READ & SOFTWARE LAB' : 'LECTURA DIARIA Y SOFTWARE')}
+          ${renderSectionMarker('04', isEn ? 'FREE AI COURSES & SOFTWARE' : 'CURSOS GRATIS IA Y SOFTWARE')}
           <div id="daily-ia-spotlight" class="daily-read-card reveal-on-scroll">
             <div>
-              <span class="section-kicker">${isEn ? "TODAY'S 6-MINUTE AI READ" : 'LECTURA IA RECOMENDADA DE HOY'}</span>
-              <div id="daily-ia-meta" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-bottom:0.45rem;">${esc(isEn ? IA_ARTS[0].categoriaLabelEn + ' - ' + IA_ARTS[0].tiempoLecturaEn : IA_ARTS[0].categoriaLabel + ' - ' + IA_ARTS[0].tiempoLectura)}</div>
+              <span class="section-kicker">${isEn ? "TODAY'S FEATURED LESSON · ZERO TO RESEARCH" : 'LECCIÓN DESTACADA DE HOY · DE CERO A INVESTIGACIÓN'}</span>
+              <div id="daily-ia-meta" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);margin-bottom:0.45rem;">${esc(isEn ? 'Lesson 01 - ' + IA_ARTS[0].categoriaLabelEn + ' - ' + IA_ARTS[0].tiempoLecturaEn : 'Lección 01 - ' + IA_ARTS[0].categoriaLabel + ' - ' + IA_ARTS[0].tiempoLectura)}</div>
               <h2 id="daily-ia-title" style="font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:0.65rem;">${esc(isEn ? IA_ARTS[0].tituloEn : IA_ARTS[0].titulo)}</h2>
               <p id="daily-ia-desc" style="color:var(--text-secondary);line-height:1.68;max-width:none;margin-bottom:1.25rem;">${esc(isEn ? IA_ARTS[0].resumenEn : IA_ARTS[0].resumen)}</p>
               <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
-                <a id="daily-ia-cta" href="${isEn ? '/encyclopedia/' + IA_ARTS[0].enId + '.html' : '/enciclopedia/' + IA_ARTS[0].id + '.html'}" class="btn-editorial primary">${ic('brain', 'rl-icon-sm')} ${isEn ? 'Read Today\'s Guide' : 'Leer Guía de Hoy'}</a>
+                <a id="daily-ia-cta" href="${isEn ? '/courses/' + IA_ARTS[0].enId + '.html' : '/cursos/' + IA_ARTS[0].id + '.html'}" class="btn-editorial primary">${ic('graduation-cap', 'rl-icon-sm')} ${isEn ? 'Start from Zero — Free' : 'Empezar Desde Cero — Gratis'}</a>
                 <a id="daily-ia-resume" href="#" class="btn-editorial outline" hidden></a>
-                <a href="${isEn ? '/encyclopedia/' : '/enciclopedia/'}" class="topbar-link" style="text-decoration:none;">${isEn ? 'Browse all 30 guides' : 'Ver las 30 monografías'} ${ic('arrow-right', 'rl-icon-xs')}</a>
+                <a href="${isEn ? '/courses/' : '/cursos/'}" class="topbar-link" style="text-decoration:none;">${isEn ? 'Explore all 30 free lessons' : 'Ver las 30 lecciones gratis'} ${ic('arrow-right', 'rl-icon-xs')}</a>
               </div>
             </div>
             <div>
-              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--primary-color);font-weight:700;margin-bottom:0.55rem;letter-spacing:0.08em;">${isEn ? 'YOUR READING PROGRESS' : 'TU PROGRESO DE LECTURA'}</div>
+              <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--primary-color);font-weight:700;margin-bottom:0.55rem;letter-spacing:0.08em;">${isEn ? 'YOUR ACADEMY PROGRESS' : 'TU PROGRESO EN LOS CURSOS'}</div>
               <div class="ia-progress-track" style="height:9px;margin-bottom:0.65rem;"><div id="home-ia-progress-fill" class="ia-progress-fill"></div></div>
-              <div id="home-ia-progress-text" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-secondary);">0 / 30 ${isEn ? 'guides read' : 'monografías leídas'}</div>
+              <div id="home-ia-progress-text" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-secondary);">0 / 30 ${isEn ? 'lessons completed' : 'lecciones completadas'}</div>
             </div>
           </div>
 
@@ -1247,7 +1538,7 @@ function buildHome(lang) {
         '@type': 'SearchAction',
         target: {
           '@type': 'EntryPoint',
-          urlTemplate: `${SITE}/${isEn ? 'encyclopedia' : 'enciclopedia'}/?q={search_term_string}`
+          urlTemplate: `${SITE}/${isEn ? 'courses' : 'cursos'}/?q={search_term_string}`
         },
         'query-input': 'required name=search_term_string'
       }
@@ -1274,8 +1565,8 @@ function buildHome(lang) {
         ? 'Ruichis Lab | Sudoku Book, Free Puzzles & Offline App'
         : 'Ruichis Lab | Libros, Sudoku Gratis y App Juegos mentales',
       description: isEn
-        ? 'Explore The Big Book of Sudoku (320 puzzles), Asymmetric Productivity, ad-free web games, the 6 MB offline Android app, and 30 bilingual AI guides.'
-        : 'Descubre The Big Book of Sudoku, Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales (6 MB offline) y 30 guías IA.',
+        ? 'Explore The Big Book of Sudoku (320 puzzles), Asymmetric Productivity, ad-free web games, the 6 MB offline Android app, and 30 free AI courses.'
+        : 'Descubre The Big Book of Sudoku, Productividad Asimétrica, juegos web gratis sin anuncios, app Android Juegos mentales y 30 cursos gratis de IA.',
       ogImage: isEn ? OG_EN : OG_ES,
       ogImageAlt: isEn ? 'Ruichis Lab — Books, Puzzles & Offline Apps' : 'Ruichis Lab — Libros, Juegos y Apps Offline',
       preloadImage: firstBook.portada,
@@ -2521,142 +2812,283 @@ function buildSoftware(lang) {
 }
 
 // ============================================================================
-// 6. AI ENCYCLOPEDIA INDEX + 60 MONOGRAPHS (30 EN + 30 ES)
+// 6. FREE AI COURSES ACADEMY HUB (/courses/ & /cursos/) + 60 LESSONS
 // ============================================================================
-function buildEncyclopedia(lang) {
+function buildCourses(lang) {
   const isEn = lang === 'en';
-  const basePath = isEn ? '/encyclopedia/' : '/enciclopedia/';
+  const basePath = isEn ? '/courses/' : '/cursos/';
+  const academyName = isEn
+    ? 'Free AI Courses: From Zero to Research'
+    : 'Cursos Gratis de IA: De Cero a Investigación';
   const bcIdx = [
     { name: isEn ? 'Home' : 'Inicio', url: isEn ? '/' : '/es/' },
-    { name: isEn ? 'AI Encyclopedia' : 'Enciclopedia IA', url: basePath }
+    { name: isEn ? 'Free AI Courses' : 'Cursos Gratis de IA', url: basePath }
   ];
 
-  const catPillsHtml = IA_CATS.map((c, idx) =>
-    `<button type="button" class="filter-pill${idx === 0 ? ' active' : ''}" data-ia-cat="${c.id}">${ic(c.icon, 'rl-icon-xs')} ${esc(isEn ? c.nombreEn : c.nombre)}</button>`
-  ).join('\n            ');
+  const firstLesson = IA_ARTS[0];
+  const firstSlug = isEn ? firstLesson.enId : firstLesson.id;
 
-  const levels = isEn
-    ? [{ v: 'todos', l: 'All Levels' }, { v: 'Essential', l: 'Essential' }, { v: 'Intermediate', l: 'Intermediate' }, { v: 'Advanced', l: 'Advanced' }]
-    : [{ v: 'todos', l: 'Todos los niveles' }, { v: 'Esencial', l: 'Esencial' }, { v: 'Intermedio', l: 'Intermedio' }, { v: 'Avanzado', l: 'Avanzado' }];
+  const pathCardsHtml = IA_RUTAS.map((ruta) => {
+    const levelText = isEn ? ruta.badgeEn : ruta.badge;
+    const shortTitle = isEn ? ruta.shortTitleEn : ruta.shortTitle;
+    const outcome = isEn ? ruta.outcomeEn : ruta.outcome;
+    return `
+            <button type="button" class="academy-path-card" data-course-path="${ruta.id}" data-path-id="${ruta.id}" aria-pressed="false">
+              <div class="academy-path-top">
+                <span class="academy-path-num">${isEn ? 'PATH' : 'RUTA'} ${ruta.num}</span>
+                <span class="academy-path-level">${esc(levelText)}</span>
+              </div>
+              <span class="academy-path-title">${esc(shortTitle)}</span>
+              <span class="academy-path-outcome">${esc(outcome)}</span>
+              <div class="academy-path-progress-row">
+                <div class="academy-path-bar"><span class="academy-path-bar-fill"></span></div>
+                <span class="academy-path-count">0 / ${ruta.lessons.length}</span>
+              </div>
+            </button>`;
+  }).join('\n');
 
-  const cardsHtml = IA_ARTS.map((art) => {
+  const stageFilters = isEn
+    ? [
+        { v: 'todos', l: 'All Levels (30)' },
+        { v: 'zero', l: 'From Zero' },
+        { v: 'builder', l: 'Builder' },
+        { v: 'research', l: 'Research Pro' }
+      ]
+    : [
+        { v: 'todos', l: 'Todos los Niveles (30)' },
+        { v: 'zero', l: 'Desde Cero' },
+        { v: 'builder', l: 'Práctico' },
+        { v: 'research', l: 'Investigación' }
+      ];
+
+  const renderLessonCard = (art) => {
     const slug = isEn ? art.enId : art.id;
     const title = isEn ? art.tituloEn : art.titulo;
     const catLabel = isEn ? art.categoriaLabelEn : art.categoriaLabel;
     const trackLabel = isEn ? (art.trackEn || art.track) : (art.trackEs || art.track);
-    const mathDepth = isEn ? (art.mathDepthEn || art.mathDepth) : (art.mathDepthEs || art.mathDepth);
-    const level = isEn ? art.nivelEn : art.nivel;
+    const stageLabel = isEn ? art.stageLabelEn : art.stageLabelEs;
     const time = isEn ? art.tiempoLecturaEn : art.tiempoLectura;
     const summary = isEn ? art.resumenEn : art.resumen;
     const tags = isEn ? art.tagsEn : art.tags;
-    const search = [art.courseCode || '', trackLabel || '', mathDepth || '', title, summary, catLabel, ...tags].join(' ').toLowerCase();
+    const numStr = pad2(art.lessonNum);
+    const search = [
+      `lesson ${numStr}`,
+      `leccion ${numStr}`,
+      art.courseCode || '',
+      trackLabel || '',
+      stageLabel || '',
+      title,
+      summary,
+      catLabel,
+      ...tags
+    ].join(' ').toLowerCase();
 
     return `
-          <a href="${basePath}${slug}.html" class="ia-article-card" data-article-id="${slug}" data-canonical-id="${art.id}" data-cat="${art.categoria}" data-level="${level}" data-search="${esc(search)}">
-            <div class="ia-card-top">
-              <span class="ia-card-icon-box">${ic(art.icon, 'rl-icon-md')}</span>
-              <div class="ia-card-meta-pills">
-                ${art.courseCode ? `<span class="ia-course-code">${esc(art.courseCode)}</span>` : ''}
-                <span class="ia-level-badge level-${art.nivel.toLowerCase()}">${esc(level)}</span>
-                <span class="ia-time-badge">${ic('clock', 'rl-icon-xs')} ${esc(time)}</span>
+              <a href="${basePath}${slug}.html" class="course-lesson-card ia-article-card" data-article-id="${slug}" data-canonical-id="${art.id}" data-path-id="${art.pathId}" data-course-path="${art.pathId}" data-lesson-num="${art.lessonNum}" data-stage="${art.stage}" data-cat="${art.categoria}" data-level="${art.stage}" data-search="${esc(search)}">
+                <div class="course-card-top">
+                  <div class="course-card-top-left">
+                    <span class="course-num-badge">${numStr}</span>
+                    <span class="stage-pill stage-${art.stage}">${esc(stageLabel)}</span>
+                    <span class="course-done-badge" aria-hidden="true">${ic('check', 'rl-icon-xs')} ${isEn ? 'Done' : 'Lista'}</span>
+                  </div>
+                  <span class="course-time-badge">${ic('clock', 'rl-icon-xs')} ${esc(time)}</span>
+                </div>
+                <h3 class="course-card-title">${esc(title)}</h3>
+                <p class="course-zero-hook">${esc(summary)}</p>
+                <div class="ia-card-tags">${tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+                <div class="course-card-footer">
+                  <span class="ia-course-code">${esc(art.courseCode)}</span>
+                  <span class="ia-card-cta">${isEn ? 'Open lesson' : 'Abrir lección'} ${ic('arrow-right', 'rl-icon-xs')}</span>
+                </div>
+              </a>`;
+  };
+
+  const pathGroupsHtml = IA_RUTAS.map((ruta) => {
+    const groupLessons = IA_ARTS.filter((a) => a.pathId === ruta.id);
+    const groupTitle = isEn ? ruta.tituloEn : ruta.titulo;
+    const groupOutcome = isEn ? ruta.outcomeEn : ruta.outcome;
+    const groupBadge = isEn ? ruta.badgeEn : ruta.badge;
+    const firstNum = groupLessons.length ? pad2(groupLessons[0].lessonNum) : '01';
+    const lastNum = groupLessons.length ? pad2(groupLessons[groupLessons.length - 1].lessonNum) : '06';
+    return `
+          <section class="academy-path-group" data-path-group="${ruta.id}" id="path-${ruta.id}">
+            <div class="academy-path-group-header">
+              <div class="academy-path-group-title-wrap">
+                <span class="academy-group-kicker">${esc(groupBadge)}</span>
+                <h2 class="academy-group-title">${esc(groupTitle)}</h2>
+                <p class="academy-group-desc">${esc(groupOutcome)}</p>
               </div>
+              <span class="academy-group-meta">${isEn ? `Lessons ${firstNum}–${lastNum}` : `Lecciones ${firstNum}–${lastNum}`}</span>
             </div>
-            <div class="ia-card-cat">${esc(trackLabel || catLabel)}</div>
-            <h3 class="ia-card-title">${esc(title)}</h3>
-            <p class="ia-card-desc">${esc(summary)}</p>
-            <div class="ia-card-tags">${tags.slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-            <div class="ia-card-cta">${isEn ? 'Read monograph' : 'Leer monografía'} ${ic('arrow-right', 'rl-icon-xs')}</div>
-          </a>`;
+            <div class="academy-lessons-grid">
+              ${groupLessons.map(renderLessonCard).join('\n')}
+            </div>
+          </section>`;
   }).join('\n');
 
   const idxBody = `
     ${renderBreadcrumbHtml(bcIdx)}
-    <section class="editorial-section ia-encyclopedia-section" style="padding-top:2rem;border-bottom:none;">
-      <div class="container">
-        <header class="ia-hero-header">
-          <div class="ia-hero-kicker">${isEn ? 'GRADUATE TECHNICAL LIBRARY - RUICHIS LAB' : 'BIBLIOTECA TÉCNICA DE POSGRADO - RUICHIS LAB'}</div>
-          <h1 class="ia-hero-title">${isEn ? 'Universal AI Encyclopedia' : 'Enciclopedia Universal de Inteligencia Artificial'}</h1>
-          <p class="ia-hero-subtitle">${isEn
-            ? 'Thirty graduate-caliber monographs with formal LaTeX derivations, production PyTorch implementations, seminar exercises, and peer-reviewed references across ML, Transformers, Systems, Multimodal AI, and Safety.'
-            : 'Treinta monografías de nivel posgrado con derivaciones formales en LaTeX, código PyTorch de producción, ejercicios de seminario y literatura revisada por pares sobre ML, Transformers, Sistemas, IA Multimodal y Seguridad.'}</p>
-          <div class="ia-hero-stats">
-            <div class="ia-stat-pill"><strong>30</strong> ${isEn ? 'Monographs' : 'Monografías'}</div>
-            <div class="ia-stat-pill"><strong>5</strong> ${isEn ? 'Academic Tracks' : 'Rutas Académicas'}</div>
-            <div class="ia-stat-pill"><strong>LaTeX</strong> ${isEn ? 'Formal Math' : 'Matemática Formal'}</div>
-            <div class="ia-stat-pill"><strong>EN / ES</strong> ${isEn ? 'Bilingual' : 'Bilingüe'}</div>
-          </div>
-        </header>
-
-        <div class="ia-curriculum-bar">
-          <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--primary-color);font-weight:700;letter-spacing:0.08em;">${isEn ? 'YOUR PROGRESS' : 'TU PROGRESO'}</div>
-          <div class="ia-progress-track"><div id="ia-curriculum-fill" class="ia-progress-fill"></div></div>
-          <div id="ia-curriculum-text" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">0 / 30</div>
-        </div>
-
-        <div class="ia-controls-panel">
-          <div class="ia-search-row">
-            <div class="ia-search-input-wrap">
-              <span class="ia-search-icon" aria-hidden="true">${ic('search', 'rl-icon-xs')}</span>
-              <input type="search" id="ia-search" class="ia-search-input" placeholder="${isEn ? 'Search concept or course (RL-224N, Transformer, LoRA, RAG)...' : 'Buscar concepto o curso (RL-224N, Transformer, LoRA, RAG)...'}" autocomplete="off" aria-label="${isEn ? 'Search AI Encyclopedia' : 'Buscar en la Enciclopedia IA'}">
+    <section id="academy-hub" class="academy-hub-wrapper">
+      <header class="academy-hero">
+        <div class="container">
+          <div class="academy-hero-grid">
+            <div class="academy-hero-copy">
+              <div class="academy-kicker">${ic('graduation-cap', 'rl-icon-xs')} ${isEn ? 'FREE AI ACADEMY · ZERO TO RESEARCH · RUICHIS LAB' : 'ACADEMIA GRATIS DE IA · DE CERO A INVESTIGACIÓN · RUICHIS LAB'}</div>
+              <h1 class="academy-headline">${isEn ? 'Free AI Courses: <span class="accent">From Zero to Research</span>' : 'Cursos Gratis de IA: <span class="accent">De Cero a Investigación</span>'}</h1>
+              <p class="academy-lead">${isEn
+                ? 'Every single lesson starts with zero math and everyday analogies, then climbs smoothly into formal derivations, PyTorch implementations, interactive exercises, and deep annotated bibliographies.'
+                : 'Cada lección empieza sin matemáticas y con analogías cotidianas, y asciende paso a paso hacia derivaciones formales, código PyTorch, ejercicios interactivos y bibliografía profunda anotada.'}</p>
+              <div class="academy-hero-actions">
+                <a id="academy-primary-cta" href="${basePath}${firstSlug}.html" class="btn-editorial primary">${ic('play', 'rl-icon-sm')} <span class="cta-label" data-cta-label>${isEn ? 'Start Free — Lesson 01' : 'Empezar Gratis — Lección 01'}</span></a>
+                <a href="#academy-paths" class="btn-editorial outline">${ic('compass', 'rl-icon-sm')} ${isEn ? 'Explore 5 Guided Paths' : 'Ver las 5 Rutas'}</a>
+              </div>
+              <div class="academy-proof-badges">
+                <span class="academy-proof-item">${isEn ? '100% Free · Zero Signup' : '100% Gratis · Sin Registro'}</span>
+                <span class="academy-proof-item">${isEn ? '5 Paths · 30 Lessons' : '5 Rutas · 30 Lecciones'}</span>
+                <span class="academy-proof-item">${isEn ? 'Zero-Math to Research Switch' : 'Selector Cero a Investigación'}</span>
+                <span class="academy-proof-item">${isEn ? 'Bilingual EN / ES' : 'Bilingüe ES / EN'}</span>
+              </div>
             </div>
-            <div class="ia-quick-actions">
-              <button type="button" class="btn-puzzle-tool" id="btn-ia-random">${ic('shuffle', 'rl-icon-xs')} ${isEn ? 'Random' : 'Aleatorio'}</button>
-              <button type="button" class="btn-puzzle-tool" id="btn-ia-bookmarks" aria-pressed="false">${ic('bookmark', 'rl-icon-xs')} ${isEn ? 'Saved' : 'Guardados'} (<span id="ia-bookmarks-count">0</span>)</button>
-            </div>
-          </div>
-          <div class="ia-filter-row" id="ia-category-pills" role="tablist">
-            ${catPillsHtml}
-          </div>
-          <div class="ia-meta-bar">
-            <div class="ia-level-filters" role="group">
-              ${levels.map((lv, idx) => `<button type="button" class="ia-level-btn${idx === 0 ? ' active' : ''}" data-ia-level="${lv.v}">${lv.l}</button>`).join('\n              ')}
-            </div>
-            <div class="ia-results-count" id="ia-results-count">${isEn ? 'Showing 30 of 30 monographs' : 'Mostrando 30 de 30 monografías'}</div>
-          </div>
-        </div>
 
-        <div class="ia-articles-grid" id="ia-articles-grid">
-          ${cardsHtml}
+            <aside id="academy-progress-card" class="academy-progress-card" aria-label="${isEn ? 'Your learning progress' : 'Tu progreso de aprendizaje'}">
+              <div class="academy-progress-header">
+                <span class="academy-progress-label">${isEn ? 'YOUR PROGRESS' : 'TU PROGRESO'}</span>
+                <span id="academy-rank-pill" class="academy-rank-pill">${isEn ? 'Explorer' : 'Explorador'}</span>
+              </div>
+              <div class="academy-ring-row">
+                <div class="academy-ring-wrap">
+                  <svg class="academy-ring-svg" viewBox="0 0 120 120" width="108" height="108" aria-hidden="true">
+                    <circle class="academy-ring-track" cx="60" cy="60" r="52"></circle>
+                    <circle id="academy-ring-fill" class="academy-ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"></circle>
+                  </svg>
+                  <div class="academy-ring-center">
+                    <span id="academy-pct-text" class="academy-pct-text">0%</span>
+                  </div>
+                </div>
+                <div class="academy-progress-stats">
+                  <div id="academy-done-count" class="academy-done-count">0 / 30</div>
+                  <p class="academy-progress-caption">${isEn
+                    ? 'Progress syncs privately in your browser across English and Spanish lessons.'
+                    : 'Tu progreso se guarda en tu navegador y se sincroniza entre español e inglés.'}</p>
+                </div>
+              </div>
+              <div class="academy-progress-footer">
+                <div class="ia-progress-track" style="width:100%;height:6px;"><div id="ia-curriculum-fill" class="ia-progress-fill"></div></div>
+                <div id="ia-curriculum-text" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);">0 / 30 ${isEn ? 'lessons completed' : 'lecciones completadas'}</div>
+              </div>
+            </aside>
+          </div>
         </div>
-        <div id="ia-empty-state" class="ia-empty-state" hidden>
-          <h3>${isEn ? 'No monographs match your filters' : 'No se encontraron monografías con ese criterio'}</h3>
-          <button type="button" class="btn-editorial outline" id="btn-ia-reset-filters" style="margin-top:0.85rem;">${isEn ? 'Show all 30 monographs' : 'Mostrar las 30 monografías'}</button>
+      </header>
+
+      <section id="academy-paths" class="editorial-section academy-paths-section" style="border-bottom:none;">
+        <div class="container">
+          <div class="academy-paths-header">
+            <div>
+              <span class="section-kicker" style="margin-bottom:0.25rem;">${isEn ? 'GUIDED SYLLABUS · STEP BY STEP' : 'PLAN DE ESTUDIOS GUIADO · PASO A PASO'}</span>
+              <h2 class="academy-paths-title">${isEn ? '5 Learning Paths from Zero to Research' : '5 Rutas Guiadas de Cero a Investigación'}</h2>
+            </div>
+            <button type="button" class="filter-pill active" data-course-path="all" aria-pressed="true">${ic('layers', 'rl-icon-xs')} ${isEn ? 'All 5 Paths (30)' : 'Todas las Rutas (30)'}</button>
+          </div>
+
+          <div class="academy-paths-grid">
+            ${pathCardsHtml}
+          </div>
+
+          <div class="ia-controls-panel" style="margin-top:1.75rem;">
+            <div class="ia-search-row">
+              <div class="ia-search-input-wrap">
+                <span class="ia-search-icon" aria-hidden="true">${ic('search', 'rl-icon-xs')}</span>
+                <input type="search" id="ia-search" class="ia-search-input" placeholder="${isEn ? 'Search topic, code, or skill (RL-301, Transformer, Prompt, LoRA, RAG)...' : 'Buscar tema, código o habilidad (RL-301, Transformer, Prompt, LoRA, RAG)...'}" autocomplete="off" aria-label="${isEn ? 'Search Free AI Courses' : 'Buscar en los Cursos Gratis de IA'}">
+              </div>
+              <div class="ia-quick-actions">
+                <button type="button" class="btn-puzzle-tool" id="btn-ia-random">${ic('shuffle', 'rl-icon-xs')} ${isEn ? 'Random' : 'Aleatorio'}</button>
+                <button type="button" class="btn-puzzle-tool" id="btn-ia-bookmarks" aria-pressed="false">${ic('bookmark', 'rl-icon-xs')} ${isEn ? 'Saved' : 'Guardados'} (<span id="ia-bookmarks-count">0</span>)</button>
+                <button type="button" class="btn-puzzle-tool" id="btn-ia-completed" aria-pressed="false">${ic('check-circle', 'rl-icon-xs')} ${isEn ? 'Completed' : 'Completadas'} (<span id="ia-completed-count">0</span>)</button>
+              </div>
+            </div>
+            <div class="ia-meta-bar">
+              <div class="ia-level-filters" role="group" aria-label="${isEn ? 'Filter by learning stage' : 'Filtrar por nivel'}">
+                ${stageFilters.map((st, idx) => `<button type="button" class="ia-level-btn${idx === 0 ? ' active' : ''}" data-course-stage="${st.v}" data-ia-level="${st.v}">${st.l}</button>`).join('\n                ')}
+              </div>
+              <div class="ia-results-count" id="ia-results-count">${isEn ? 'Showing 30 of 30 lessons' : 'Mostrando 30 de 30 lecciones'}</div>
+            </div>
+          </div>
+
+          <div id="ia-articles-grid" class="academy-curriculum-groups">
+            ${pathGroupsHtml}
+          </div>
+
+          <div id="ia-empty-state" class="ia-empty-state" hidden>
+            <h3>${isEn ? 'No lessons match your filters' : 'No se encontraron lecciones con ese criterio'}</h3>
+            <button type="button" class="btn-editorial outline" id="btn-ia-reset-filters" data-reset-academy-filters style="margin-top:0.85rem;">${isEn ? 'Show all 30 lessons' : 'Mostrar las 30 lecciones'}</button>
+          </div>
         </div>
-      </div>
+      </section>
     </section>`;
 
+  const hubDesc = isEn
+    ? 'Learn AI free from zero to research across 5 guided paths and 30 bilingual lessons with no-math intros, PyTorch code, exercises, and deep bibliographies.'
+    : 'Aprende IA gratis de cero a investigación con 5 rutas guiadas y 30 lecciones bilingües: intuición sin fórmulas, código PyTorch, ejercicios y bibliografía.';
+
   writeFile(
-    isEn ? 'encyclopedia/index.html' : 'enciclopedia/index.html',
+    isEn ? 'courses/index.html' : 'cursos/index.html',
     renderShell({
       lang,
-      enPath: '/encyclopedia/',
-      esPath: '/enciclopedia/',
+      enPath: '/courses/',
+      esPath: '/cursos/',
       title: isEn
-        ? 'AI Encyclopedia: 30 Graduate Monographs | Ruichis Lab'
-        : 'Enciclopedia IA: 30 Monografías | Ruichis Lab',
-      description: isEn
-        ? 'Study AI at graduate depth with 30 bilingual monographs featuring LaTeX derivations, PyTorch code, seminar exercises, and primary references.'
-        : 'Estudia IA a nivel posgrado con 30 monografías bilingües con derivaciones LaTeX, código PyTorch, ejercicios de seminario y literatura primaria.',
-      activeNav: 'encyclopedia',
+        ? 'Free AI Courses: Zero to Research | Ruichis Lab'
+        : 'Cursos Gratis de IA: De Cero a Avanzado | Ruichis Lab',
+      description: fitDescription(hubDesc, 158),
+      activeNav: 'courses',
+      extraScripts: '<script src="/src/js/enciclopedia-datos.js"></script>',
       jsonLdGraph: [
         orgJsonLd(),
         breadcrumbJsonLd(bcIdx),
         {
-          '@type': 'CollectionPage',
-          name: isEn ? 'Universal AI Encyclopedia' : 'Enciclopedia Universal de IA',
+          '@type': 'Course',
+          name: academyName,
+          description: fitDescription(hubDesc, 158),
           url: `${SITE}${basePath}`,
           inLanguage: lang,
-          isPartOf: { '@type': 'WebSite', name: 'Ruichis Lab', url: `${SITE}/` }
+          isAccessibleForFree: true,
+          educationalLevel: 'Beginner to Graduate',
+          provider: { '@id': `${SITE}/#organization` },
+          offers: {
+            '@type': 'Offer',
+            category: 'Free',
+            price: '0',
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock'
+          },
+          hasCourseInstance: {
+            '@type': 'CourseInstance',
+            courseMode: 'online',
+            courseWorkload: 'PT10H'
+          }
+        },
+        {
+          '@type': 'ItemList',
+          name: academyName,
+          numberOfItems: IA_ARTS.length,
+          itemListElement: IA_ARTS.map((a) => ({
+            '@type': 'ListItem',
+            position: a.lessonNum,
+            url: `${SITE}${basePath}${isEn ? a.enId : a.id}.html`,
+            name: `${isEn ? 'Lesson' : 'Lección'} ${pad2(a.lessonNum)}: ${isEn ? a.tituloEn : a.titulo}`
+          }))
         }
       ],
       bodyHtml: idxBody,
       changefreq: 'weekly',
-      priority: '0.9'
+      priority: '0.95'
     })
   );
 
   const katexHead = `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">`;
-  const katexScripts = `<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  const katexScripts = `<script src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script>
     (function(){
@@ -2678,7 +3110,7 @@ function buildEncyclopedia(lang) {
     })();
   </script>`;
 
-  // 30 Monograph Pages
+  // 30 Sequential Lesson Pages per Language (60 Total)
   IA_ARTS.forEach((art, idx) => {
     const slug = isEn ? art.enId : art.id;
     const mdDir = isEn ? 'ia-en' : 'ia';
@@ -2687,16 +3119,17 @@ function buildEncyclopedia(lang) {
       throw new Error(`Missing markdown file: ${mdPath}`);
     }
     const mdRaw = fs.readFileSync(mdPath, 'utf8');
-    const parsed = parseMarkdown(mdRaw, isEn ? 'Copy' : 'Copiar', lang);
+    const parsed = parseMarkdown(mdRaw, isEn ? 'Copy' : 'Copiar', lang, { courseLayers: true });
     const title = isEn ? art.tituloEn : art.titulo;
-    const catLabel = isEn ? art.categoriaLabelEn : art.categoriaLabel;
     const trackLabel = isEn ? (art.trackEn || art.track) : (art.trackEs || art.track);
+    const stageLabel = isEn ? art.stageLabelEn : art.stageLabelEs;
     const mathDepthLabel = isEn ? (art.mathDepthEn || art.mathDepth) : (art.mathDepthEs || art.mathDepth);
-    const courseCode = art.courseCode || 'RL-200';
-    const level = isEn ? art.nivelEn : art.nivel;
+    const courseCode = art.courseCode || `RL-1${pad2(art.lessonNum)}`;
+    const lessonNumStr = pad2(art.lessonNum);
     const time = isEn ? art.tiempoLecturaEn : art.tiempoLectura;
     const summary = isEn ? art.resumenEn : art.resumen;
     const wordCount = countWords(mdRaw);
+    const refCount = parsed.refCount || 0;
     const timeRequired = parseMinutesToIso(time);
     const tagsArr = isEn ? art.tagsEn : art.tags;
     const ogCard = isEn ? OG_EN : OG_ES;
@@ -2727,7 +3160,7 @@ function buildEncyclopedia(lang) {
       .join('\n                ');
 
     const tocHtml = parsed.toc
-      .map((item) => `<li class="${item.level === 3 ? 'toc-sub' : 'toc-main'}"><a href="#${item.id}">${esc(item.text)}</a></li>`)
+      .map((item) => `<li class="${item.level === 3 ? 'toc-sub' : 'toc-main'}" data-depth="${item.depth || 'builder'}"><a href="#${item.id}">${esc(item.text)}</a></li>`)
       .join('\n              ');
 
     const artPath = `${basePath}${slug}.html`;
@@ -2738,18 +3171,18 @@ function buildEncyclopedia(lang) {
       `  author       = {{Ruichis Lab}},`,
       `  title        = {{${title}}},`,
       `  year         = {2026},`,
-      `  howpublished = {${isEn ? 'Ruichis Lab Universal AI Encyclopedia' : 'Enciclopedia Universal de IA Ruichis Lab'} (${canonicalArtUrl})},`,
-      `  note         = {${isEn ? 'Graduate Monograph' : 'Monografía de Posgrado'} ${courseCode}}`,
+      `  howpublished = {${academyName} — Ruichis Lab (${canonicalArtUrl})},`,
+      `  note         = {${isEn ? 'Lesson' : 'Lección'} ${lessonNumStr} (${courseCode})}`,
       `}`
     ].join('\n');
     const apaStr = isEn
-      ? `Ruichis Lab. (2026). ${title} [Course Monograph ${courseCode}]. Ruichis Lab Universal AI Encyclopedia. ${canonicalArtUrl}`
-      : `Ruichis Lab. (2026). ${title} [Monografía ${courseCode}]. Enciclopedia Universal de IA Ruichis Lab. ${canonicalArtUrl}`;
+      ? `Ruichis Lab. (2026). ${title} [Lesson ${lessonNumStr}, ${courseCode}]. ${academyName}. ${canonicalArtUrl}`
+      : `Ruichis Lab. (2026). ${title} [Lección ${lessonNumStr}, ${courseCode}]. ${academyName}. ${canonicalArtUrl}`;
 
     const bc = [
       { name: isEn ? 'Home' : 'Inicio', url: isEn ? '/' : '/es/' },
-      { name: isEn ? 'AI Encyclopedia' : 'Enciclopedia IA', url: basePath },
-      { name: title, url: artPath }
+      { name: isEn ? 'Free AI Courses' : 'Cursos Gratis de IA', url: basePath },
+      { name: `${isEn ? 'Lesson' : 'Lección'} ${lessonNumStr}: ${title}`, url: artPath }
     ];
 
     const bodyHtml = `
@@ -2757,11 +3190,11 @@ function buildEncyclopedia(lang) {
       <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
         <div class="container">
           <div class="ia-reader-topbar" style="margin-bottom:1rem;">
-            <a href="${basePath}" class="btn-puzzle-tool" style="text-decoration:none;">${ic('arrow-left', 'rl-icon-xs')} ${isEn ? 'All 30 Monographs' : 'Todas las Monografías'}</a>
+            <a href="${basePath}" class="btn-puzzle-tool" style="text-decoration:none;">${ic('arrow-left', 'rl-icon-xs')} ${isEn ? 'All 30 Lessons' : 'Todas las Lecciones'}</a>
             <div class="ia-reader-badges">
-              <span class="ia-level-badge level-${art.nivel.toLowerCase()}">${esc(level)}</span>
+              <span class="course-num-badge">${isEn ? 'Lesson' : 'Lección'} ${lessonNumStr} / 30</span>
+              <span class="stage-pill stage-${art.stage}">${esc(stageLabel)}</span>
               <span class="ia-time-badge">${ic('clock', 'rl-icon-xs')} ${esc(time)}</span>
-              <span class="ia-time-badge">${ic(art.icon, 'rl-icon-xs')} ${esc(catLabel)}</span>
             </div>
             <div class="ia-reader-actions">
               <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark">${ic('bookmark', 'rl-icon-xs')} ${isEn ? 'Save' : 'Guardar'}</button>
@@ -2769,31 +3202,64 @@ function buildEncyclopedia(lang) {
             </div>
           </div>
 
-          <div class="ia-course-meta-bar" aria-label="${isEn ? 'Academic monograph metadata' : 'Metadatos académicos de la monografía'}">
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="${isEn ? 'Reading depth mode' : 'Modo de profundidad de lectura'}">
+            <span class="course-depth-label">${ic('sliders', 'rl-icon-xs')} ${isEn ? 'READING DEPTH' : 'NIVEL DE LECTURA'}</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">${isEn ? 'Complete (Zero -&gt; Research)' : 'Completo (Cero -&gt; Investigación)'}</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">${isEn ? 'Start Simple (No Math)' : 'Solo Desde Cero'}</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">${isEn ? 'Research Pro' : 'Investigación Pro'}</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="${isEn ? 'Lesson curriculum metadata' : 'Metadatos curriculares de la lección'}">
             <span class="ia-course-code">${esc(courseCode)}</span>
             <span class="ia-track-pill">${ic('graduation-cap', 'rl-icon-xs')} ${esc(trackLabel)}</span>
             <span class="ia-math-depth-pill">${isEn ? 'Depth:' : 'Rigor:'} ${esc(mathDepthLabel)}</span>
             <span class="ia-meta-stat">~${wordCount.toLocaleString('en-US')} ${isEn ? 'words' : 'palabras'}</span>
+            <span class="ia-meta-stat">${ic('books', 'rl-icon-xs')} ${refCount} ${isEn ? 'References' : 'Referencias'}</span>
             <span class="ia-meta-stat">${ic('clock', 'rl-icon-xs')} ${esc(time)}</span>
           </div>
           ${prereqChips ? `<div class="ia-prereq-strip"><span class="ia-prereq-label">${isEn ? 'Prerequisites:' : 'Prerrequisitos:'}</span><div class="ia-prereq-chips">${prereqChips}</div></div>` : ''}
 
           <div class="ia-reader-layout">
             <nav class="ia-reader-toc-card" aria-label="${isEn ? 'Table of Contents' : 'Tabla de contenidos'}">
-              <div class="ia-toc-title">${isEn ? 'CONTENTS' : 'CONTENIDO'}</div>
+              <div class="ia-toc-title">${isEn ? 'LESSON OUTLINE' : 'CONTENIDO'}</div>
               <ul id="ia-reader-toc" class="ia-toc-list">
                 ${tocHtml}
               </ul>
             </nav>
 
-            <article id="ia-static-article" data-article-id="${slug}" data-canonical-id="${art.id}" class="ia-reader-article">
+            <article id="ia-static-article" data-article-id="${slug}" data-canonical-id="${art.id}" data-lesson-num="${art.lessonNum}" data-path-id="${art.pathId}" class="ia-reader-article">
               <div class="ia-markdown-body">
                 ${parsed.html}
               </div>
 
-              <section id="ia-cite-box" class="ia-cite-box" aria-label="${isEn ? 'Cite this monograph' : 'Citar esta monografía'}">
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">${isEn ? 'READY FOR FULL DEPTH?' : '¿LISTO PARA PROFUNDIZAR?'}</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">${isEn ? 'Unlock Formal Math, Production Code & Annotated References' : 'Desbloquea Matemática Formal, Código y Bibliografía Anotada'}</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">${isEn
+                    ? 'You completed the zero-math foundation. Switch back to Complete Mode to explore equations, implementations, seminar problems, and primary papers.'
+                    : 'Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.'}</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary">${ic('bolt', 'rl-icon-sm')} ${isEn ? 'Unlock Full Research View' : 'Ver Lección Completa'}</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="${art.id}" aria-pressed="false">${ic('check-circle', 'rl-icon-sm')} ${isEn ? 'Mark as Completed' : 'Marcar como Completada'}</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  ${nextArt
+                    ? `<a href="${basePath}${isEn ? nextArt.enId : nextArt.id}.html" class="btn-editorial primary">${isEn ? `Next: Lesson ${pad2(nextArt.lessonNum)}` : `Siguiente: Lección ${pad2(nextArt.lessonNum)}`} ${ic('arrow-right', 'rl-icon-xs')}</a>`
+                    : `<a href="${basePath}" class="btn-editorial primary">${ic('award', 'rl-icon-xs')} ${isEn ? 'Back to Academy Hub' : 'Volver a la Academia'}</a>`}
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="${isEn ? 'Cite this lesson' : 'Citar esta lección'}">
                 <div class="ia-cite-header">
-                  <h3>${ic('file-text', 'rl-icon-xs')} ${isEn ? 'Cite This Monograph' : 'Citar esta Monografía'}</h3>
+                  <h3>${ic('file-text', 'rl-icon-xs')} ${isEn ? 'Cite This Lesson' : 'Citar esta Lección'}</h3>
                   <div class="ia-cite-tabs" role="tablist">
                     <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
                     <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
@@ -2806,57 +3272,70 @@ function buildEncyclopedia(lang) {
                 </div>
               </section>
 
-              ${relCards ? `<div class="ia-related-section"><h3>${isEn ? 'Related Concepts' : 'Conceptos Relacionados'}</h3><div class="ia-related-grid">${relCards}</div></div>` : ''}
+              ${relCards ? `<div class="ia-related-section"><h3>${isEn ? 'Related Lessons' : 'Lecciones Relacionadas'}</h3><div class="ia-related-grid">${relCards}</div></div>` : ''}
 
               <div class="ia-prev-next-nav">
                 ${prevArt
-                  ? `<a href="${basePath}${isEn ? prevArt.enId : prevArt.id}.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span>${ic('arrow-left', 'rl-icon-xs')} ${isEn ? 'Previous' : 'Anterior'}</span><strong>${esc(isEn ? prevArt.tituloEn : prevArt.titulo)}</strong></a>`
+                  ? `<a href="${basePath}${isEn ? prevArt.enId : prevArt.id}.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span>${ic('arrow-left', 'rl-icon-xs')} ${isEn ? `Lesson ${pad2(prevArt.lessonNum)}` : `Lección ${pad2(prevArt.lessonNum)}`}</span><strong>${esc(isEn ? prevArt.tituloEn : prevArt.titulo)}</strong></a>`
                   : '<div></div>'}
                 ${nextArt
-                  ? `<a href="${basePath}${isEn ? nextArt.enId : nextArt.id}.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>${isEn ? 'Next' : 'Siguiente'} ${ic('arrow-right', 'rl-icon-xs')}</span><strong>${esc(isEn ? nextArt.tituloEn : nextArt.titulo)}</strong></a>`
+                  ? `<a href="${basePath}${isEn ? nextArt.enId : nextArt.id}.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>${isEn ? `Lesson ${pad2(nextArt.lessonNum)}` : `Lección ${pad2(nextArt.lessonNum)}`} ${ic('arrow-right', 'rl-icon-xs')}</span><strong>${esc(isEn ? nextArt.tituloEn : nextArt.titulo)}</strong></a>`
                   : ''}
               </div>
             </article>
           </div>
           ${renderRetentionNext(lang, [
-            { href: isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html', kicker: isEn ? '3-MINUTE FOCUS RESET' : 'PAUSA COGNITIVA', title: isEn ? 'Play Free 9x9 Sudoku' : 'Jugar Sudoku 9x9 Gratis', desc: isEn ? 'Clear attention residue after reading with one quick ad-free puzzle.' : 'Despeja el residuo atencional tras leer con un tablero rápido sin anuncios.' },
+            { href: isEn ? '/games/free-online-sudoku.html' : '/juegos/sudoku-online-gratis.html', kicker: isEn ? '3-MINUTE FOCUS RESET' : 'PAUSA COGNITIVA', title: isEn ? 'Play Free 9x9 Sudoku' : 'Jugar Sudoku 9x9 Gratis', desc: isEn ? 'Clear attention residue after studying with one quick ad-free puzzle.' : 'Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.' },
             { href: isEn ? '/books/asymmetric-productivity-en.html' : '/libros/productividad-asimetrica-es.html', kicker: isEn ? 'FROM RUICHIS LAB PRESS' : 'EDITORIAL RUICHIS LAB', title: isEn ? 'Asymmetric Productivity' : 'Productividad Asimétrica', desc: isEn ? 'Learn the 2-hour deep execution system on Amazon Kindle and paperback.' : 'Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.' }
           ])}
         </div>
       </section>`;
 
-    const paddedDesc = summary.length < 120
-      ? `${summary} ${isEn ? 'Graduate monograph with LaTeX math and code by Ruichis Lab.' : 'Monografía de posgrado con LaTeX y código por Ruichis Lab.'}`
-      : fitDescription(summary, 158);
+    const lessonDesc = ensureDescRange(
+      summary,
+      isEn
+        ? 'Free AI course lesson from zero intuition to research depth, code, and references.'
+        : 'Lección gratis de IA desde intuición sin fórmulas hasta rigor de investigación y código.',
+      120,
+      158
+    );
 
     writeFile(
-      isEn ? `encyclopedia/${art.enId}.html` : `enciclopedia/${art.id}.html`,
+      isEn ? `courses/${art.enId}.html` : `cursos/${art.id}.html`,
       renderShell({
         lang,
-        enPath: `/encyclopedia/${art.enId}.html`,
-        esPath: `/enciclopedia/${art.id}.html`,
+        enPath: `/courses/${art.enId}.html`,
+        esPath: `/cursos/${art.id}.html`,
         title: fitTitle(title, ' | Ruichis Lab', 62),
-        description: fitDescription(paddedDesc, 158),
+        description: lessonDesc,
         ogType: 'article',
         ogImage: ogCard,
         ogImageAlt: title,
-        activeNav: 'encyclopedia',
+        activeNav: 'courses',
         extraHead: katexHead,
         extraScripts: katexScripts,
         jsonLdGraph: [
           orgJsonLd(),
           breadcrumbJsonLd(bc),
           {
-            '@type': 'TechArticle',
+            '@type': ['LearningResource', 'TechArticle'],
             headline: title,
-            description: fitDescription(paddedDesc, 158),
+            name: title,
+            description: lessonDesc,
             inLanguage: lang,
+            isAccessibleForFree: true,
+            position: art.lessonNum,
             image: ogCard,
             wordCount,
             timeRequired,
-            proficiencyLevel: art.mathDepthEn || 'Graduate',
-            educationalLevel: 'Graduate',
-            learningResourceType: 'Monograph',
+            proficiencyLevel: art.mathDepthEn || 'Beginner to Graduate',
+            educationalLevel: 'Beginner to Graduate',
+            learningResourceType: 'Lesson',
+            isPartOf: {
+              '@type': 'Course',
+              name: academyName,
+              url: `${SITE}${basePath}`
+            },
             keywords: Array.isArray(tagsArr) ? tagsArr.join(', ') : '',
             datePublished: '2026-10-01',
             dateModified: TODAY,
@@ -2867,7 +3346,7 @@ function buildEncyclopedia(lang) {
         ],
         bodyHtml,
         changefreq: 'monthly',
-        priority: '0.8'
+        priority: '0.82'
       })
     );
   });
@@ -2905,8 +3384,8 @@ function buildAboutAndContact(lang) {
             </div>
           </div>
           <p class="about-studio-bio">${isEn
-            ? 'Ruichis Lab develops independent publications on Amazon KDP alongside privacy-first digital tools. From Asymmetric Productivity and The Big Book of Sudoku to the offline Android app Ruichis Lab: Mental Games and the 30-monograph AI Encyclopedia, every release shares one standard: respect the user\'s time, attention, and privacy.'
-            : 'Ruichis Lab desarrolla obras independientes en Amazon KDP junto a utilidades digitales centradas en la privacidad. Desde Productividad Asimétrica y The Big Book of Sudoku hasta la app Android offline Juegos mentales y la Enciclopedia de IA con 30 monografías, todo comparte una regla: respetar el tiempo, la atención y la privacidad del usuario.'}</p>
+            ? 'Ruichis Lab develops independent publications on Amazon KDP alongside privacy-first digital tools. From Asymmetric Productivity and The Big Book of Sudoku to the offline Android app Ruichis Lab: Mental Games and our Free AI Courses academy (30 bilingual lessons from zero to research), every release shares one standard: respect the user\'s time, attention, and privacy.'
+            : 'Ruichis Lab desarrolla obras independientes en Amazon KDP junto a utilidades digitales centradas en la privacidad. Desde Productividad Asimétrica y The Big Book of Sudoku hasta la app Android offline Juegos mentales y nuestros Cursos Gratis de IA (30 lecciones bilingües de cero a investigación), todo comparte una regla: respetar el tiempo, la atención y la privacidad del usuario.'}</p>
           <div class="about-pillars-grid">
             <div class="about-pillar-item">
               <div class="pillar-icon">${ic('bolt', 'rl-icon-lg')}</div>
@@ -3487,31 +3966,31 @@ function buildCustom404() {
         <div class="error-404-shell">
           <div class="error-404-code" aria-hidden="true">404</div>
           <span class="section-kicker">PAGE NOT FOUND / PÁGINA NO ENCONTRADA</span>
-          <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:0.75rem;">This path is blank — pick a puzzle or guide instead.</h1>
+          <h1 style="font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:0.75rem;">This path is blank — pick a puzzle or course instead.</h1>
           <p style="color:var(--text-secondary);margin:0 auto;max-width:58ch;line-height:1.68;">The URL you requested may have moved during our bilingual site upgrade. Use either directory below to jump straight back to Ruichis Lab.</p>
           <div class="error-404-split">
             <div class="error-404-panel">
               <h2>English Directory</h2>
-              <p>Jump to our English catalog, free puzzles, guides, or AI monographs.</p>
+              <p>Jump to our English catalog, free puzzles, guides, or Free AI Courses.</p>
               <div class="error-404-links">
                 <a href="/">Home (EN)</a>
                 <a href="/books/">Books Catalog (5 Titles)</a>
                 <a href="/games/free-online-sudoku.html">Free Online Sudoku</a>
                 <a href="/guides/how-to-play-sudoku.html">How to Play Sudoku Guide</a>
                 <a href="/games/ruichis-lab-mental-games.html">Android App: Mental Games</a>
-                <a href="/encyclopedia/">AI Encyclopedia (30 Guides)</a>
+                <a href="/courses/">Free AI Courses (30 Lessons)</a>
               </div>
             </div>
             <div class="error-404-panel">
               <h2>Directorio en Español</h2>
-              <p>Accede al catálogo en español, juegos sin anuncios, guías y monografías.</p>
+              <p>Accede al catálogo en español, juegos sin anuncios, guías y Cursos Gratis de IA.</p>
               <div class="error-404-links">
                 <a href="/es/">Inicio (ES)</a>
                 <a href="/libros/">Catálogo de Libros (5 Títulos)</a>
                 <a href="/juegos/sudoku-online-gratis.html">Sudoku Online Gratis</a>
                 <a href="/guias/como-jugar-sudoku.html">Guía: Cómo Jugar Sudoku</a>
                 <a href="/juegos/ruichis-lab-juegos-mentales.html">App Android: Juegos mentales</a>
-                <a href="/enciclopedia/">Enciclopedia IA (30 Monografías)</a>
+                <a href="/cursos/">Cursos Gratis de IA (30 Lecciones)</a>
               </div>
             </div>
           </div>
@@ -3527,7 +4006,7 @@ function buildCustom404() {
       esPath: '/es/',
       canonicalPath: '/404.html',
       title: 'Page Not Found (404) | Ruichis Lab',
-      description: 'The requested page could not be found. Explore Ruichis Lab books, free online Sudoku, offline Android games, strategy guides, and the AI Encyclopedia.',
+      description: 'The requested page could not be found. Explore Ruichis Lab books, free online Sudoku, offline Android games, strategy guides, and Free AI Courses.',
       robotsContent: 'noindex, follow',
       registerSitemap: false,
       ogImage: OG_EN,
@@ -3538,23 +4017,40 @@ function buildCustom404() {
 }
 
 // ============================================================================
-// 9. LEGACY REDIRECTS (NO CLOAKING!)
+// 9. LEGACY REDIRECTS (ZERO-404 STUBS, NO CLOAKING!)
 // ============================================================================
 function buildLegacyRedirects() {
   const redirects = [
-    ['pages/gimnasio-mental.html', '/gimnasio-mental/', 'Gimnasio Mental - Ruichis Lab'],
-    ['pages/enciclopedia.html', '/enciclopedia/', 'Enciclopedia IA - Ruichis Lab'],
-    ['pages/contacto.html', '/contacto/', 'Contacto - Ruichis Lab'],
-    ['pages/filosofia.html', '/estudio/', 'Estudio - Ruichis Lab'],
-    ['pages/ruichis-lock.html', '/es/software/ruichis-lock.html', 'Ruichis Lock - Ruichis Lab'],
-    ['pages/herramientas.html', '/es/software/', 'Software - Ruichis Lab'],
-    ['pages/godot-plugin.html', '/es/software/', 'Software - Ruichis Lab']
+    ['pages/gimnasio-mental.html', '/gimnasio-mental/', 'Gimnasio Mental - Ruichis Lab', 'es'],
+    ['pages/enciclopedia.html', '/cursos/', 'Cursos Gratis de IA - Ruichis Lab', 'es'],
+    ['pages/contacto.html', '/contacto/', 'Contacto - Ruichis Lab', 'es'],
+    ['pages/filosofia.html', '/estudio/', 'Estudio - Ruichis Lab', 'es'],
+    ['pages/ruichis-lock.html', '/es/software/ruichis-lock.html', 'Ruichis Lock - Ruichis Lab', 'es'],
+    ['pages/herramientas.html', '/es/software/', 'Software - Ruichis Lab', 'es'],
+    ['pages/godot-plugin.html', '/es/software/', 'Software - Ruichis Lab', 'es'],
+    // 62 Zero-404 Legacy Encyclopedia -> Free AI Courses Redirect Stubs (2 hubs + 60 lessons)
+    ['encyclopedia/index.html', '/courses/', 'Free AI Courses: From Zero to Research | Ruichis Lab', 'en'],
+    ['enciclopedia/index.html', '/cursos/', 'Cursos Gratis de IA: De Cero a Investigación | Ruichis Lab', 'es'],
+    ...IA_ARTS.map((a) => [
+      `encyclopedia/${a.enId}.html`,
+      `/courses/${a.enId}.html`,
+      `${a.tituloEn} | Ruichis Lab`,
+      'en'
+    ]),
+    ...IA_ARTS.map((a) => [
+      `enciclopedia/${a.id}.html`,
+      `/cursos/${a.id}.html`,
+      `${a.titulo} | Ruichis Lab`,
+      'es'
+    ])
   ];
-  for (const [file, target, title] of redirects) {
+
+  for (const [file, target, title, rLang] of redirects) {
+    const isEn = rLang === 'en';
     writeFile(
       file,
       `<!DOCTYPE html>
-<html lang="es">
+<html lang="${rLang}">
 <head>
   <meta charset="UTF-8">
   <title>${esc(title)}</title>
@@ -3564,7 +4060,7 @@ function buildLegacyRedirects() {
   <script>window.location.replace('${target}');</script>
 </head>
 <body>
-  <p>Redireccionando a <a href="${target}">${esc(title)}</a>...</p>
+  <p>${isEn ? 'Redirecting to' : 'Redireccionando a'} <a href="${target}">${esc(title)}</a>...</p>
 </body>
 </html>
 `
@@ -3582,13 +4078,21 @@ function buildRssFeeds() {
     const selfUrl = `${SITE}/${feedPath}`;
     const siteLink = isEn ? `${SITE}/` : `${SITE}/es/`;
     const channelTitle = isEn
-      ? 'Ruichis Lab — Books, Puzzles & AI Guides'
-      : 'Ruichis Lab — Libros, Retos y Guías IA';
+      ? 'Ruichis Lab — Books, Puzzles & Free AI Courses'
+      : 'Ruichis Lab — Libros, Retos y Cursos Gratis de IA';
     const channelDesc = isEn
-      ? 'Latest books on Amazon, ad-free Sudoku and Word Search puzzles, offline Android app updates, strategy guides, and 30 bilingual AI monographs.'
-      : 'Últimos libros en Amazon, Sudoku y Sopas de Letras sin anuncios, app Android offline, guías de estrategia y 30 monografías de IA.';
+      ? 'Latest books on Amazon, ad-free Sudoku and Word Search puzzles, offline Android app updates, strategy guides, and 30 free bilingual AI courses.'
+      : 'Últimos libros en Amazon, Sudoku y Sopas de Letras sin anuncios, app Android offline, guías de estrategia y 30 cursos gratis de IA.';
 
     const items = [
+      {
+        title: isEn ? 'Free AI Courses: From Zero to Research (5 Paths, 30 Lessons)' : 'Cursos Gratis de IA: De Cero a Investigación (5 Rutas, 30 Lecciones)',
+        link: `${SITE}${isEn ? '/courses/' : '/cursos/'}`,
+        desc: isEn
+          ? 'Learn AI free from scratch to research depth across 5 guided paths and 30 bilingual lessons with no-math intros, PyTorch code, and deep bibliographies.'
+          : 'Aprende IA gratis desde cero hasta nivel investigación con 5 rutas guiadas y 30 lecciones bilingües: intuición sin fórmulas, código PyTorch y bibliografía.',
+        category: isEn ? 'Free AI Courses' : 'Cursos Gratis de IA'
+      },
       {
         title: isEn ? 'How to Play Sudoku: 6 Core Solving Techniques' : 'Cómo Jugar Sudoku: 6 Técnicas Esenciales',
         link: `${SITE}${isEn ? '/guides/how-to-play-sudoku.html' : '/guias/como-jugar-sudoku.html'}`,
@@ -3636,10 +4140,10 @@ function buildRssFeeds() {
         category: isEn ? 'Book' : 'Libro'
       })),
       ...IA_ARTS.map((a) => ({
-        title: isEn ? a.tituloEn : a.titulo,
-        link: `${SITE}${isEn ? '/encyclopedia/' + a.enId : '/enciclopedia/' + a.id}.html`,
+        title: `${isEn ? 'Lesson' : 'Lección'} ${pad2(a.lessonNum)}: ${isEn ? a.tituloEn : a.titulo}`,
+        link: `${SITE}${isEn ? '/courses/' + a.enId : '/cursos/' + a.id}.html`,
         desc: isEn ? a.resumenEn : a.resumen,
-        category: isEn ? a.categoriaLabelEn : a.categoriaLabel
+        category: isEn ? a.trackEn : a.trackEs
       }))
     ];
 
@@ -3702,7 +4206,7 @@ function buildSitemapAndLlms() {
   const llms = [
     '# Ruichis Lab',
     '',
-    '> Independent publisher and software studio focused on deep focus, large-print puzzle books, ad-free web games, offline Android games, and a bilingual 30-monograph AI Encyclopedia.',
+    '> Independent publisher and software studio focused on deep focus, large-print puzzle books, ad-free web games, offline Android games, and Free AI Courses: From Zero to Research (5 guided paths, 30 bilingual lessons).',
     '',
     `Official site (English default): ${SITE}/`,
     `Spanish mirror: ${SITE}/es/`,
@@ -3733,9 +4237,9 @@ function buildSitemapAndLlms() {
     `- [Ruichis Lock AES-256 (EN)](${SITE}/software/ruichis-lock.html) | [ES](${SITE}/es/software/ruichis-lock.html)`,
     `- [RuichisLab Book Ranker (EN)](${SITE}/software/book-ranker.html) | [ES](${SITE}/es/software/book-ranker.html)`,
     '',
-    '## Universal AI Encyclopedia (30 Bilingual Monographs)',
-    `- [AI Encyclopedia Index (EN)](${SITE}/encyclopedia/) | [Indice Enciclopedia IA (ES)](${SITE}/enciclopedia/)`,
-    ...IA_ARTS.map((a) => `- [${a.tituloEn}](${SITE}/encyclopedia/${a.enId}.html) | [${a.titulo}](${SITE}/enciclopedia/${a.id}.html)`),
+    '## Free AI Courses: From Zero to Research (5 Paths, 30 Bilingual Lessons)',
+    `- [Free AI Courses Academy (EN)](${SITE}/courses/) | [Cursos Gratis de IA (ES)](${SITE}/cursos/)`,
+    ...IA_ARTS.map((a) => `- [Lesson ${pad2(a.lessonNum)}: ${a.tituloEn}](${SITE}/courses/${a.enId}.html) | [Leccion ${pad2(a.lessonNum)}: ${a.titulo}](${SITE}/cursos/${a.id}.html)`),
     '',
     '## Legal & Compliance',
     ...LEGAL_PAGES.map((p) => `- [${p.en.h1} (EN)](${SITE}${p.enPath}) | [${p.es.h1} (ES)](${SITE}${p.esPath})`),
@@ -3816,8 +4320,8 @@ buildAndroidApp('en');
 buildAndroidApp('es');
 buildSoftware('en');
 buildSoftware('es');
-buildEncyclopedia('en');
-buildEncyclopedia('es');
+buildCourses('en');
+buildCourses('es');
 buildAboutAndContact('en');
 buildAboutAndContact('es');
 buildAndroidPrivacy();

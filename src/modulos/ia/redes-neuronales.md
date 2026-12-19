@@ -1,8 +1,38 @@
 # Redes Neuronales Artificiales: El Motor Matemático del Aprendizaje Automático
 
-Las Redes Neuronales Artificiales (RNA) son grafos computacionales parametrizados y diferenciables construidos mediante la composición de transformaciones afines lineales y no linealidades elemento a elemento o estructuradas. En lugar de depender de funciones base fijas diseñadas manualmente, las redes neuronales aprenden representaciones jerárquicas de características de manera conjunta con la frontera de decisión mediante diferenciación automática en modo inverso (**retropropagación** o *backpropagation*) y optimización estocástica de primer orden. A nivel de posgrado, el estudio de las redes neuronales exige dominar su teoría de aproximación funcional, el cálculo matricial exacto de propagación de jacobianos, la dinámica de inicialización preservadora de varianza y las restricciones numéricas y de hardware del entrenamiento no convexo a gran escala.
+A primera vista, una red neuronal artificial suena misteriosa, casi como un cerebro digital brillante; sin embargo, por debajo está construida con algo sorprendentemente concreto: filas de pequeños tomadores de decisiones conectados entre sí como un equipo ajustando perillas en una gran consola de sonido. Cada unidad escucha pistas de entrada, decide cuánto importa cada una y pasa su señal hacia adelante hasta que toda la red emite un veredicto. Partiendo de una intuición cotidiana y avanzando de forma gradual hacia el rigor de posgrado, este módulo desglosa cómo esas piezas sencillas e interconectadas se convierten en el motor matemático de la IA moderna. Formalmente, las Redes Neuronales Artificiales (RNA) son grafos computacionales parametrizados y diferenciables construidos mediante la composición de transformaciones afines lineales y no linealidades elemento a elemento o estructuradas, que aprenden representaciones jerárquicas de características de manera conjunta con la frontera de decisión mediante diferenciación automática en modo inverso (**retropropagación** o *backpropagation*) y optimización estocástica de primer orden, dominadas por su teoría de aproximación funcional, el cálculo matricial exacto de propagación de jacobianos, la dinámica de inicialización preservadora de varianza y las restricciones numéricas y de hardware del entrenamiento no convexo a gran escala.
 
 > **Idea clave:** El poder de una red neuronal no radica en su fidelidad biológica, sino en componer multiplicaciones matriciales diferenciables con activaciones no lineales para que el **aprendizaje de representaciones y la optimización de la tarea ocurran simultáneamente** mediante gradientes exactos por regla de la cadena en modo inverso.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Imagina estar frente a una enorme consola de sonido de estudio cubierta de cientos de pequeñas perillas de volumen organizadas en filas. El sonido de los instrumentos entra por la primera fila de perillas, viaja por filas intermedias que mezclan armonías y tonos, y finalmente sale por los altavoces del estudio. Al principio, todas las perillas están giradas al azar, así que la canción que sale por los altavoces suena como ruido molesto. Escuchas con atención, notas que la batería tapa la voz y rastreas hacia atrás desde los altavoces hasta las perillas responsables, girando cada una una fracción diminuta. Después de escuchar cientos de tomas y hacer miles de pequeños ajustes, toda la pared de perillas trabaja en armonía y produce audio nítido de estudio de manera automática.
+
+Una **red neuronal artificial** funciona exactamente de la misma manera. A pesar de su nombre inspirado en el cerebro, no ocurre ningún pensamiento misterioso en su interior. Cada "neurona" es simplemente un pequeño puesto de control que recibe pistas, asigna un nivel de importancia a cada una (la posición de su perilla, llamada **peso**), añade un umbral propio sobre qué tan dispuesta está a activarse y envía una señal a la siguiente fila. De forma decisiva, cada unidad tiene un interruptor incorporado: si las pistas combinadas son débiles, permanece en silencio; cuando superan cierto umbral, se enciende. Apilar filas de estos pequeños interruptores permite que la red capture patrones curvos y flexibles que una sola regla recta jamás podría describir.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Enviar las pistas hacia adelante:** La información cruda —como los diminutos puntos de brillo de una foto o los datos de un pronóstico del clima— entra en la primera fila de unidades. Cada unidad combina sus pistas según la posición actual de sus perillas, decide con qué fuerza encenderse y pasa su señal a la fila siguiente hasta producir una respuesta final.
+2. **Medir el error:** En la salida, la red entrega su mejor conjetura —por ejemplo, "80 por ciento seguro de que este número escrito a mano es un 7". Comparamos esa respuesta con el valor verdadero para saber qué tan lejos quedó.
+3. **Rastrear el fallo hacia atrás y girar las perillas:** Partiendo del error en la salida, la red retrocede fila por fila preguntándole a cada perilla: "Si te hubieras girado un poquito más arriba o más abajo, ¿habría estado más cerca nuestra respuesta final?". Cada perilla se mueve un pequeño paso en la dirección útil, y repetir este ciclo con miles de ejemplos afina toda la consola.
+
+### Ejemplo de la Vida Real
+
+Piensa en la aplicación de tu banco cuando escanea un cheque escrito a mano con la cámara del teléfono. Nadie escribe un "4" o un "9" exactamente igual que otra persona: unos lo inclinan, otros le ponen lazos y otros escriben con prisa. Una red neuronal recibe los diminutos cuadros claros y oscuros de la imagen en su entrada. Las primeras unidades reaccionan a pequeños trazos inclinados y curvas; las unidades intermedias reconocen esquinas, bucles y líneas cruzadas; y las últimas unidades combinan esas pistas para votar por el dígito correcto. Incluso con caligrafía desordenada, una red bien ajustada acierta en una fracción de segundo.
+
+### Lo Que Acabas de Aprender
+
+- **Piezas simples crean comportamiento inteligente:** Una red neuronal consiste en capas de pequeñas unidades que ajustan perillas para ponderar pistas y pasar señales de principio a fin.
+- **Los umbrales desbloquean patrones complejos:** Permitir que cada unidad guarde silencio o se active deja que muchas unidades juntas tracen fronteras curvas y sutiles en vez de líneas rígidas.
+- **La corrección viaja hacia atrás:** El entrenamiento consiste en revisar el error final y retroceder paso a paso para que cada perilla sepa qué giro diminuto mejora la próxima predicción.
+
+:::quickcheck Por Qué los Ajustes Gigantes Salen Mal
+Imagina que intentas lograr agua tibia en una ducha muy sensible, pero en lugar de girar la llave con suavidad, la mueves de golpe de completamente helada a hirviendo cada vez que la sientes mal. ¿Qué ocurre y cómo refleja esto el ajuste de las perillas en una red neuronal?
+:::answer
+Te pasas del punto ideal una y otra vez, rebotando sin parar entre agua helada y agua hirviendo sin estabilizarte nunca en el medio. En una red neuronal, girar las perillas con pasos demasiado grandes produce exactamente ese mismo rebote descontrolado; el aprendizaje estable requiere **ajustes pequeños y constantes** para que las perillas converjan con suavidad hacia el equilibrio correcto.
+:::
 
 ---
 
@@ -360,14 +390,26 @@ Incluso en el punto de operación más favorable ($z^{(\ell)} = 0$ en cada capa)
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **McCulloch, W. S., & Pitts, W. (1943).** *A Logical Calculus of the Ideas Immanent in Nervous Activity.* Bulletin of Mathematical Biophysics, 5(4), 115–133.
-2. **Rosenblatt, F. (1958).** *The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.* Psychological Review, 65(6), 386–408.
-3. **Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).** *Learning Representations by Back-Propagating Errors.* Nature, 323(6088), 533–536.
-4. **Cybenko, G. (1989).** *Approximation by Superpositions of a Sigmoidal Function.* Mathematics of Control, Signals and Systems, 2(4), 303–314.
-5. **Hornik, K. (1991).** *Approximation Capabilities of Multilayer Feedforward Networks.* Neural Networks, 4(2), 251–257.
-6. **Glorot, X., & Bengio, Y. (2010).** *Understanding the Difficulty of Training Deep Feedforward Neural Networks.* Proceedings of AISTATS, PMLR 9, 249–256.
-7. **He, K., Zhang, X., Ren, S., & Sun, J. (2015).** *Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.* Proceedings of the IEEE International Conference on Computer Vision (ICCV), 1026–1034.
-8. **Kingma, D. P., & Ba, J. (2015).** *Adam: A Method for Stochastic Optimization.* International Conference on Learning Representations (ICLR 2015), [arXiv:1412.6980](https://arxiv.org/abs/1412.6980).
-9. **Loshchilov, I., & Hutter, F. (2019).** *Decoupled Weight Decay Regularization.* International Conference on Learning Representations (ICLR 2019).
+### Obras Fundacionales y Artículos Seminales
+
+1. **McCulloch, W. S., & Pitts, W. (1943).** *A Logical Calculus of the Ideas Immanent in Nervous Activity.* Bulletin of Mathematical Biophysics, 5(4), 115–133. Propone el primer modelo matemático formal de la neurona de umbral lineal y demuestra que redes de unidades binarias pueden realizar proposiciones lógicas arbitrarias; origen conceptual del conexionismo computacional.
+2. **Rosenblatt, F. (1958).** *The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain.* Psychological Review, 65(6), 386–408. Introduce la regla de aprendizaje del perceptrón para clasificación lineal mediante actualización iterativa por errores, sentando las bases geométricas de los hiperplanos separadores y el análisis de convergencia en pasos finitos.
+3. **Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986).** *Learning Representations by Back-Propagating Errors.* Nature, 323(6088), 533–536. Populariza la diferenciación automática en modo inverso (retropropagación) para entrenar perceptrones multicapa con unidades ocultas, demostrando que las representaciones internas pueden aprenderse de extremo a extremo mediante la regla de la cadena.
+4. **Cybenko, G. (1989).** *Approximation by Superpositions of a Sigmoidal Function.* Mathematics of Control, Signals and Systems, 2(4), 303–314. Demuestra mediante el teorema de Hahn–Banach y representación de Riesz que las redes de una sola capa oculta con activación sigmoidal son densas en el espacio de funciones continuas sobre compactos de $\mathbb{R}^d$; primera prueba clásica de aproximación universal.
+5. **Hornik, K. (1991).** *Approximation Capabilities of Multilayer Feedforward Networks.* Neural Networks, 4(2), 251–257. Generaliza la aproximación universal demostrando que la capacidad aproximadora proviene de la arquitectura multicapa *feedforward* y no de la sigmoide en particular, bastando cualquier activación continua, acotada y no constante (y posteriormente cualquier función no polinómica).
+
+### Arquitecturas Modernas, Teoría y Escalamiento Empírico
+
+6. **Glorot, X., & Bengio, Y. (2010).** *Understanding the Difficulty of Training Deep Feedforward Neural Networks.* Proceedings of the 13th International Conference on Artificial Intelligence and Statistics (AISTATS), PMLR 9, 249–256. Analiza el colapso y la explosión de varianza de activaciones y gradientes a través de la profundidad, derivando la inicialización Xavier/Glorot para preservar la escala espectral en activaciones simétricas.
+7. **He, K., Zhang, X., Ren, S., & Sun, J. (2015).** *Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification.* Proceedings of the IEEE International Conference on Computer Vision (ICCV), 1026–1034. [arXiv:1502.01852](https://arxiv.org/abs/1502.01852). Deriva la inicialización Kaiming/He ($\text{Var}(W) = 2 / d_{\text{in}}$) teniendo en cuenta el factor de atenuación $1/2$ de ReLU e introduce PReLU, habilitando el entrenamiento estable desde cero de redes rectificadas profundas.
+8. **Kingma, D. P., & Ba, J. (2015).** *Adam: A Method for Stochastic Optimization.* International Conference on Learning Representations (ICLR). [arXiv:1412.6980](https://arxiv.org/abs/1412.6980). Propone un optimizador estocástico de primer orden que combina promedios móviles exponenciales de primer y segundo momento con corrección de sesgo; caballo de batalla de la optimización de redes neuronales modernas.
+9. **Hendrycks, D., & Gimpel, K. (2016).** *Gaussian Error Linear Units (GELUs).* [arXiv:1606.08415](https://arxiv.org/abs/1606.08415). Introduce la activación suave y no monótona $\text{GELU}(x) = x\Phi(x)$, que pondera las entradas según su probabilidad acumulada gaussiana y evita el problema de neuronas muertas; estándar de facto en bloques *feedforward* de Transformers modernos.
+10. **Loshchilov, I., & Hutter, F. (2019).** *Decoupled Weight Decay Regularization.* International Conference on Learning Representations (ICLR). [arXiv:1711.05101](https://arxiv.org/abs/1711.05101). Demuestra que la regularización $\ell_2$ y el decaimiento de pesos no son equivalentes en optimizadores adaptativos y formula **AdamW**, desacoplando el decaimiento multiplicativo del precondicionador de varianza para mejorar sustancialmente la generalización.
+
+### Libros de Texto, Revisiones y Monografías de Referencia
+
+11. **Goodfellow, I., Bengio, Y., & Courville, A. (2016).** *Deep Learning.* MIT Press. Texto de posgrado de referencia que consolida álgebra lineal, optimización no convexa, retropropagación en grafos computacionales, regularización y representaciones distribuidas en redes neuronales profundas.
+12. **Baydin, A. G., Pearlmutter, B. A., Radul, A. A., & Siskind, J. M. (2018).** *Automatic Differentiation in Machine Learning: A Survey.* Journal of Machine Learning Research (JMLR), 18(153), 1–43. [arXiv:1502.05767](https://arxiv.org/abs/1502.05767). Revisión rigurosa que contrasta la diferenciación simbólica, numérica y automática (modos directo e inverso), explicando los fundamentos de programación diferenciable detrás de PyTorch y JAX.
+13. **Bishop, C. M., & Bishop, H. (2024).** *Deep Learning: Foundations and Concepts.* Springer. Tratado moderno que unifica redes neuronales clásicas, cálculo matricial de gradientes, regularización, arquitecturas profundas contemporáneas e inferencia probabilística con derivaciones claras de principio a fin.

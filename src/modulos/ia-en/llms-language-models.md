@@ -1,8 +1,42 @@
 # Large Language Models (LLMs)
 
-Large Language Models (LLMs) are high-capacity, autoregressive neural probability distributions over discrete token sequences, parameterized by deep Transformer architectures and trained via maximum-likelihood next-token prediction over trillions of tokens of text, code, and structured data. Despite the apparent simplicity of the pretraining objective, minimizing cross-entropy over web-scale human knowledge is mathematically equivalent to **lossless data compression**, compelling the model to internalize syntax, factual world models, and general-purpose algorithmic circuits within its weights. At a graduate research level, mastering LLMs spans four rigorous pillars: **information-theoretic language modeling objectives**, **subword tokenization geometry**, **post-training alignment and reasoning optimization**, and **memory-bandwidth-bound inference physics (KV caching, prefill/decode rooflines, and sparse Mixture-of-Experts)**.
+Every time your phone finishes a text message for you, you are seeing a tiny cousin of a **Large Language Model (LLM)**. Now scale that simple next-word guessing game up to a system that has read billions of pages of books, websites, manuals, and computer code, and something remarkable happens: to guess the next word accurately across every topic on Earth, the model has to learn grammar, facts, logic, and problem-solving along the way. Starting from that approachable intuition, this lesson climbs into the graduate-level science of LLMs as high-capacity autoregressive probability distributions over discrete token sequences, spanning four rigorous pillars: **information-theoretic language modeling objectives**, **subword tokenization geometry**, **post-training alignment and reasoning optimization**, and **memory-bandwidth-bound inference physics (KV caching, prefill/decode rooflines, and sparse Mixture-of-Experts)**.
 
 > **Key Insight:** Next-token prediction is not shallow pattern matching—by Shannon's source coding duality, driving cross-entropy down toward the true entropy of human text forces an LLM to discover compact internal representations of logic, causality, and world structure; at serving time, however, autoregressive decoding is **strictly HBM memory-bandwidth bound**, making KV-cache geometry and precision the decisive systems bottleneck.
+
+---
+
+## 0. From Zero: Explained Simply (No Math Required)
+
+It is easy to look at an AI chatbot writing poetry, debugging code, or explaining history and assume there must be a mysterious digital brain hidden inside. In reality, the core trick behind every Large Language Model starts with an everyday game you already know: **super-autocomplete**.
+
+Imagine a friend who has spent a thousand lifetimes reading almost every public book, encyclopedia, recipe, repair manual, and conversation ever written. If you start a sentence—"To bake sourdough bread, first you..."—your friend does not look up a pre-written answer in a filing cabinet. Instead, they predict the single most sensible next word ("mix"), add it to the sentence, predict the next word ("flour"), and repeat that loop over and over until a complete, helpful guide appears.
+
+Why does such a simple guessing game produce genuine intelligence? Think about a detective novel where the final sentence is: *"Therefore, the real thief must be..."* You cannot guess the right name by memorizing surface phrasing alone—you have to follow the plot, track the alibis, and reason about who was where. At massive scale, becoming world-class at predicting the next word forces the model to build an internal map of how the world works.
+
+### How It Works in 3 Simple Steps
+
+1. **Chop text into bite-sized word pieces (Tokens).** Before reading anything, the model slices sentences into common chunks called **tokens**—whole short words like "cat" or useful pieces like "un-", "believ", and "-able". This keeps its dictionary compact while letting it handle slang, new inventions, and dozens of languages without getting stuck.
+2. **Read the library and practice guessing (Pretraining).** The model reads trillions of word pieces. For every single snippet, it covers up the next piece, tries to guess it, checks the real answer, and gently adjusts its internal settings to guess slightly better next time. After billions of rounds of practice, it absorbs grammar, facts, coding patterns, and reasoning habits.
+3. **Learn good manners and helpful habits (Post-Training).** A raw autocomplete model just continues text—if you ask it a question, it might reply with five more questions like a quiz sheet! So trainers coach it with examples of clear, honest, helpful answers and reward responses that actually solve the user's problem safely, turning a raw predictor into a reliable assistant.
+
+### Real-Life Everyday Example
+
+Think about cooking dinner with a seasoned chef who has memorized thousands of recipes. You tell them: *"I have chicken, lemons, garlic, and rosemary—give me a 20-minute dinner plan."*
+
+When you hit Send, the LLM first reads your entire request in one quick sweep—like the chef absorbing what is on your kitchen counter. Then it generates its reply **one word piece at a time**, re-reading what it has written so far at each beat so the steps stay consistent. If you dial its "creativity knob" low, it gives you the classic, dependable lemon-garlic skillet every time; if you dial it slightly higher, it explores fresher flavor combinations without losing the plot.
+
+### What You Just Learned
+
+- **LLMs are super-autocomplete scaled to the entire world's text:** They write answers one word piece at a time by predicting what naturally comes next given everything written so far.
+- **Predicting well forces real understanding:** To guess the next word accurately in math, code, or mysteries, a model cannot just copy phrases—it must compress logic, facts, and cause-and-effect into its memory.
+- **Coaching turns a predictor into an assistant:** Pretraining gives an LLM broad knowledge, while post-training teaches it to follow instructions, admit uncertainty, and hold a helpful conversation.
+
+:::quickcheck Why does an LLM sometimes sound confident even when a fact is wrong?
+Suppose you ask an LLM for the exact publication year of an obscure local newsletter it barely saw during training, and it replies smoothly with a plausible-sounding but incorrect date. Based on how next-word prediction works, why did that happen?
+:::answer
+Because an LLM generates text by picking the most plausible next word pieces given the pattern of the sentence, not by checking a verified filing cabinet. When it does not strongly remember a rare detail, a smooth, realistic-looking year still scores higher than stopping—which is why pairing LLMs with real search tools or grounding documents is so important for strict factual accuracy.
+:::
 
 ---
 
@@ -358,13 +392,26 @@ Even though Model B reports a token perplexity **half** that of Model A ($6.0$ v
 
 ---
 
-## 6. Primary Literature & Peer-Reviewed References
+## 6. Primary Literature & Deep Bibliography
 
-1. **Shannon, C. E. (1948).** *A Mathematical Theory of Communication.* Bell System Technical Journal, 27(3), 379–423.
-2. **Bengio, Y., Ducharme, R., Vincent, P., & Janvin, C. (2003).** *A Neural Probabilistic Language Model.* Journal of Machine Learning Research (JMLR), 3, 1137–1155.
-3. **Sennrich, R., Haddow, B., & Birch, A. (2016).** *Neural Machine Translation of Rare Words with Subword Units.* Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (ACL), 1715–1725.
-4. **Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., & Sutskever, I. (2019).** *Language Models are Unsupervised Multitask Learners.* OpenAI Technical Report.
-5. **Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y. (2020).** *The Curious Case of Neural Text Degeneration.* International Conference on Learning Representations (ICLR 2020).
-6. **Brown, T., Mann, B., Ryder, N., et al. (2020).** *Language Models are Few-Shot Learners.* Advances in Neural Information Processing Systems (NeurIPS), 33, 1877–1901, [arXiv:2005.14165](https://arxiv.org/abs/2005.14165).
-7. **Ouyang, L., Wu, J., Jiang, X., et al. (2022).** *Training Language Models to Follow Instructions with Human Feedback.* Advances in Neural Information Processing Systems (NeurIPS), 35, 27730–27744.
-8. **Kwon, W., Li, Z., Zhuang, S., et al. (2023).** *Efficient Memory Management for Large Language Model Serving with PagedAttention.* Proceedings of the 29th Symposium on Operating Systems Principles (SOSP 2023), 611–626.
+### Foundational & Seminal Works
+
+1. **Shannon, C. E.** (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27(3), 379–423. — Founded information theory, defining entropy, cross-entropy, and source-coding limits that directly govern next-token prediction and bits-per-byte evaluation in LLMs. Study Part I on discrete Markov sources and the duality between probabilistic modeling and lossless compression.
+2. **Bengio, Y., Ducharme, R., Vincent, P., & Janvin, C.** (2003). A Neural Probabilistic Language Model. *Journal of Machine Learning Research (JMLR)*, 3, 1137–1155. — Pioneered continuous distributed word representations jointly trained with a neural next-word probability estimator, overcoming the curse of dimensionality inherent in discrete n-gram tables. Study Section 2 on how shared embedding geometry enables generalization to unseen word sequences.
+3. **Sennrich, R., Haddow, B., & Birch, A.** (2016). Neural Machine Translation of Rare Words with Subword Units. *Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (ACL)*, 1715–1725. — Adapted Byte-Pair Encoding (BPE) from data compression to open-vocabulary neural language modeling, eliminating out-of-vocabulary failures while keeping vocabulary sizes compact. Study Algorithm 1 on iterative frequency-based symbol merging and its downstream effect on token fertility across languages.
+4. **Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., & Sutskever, I.** (2019). Language Models are Unsupervised Multitask Learners. *OpenAI Technical Report*. — Introduced GPT-2 and byte-level BPE, showing that scaling causal next-token prediction on diverse web text induces zero-shot summarization, translation, and question answering without task-specific supervision. Study the byte-level tokenization design and zero-shot task transfer evaluation.
+5. **Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., ... & Amodei, D.** (2020). Language Models are Few-Shot Learners. *Advances in Neural Information Processing Systems (NeurIPS)*, 33, 1877–1901. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165). — Demonstrated with 175B-parameter GPT-3 that scaled autoregressive models perform in-context learning directly from prompt demonstrations without gradient updates. Study Section 3 comparing zero-shot, one-shot, and few-shot scaling curves across reasoning and reading-comprehension benchmarks.
+
+### Modern Architectures, Scaling & Systems
+
+1. **Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., & Amodei, D.** (2020). Scaling Laws for Neural Language Models. *Preprint*. [arXiv:2001.08361](https://arxiv.org/abs/2001.08361). — Established smooth power-law relationships between cross-entropy test loss and model parameters, dataset size, and training compute across many orders of magnitude. Study the empirical scaling exponents and the distinction between compute-limited and data-limited pretraining regimes.
+2. **Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., de Las Casas, D., ... & Sifre, L.** (2022). Training Compute-Optimal Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 30016–30030. [arXiv:2203.15556](https://arxiv.org/abs/2203.15556). — Showed via Chinchilla (70B parameters trained on 1.4T tokens) that compute-optimal pretraining scales model parameters and training tokens roughly equally, overturning earlier parameter-heavy budgets. Study the isoFLOP curves in Section 3 and the practical shift toward inference-optimal over-training.
+3. **Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., Zhang, C., ... & Lowe, R.** (2022). Training Language Models to Follow Instructions with Human Feedback. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 27730–27744. [arXiv:2203.02155](https://arxiv.org/abs/2203.02155). — Formalized the three-stage InstructGPT post-training pipeline—supervised fine-tuning, reward modeling, and KL-regularized PPO—to align pretrained base models with human intent. Study Section 3.5 on the KL penalty controlling reward hacking and alignment-tax trade-offs.
+4. **Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux, M.-A., Lacroix, T., Rozière, B., ... & Lample, G.** (2023). LLaMA: Open and Efficient Foundation Language Models. *Preprint*. [arXiv:2302.13971](https://arxiv.org/abs/2302.13971). — Popularized the modern open-weights decoder blueprint combining RMSNorm, SwiGLU feed-forward blocks, and RoPE, while showing that smaller models trained well past Chinchilla optimality dominate inference economics. Study Section 2 for the exact architectural choices adopted across open-source LLMs.
+5. **Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J., Zhang, H., & Stoica, I.** (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention. *Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)*, 611–626. — Borrowed virtual memory paging from operating systems to eliminate KV-cache fragmentation in vLLM, enabling near-zero memory waste and copy-on-write prefix sharing across batched requests. Study Section 4 on block tables and continuous iteration-level batching for high-throughput serving.
+
+### Textbooks, Surveys & Protocol Specifications
+
+1. **Holtzman, A., Buys, J., Du, L., Forbes, M., & Choi, Y.** (2020). The Curious Case of Neural Text Degeneration. *International Conference on Learning Representations (ICLR)*. — Diagnosed why likelihood-maximizing decoding falls into repetitive loops and introduced nucleus (top-p) sampling to truncate the unreliable probability tail dynamically. Study the probability-mass distribution plots comparing beam search, top-k, and nucleus sampling.
+2. **Rafailov, R., Sharma, A., Mitchell, E., Ermon, S., Manning, C. D., & Finn, C.** (2023). Direct Preference Optimization: Your Language Model is Secretly a Reward Model. *Advances in Neural Information Processing Systems (NeurIPS)*, 36, 53728–53741. [arXiv:2305.18290](https://arxiv.org/abs/2305.18290). — Derived a closed-form reparameterization of the KL-constrained RLHF objective that aligns LLMs directly from preference pairs via a binary cross-entropy loss without online RL rollouts. Study Section 4 for the analytical link between policy log-ratios and implicit Bradley-Terry rewards.
+3. **Jurafsky, D., & Martin, J. H.** (2025). *Speech and Language Processing* (3rd ed. draft). Pearson / Open Textbook Edition. — Provides an authoritative, continuously updated graduate textbook covering subword tokenization, neural language modeling, perplexity, instruction tuning, and preference alignment. Study Chapters 7–10 for worked derivations linking classical language modeling to modern Transformer LLMs.

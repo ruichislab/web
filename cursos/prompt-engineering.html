@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Cómo Dar Buenas Instrucciones (Prompting) | Ruichis Lab</title>
+  <meta name="description" content="Técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (Chain-of-Thought) y formatos estructurados.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/prompt-engineering.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/prompt-engineering.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/prompt-engineering.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/prompt-engineering.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cómo Dar Buenas Instrucciones (Prompting) | Ruichis Lab">
+  <meta property="og:description" content="Técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (Chain-of-Thought) y formatos estructurados.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/prompt-engineering.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Cómo Dar Buenas Instrucciones (Prompting)">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo Dar Buenas Instrucciones (Prompting) | Ruichis Lab">
+  <meta name="twitter:description" content="Técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (Chain-of-Thought) y formatos estructurados.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 02: Cómo Dar Buenas Instrucciones (Prompting)",
+          "item": "https://ruichislab.com/cursos/prompt-engineering.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Cómo Dar Buenas Instrucciones (Prompting)",
+      "name": "Cómo Dar Buenas Instrucciones (Prompting)",
+      "description": "Técnicas prácticas para obtener respuestas precisas: ejemplos guiados, razonamiento paso a paso (Chain-of-Thought) y formatos estructurados.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 2,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5822,
+      "timeRequired": "PT12M",
+      "proficiencyLevel": "Foundational",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "Prompts, Chain-of-Thought, Few-Shot, JSON, Razonamiento",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/prompt-engineering.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/prompt-engineering.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/prompt-engineering.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 02: Cómo Dar Buenas Instrucciones (Prompting)</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 02 / 30</span>
+              <span class="stage-pill stage-zero">Desde Cero</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-102</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 01: De Cero a Fluidez (Sin Matemáticas)</span>
+            <span class="ia-math-depth-pill">Rigor: Base</span>
+            <span class="ia-meta-stat">~5,822 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 12–15 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/llms-modelos-lenguaje.html" class="ia-prereq-chip"><span>RL-302</span> Grandes Modelos de Lenguaje (LLMs)</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#notacion">Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-1-formulacion-bayesiana-del-aprendizaje-en-contexto">2.1 Formulación Bayesiana del Aprendizaje en Contexto</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-2-expresividad-de-la-decodificacion-con-cadena-de-pensamiento">2.2 Expresividad de la Decodificación con Cadena de Pensamiento</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-3-politicas-de-decodificacion-y-enmascaramiento-gramatical">2.3 Políticas de Decodificación y Enmascaramiento Gramatical</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2-4-optimizacion-de-computo-en-inferencia-y-complejidad-asintotica">2.4 Optimización de Cómputo en Inferencia y Complejidad Asintótica</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#consideraciones-de-ingenieria-en-produccion">Consideraciones de Ingeniería en Producción</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#comparacion-de-paradigmas-de-razonamiento-en-inferencia">Comparación de Paradigmas de Razonamiento en Inferencia</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#arquitecturas-modernas-estudios-empiricos-y-sistemas">Arquitecturas Modernas, Estudios Empíricos y Sistemas</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-revisiones-y-estandares-tecnicos">Libros de Texto, Revisiones y Estándares Técnicos</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="prompt-engineering" data-canonical-id="prompt-engineering" data-lesson-num="2" data-path-id="1" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="ingenieria-de-prompts-y-razonamiento-en-tiempo-de-inferencia">Ingeniería de Prompts y Razonamiento en Tiempo de Inferencia</h1>
+<p>¿Alguna vez le pediste ayuda a un asistente de IA y recibiste una respuesta genérica y poco útil, mientras otra persona le hace una pregunta ligeramente mejor a la misma herramienta y obtiene resultados sorprendentes? La diferencia es la <strong>ingeniería de prompts</strong>: la habilidad práctica de comunicarte con claridad con la IA para que entienda tu meta, adopte el tono adecuado y resuelva problemas complejos con cuidado. Esta lección comienza con hábitos sencillos y sin matemáticas que cualquiera puede aplicar hoy mismo, y avanza progresivamente hasta la teoría formal, los algoritmos de razonamiento y las técnicas de investigación que llevan a los modelos modernos al límite.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>Un Transformer de profundidad fija asigna una cantidad constante de cómputo secuencial por cada token emitido. Generar tokens explícitos de razonamiento intermedio externaliza la memoria de trabajo hacia la caché de claves y valores (KV cache), elevando redes neuronales de profundidad acotada desde circuitos de umbral de profundidad constante ($\mathsf{TC}^0$) hasta cómputo secuencial polinomialmente acotado.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Imagina que contratas a un <strong>practicante brillante en su primer día de oficina</strong>. Esta persona ha leído millones de libros, domina decenas de idiomas y escribe a toda velocidad, pero todavía no te conoce, no sabe quiénes son tus clientes y no puede leerte la mente.</p>
+<p>Si pasas frente a su escritorio y dices al vuelo <em>&quot;Escríbeme un informe para el viernes&quot;</em>, recibirás un documento genérico y algo desenfocado. No porque el practicante sea incapaz, sino porque tus instrucciones omitieron todo lo importante. Ahora imagina que le entregas una guía breve: para quién es el informe, qué tono debe usar, dos ejemplos de informes pasados que te gustaron y una indicación clara: <em>&quot;Primero ordena los datos clave, verifica las cifras y recién después redacta el resumen final.&quot;</em> De pronto, exactamente el mismo practicante entrega un trabajo que parece hecho por un colega con años de experiencia.</p>
+<p>En eso consiste realmente la ingeniería de prompts. No estás reprogramando ni entrenando de nuevo a la IA. Simplemente estás guiando lo que ya sabe mediante contexto claro, ejemplos concretos y espacio para pensar un problema paso a paso.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Define el rol, la meta y el formato:</strong> Dile al asistente a quién está ayudando, qué resultado buscas y cómo debe entregarlo (por ejemplo, una lista de cinco puntos, un correo breve de tres frases o una tabla comparativa). Unos límites claros eliminan de inmediato el relleno vago.</li>
+<li><strong>Muestra uno o dos ejemplos en lugar de solo describir:</strong> Las personas aprenden mucho más rápido con ejemplos, y los asistentes de IA también. Incluir una pequeña muestra del estilo o la estructura exacta que prefieres alinea al asistente con mucha más precisión que un párrafo largo lleno de adjetivos abstractos.</li>
+<li><strong>Pídele pensar paso a paso en tareas difíciles:</strong> Cuando una consulta implica planificación, lógica o varias piezas a la vez, pedirle a la IA que desarrolle su razonamiento paso a paso equivale a darle una hoja de borrador. Resolver cada etapa en orden evita respuestas apresuradas y hace que cualquier error sea fácil de detectar.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Supón que tienes una entrevista de trabajo importante la próxima semana y quieres practicar con un asistente de IA. Si escribes <em>&quot;Ayúdame a prepararme para una entrevista&quot;</em>, probablemente recibirás la misma lista genérica de diez consejos que aparece en cualquier página web.</p>
+<p>En cambio, prueba un prompt estructurado: <em>&quot;Actúa como una gerente de contratación amable que me entrevista para un puesto de líder de operaciones con clientes en una empresa mediana de software. Hazme una pregunta realista a la vez, espera mi respuesta y luego dame dos cosas: un punto fuerte de lo que dije y una forma concreta de mejorarlo. Antes de tu primera pregunta, dime las tres habilidades que vas a evaluar.&quot;</em> En segundos, el asistente pasa de ser un buscador genérico a convertirse en un entrenador personalizado, usando exactamente el mismo modelo, solo mejor guiado.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>Las instrucciones claras desbloquean capacidad real:</strong> Un buen prompt no modifica el modelo; simplemente orienta su conocimiento hacia lo que necesitas.</li>
+<li><strong>Los ejemplos superan a las descripciones vagas:</strong> Añadir una o dos muestras breves de tu formato o tono preferido mejora drásticamente la calidad y consistencia.</li>
+<li><strong>Pensar paso a paso funciona como una hoja de borrador:</strong> Darle espacio al asistente para dividir un problema complejo en partes pequeñas produce respuestas mucho más fiables que exigir una solución instantánea en una sola línea.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">Cómo Arreglar una Petición Vaga</h4></div><div class="course-quickcheck-body"><p>Carlos quiere que un asistente de IA le ayude a ahorrar dinero cada mes, así que escribe: &quot;Arregla mi presupuesto&quot;. El asistente le responde con consejos genéricos como &quot;prepara café en casa&quot; y &quot;cancela suscripciones&quot;. ¿Qué dos detalles podría añadir Carlos para obtener un plan realmente útil?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>Podría compartir su contexto real (sus ingresos mensuales, gastos fijos y meta de ahorro) y especificar el formato que desea (por ejemplo: &quot;Organiza un presupuesto mensual realista en cinco categorías y dame tres pasos concretos para revisar primero mis mayores gastos variables&quot;). Dar contexto real y un formato claro sustituye de inmediato los consejos genéricos por un plan a medida.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>Antes de 2020, adaptar una representación lingüística preentrenada a una tarea específica exigía ajuste fino basado en gradientes sobre todo o parte del vector de parámetros $\theta \in \mathbb{R}^P$. Este paradigma cambió cuando Brown et al. (2020) observaron que los Transformers autorregresivos suficientemente grandes exhiben **Aprendizaje en Contexto (<em>In-Context Learning</em>, ICL)**: condicionar la generación sobre una secuencia de $k$ ejemplos entrada-salida $S_k = \{(x_i, y_i)\}_{i=1}^k$ seguida de una consulta $x_{\text{query}}$ induce adaptación a la tarea únicamente a través de la dinámica de activaciones en la pasada hacia adelante.</p>
+<p>Sin embargo, el prompting estándar de cero o pocos disparos (<em>zero-shot</em> y <em>few-shot</em>) se estancaba drásticamente en aritmética multipaso, manipulación simbólica y planificación algorítmica. Wei et al. (2022) demostraron que anteponer demostraciones con derivaciones intermedias en lenguaje natural —**Cadena de Pensamiento (<em>Chain-of-Thought</em>, CoT)**— producía saltos notables de precisión en tareas de razonamiento complejo, un efecto que Kojima et al. (2022) lograron activar en modo <em>zero-shot</em> mediante prefijos de elicitación simples. Investigaciones posteriores reformularon el prompting desde la redacción estática de instrucciones hacia la <strong>búsqueda en inferencia y la marginalización probabilística</strong>: Wang et al. (2023) introdujeron la **Autoconsistencia (<em>Self-Consistency</em>)<strong> para marginalizar sobre múltiples trayectorias muestreadas; Yao et al. (2023) generalizaron los trazos lineales en un </strong>Árbol de Pensamientos (<em>Tree of Thoughts</em>, ToT)** con retroceso (<em>backtracking</em>); Lightman et al. (2023) establecieron que los <strong>Modelos de Recompensa de Procesos (PRM)</strong> entrenados para evaluar pasos intermedios superan a los verificadores de resultado final; y Snell et al. (2024) formalizaron las <strong>leyes de escalado del cómputo en inferencia</strong>, probando que la asignación óptima de cómputo durante la decodificación puede igualar o superar a modelos más de un orden de magnitud mayores en parámetros.</p>
+<p>Formalmente, sea $\mathcal{V}$ un vocabulario finito de tokens, $x \in \mathcal{V}^n$ la especificación de un problema y $y \in \mathcal{Y}$ el espacio de respuestas objetivo. Dada una política congelada $\pi_\theta(w_t \mid w_{&lt;t})$ y un presupuesto de cómputo en inferencia $C_{\text{test}}$ (medido en FLOPs o tokens generados), el problema del razonamiento en inferencia consiste en diseñar un operador de condicionamiento $\Phi$, un procedimiento de decodificación/búsqueda $\mathcal{A}$ y un verificador opcional $V_\phi$ que maximicen la utilidad esperada:</p>
+<div class="ia-math-block">$$
+\max_{\Phi, \mathcal{A}} \; \mathbb{E}_{(x, y^*) \sim \mathcal{D}} \left[ \mathbb{I}\!\left(\mathcal{A}\!\left(\pi_\theta, \Phi(x), V_\phi; C_{\text{test}}\right) = y^*\right) \right]
+$$</div>
+<p>sujeto a la restricción de invarianza paramétrica $\Delta\theta = \mathbf{0}$ y al presupuesto computacional $\operatorname{FLOPs}(\mathcal{A}) \le C_{\text{test}}$.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="notacion">Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$\mathcal{V}$</td><td>Conjunto finito, $\lvert\mathcal{V}\rvert = V$</td><td>Vocabulario de tokens</td></tr><tr><td>$\theta$</td><td>$\mathbb{R}^P$</td><td>Parámetros congelados del Transformer</td></tr><tr><td>$x, y$</td><td>$\mathcal{V}^n, \mathcal{V}^m$</td><td>Prompt de entrada y secuencia de respuesta final</td></tr><tr><td>$z = (z_1, \dots, z_T)$</td><td>$\mathcal{V}^T$</td><td>Traza latente de razonamiento (<em>Chain-of-Thought</em>)</td></tr><tr><td>$S_k$</td><td>$(\mathcal{X} \times \mathcal{Y})^k$</td><td>Conjunto de $k$ demostraciones en contexto</td></tr><tr><td>$c$</td><td>$\mathcal{C}$</td><td>Concepto latente de tarea que rige la distribución de datos</td></tr><tr><td>$\ell_t$</td><td>$\mathbb{R}^V$</td><td>Logits crudos previos a softmax en el paso $t$</td></tr><tr><td>$\tau$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Temperatura de muestreo</td></tr><tr><td>$M_t$</td><td>$\{0, -\infty\}^V$</td><td>Máscara aditiva de gramática en el paso $t$</td></tr><tr><td>$r_\phi(x, z_{\le j})$</td><td>$[0, 1]$</td><td>Puntuación del Modelo de Recompensa de Procesos en el paso $j$</td></tr><tr><td>$L, d$</td><td>$\mathbb{N}^2$</td><td>Número de capas del Transformer y dimensión oculta</td></tr><tr><td>$C_{\text{test}}$</td><td>$\mathbb{R}_{&gt;0}$</td><td>Presupuesto de cómputo en inferencia (FLOPs)</td></tr></tbody></table></div>
+<h3 id="2-1-formulacion-bayesiana-del-aprendizaje-en-contexto">2.1 Formulación Bayesiana del Aprendizaje en Contexto</h3>
+<p>Una explicación teórica fundamental propuesta por Xie et al. (2022) modela los corpus de preentrenamiento como una mezcla de conceptos latentes $c \in \mathcal{C}$ (por ejemplo, dominios de razonamiento, formatos documentales o procesos ocultos de Markov). Bajo este modelo generativo, un Transformer autorregresivo que minimiza la pérdida de entropía cruzada aprende la distribución predictiva marginal sobre secuencias.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p><strong>Aprendizaje en Contexto Bayesiano.</strong> Dado un prompt de demostración $S_k = (x_1, y_1, \dots, x_k, y_k)$ muestreado desde un concepto objetivo $c^* \in \mathcal{C}$ y una consulta $x$, la distribución predictiva óptima de Bayes marginaliza sobre la creencia a posteriori respecto a los conceptos latentes:</p>
+<div class="ia-math-block">$$
+P(y \mid S_k, x) = \int_{\mathcal{C}} P(y \mid x, c) \, P(c \mid S_k, x) \, dc.
+$$</div></div></div>
+<p>Aplicando la regla de Bayes a la distribución a posteriori del concepto se obtiene:</p>
+<div class="ia-math-block">$$
+P(c \mid S_k) = \frac{P(S_k \mid c) \, P(c)}{\int_{\mathcal{C}} P(S_k \mid c') \, P(c') \, dc'} \propto P(c) \exp\!\left( \sum_{i=1}^{k} \log P(x_i, y_i \mid S_{i-1}, c) \right).
+$$</div>
+<p>Asumiendo independencia condicional de los ejemplos dado $c$ y comparando cualquier concepto rival $c \neq c^*$ frente al concepto verdadero $c^*$, la razón logarítmica de momios escala linealmente con el número de demostraciones $k$:</p>
+<div class="ia-math-block">$$
+\log \frac{P(c \mid S_k)}{P(c^* \mid S_k)} = \log \frac{P(c)}{P(c^*)} - k \cdot \frac{1}{k}\sum_{i=1}^{k} \log \frac{P(x_i, y_i \mid c^*)}{P(x_i, y_i \mid c)}.
+$$</div>
+<p>Por la Ley Fuerte de los Grandes Números, el promedio empírico converge casi seguramente a la divergencia de Kullback-Leibler $D_{\mathrm{KL}}\!\left(P(\cdot \mid c^*) \,\|\, P(\cdot \mid c)\right) &gt; 0$ siempre que $c$ sea distinguible de $c^*$. En consecuencia, cuando $k \to \infty$, la distribución a posteriori $P(c \mid S_k)$ se concentra exponencialmente rápido en $c^*$, explicando cómo el ICL recupera predicciones específicas de tarea sin actualizaciones de gradiente. De manera complementaria, en Transformers con atención lineal, Akyürek et al. (2023) y von Oswald et al. (2023) probaron que una cabeza de atención implementa implícitamente un paso de descenso de gradiente sobre un objetivo de mínimos cuadrados en contexto:</p>
+<div class="ia-math-block">$$
+\Delta W_{\text{eff}} = -\eta \sum_{i=1}^{k} \left(W_0 x_i - y_i\right) x_i^\top,
+$$</div>
+<p>estableciendo una dualidad exacta entre la agregación de contexto por atención y la mesa-optimización.</p>
+<h3 id="2-2-expresividad-de-la-decodificacion-con-cadena-de-pensamiento">2.2 Expresividad de la Decodificación con Cadena de Pensamiento</h3>
+<p>Sin tokens intermedios, un Transformer de profundidad fija calcula $y$ en una sola pasada hacia adelante de profundidad $L$. Los análisis de complejidad de circuitos (Merrill &amp; Sabharwal, 2023; Feng et al., 2023) fijan cotas estrictas sobre las funciones que estas redes pueden representar.</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p><strong>Expresividad de la Cadena de Pensamiento (Feng et al., 2023; Merrill &amp; Sabharwal, 2024).</strong> Sea $\mathcal{T}_{L, d}$ una familia de Transformers de precisión logarítmica y profundidad constante $L = O(1)$. Sin pasos intermedios de decodificación, todo lenguaje decidido por $\mathcal{T}_{L, d}$ pertenece a la clase de circuitos de umbral de profundidad constante $\mathsf{TC}^0$ (la cual, bajo las conjeturas estándar $\mathsf{TC}^0 \subsetneq \mathsf{NC}^1 \subseteq \mathsf{P}$, no puede evaluar fórmulas booleanas arbitrarias, resolver alcanzabilidad en grafos generales ni ejecutar programación dinámica). Con $T(n)$ pasos autorregresivos de Cadena de Pensamiento, $\mathcal{T}_{L, d}$ simula cualquier máquina de Turing determinista en tiempo $T(n)$, ampliando la expresividad hasta $\mathsf{DTIME}(T(n))$ (y hasta $\mathsf{P}$ cuando $T(n) = \operatorname{poly}(n)$).</p></div></div>
+<p>Probabilísticamente, introducir una traza explícita de razonamiento $z = (z_1, \dots, z_T)$ sustituye la estimación directa $P_\theta(y \mid x)$ por la marginalización sobre trayectorias latentes:</p>
+<div class="ia-math-block">$$
+P_\theta(y \mid x) = \sum_{z \in \mathcal{Z}} P_\theta(z \mid x) \, P_\theta(y \mid x, z) = \sum_{z \in \mathcal{Z}} \left( \prod_{t=1}^{T} P_\theta(z_t \mid x, z_{&lt;t}) \right) P_\theta(y \mid x, z).
+$$</div>
+<p>La suma exacta sobre $\mathcal{Z} = \mathcal{V}^T$ es intratable pues $|\mathcal{Z}| = V^T$. La <strong>Autoconsistencia</strong> (Wang et al., 2023) aproxima esta marginal mediante muestreo de Monte Carlo de $K$ trayectorias independientes $z^{(1)}, \dots, z^{(K)} \stackrel{\text{i.i.d.}}{\sim} P_\theta(z \mid x; \tau)$ y extracción de sus respuestas finales $y^{(i)} = \operatorname{Extract}(z^{(i)})$:</p>
+<div class="ia-math-block">$$
+\hat{y}_{\text{SC}} = \arg\max_{y \in \mathcal{Y}} \sum_{i=1}^{K} \mathbb{I}\!\left(y^{(i)} = y\right).
+$$</div>
+<p>Cuando un Modelo de Recompensa de Procesos $r_\phi(x, z_{\le j}) \in [0, 1]$ evalúa cada paso lógico $z_j$ ($j = 1, \dots, m$), las trayectorias se puntúan mediante agregación por producto o mínimo:</p>
+<div class="ia-math-block">$$
+s_{\text{PRM}}^{\text{prod}}(z) = \prod_{j=1}^{m} r_\phi(x, z_{\le j}), \qquad s_{\text{PRM}}^{\text{min}}(z) = \min_{1 \le j \le m} r_\phi(x, z_{\le j}),
+$$</div>
+<p>dando lugar a la <strong>Autoconsistencia Ponderada por Verificador</strong>:</p>
+<div class="ia-math-block">$$
+\hat{y}_{\text{VW}} = \arg\max_{y \in \mathcal{Y}} \sum_{i=1}^{K} s_{\text{PRM}}\!\left(z^{(i)}\right) \cdot \mathbb{I}\!\left(y^{(i)} = y\right).
+$$</div>
+<h3 id="2-3-politicas-de-decodificacion-y-enmascaramiento-gramatical">2.3 Políticas de Decodificación y Enmascaramiento Gramatical</h3>
+<p>En el paso $t$, dados los logits $\ell_t \in \mathbb{R}^V$, la temperatura $\tau &gt; 0$, el umbral núcleo (<em>top-p</em>) $p \in (0, 1]$ y el estado $q_t$ de un autómata finito determinista (DFA) o de pila que reconoce una gramática formal $\mathcal{G}$ (como un esquema JSON o una gramática libre de contexto de SQL), la decodificación restringida define una máscara aditiva:</p>
+<div class="ia-math-block">$$
+M_t(v) = \begin{cases} 0 &amp; \text{si } \delta(q_t, v) \text{ admite una continuación válida en } \mathcal{G}, \\ -\infty &amp; \text{en caso contrario.} \end{cases}
+$$</div>
+<p>La distribución enmascarada y escalada por temperatura resulta:</p>
+<div class="ia-math-block">$$
+\tilde{P}_t(v) = \frac{\exp\!\left((\ell_t(v) + M_t(v)) / \tau\right)}{\sum_{u \in \mathcal{V}} \exp\!\left((\ell_t(u) + M_t(u)) / \tau\right)}.
+$$</div>
+<p>El muestreo núcleo (<em>top-p</em>) restringe el soporte al subconjunto mínimo $\mathcal{V}_t^{(p)} \subseteq \mathcal{V}$ que cumple $\sum_{v \in \mathcal{V}_t^{(p)}} \tilde{P}_t(v) \ge p$, renormalizando las probabilidades sobre $\mathcal{V}_t^{(p)}$.</p>
+<h3 id="2-4-optimizacion-de-computo-en-inferencia-y-complejidad-asintotica">2.4 Optimización de Cómputo en Inferencia y Complejidad Asintótica</h3>
+<p>Siguiendo a Snell et al. (2024), sea $C_{\text{test}}$ el total de FLOPs en inferencia. Para un Transformer decodificador con $L$ capas, dimensión oculta $d$, longitud de prompt $n$ y longitud de razonamiento $T$:</p>
+<ol>
+<li><strong>Fase de Prefill:</strong> Procesar $n$ tokens del prompt cuesta $O\!\left(L(n d^2 + n^2 d)\right)$ FLOPs y llena una caché KV de tamaño $O(L n d_{\text{kv}})$ elementos.</li>
+<li><strong>Traza Autorregresiva Única (CoT):</strong> Generar $T$ tokens secuencialmente con caché KV cuesta:</li>
+</ol>
+<div class="ia-math-block">$$
+   \mathcal{C}_{\text{rollout}}(n, T) = O\!\left(L \left( T d^2 + (n T + T^2) d \right)\right)
+$$</div>
+<p>FLOPs, con memoria pico de caché KV $O(L (n + T) d_{\text{kv}})$.</p>
+<ol start="3">
+<li><strong>Autoconsistencia Paralela ($K$ trayectorias):</strong> Compartir la caché KV del prefill mediante caché de prefijos (<em>RadixAttention</em> / <em>PagedAttention</em>) amortiza el prefill a $O(1)$ entre ramas, obteniendo un costo total $O\!\left(L(n d^2 + n^2 d) + K L (T d^2 + (n T + T^2) d)\right)$ y una memoria pico $O\!\left(L(n + K T) d_{\text{kv}}\right)$.</li>
+<li><strong>Búsqueda por Haz Guiada por PRM (ancho $B$, factor de ramificación $M$, $m$ pasos):</strong> Mantiene $B$ ramas KV activas, expande $B \cdot M$ candidatos por paso y poda mediante $r_\phi$, requiriendo $O(B \cdot M \cdot m)$ evaluaciones de paso con memoria activa acotada por $O(B L (n + T) d_{\text{kv}})$.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Los sistemas de razonamiento en producción desacoplan tres subsistemas ortogonales: (1) un <strong>Motor de Caché KV con Prefijo Compartido</strong> que evita recalcular el estado del prompt entre ramas paralelas; (2) un <strong>Compilador de Máscaras Gramaticales</strong> que precalcula transiciones del DFA en mapas de bits sobre $\mathcal{V}$ añadiendo $&lt; 50\,\mu\text{s}$ por token; y (3) un <strong>Orquestador de Búsqueda y Verificación</strong> que coordina rollouts paralelos, puntuación paso a paso con PRM y detención temprana cuando el consenso supera un umbral estadístico.</p>
+<p>A continuación se presenta una implementación de referencia en PyTorch que ejecuta muestreo núcleo con enmascaramiento gramatical y Autoconsistencia Ponderada por PRM con formas tensoriales explícitas.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">from __future__ import annotations
+from collections import defaultdict
+from typing import Dict, List, Tuple
+import torch
+import torch.nn.functional as F
+
+
+def constrained_nucleus_sample(
+    logits: torch.Tensor,          # Forma: (B, V)
+    valid_token_mask: torch.Tensor, # Forma: (B, V), bool (True = permitido por gramática)
+    temperature: float = 0.7,
+    top_p: float = 0.9,
+) -&gt; Tuple[torch.Tensor, torch.Tensor]:
+    &quot;&quot;&quot;
+    Aplica enmascaramiento gramatical, escalado por temperatura y muestreo núcleo (top-p).
+
+    Retorna:
+        next_tokens: Forma (B, 1), IDs de tokens muestreados.
+        log_probs:   Forma (B, 1), log-probabilidades bajo la política restringida.
+    &quot;&quot;&quot;
+    assert logits.ndim == 2 and valid_token_mask.shape == logits.shape
+    if temperature &lt;= 0.0:
+        raise ValueError(&quot;La temperatura debe ser estrictamente positiva para muestreo estocástico.&quot;)
+
+    # 1. Aplicar máscara aditiva gramatical: tokens inválidos -&gt; -inf
+    masked_logits = logits.masked_fill(~valid_token_mask, float(&quot;-inf&quot;))  # (B, V)
+
+    # Verificar que ningún estado gramatical quede sin tokens válidos
+    has_valid = valid_token_mask.any(dim=-1, keepdim=True)                # (B, 1)
+    if not bool(has_valid.all()):
+        raise RuntimeError(&quot;Conjunto vacío de tokens válidos en decodificación restringida.&quot;)
+
+    scaled_logits = masked_logits / temperature                           # (B, V)
+    probs = F.softmax(scaled_logits, dim=-1)                              # (B, V)
+
+    # 2. Ordenar probabilidades descendentemente para truncamiento núcleo
+    sorted_probs, sorted_indices = torch.sort(probs, dim=-1, descending=True)  # (B, V)
+    cumulative_probs = torch.cumsum(sorted_probs, dim=-1)                      # (B, V)
+
+    # Retener tokens hasta incluir el primer token que cruza top_p
+    remove_mask = cumulative_probs &gt; top_p                                # (B, V)
+    remove_mask[:, 1:] = remove_mask[:, :-1].clone()
+    remove_mask[:, 0] = False                                             # Conservar siempre el top-1
+
+    filtered_probs = sorted_probs.masked_fill(remove_mask, 0.0)           # (B, V)
+    filtered_probs = filtered_probs / filtered_probs.sum(dim=-1, keepdim=True)
+
+    # 3. Muestrear de la distribución truncada y mapear a índices del vocabulario
+    sampled_rank = torch.multinomial(filtered_probs, num_samples=1)       # (B, 1)
+    next_tokens = torch.gather(sorted_indices, dim=-1, index=sampled_rank)  # (B, 1)
+
+    log_probs_full = F.log_softmax(scaled_logits, dim=-1)                 # (B, V)
+    selected_log_probs = torch.gather(log_probs_full, dim=-1, index=next_tokens)  # (B, 1)
+    return next_tokens, selected_log_probs
+
+
+def prm_weighted_self_consistency(
+    step_rewards: torch.Tensor,    # Forma: (K, M), probabilidades PRM en (0, 1]
+    step_valid_mask: torch.Tensor, # Forma: (K, M), bool (True = paso activo, False = relleno)
+    extracted_answers: List[str],  # Longitud K
+    aggregation: str = &quot;min&quot;,      # &quot;min&quot; o &quot;prod&quot;
+) -&gt; Tuple[str, Dict[str, float]]:
+    &quot;&quot;&quot;
+    Agrega K trayectorias Chain-of-Thought usando puntuaciones de un Modelo de Recompensa de Procesos.
+    Calcula la masa de probabilidad marginal ponderada por verificador para cada respuesta candidata.
+    &quot;&quot;&quot;
+    K, M = step_rewards.shape
+    assert step_valid_mask.shape == (K, M)
+    assert len(extracted_answers) == K
+
+    eps = 1e-8
+    clamped = step_rewards.clamp(min=eps, max=1.0)                        # (K, M)
+
+    if aggregation == &quot;min&quot;:
+        # Sustituir posiciones de relleno por +inf antes de tomar el mínimo por fila
+        masked_scores = clamped.masked_fill(~step_valid_mask, float(&quot;inf&quot;))
+        trace_weights = masked_scores.min(dim=-1).values                  # (K,)
+    elif aggregation == &quot;prod&quot;:
+        # Producto en espacio logarítmico para estabilidad numérica en trazas largas
+        log_scores = torch.log(clamped).masked_fill(~step_valid_mask, 0.0)
+        trace_weights = torch.exp(log_scores.sum(dim=-1))                 # (K,)
+    else:
+        raise ValueError(f&quot;Modo de agregación no soportado: {aggregation}&quot;)
+
+    answer_scores: Dict[str, float] = defaultdict(float)
+    for ans, weight in zip(extracted_answers, trace_weights.tolist()):
+        answer_scores[ans] += weight
+
+    best_answer = max(answer_scores.items(), key=lambda kv: kv[1])[0]
+    total_mass = sum(answer_scores.values()) + eps
+    normalized_dist = {ans: sc / total_mass for ans, sc in answer_scores.items()}
+    return best_answer, normalized_dist</code></pre></div>
+<h3 id="consideraciones-de-ingenieria-en-produccion">Consideraciones de Ingeniería en Producción</h3>
+<ul>
+<li><strong>Caché de Prefijos y Memoria KV en Árbol:</strong> Al ejecutar Autoconsistencia ($K \in [8, 64]$) o Árbol de Pensamientos, el empaquetado ingenuo duplica el prompt de sistema y los ejemplos <em>few-shot</em> $K$ veces en HBM. Motores como vLLM (<em>Automatic Prefix Caching</em>) y SGLang (<em>RadixAttention</em>) indexan los bloques KV en un árbol de prefijos, compartiendo páginas físicas entre ramas y reduciendo el consumo de memoria entre un 40% y un 80%.</li>
+<li><strong>Compilación Gramatical de Latencia Nula:</strong> Evaluar expresiones regulares o gramáticas libres de contexto sobre $V \approx 128{,}000$ tokens en cada paso genera un cuello de botella severo en CPU. Herramientas como Outlines y XGrammar precompilan los estados en máscaras de bits por vocabulario, solapando la consulta de máscara con la pasada en GPU.</li>
+<li><strong>Detención Temprana Adaptativa:</strong> Muestrear un $K=64$ fijo desperdicia cómputo en consultas fáciles donde los primeros 5 caminos coinciden por unanimidad. La consistencia adaptativa actualiza una distribución de Dirichlet a posteriori sobre las respuestas candidatas y detiene la generación en cuanto la probabilidad de que el líder sea la verdadera mayoría supera $1 - \alpha$ (p. ej., $99\%$), recortando el gasto promedio de tokens entre 3x y 5x sin degradar precisión.</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<h3 id="comparacion-de-paradigmas-de-razonamiento-en-inferencia">Comparación de Paradigmas de Razonamiento en Inferencia</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Método</th><th>Multiplicador de Cómputo (vs. Zero-Shot)</th><th>Memoria KV Pico</th><th>Requiere Verificador</th><th>Mejora Empírica (MATH / GSM8K / Planificación)</th><th>Régimen Óptimo</th></tr></thead><tbody><tr><td>Zero-Shot Directo</td><td>$1\times$</td><td>$O(n)$</td><td>No</td><td>Línea base</td><td>Clasificación, síntesis de recuperación</td></tr><tr><td>Few-Shot ICL ($k=4\text{--}8$)</td><td>$1.2\times\text{--}2\times$ (prefill)</td><td>$O(n + k\bar{l})$</td><td>No</td><td>Mejora moderada en formato y dominio</td><td>Adaptación estilística/esquema con pocos datos</td></tr><tr><td>CoT Estándar</td><td>$3\times\text{--}10\times$ (decode)</td><td>$O(n + T)$</td><td>No</td><td>Salto drástico en aritmética y lógica</td><td>Razonamiento multipaso general</td></tr><tr><td>Autoconsistencia ($K=16\text{--}64$)</td><td>$K\times$ CoT</td><td>$O(n + K T)$</td><td>No</td><td>$+5\text{ a }+18$ pts sobre CoT simple</td><td>Respuestas cerradas verificables</td></tr><tr><td>Tree of Thoughts (BFS/DFS)</td><td>$10\times\text{--}100\times$</td><td>$O(n + B T)$</td><td>Autoeval. / Heurística</td><td>Resuelve acertijos con anticipación (Game of 24)</td><td>Búsqueda combinatoria y planificación</td></tr><tr><td>Beam Search Guiado por PRM</td><td>$8\times\text{--}64\times$</td><td>$O(n + B T)$</td><td>Sí (PRM)</td><td>Supera modelos $14\times$ mayores en MATH</td><td>Matemáticas/código con verificadores de paso</td></tr><tr><td>CoT Largo Entrenado por RL (o1/R1)</td><td>$10\times\text{--}100\times$ (secuencial)</td><td>$O(n + T_{\text{long}})$</td><td>Integrado en política</td><td>Frontera en AIME, Olimpiadas y SWE</td><td>Autocorrección profunda en flujo único</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Cadena de Pensamiento Infiel y Racionalización Post-Hoc.</strong> Turpin et al. (2023) demostraron que los modelos de lenguaje producen con frecuencia trazas CoT fluidas y aparentemente coherentes que omiten deliberadamente sesgos presentes en el prompt (como el orden de las opciones o sugerencias sutiles del usuario). Por tanto, la traza emitida $z$ no garantiza fidelidad causal respecto al cómputo interno en el flujo residual; puede actuar como racionalización post-hoc y no como registro auditable.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Distorsión Distribucional por Decodificación Estrictamente Restringida.</strong> Tam et al. (2024) mostraron que imponer máscaras rígidas de esquema JSON <em>durante</em> la fase de razonamiento degrada la precisión analítica en benchmarks multipaso. Al restringir la sintaxis y suprimir espacio de borrador, la máscara distorsiona el proceso inferencial; en producción conviene separar el razonamiento libre ($z$) de una pasada final de extracción restringida ($y$).</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p>**Fragilidad ante el Prompt y Sobre-Razonamiento (<em>Overthinking</em>).** La precisión del aprendizaje en contexto puede oscilar entre 10 y 30 puntos porcentuales ante perturbaciones semánticamente invariantes como el orden de los ejemplos, los delimitadores o las etiquetas (Zhao et al., 2021). En el extremo opuesto, asignar presupuestos excesivos de tokens a problemas sencillos induce <em>sobre-razonamiento</em>, donde el modelo duda de una derivación correcta inicial e introduce una contradicción espuria.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Razonamiento en Espacio Latente Continuo:</strong> En lugar de proyectar cada paso intermedio hacia tokens discretos del vocabulario (lo cual impone un cuello de botella de $\log_2 V \approx 17$ bits por token), las arquitecturas emergentes retroalimentan estados ocultos continuos de la última capa directamente como embeddings de entrada durante múltiples ciclos recurrentes.</li>
+<li><strong>Enrutamiento Óptimo según Dificultad:</strong> Estimar dinámicamente la dificultad $d(x)$ antes de generar para asignar la proporción óptima entre revisión secuencial y búsqueda paralela (Snell et al., 2024).</li>
+<li><strong>Integración con Verificadores Formales:</strong> Acoplar generadores neuronales de CoT con demostradores automáticos de teoremas (Lean 4, Coq) y solucionadores SMT (Z3) para obtener recompensas de paso $r(x, z_{\le j}) \in \{0, 1\}$ matemáticamente sólidas en vez de heurísticas aprendidas.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Probabilidad de Votación Mayoritaria en Autoconsistencia y Cota de Hoeffding</h4></div><div class="ia-exercise-body"><p>Suponga que un modelo de lenguaje genera trayectorias Chain-of-Thought independientes para un problema matemático de verificación binaria, donde cada trayectoria alcanza la respuesta correcta con probabilidad $p = 0.65$ y, en caso de error, produce una única respuesta incorrecta competidora con probabilidad $1 - p = 0.35$ (escenario de peor caso con error concentrado).</p>
+<ol>
+<li>Bajo este escenario de dos respuestas, calcule la probabilidad exacta de que la Autoconsistencia con $K = 5$ muestras seleccione la respuesta correcta.</li>
+<li>Usando la desigualdad de Hoeffding, derive una cota superior para la probabilidad de fallo en función de $K$ y $p &gt; 0.5$, y halle el $K$ mínimo que garantiza una probabilidad de fallo $\le 0.01$ cuando $p = 0.65$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Sea $X \sim \operatorname{Binomial}(K, p)$ el número de trayectorias correctas en $K = 5$ muestras con $p = 0.65$ y $q = 1 - p = 0.35$. La votación mayoritaria acierta si y solo si $X \ge 3$:</li>
+</ol>
+<div class="ia-math-block">$$
+P(X \ge 3) = \binom{5}{3} p^3 q^2 + \binom{5}{4} p^4 q + \binom{5}{5} p^5.
+$$</div>
+<p>Evaluando cada término:</p>
+<ul>
+<li>$\binom{5}{3} (0.65)^3 (0.35)^2 = 10 \times 0.274625 \times 0.1225 = 0.336415625$</li>
+<li>$\binom{5}{4} (0.65)^4 (0.35)^1 = 5 \times 0.17850625 \times 0.35 = 0.3123859375$</li>
+<li>$\binom{5}{5} (0.65)^5 = 1 \times 0.1160290625 = 0.1160290625$</li>
+</ul>
+<p>Sumando se obtiene $P(X \ge 3) \approx 0.7648$ (una ganancia de $+11.48$ puntos porcentuales frente a una sola muestra). Si los errores se dispersan entre múltiples respuestas incorrectas distintas, la precisión real es estrictamente mayor porque la respuesta correcta solo necesita pluralidad.</p>
+<ol start="2">
+<li>La votación mayoritaria falla cuando $\bar{X}_K = \frac{1}{K}\sum_{i=1}^K X_i \le \frac{1}{2}$, equivalente a $\mathbb{E}[\bar{X}_K] - \bar{X}_K \ge p - \frac{1}{2}$. Como $X_i \in [0, 1]$, la desigualdad de Hoeffding establece:</li>
+</ol>
+<div class="ia-math-block">$$
+P\!\left(\bar{X}_K \le \frac{1}{2}\right) \le \exp\!\left(-2 K \left(p - \frac{1}{2}\right)^2\right).
+$$</div>
+<p>Exigiendo que la cota sea $\le \delta = 0.01$ con $p - 0.5 = 0.15$:</p>
+<div class="ia-math-block">$$
+-2 K (0.15)^2 \le \ln(0.01) \implies K \ge \frac{\ln(100)}{2 \times 0.0225} = \frac{4.6052}{0.045} \approx 102.34.
+$$</div>
+<p>Por tanto, $K = 103$ trayectorias garantizan una probabilidad de fallo inferior al $1\%$ bajo la cota conservadora de Hoeffding (la inversión binomial exacta requiere menos muestras, $K \approx 57$, pues Hoeffding no explota que la varianza $p(1-p)$ es menor que $1/4$).</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Tasa de Concentración A Posteriori en el Aprendizaje en Contexto Bayesiano</h4></div><div class="ia-exercise-body"><p>En el marco bayesiano de Xie et al. (2022), suponga dos conceptos latentes equiprobables $c_1, c_2$ con distribución a priori uniforme $P(c_1) = P(c_2) = 0.5$. Bajo el concepto verdadero $c_1$, las etiquetas binarias satisfacen $P(y=1 \mid x, c_1) = 0.8$; bajo el distractor $c_2$, $P(y=1 \mid x, c_2) = 0.4$ (asuma igual marginal $P(x \mid c)$).</p>
+<ol>
+<li>Calcule la razón logarítmica a posteriori esperada por ejemplo, $D_{\mathrm{KL}}(P(\cdot \mid c_1) \| P(\cdot \mid c_2))$.</li>
+<li>¿Aproximadamente cuántas demostraciones i.i.d. $k$ se requieren en esperanza para que la probabilidad a posteriori $P(c_1 \mid S_k)$ supere $0.99$?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Como $P(x \mid c_1) = P(x \mid c_2)$, la divergencia KL se reduce a la divergencia entre dos distribuciones de Bernoulli con parámetros $p_1 = 0.8$ y $p_2 = 0.4$:</li>
+</ol>
+<div class="ia-math-block">$$
+D_{\mathrm{KL}}(p_1 \,\|\, p_2) = 0.8 \ln\!\left(\frac{0.8}{0.4}\right) + 0.2 \ln\!\left(\frac{0.2}{0.6}\right) = 0.8 \ln(2) - 0.2 \ln(3).
+$$</div>
+<p>Usando $\ln(2) \approx 0.6931$ y $\ln(3) \approx 1.0986$:</p>
+<div class="ia-math-block">$$
+D_{\mathrm{KL}}(p_1 \,\|\, p_2) \approx 0.5545 - 0.2197 = 0.3348 \text{ nats por ejemplo.}
+$$</div>
+<ol start="2">
+<li>Exigir $P(c_1 \mid S_k) \ge 0.99$ equivale a requerir una razón logarítmica de momios a posteriori:</li>
+</ol>
+<div class="ia-math-block">$$
+\log \frac{P(c_1 \mid S_k)}{P(c_2 \mid S_k)} \ge \ln\!\left(\frac{0.99}{0.01}\right) = \ln(99) \approx 4.5951 \text{ nats.}
+$$</div>
+<p>Dado que los log-momios a priori son $\ln(0.5/0.5) = 0$ y la razón logarítmica de verosimilitud esperada crece como $k \cdot D_{\mathrm{KL}}$, necesitamos:</p>
+<div class="ia-math-block">$$
+k \ge \frac{4.5951}{0.3348} \approx 13.72 \implies k = 14 \text{ demostraciones.}
+$$</div>
+<p>Obsérvese que si el modelo tiene una creencia a priori descalibrada (p. ej., $P(c_1) = 10^{-4}$ para un formato de tarea inusual), el $k$ necesario aumenta aditivamente en $\frac{\ln((1 - P(c_1))/P(c_1))}{D_{\mathrm{KL}}} \approx 27.5$, explicando por qué las tareas atípicas requieren sustancialmente más ejemplos en contexto.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Escalado de Memoria de Caché KV en Búsqueda en Árbol de Pensamientos</h4></div><div class="ia-exercise-body"><p>Considere un Transformer de 70B parámetros con Atención de Consultas Agrupadas (GQA), $L = 80$ capas, $n_{\text{kv}} = 8$ cabezas clave-valor y dimensión por cabeza $d_h = 128$, almacenado en BF16 (2 bytes por elemento). Un prompt tiene $n = 2{,}048$ tokens y una búsqueda por haz guiada por PRM mantiene $B = 16$ ramas activas de razonamiento, cada una de longitud $T = 1{,}024$ tokens generados.</p>
+<ol>
+<li>Calcule la memoria total de caché KV en gigabytes (GB, base $10^9$ bytes) <strong>sin</strong> compartición de prefijo.</li>
+<li>Calcule la memoria <strong>con</strong> caché KV de prefijo compartido (almacenando una sola vez los $n = 2{,}048$ tokens del prompt) y determine el porcentaje de memoria ahorrado.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><p>Primero calculamos el costo de caché KV por token a través de todas las capas (factor 2 para tensores Key y Value, y 2 bytes por elemento en BF16):</p>
+<div class="ia-math-block">$$
+\text{Bytes/token} = 2 \times L \times n_{\text{kv}} \times d_h \times 2 = 2 \times 80 \times 8 \times 128 \times 2 = 327{,}680 \text{ bytes} \approx 0.3277 \text{ MB/token.}
+$$</div>
+<ol>
+<li><strong>Sin compartición de prefijo:</strong> Cada una de las $B = 16$ ramas almacena $n + T = 2{,}048 + 1{,}024 = 3{,}072$ tokens:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Mem}_{\text{ingenua}} = 16 \times 3{,}072 \times 327{,}680 \text{ bytes} = 16{,}106{,}127{,}360 \text{ bytes} \approx 16.11 \text{ GB.}
+$$</div>
+<ol start="2">
+<li><strong>Con caché KV de prefijo compartido:</strong> El prompt ($2{,}048$ tokens) se almacena una sola vez y cada rama almacena únicamente sus $T = 1{,}024$ tokens divergentes:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{Total de tokens} = 2{,}048 + 16 \times 1{,}024 = 18{,}432 \text{ tokens.}
+$$</div>
+<div class="ia-math-block">$$
+\text{Mem}_{\text{compartida}} = 18{,}432 \times 327{,}680 \text{ bytes} = 6{,}039{,}797{,}760 \text{ bytes} \approx 6.04 \text{ GB.}
+$$</div>
+<p>La reducción de memoria es:</p>
+<div class="ia-math-block">$$
+1 - \frac{18{,}432}{49{,}152} = 1 - 0.375 = 62.5\%.
+$$</div>
+<p>Compartir el prefijo libera más de 10 GB de HBM en una sola consulta, ampliando directamente el ancho de haz $B$ viable en aceleradores con memoria restringida.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S., Radford, A., Sutskever, I., &amp; Amodei, D. (2020).</strong> <em>Language Models are Few-Shot Learners.</em> Advances in Neural Information Processing Systems (NeurIPS), 33, 1877–1901. <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener noreferrer">arXiv:2005.14165</a>.<span class="ia-bib-note">Demuestra que escalar modelos autorregresivos a 175 mil millones de parámetros habilita el aprendizaje en contexto (<em>in-context learning</em>) sin actualizar pesos mediante ejemplos en el prompt. Constituye el punto de partida empírico de la ingeniería de prompts moderna como interfaz programable.</span></li>
+<li><strong>Xie, S. M., Raghunathan, A., Liang, P., &amp; Ma, T. (2022).</strong> <em>An Explanation of In-context Learning as Implicit Bayesian Inference.</em> International Conference on Learning Representations (ICLR).<span class="ia-bib-note">Formaliza el aprendizaje en contexto como inferencia bayesiana implícita donde el modelo infiere un concepto latente compartido a partir de las demostraciones del prompt, incluso bajo desajuste de distribución. Es lectura clave para comprender por qué la coherencia estructural de los ejemplos gobierna la precisión final.</span></li>
+<li><strong>Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., &amp; Zhou, D. (2022).</strong> <em>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 35, 24824–24837. <a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">arXiv:2201.11903</a>.<span class="ia-bib-note">Muestra que incluir trazas intermedias de razonamiento en demostraciones <em>few-shot</em> desbloquea saltos drásticos en aritmética, sentido común y razonamiento simbólico en modelos de gran escala. Sienta las bases directas de todo el paradigma de razonamiento explícito en tiempo de inferencia.</span></li>
+<li><strong>Kojima, T., Gu, S. S., Reid, M., Matsuo, Y., &amp; Iwasawa, Y. (2022).</strong> <em>Large Language Models are Zero-Shot Reasoners.</em> Advances in Neural Information Processing Systems (NeurIPS), 35, 22199–22213.<span class="ia-bib-note">Revela que una sola instrucción desencadenante (<em>«Let's think step by step»</em>) basta para inducir razonamiento multipaso sin ejemplos previos en un amplio conjunto de tareas lógicas. Demuestra la sensibilidad del espacio latente de los LLMs frente a pistas mínimas de estructuración cognitiva.</span></li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="arquitecturas-modernas-estudios-empiricos-y-sistemas">Arquitecturas Modernas, Estudios Empíricos y Sistemas</h3>
+<ol class="ia-references-list" start="5">
+<li><strong>Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., &amp; Zhou, D. (2023).</strong> <em>Self-Consistency Improves Chain of Thought Reasoning in Language Models.</em> International Conference on Learning Representations (ICLR).<span class="ia-bib-note">Sustituye la decodificación voraz por muestreo diverso de múltiples cadenas de pensamiento seguido de agregación por mayoría sobre la respuesta final. Prueba que marginalizar sobre múltiples trayectorias de razonamiento reduce drásticamente la varianza en problemas matemáticos y lógicos.</span></li>
+<li><strong>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &amp; Cao, Y. (2023).</strong> <em>ReAct: Synergizing Reasoning and Acting in Language Models.</em> International Conference on Learning Representations (ICLR).<span class="ia-bib-note">Integra trazas de razonamiento en lenguaje natural con llamadas iterativas a herramientas y fuentes externas en un bucle unificado. Es la referencia fundacional de los agentes basados en LLMs que mitigan alucinaciones verificando hechos durante la deducción.</span></li>
+<li><strong>Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., &amp; Narasimhan, K. (2023).</strong> <em>Tree of Thoughts: Deliberate Problem Solving with Large Language Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 36. <a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener noreferrer">arXiv:2305.10601</a>.<span class="ia-bib-note">Generaliza la cadena lineal de pensamiento a una búsqueda deliberada en árbol (BFS/DFS) con autoevaluación de estados intermedios y retroceso (<em>backtracking</em>). Demuestra cómo combinar modelos generativos con algoritmos clásicos de búsqueda para resolver problemas combinatorios de planificación.</span></li>
+<li><strong>Feng, G., Zhang, B., Gu, Y., Ye, H., He, D., &amp; Wang, L. (2023).</strong> <em>Towards Revealing the Mystery behind Chain of Thought: A Theoretical Perspective.</em> Advances in Neural Information Processing Systems (NeurIPS), 36.<span class="ia-bib-note">Prueba mediante teoría de circuitos que los Transformers de profundidad acotada no pueden resolver aritmética general ni programación dinámica en una sola pasada, pero sí logran hacerlo al emitir tokens intermedios paso a paso. Aporta la justificación matemática rigurosa de por qué la cadena de pensamiento amplía la clase de complejidad expresiva.</span></li>
+<li><strong>Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike, J., Schulman, J., Sutskever, I., &amp; Cobbe, K. (2024).</strong> <em>Let's Verify Step by Step.</em> International Conference on Learning Representations (ICLR).<span class="ia-bib-note">Compara modelos de recompensa por resultado (ORM) frente a modelos de recompensa por proceso (PRM) en matemáticas competitivas, evidenciando la superioridad de supervisar cada paso intermedio. Constituye un pilar técnico para la búsqueda guiada por verificadores en sistemas de razonamiento de frontera.</span></li>
+<li><strong>Snell, C., Lee, J., Xu, K., &amp; Kumar, A. (2025).</strong> <em>Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters.</em> International Conference on Learning Representations (ICLR).<span class="ia-bib-note">Analiza leyes óptimas de asignación de cómputo en tiempo de prueba mediante búsqueda dirigida por verificadores y revisión iterativa condicionada a la dificultad del problema. Muestra cuándo un modelo más pequeño con presupuesto optimizado de inferencia supera a uno mucho mayor en una sola pasada.</span></li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-revisiones-y-estandares-tecnicos">Libros de Texto, Revisiones y Estándares Técnicos</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Liu, P., Yuan, W., Fu, J., Jiang, Z., Hayashi, H., &amp; Neubig, G. (2023).</strong> <em>Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing.</em> ACM Computing Surveys, 55(9), Article 195, 1–35.<span class="ia-bib-note">Ofrece la taxonomía académica más sistemática del paradigma basado en prompts, cubriendo ingeniería de plantillas, prompts continuos, verbalizadores y aprendizaje multitarea. Es lectura imprescindible para situar las técnicas prácticas dentro de una tipología formal de PLN.</span></li>
+<li><strong>Turpin, M., Michael, J., Perez, E., &amp; Bowman, S. R. (2023).</strong> <em>Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting.</em> Advances in Neural Information Processing Systems (NeurIPS), 36.<span class="ia-bib-note">Demuestra empíricamente que las explicaciones en cadena de pensamiento pueden racionalizar <em>a posteriori</em> sesgos ocultos en el prompt sin reflejar los factores causales reales de la predicción. Es una advertencia crítica para no confundir trazas plausibles de texto con interpretabilidad fiel o auditoría segura.</span></li>
+<li><strong>Qiao, S., Ou, Y., Zhang, N., Chen, X., Yao, Y., Deng, S., Tan, C., Huang, F., &amp; Chen, H. (2023).</strong> <em>Reasoning with Language Model Prompting: A Survey.</em> Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL), pp. 5368–5393.<span class="ia-bib-note">Sintetiza el panorama completo de estrategias de elicitación de razonamiento, descomposición de problemas, verificación externa y conjuntos de referencia evaluativos. Proporciona una guía estructurada para comparar métodos según el tipo de razonamiento (matemático, lógico, simbólico y de sentido común).</span></li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="prompt-engineering" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/ia-en-negocios-productividad.html" class="btn-editorial primary">Siguiente: Lección 03 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_prompt_engineering,
+  author       = {{Ruichis Lab}},
+  title        = {{Cómo Dar Buenas Instrucciones (Prompting)}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/prompt-engineering.html)},
+  note         = {Lección 02 (RL-102)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Cómo Dar Buenas Instrucciones (Prompting) [Lección 02, RL-102]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/prompt-engineering.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/llms-modelos-lenguaje.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg></span>
+          <div><strong>Grandes Modelos de Lenguaje (LLMs)</strong><span>RL-302 - 14–18 min</span></div>
+        </a>
+                <a href="/cursos/agentes-autonomos.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg></span>
+          <div><strong>Agentes Autónomos, Herramientas y MCP</strong><span>RL-306 - 14–18 min</span></div>
+        </a>
+                <a href="/cursos/ia-en-negocios-productividad.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8.5 7V5.2A1.7 1.7 0 0 1 10.2 3.5h3.6a1.7 1.7 0 0 1 1.7 1.7V7"/><path d="M3.5 12h17"/></svg></span>
+          <div><strong>IA en Empresas, Flujos y Retorno Real</strong><span>RL-103 - 13–16 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/que-es-ia.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 01</span><strong>Fundamentos de la Inteligencia Artificial</strong></a>
+                <a href="/cursos/ia-en-negocios-productividad.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 03 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>IA en Empresas, Flujos y Retorno Real</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

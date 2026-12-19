@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Diffusion Models &amp; Image Generation | Ruichis Lab</title>
+  <meta name="description" content="How realistic images emerge by removing noise step by step: latent diffusion, VAEs, ControlNet, and Flow Matching explained clearly.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/courses/diffusion-models.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/diffusion-models.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/modelos-difusion.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/diffusion-models.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Books, Puzzles &amp; Free AI Courses" href="https://ruichislab.com/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Diffusion Models &amp; Image Generation | Ruichis Lab">
+  <meta property="og:description" content="How realistic images emerge by removing noise step by step: latent diffusion, VAEs, ControlNet, and Flow Matching explained clearly.">
+  <meta property="og:url" content="https://ruichislab.com/courses/diffusion-models.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Diffusion Models &amp; Image Generation">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Diffusion Models &amp; Image Generation | Ruichis Lab">
+  <meta name="twitter:description" content="How realistic images emerge by removing noise step by step: latent diffusion, VAEs, ControlNet, and Flow Matching explained clearly.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ruichislab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free AI Courses",
+          "item": "https://ruichislab.com/courses/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lesson 19: Diffusion Models & Image Generation",
+          "item": "https://ruichislab.com/courses/diffusion-models.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Diffusion Models & Image Generation",
+      "name": "Diffusion Models & Image Generation",
+      "description": "How realistic images emerge by removing noise step by step: latent diffusion, VAEs, ControlNet, and Flow Matching explained clearly.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "position": 19,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
+      "wordCount": 5123,
+      "timeRequired": "PT15M",
+      "proficiencyLevel": "Research",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free AI Courses: From Zero to Research",
+        "url": "https://ruichislab.com/courses/"
+      },
+      "keywords": "Diffusion, VAE, Stable Diffusion, ControlNet, Flow Matching",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/courses/diffusion-models.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Skip to main content</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTA, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <a href="/courses/diffusion-models.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
+          <a href="/cursos/modelos-difusion.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/" class="brand-identity" aria-label="Ruichis Lab Home">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">BOOKS - PUZZLES - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link"><span class="nav-text">HOME</span></a></li>
+          <li><a href="/books/" class="nav-link"><span class="nav-text">BOOKS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/mental-gym/" class="nav-link nav-pill-games"><span class="nav-text">MENTAL GYM</span><span class="nav-free-badge">FREE</span></a></li>
+          <li><a href="/games/ruichis-lab-mental-games.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/courses/" class="nav-link active"><span class="nav-text">COURSES</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/about/" class="nav-link"><span class="nav-text">STUDIO</span></a></li>
+          <li><a href="/contact/" class="nav-link"><span class="nav-text">CONTACT</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/courses/">Free AI Courses</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lesson 19: Diffusion Models &amp; Image Generation</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/courses/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Lessons</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lesson 19 / 30</span>
+              <span class="stage-pill stage-research">Research Pro</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Save</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Link</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Reading depth mode">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> READING DEPTH</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Complete (Zero -&gt; Research)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Start Simple (No Math)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Research Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Lesson curriculum metadata">
+            <span class="ia-course-code">RL-401</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Path 04: Multimodal, Robotics &amp; Medicine</span>
+            <span class="ia-math-depth-pill">Depth: Research</span>
+            <span class="ia-meta-stat">~5,123 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 References</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–19 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/courses/deep-learning.html" class="ia-prereq-chip"><span>RL-203</span> Deep Learning &amp; Scaling Laws</a>
+                <a href="/courses/computer-vision.html" class="ia-prereq-chip"><span>RL-205</span> Computer Vision: From CNNs to ViT &amp; YOLO</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Table of Contents">
+              <div class="ia-toc-title">LESSON OUTLINE</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#real-life-everyday-example">Real-Life Everyday Example</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#what-you-just-learned">What You Just Learned</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#ddpm-forward-process-variational-bound-and-score-equivalence">DDPM Forward Process, Variational Bound, and Score Equivalence</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#continuous-time-sdes-and-the-probability-flow-ode">Continuous-Time SDEs and the Probability Flow ODE</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#classifier-free-guidance-cfg">Classifier-Free Guidance (CFG)</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#conditional-flow-matching-and-optimal-transport-rectified-flows">Conditional Flow Matching and Optimal-Transport Rectified Flows</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#asymptotic-complexity">Asymptotic Complexity</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#foundational-seminal-works">Foundational &amp; Seminal Works</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#modern-architectures-clinical-physical-systems">Modern Architectures, Clinical &amp; Physical Systems</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#textbooks-surveys-regulatory-standards">Textbooks, Surveys &amp; Regulatory Standards</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="diffusion-models" data-canonical-id="modelos-difusion" data-lesson-num="19" data-path-id="4" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="diffusion-models-score-based-sdes-and-flow-matching">Diffusion Models, Score-Based SDEs, and Flow Matching</h1>
+<p>How does an artificial intelligence paint a breathtaking photograph, compose a realistic soundtrack, or sketch a never-before-seen molecule just from a short sentence you type? Modern diffusion and flow-based models pull off this magic by learning how to turn pure, meaningless static into sharp, detailed creations one gentle step at a time. In this lesson, we start with simple, everyday intuition—zero equations needed—before climbing step by step into the full graduate-level mathematics of denoising diffusion, score-based stochastic differential equations, latent Transformers, and optimal-transport flow matching.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>Denoising diffusion, score-based stochastic differential equations, and optimal-transport flow matching are mathematically unified instances of continuous-time measure transport: a neural network learns either the Stein score $\nabla_{\mathbf{x}} \log p_t(\mathbf{x})$ or the marginal velocity field $v_t(\mathbf{x})$ whose differential equation deterministically or stochastically maps Gaussian noise onto the data manifold.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">LEVEL 01 · FROM ZERO (NO MATH)</span>
+<h2 id="0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</h2>
+<p>Imagine turning on an old television with no signal. The screen is filled with flickering black-and-white snow—pure random static. Now imagine a master sculptor staring at that wall of static and gently wiping away tiny specks of snow, bit by bit. First, vague shapes appear: a warm sky, the curve of a hill. A few passes later, sharper outlines emerge: pine trees, a wooden cabin, glowing windows. By the final pass, every trace of static is gone, leaving behind a crisp, lifelike photograph that never existed before.</p>
+<p>That is the core secret behind <strong>diffusion models</strong>—the engines powering tools like Midjourney, Stable Diffusion, and Flux. Instead of trying to paint a complex masterpiece in one giant, risky leap, a diffusion model breaks creation into dozens of tiny, manageable cleanup steps. And even better, it learns how to clean up static by watching the exact opposite process first: taking real pictures and slowly burying them under snow until nothing recognizable remains.</p>
+<h3 id="how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</h3>
+<ol>
+<li><strong>Practice ruining pictures on purpose (Forward Noising):</strong> During training, the AI takes millions of real images—say, a golden retriever on a beach—and sprinkles a little bit of random static on top, then a little more, and a little more, until the photo turns into total television snow. Because the AI sees every stage of the mess, it knows exactly what static was added at each moment.</li>
+<li><strong>Learn to be an expert cleanup artist (Reverse Denoising):</strong> Next, the AI practices the reverse game. We hand it a messy, half-fuzzy photo and ask: &quot;Which specks here are just random static, and how do we nudge the picture back toward clarity?&quot; After practicing millions of times alongside text descriptions, the model becomes astonishingly good at spotting static and steering blurred shapes into recognizable fur, waves, and sunlight.</li>
+<li><strong>Create from thin air using your words (Guided Generation):</strong> When you type a prompt like &quot;an astronaut riding a horse on Mars,&quot; we start the AI with a brand-new screen of pure random static. Step by step, the AI removes what looks like static while gently nudging the emerging shapes to match your description. Newer upgrades called <strong>flow matching</strong> even teach the AI to take a straight, direct highway from static to final picture—making generation dramatically faster without losing quality.</li>
+</ol>
+<h3 id="real-life-everyday-example">Real-Life Everyday Example</h3>
+<p>Think about restoring an old, water-damaged family photograph, or cleaning fog off a bathroom mirror after a hot shower. You do not instantly guess every eyelash in one stroke. At first, wiping away a layer of fog reveals only the rough outline of a face. Another wipe brings out the eyes and hair. A final gentle polish makes every fine detail crystal clear. When you generate a poster for a school event or an illustration for a blog post with an AI image generator, the system is performing that exact fog-wiping loop dozens of times in just a few seconds—guided by your words so the face in the mirror matches whatever scene you imagined.</p>
+<h3 id="what-you-just-learned">What You Just Learned</h3>
+<ul>
+<li><strong>Creation is cleanup in reverse:</strong> Diffusion models learn to make brand-new images by practicing how to remove random static one small step at a time.</li>
+<li><strong>Small steps beat one giant guess:</strong> Splitting a hard artistic task into many tiny refinements avoids blurry, distorted results and keeps details razor-sharp.</li>
+<li><strong>Text acts like a compass:</strong> Your written prompt gently steers each cleanup step so the emerging image matches your idea instead of turning into a random picture.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">QUICK CHECK · NO MATH</span><h4 class="course-quickcheck-title">Why clean static in many tiny steps instead of one big jump?</h4></div><div class="course-quickcheck-body"><p>Suppose you ask an AI image generator to turn a screen full of pure random snow into a detailed city skyline. Why does the model get dramatically sharper, more realistic results by cleaning up the static over 20 to 50 gradual steps instead of trying to guess the finished skyscraper photo in a single leap?</p></div><details class="course-quickcheck-answer"><summary>Check Answer</summary><div class="course-quickcheck-answer-body"><p>Guessing an entire detailed scene from pure static in one shot is overwhelmingly ambiguous—there are millions of equally plausible cities, so a single guess tends to average them together into a muddy blur. By working in small steps, each round only has to solve a tiny, easy cleanup problem: first rough sky and horizon, then building silhouettes, then windows and streetlights. Every step locks in consistent choices so the final picture stays crisp and coherent.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">LEVEL 02 · ENGINEERING &amp; RESEARCH DEPTH</div><h3 class="course-bridge-title">From Everyday Intuition to Formal Foundations</h3><p class="course-bridge-desc">You now have the clear mental model. From here onward, this lesson climbs smoothly into formal history, mathematical derivations, production code, seminar exercises, and annotated research literature.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · CONTEXT &amp; FORMULATION</span>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>The probabilistic foundations of diffusion generative modeling trace back to two convergent threads. Sohl-Dickstein et al. (2015) drew from non-equilibrium statistical physics to propose destroying data structure via a forward Markov diffusion kernel and learning a reverse trajectory via variational inference. Independently, Hyvärinen (2005) and Vincent (2011) formulated score matching and denoising score matching, which Song and Ermon (2019) scaled to multi-noise Langevin dynamics.</p>
+<p>Ho, Jain, and Abbeel (2020) unlocked dramatic visual quality with Denoising Diffusion Probabilistic Models (DDPM), demonstrating that reparameterizing the variational bound to predict the injected Gaussian noise $\boldsymbol{\epsilon}$ vastly improves perceptual fidelity. Song et al. (2021) unified DDPM and score matching into continuous-time Stochastic Differential Equations (SDEs) and proved the existence of a deterministic Probability Flow Ordinary Differential Equation (ODE) sharing identical marginal densities. Two architectural shifts then enabled production scale: Latent Diffusion Models (Rombach et al., 2022) compressed images into perceptual VAE latents before diffusing, and Diffusion Transformers (Peebles &amp; Xie, 2023) replaced convolutional U-Nets with scalable Transformer backbones. Most recently, Conditional Flow Matching (Lipman et al., 2023) and Rectified Flows (Liu et al., 2023; Esser et al., 2024) straightened the generative trajectories into near-linear optimal-transport paths, slashing sampling steps by an order of magnitude.</p>
+<p>Formally, given i.i.d. observations $\{\mathbf{x}^{(i)}\}_{i=1}^N \sim p_{\text{data}}$ on $\mathbb{R}^d$ (optionally paired with conditioning signals $c$, such as text embeddings or spatial layouts), the generative modeling task is to learn a parameterized model $p_\theta(\mathbf{x} \mid c)$ that (1) accurately approximates $p_{\text{data}}(\mathbf{x} \mid c)$ across all modes and (2) supports fast, controllable sampling with minimal Number of Function Evaluations (NFEs).</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · FORMAL MATH &amp; COMPLEXITY</span>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$\mathbf{x}_0, \mathbf{x}_t$</td><td>$\mathbb{R}^d$</td><td>Clean data sample and noisy state at time $t$ (DDPM convention)</td></tr><tr><td>$\beta_t, \alpha_t, \bar{\alpha}_t$</td><td>$(0, 1)$</td><td>Variance schedule, $\alpha_t = 1 - \beta_t$, cumulative signal $\bar{\alpha}_t = \prod_{s=1}^t \alpha_s$</td></tr><tr><td>$\boldsymbol{\epsilon}$</td><td>$\mathcal{N}(\mathbf{0}, \mathbf{I}_d)$</td><td>Standard isotropic Gaussian noise vector</td></tr><tr><td>$\mathbf{s}_\theta(\mathbf{x}_t, t)$</td><td>$\mathbb{R}^d$</td><td>Learned score network approximating $\nabla_{\mathbf{x}_t} \log p_t(\mathbf{x}_t)$</td></tr><tr><td>$\mathbf{f}(\mathbf{x}, t), g(t)$</td><td>$\mathbb{R}^d,\, \mathbb{R}_{&gt;0}$</td><td>Drift vector field and scalar diffusion coefficient of forward SDE</td></tr><tr><td>$\mathbf{w}_t, \bar{\mathbf{w}}_t$</td><td>$\mathbb{R}^d$</td><td>Standard forward and reverse-time Wiener processes (Brownian motion)</td></tr><tr><td>$\mathbf{z}_0 = \mathcal{E}(\mathbf{x}_0)$</td><td>$\mathbb{R}^{C_z \times H/f \times W/f}$</td><td>Perceptual VAE latent representation with downsampling factor $f$</td></tr><tr><td>$v_\theta(\mathbf{x}_t, t)$</td><td>$\mathbb{R}^d$</td><td>Learned time-dependent velocity field in Flow Matching</td></tr><tr><td>$w_{\text{cfg}}$</td><td>$\mathbb{R}_{\ge 1}$</td><td>Classifier-Free Guidance (CFG) scale parameter</td></tr></tbody></table></div>
+<h3 id="ddpm-forward-process-variational-bound-and-score-equivalence">DDPM Forward Process, Variational Bound, and Score Equivalence</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p>A discrete-time <strong>DDPM forward diffusion process</strong> over steps $t \in \{1, \dots, T\}$ is a fixed Gaussian Markov chain with variance schedule $\{\beta_t\}_{t=1}^T$:</p>
+<div class="ia-math-block">$$
+q(\mathbf{x}_t \mid \mathbf{x}_{t-1}) = \mathcal{N}\!\left(\mathbf{x}_t;\; \sqrt{1 - \beta_t}\,\mathbf{x}_{t-1},\; \beta_t \mathbf{I}\right)
+$$</div>
+<p>Defining $\alpha_t = 1 - \beta_t$ and $\bar{\alpha}_t = \prod_{s=1}^t \alpha_s$, the marginal at any arbitrary step $t$ admits a closed-form Gaussian kernel:</p>
+<div class="ia-math-block">$$
+q(\mathbf{x}_t \mid \mathbf{x}_0) = \mathcal{N}\!\left(\mathbf{x}_t;\; \sqrt{\bar{\alpha}_t}\,\mathbf{x}_0,\; (1 - \bar{\alpha}_t)\mathbf{I}\right), \qquad \mathbf{x}_t = \sqrt{\bar{\alpha}_t}\,\mathbf{x}_0 + \sqrt{1 - \bar{\alpha}_t}\,\boldsymbol{\epsilon}
+$$</div></div></div>
+<p>To invert this chain, we parameterize a learned reverse Markov process $p_\theta(\mathbf{x}_{t-1} \mid \mathbf{x}_t) = \mathcal{N}(\mathbf{x}_{t-1}; \boldsymbol{\mu}_\theta(\mathbf{x}_t, t), \sigma_t^2 \mathbf{I})$ starting from $p(\mathbf{x}_T) = \mathcal{N}(\mathbf{0}, \mathbf{I})$. Applying Jensen's inequality yields the variational upper bound on negative log-likelihood (negative ELBO):</p>
+<div class="ia-math-block">$$
+\mathbb{E}_{q}\big[-\log p_\theta(\mathbf{x}_0)\big] \le \mathbb{E}_q \left[ \underbrace{D_{\text{KL}}\big(q(\mathbf{x}_T \mid \mathbf{x}_0) \,\|\, p(\mathbf{x}_T)\big)}_{\mathcal{L}_T} + \sum_{t=2}^{T} \underbrace{D_{\text{KL}}\big(q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0) \,\|\, p_\theta(\mathbf{x}_{t-1} \mid \mathbf{x}_t)\big)}_{\mathcal{L}_{t-1}} - \log p_\theta(\mathbf{x}_0 \mid \mathbf{x}_1) \right]
+$$</div>
+<p>Crucially, conditioning on $\mathbf{x}_0$ makes the forward posterior $q(\mathbf{x}_{t-1} \mid \mathbf{x}_t, \mathbf{x}_0) = \mathcal{N}(\tilde{\boldsymbol{\mu}}_t(\mathbf{x}_t, \mathbf{x}_0), \tilde{\beta}_t \mathbf{I})$ analytically tractable via Bayes' rule:</p>
+<div class="ia-math-block">$$
+\tilde{\boldsymbol{\mu}}_t(\mathbf{x}_t, \mathbf{x}_0) = \frac{1}{\sqrt{\alpha_t}} \left( \mathbf{x}_t - \frac{\beta_t}{\sqrt{1 - \bar{\alpha}_t}}\,\boldsymbol{\epsilon} \right), \qquad \tilde{\beta}_t = \frac{1 - \bar{\alpha}_{t-1}}{1 - \bar{\alpha}_t}\,\beta_t
+$$</div>
+<p>Parameterizing $\boldsymbol{\mu}_\theta(\mathbf{x}_t, t)$ in the exact same form with a noise-prediction network $\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)$ collapses each KL divergence $\mathcal{L}_{t-1}$ into a weighted squared error. Dropping the time-dependent weighting yields the simplified DDPM objective:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{simple}}(\theta) = \mathbb{E}_{t \sim \mathcal{U}\{1,\dots,T\},\, \mathbf{x}_0 \sim p_{\text{data}},\, \boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})} \left[ \left\| \boldsymbol{\epsilon} - \boldsymbol{\epsilon}_\theta\!\left(\sqrt{\bar{\alpha}_t}\,\mathbf{x}_0 + \sqrt{1 - \bar{\alpha}_t}\,\boldsymbol{\epsilon},\; t\right) \right\|_2^2 \right]
+$$</div>
+<p>By differentiating the conditional log-density $\log q(\mathbf{x}_t \mid \mathbf{x}_0) = -\frac{\|\mathbf{x}_t - \sqrt{\bar{\alpha}_t}\mathbf{x}_0\|_2^2}{2(1 - \bar{\alpha}_t)} + \text{const}$, we recover the exact <strong>Tweedie / Score-Matching equivalence</strong>:</p>
+<div class="ia-math-block">$$
+\nabla_{\mathbf{x}_t} \log q(\mathbf{x}_t \mid \mathbf{x}_0) = -\frac{\mathbf{x}_t - \sqrt{\bar{\alpha}_t}\,\mathbf{x}_0}{1 - \bar{\alpha}_t} = -\frac{\boldsymbol{\epsilon}}{\sqrt{1 - \bar{\alpha}_t}} \implies \mathbf{s}_\theta(\mathbf{x}_t, t) = -\frac{\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)}{\sqrt{1 - \bar{\alpha}_t}}
+$$</div>
+<h3 id="continuous-time-sdes-and-the-probability-flow-ode">Continuous-Time SDEs and the Probability Flow ODE</h3>
+<p>Taking the continuum limit $T \to \infty$ embeds DDPM (Variance-Preserving SDE) and Score Matching (Variance-Exploding SDE) into a single Itô stochastic differential equation over $t \in [0, 1]$:</p>
+<div class="ia-math-block">$$
+d\mathbf{x} = \mathbf{f}(\mathbf{x}, t)\,dt + g(t)\,d\mathbf{w}_t
+$$</div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem (Anderson's Reverse-Time SDE and Probability Flow ODE)</div><div class="ia-callout-body"><p>For any forward Itô SDE $d\mathbf{x} = \mathbf{f}(\mathbf{x}, t)\,dt + g(t)\,d\mathbf{w}_t$ with smooth marginal densities $p_t(\mathbf{x})$, the time-reversed process satisfies the reverse SDE:</p>
+<div class="ia-math-block">$$
+d\mathbf{x} = \Big[ \mathbf{f}(\mathbf{x}, t) - g(t)^2 \nabla_{\mathbf{x}} \log p_t(\mathbf{x}) \Big] dt + g(t)\,d\bar{\mathbf{w}}_t
+$$</div>
+<p>Moreover, there exists a <strong>deterministic Probability Flow ODE</strong> whose solution trajectories induce the exact same marginal densities $\{p_t(\mathbf{x})\}_{t \in [0, 1]}$:</p>
+<div class="ia-math-block">$$
+d\mathbf{x} = \left[ \mathbf{f}(\mathbf{x}, t) - \frac{1}{2} g(t)^2 \nabla_{\mathbf{x}} \log p_t(\mathbf{x}) \right] dt
+$$</div></div></div>
+<p><em>Proof sketch.</em> The forward marginal density $p_t(\mathbf{x})$ evolves according to the Fokker-Planck equation $\frac{\partial p_t}{\partial t} = -\nabla \cdot (\mathbf{f} p_t) + \frac{1}{2} g(t)^2 \Delta p_t$. Rewriting the Laplacian term via $\Delta p_t = \nabla \cdot (p_t \nabla \log p_t)$ converts Fokker-Planck into a pure continuity (Liouville) equation:</p>
+<div class="ia-math-block">$$
+\frac{\partial p_t}{\partial t} = -\nabla \cdot \left( \left[ \mathbf{f}(\mathbf{x}, t) - \frac{1}{2} g(t)^2 \nabla_{\mathbf{x}} \log p_t(\mathbf{x}) \right] p_t(\mathbf{x}) \right)
+$$</div>
+<p>which is precisely the density evolution of the deterministic ODE above. This deterministic formulation enables high-order numerical ODE integrators (DDIM, DPM-Solver++, Heun) that generate sharp samples in 10–30 steps instead of 1,000, as well as exact log-likelihood evaluation via Hutchinson's trace estimator.</p>
+<h3 id="classifier-free-guidance-cfg">Classifier-Free Guidance (CFG)</h3>
+<p>To enforce strong adherence to conditioning $c$ (e.g., a text prompt) without training a separate noisy-image classifier, <strong>Classifier-Free Guidance</strong> randomly drops $c \leftarrow \varnothing$ during training (typically with probability $0.1$) so one network learns both conditional and unconditional scores. At inference, the guided score extrapolates along the implicit classifier gradient $\nabla_{\mathbf{x}_t} \log p_t(c \mid \mathbf{x}_t) = \nabla_{\mathbf{x}_t} \log p_t(\mathbf{x}_t \mid c) - \nabla_{\mathbf{x}_t} \log p_t(\mathbf{x}_t)$:</p>
+<div class="ia-math-block">$$
+\tilde{\boldsymbol{\epsilon}}_\theta(\mathbf{x}_t, t, c) = \boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, \varnothing) + w_{\text{cfg}} \Big( \boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, c) - \boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t, \varnothing) \Big)
+$$</div>
+<p>Setting $w_{\text{cfg}} &gt; 1$ effectively samples from the temperature-sharpened tilted posterior $\tilde{p}(\mathbf{x} \mid c) \propto p(\mathbf{x})\, p(c \mid \mathbf{x})^{w_{\text{cfg}}}$, trading diversity for prompt alignment.</p>
+<h3 id="conditional-flow-matching-and-optimal-transport-rectified-flows">Conditional Flow Matching and Optimal-Transport Rectified Flows</h3>
+<p>Traditional diffusion SDEs trace curved paths between noise and data, forcing ODE solvers to take many small curvature-limited steps. <strong>Flow Matching</strong> (Lipman et al., 2023) directly regresses a continuous velocity field $v_\theta(\mathbf{x}_t, t)$ solving $\frac{d\mathbf{x}_t}{dt} = v_\theta(\mathbf{x}_t, t)$ from noise $\mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ at $t = 0$ to data $\mathbf{x}_1 \sim p_{\text{data}}$ at $t = 1$. Defining the straight-line <strong>Optimal-Transport (Rectified Flow)</strong> conditional interpolant:</p>
+<div class="ia-math-block">$$
+\mathbf{x}_t = (1 - t)\,\mathbf{x}_0 + t\,\mathbf{x}_1, \qquad \mathbf{u}_t(\mathbf{x}_t \mid \mathbf{x}_0, \mathbf{x}_1) = \frac{d\mathbf{x}_t}{dt} = \mathbf{x}_1 - \mathbf{x}_0
+$$</div>
+<p>we train $v_\theta$ with the simple <strong>Conditional Flow Matching (CFM)</strong> objective:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{CFM}}(\theta) = \mathbb{E}_{t \sim p(t),\, \mathbf{x}_0 \sim \mathcal{N}(\mathbf{0}, \mathbf{I}),\, \mathbf{x}_1 \sim p_{\text{data}}} \left[ \left\| v_\theta\!\big((1 - t)\mathbf{x}_0 + t\mathbf{x}_1,\; t\big) - (\mathbf{x}_1 - \mathbf{x}_0) \right\|_2^2 \right]
+$$</div>
+<p>Because straight lines minimize path curvature (and iterative reflow straightening removes crossing trajectories), Rectified Flow models such as Stable Diffusion 3 and Flux achieve high visual fidelity in 15–28 Euler steps and distill cleanly into 1–4 steps.</p>
+<h3 id="asymptotic-complexity">Asymptotic Complexity</h3>
+<ul>
+<li><strong>Pixel-Space Diffusion:</strong> Generating an $H \times W$ image with $S$ sampling steps and CFG requires $2 S$ forward passes (conditional + unconditional), costing $O(S \cdot C_{\text{net}}(H, W))$.</li>
+<li><strong>Latent Diffusion (VAE downsampling factor $f = 8$):</strong> Encoding $512 \times 512 \times 3$ into $64 \times 64 \times 4$ (or $16$ channels in SD3/Flux) shrinks spatial area by $f^2 = 64\times$. In a Diffusion Transformer (DiT) with patch size $P$, token count drops by $f^2 = 64\times$, reducing self-attention FLOPs $O(N^2 D)$ by a factor of <strong>$f^4 = 4096\times$</strong> per step!</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · SYSTEMS &amp; PRODUCTION CODE</span>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>Production image and video generators (SDXL, Stable Diffusion 3, Flux) combine four modular subsystems: (1) frozen multi-encoder text conditioning (e.g., CLIP + T5-XXL), (2) a perceptual KL-regularized VAE mapping pixels to standardized latents, (3) a Multimodal Diffusion Transformer (MM-DiT) using Adaptive LayerNorm (<code class="ia-inline-code">adaLN-Zero</code>) to modulate weights by timestep $t$ and text embeddings, and (4) optional spatial adapters such as <strong>ControlNet</strong> (trainable encoder copies connected via zero-initialized $1 \times 1$ convolutions so initial training preserves pretrained behavior).</p>
+<p>Below is a clean PyTorch implementation of both DDPM $\epsilon$-prediction and Optimal-Transport Conditional Flow Matching with a CFG-guided 2nd-order Heun ODE sampler.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from typing import Callable
+
+
+def cosine_alpha_bar(t: torch.Tensor, s: float = 0.008) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Nichol &amp; Dhariwal cosine cumulative signal schedule for t in [0, 1].&quot;&quot;&quot;
+    # t: [B]
+    f_t = torch.cos(((t + s) / (1.0 + s)) * (math.pi / 2.0)).pow(2)
+    f_0 = math.cos((s / (1.0 + s)) * (math.pi / 2.0)) ** 2
+    return (f_t / f_0).clamp(1e-5, 0.9999)  # [B]
+
+
+def ddpm_epsilon_loss(
+    eps_model: nn.Module,
+    x_0: torch.Tensor,        # [B, C, H, W] clean latent tensor
+    cond: torch.Tensor,       # [B, L, D] conditioning embeddings
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Continuous-time DDPM noise-prediction training objective.&quot;&quot;&quot;
+    B = x_0.shape[0]
+    t = torch.rand(B, device=x_0.device, dtype=x_0.dtype)             # [B] in [0, 1]
+    alpha_bar = cosine_alpha_bar(t).view(B, 1, 1, 1)                  # [B, 1, 1, 1]
+    eps = torch.randn_like(x_0)                                       # [B, C, H, W]
+
+    x_t = torch.sqrt(alpha_bar) * x_0 + torch.sqrt(1.0 - alpha_bar) * eps
+    eps_pred = eps_model(x_t, t, cond)                                # [B, C, H, W]
+    return F.mse_loss(eps_pred, eps)
+
+
+def rectified_flow_loss(
+    vel_model: nn.Module,
+    x_1: torch.Tensor,        # [B, C, H, W] clean data latent (t = 1)
+    cond: torch.Tensor,       # [B, L, D]
+    null_cond: torch.Tensor,  # [B, L, D]
+    p_uncond: float = 0.1,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Optimal-Transport Conditional Flow Matching loss with logit-normal t sampling.&quot;&quot;&quot;
+    B = x_1.shape[0]
+    # Logit-normal timestep sampling (Esser et al., 2024) focuses capacity on mid-range t
+    t = torch.sigmoid(torch.randn(B, device=x_1.device, dtype=x_1.dtype))  # [B] in (0, 1)
+    t_view = t.view(B, 1, 1, 1)                                            # [B, 1, 1, 1]
+
+    x_0 = torch.randn_like(x_1)                                            # [B, C, H, W] noise
+    x_t = (1.0 - t_view) * x_0 + t_view * x_1                              # [B, C, H, W]
+    target_v = x_1 - x_0                                                   # [B, C, H, W]
+
+    # Classifier-Free Guidance conditioning dropout
+    drop_mask = (torch.rand(B, 1, 1, device=x_1.device) &lt; p_uncond)        # [B, 1, 1]
+    eff_cond = torch.where(drop_mask, null_cond, cond)                     # [B, L, D]
+
+    pred_v = vel_model(x_t, t, eff_cond)                                   # [B, C, H, W]
+    return F.mse_loss(pred_v, target_v)
+
+
+@torch.no_grad()
+def sample_heun_cfg(
+    vel_model: nn.Module,
+    shape: tuple,             # (B, C, H, W)
+    cond: torch.Tensor,       # [B, L, D]
+    null_cond: torch.Tensor,  # [B, L, D]
+    num_steps: int = 25,
+    cfg_scale: float = 5.0,
+    device: torch.device = torch.device(&quot;cpu&quot;),
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;2nd-order Heun ODE integrator for Rectified Flow with Classifier-Free Guidance.&quot;&quot;&quot;
+    B = shape[0]
+    x = torch.randn(shape, device=device)                             # [B, C, H, W] at t = 0
+    ts = torch.linspace(0.0, 1.0, num_steps + 1, device=device)       # [num_steps + 1]
+
+    def guided_vel(x_cur: torch.Tensor, t_scalar: torch.Tensor) -&gt; torch.Tensor:
+        t_batch = t_scalar.expand(B)                                  # [B]
+        # Batch conditional + unconditional passes for GPU Tensor Core utilization
+        x_in = torch.cat([x_cur, x_cur], dim=0)                       # [2B, C, H, W]
+        t_in = torch.cat([t_batch, t_batch], dim=0)                   # [2B]
+        c_in = torch.cat([null_cond, cond], dim=0)                    # [2B, L, D]
+        v_uncond, v_cond = vel_model(x_in, t_in, c_in).chunk(2, dim=0)
+        return v_uncond + cfg_scale * (v_cond - v_uncond)             # [B, C, H, W]
+
+    for i in range(num_steps):
+        t0, t1 = ts[i], ts[i + 1]
+        dt = t1 - t0
+        v0 = guided_vel(x, t0)                                        # [B, C, H, W]
+        x_euler = x + dt * v0                                         # Predictor step
+        if i &lt; num_steps - 1:
+            v1 = guided_vel(x_euler, t1)                              # Corrector evaluation
+            x = x + 0.5 * dt * (v0 + v1)                              # Trapezoidal update
+        else:
+            x = x_euler
+    return x</code></pre></div>
+<p><strong>Production Stability and Systems Notes:</strong></p>
+<ul>
+<li><strong>Exponential Moving Average (EMA):</strong> Maintain an FP32 shadow copy of model weights updated as $\theta_{\text{EMA}} \leftarrow 0.9999\,\theta_{\text{EMA}} + 0.0001\,\theta$. Raw SGD/AdamW diffusion checkpoints exhibit severe high-frequency artifacts without EMA smoothing.</li>
+<li><strong>Latent Standardization:</strong> VAEs produce latents whose empirical standard deviation differs from $1.0$; multiplying by a calibrated scaling constant ensures unit variance at $t = 0/1$ so the noise schedule's signal-to-noise ratio matches theoretical assumptions.</li>
+<li><strong>Zero-Terminal-SNR &amp; $v$-Prediction:</strong> Standard discrete schedules leave a tiny residual signal $\bar{\alpha}_T \approx 0.004 &gt; 0$, leaking low-frequency mean brightness into $\mathbf{x}_T$. Rescaling schedules so $\bar{\alpha}_T = 0$ and training with velocity ($v$-prediction) prevents washed-out medium-gray exposure bias.</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Generative Paradigm</th><th>Training Objective</th><th>Typical NFEs</th><th>Mode Coverage</th><th>Training Stability</th><th>Latent/Pixel Scale Efficiency</th><th>Primary Limitation</th></tr></thead><tbody><tr><td><strong>VAEs</strong></td><td>Variational ELBO</td><td>1</td><td>High</td><td>High</td><td>Very fast</td><td>Blurry reconstructions under factorized Gaussian decoder</td></tr><tr><td><strong>GANs (StyleGAN3)</strong></td><td>Minimax adversarial</td><td>1</td><td>Low–Medium</td><td>Fragile</td><td>Fast inference</td><td>Mode collapse; weak open-domain text conditioning</td></tr><tr><td><strong>Pixel DDPM</strong></td><td>Noise MSE ($\mathcal{L}_{\text{simple}}$)</td><td>500–1,000</td><td>Very High</td><td>Very High</td><td>Prohibitive above $256^2$</td><td>Extreme compute cost per step and high NFE latency</td></tr><tr><td><strong>Latent Diffusion (U-Net / SDXL)</strong></td><td>Latent $\epsilon$ / $v$-prediction</td><td>25–50 (DPM-Solver)</td><td>Very High</td><td>Very High</td><td>High ($8\times$ VAE compression)</td><td>U-Net scaling saturates; VAE blurs tiny typography</td></tr><tr><td><strong>Latent Flow-Matching DiT (SD3 / Flux)</strong></td><td>OT Conditional Flow Matching</td><td>15–30 (Euler/Heun)</td><td>Very High</td><td>Very High</td><td>High; clean transformer scaling</td><td>Large parameter count (2B–12B) + heavy T5 text encoder</td></tr><tr><td><strong>Distilled / Consistency Models</strong></td><td>Trajectory / adversarial distillation</td><td>1–4</td><td>Medium–High</td><td>Medium</td><td>Sub-second interactive generation</td><td>Slight loss of fine micro-texture and diversity vs teacher</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Exposure Bias and Non-Zero Terminal SNR.</strong> When a discrete diffusion variance schedule terminates at $\sqrt{\bar{\alpha}_T} &gt; 0$, the denoiser never encounters pure isotropic Gaussian noise during training—it learns to extract the global DC image mean from the tiny leaked signal $\sqrt{\bar{\alpha}_T}\mathbf{x}_0$. At inference, sampling from exact $\mathcal{N}(\mathbf{0}, \mathbf{I})$ has mean zero, trapping generated images near mid-gray luminance and preventing truly dark nocturnal or high-key white scenes. Enforcing Zero-Terminal-SNR (Lin et al., 2024) or using Flow Matching with exact boundary $t = 0$ resolves this completely.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>CFG Over-Saturation and Semantic Drift.</strong> Raising $w_{\text{cfg}}$ beyond 7–10 amplifies the difference vector $\boldsymbol{\epsilon}_\theta(\cdot, c) - \boldsymbol{\epsilon}_\theta(\cdot, \varnothing)$, frequently pushing predicted latents outside the VAE decoder's valid manifold. The resulting images exhibit neon color clipping, plastic skin textures, and collapsed pose diversity. Mitigations include dynamic thresholding, rescaled CFG (normalizing guided standard deviation back to conditional standard deviation), and guidance distillation.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Verbatim Training Data Memorization.</strong> Carlini et al. (2023) demonstrated that diffusion models memorize and regenerate heavily duplicated training images (such as stock photographs or corporate logos paired with unique captions) with near-pixel fidelity. Mitigation requires strict perceptual deduplication (SSCD / pHash clustering) of pretraining corpora, caption diversity augmentation, and differential privacy or output-filtering safeguards.</p></div></div>
+<p><strong>Open Research Frontiers:</strong> Major research directions include <strong>unified autoregressive-diffusion multimodal transformers</strong> capable of seamless text reasoning and native image/video synthesis, <strong>discrete masked diffusion models</strong> bringing parallel non-autoregressive generation to text and biological sequence design, <strong>1-step shortcut and mean-flow models</strong> eliminating multi-step ODE integration without adversarial instability, and <strong>spatiotemporal video world models</strong> enforcing 3D physical consistency over minute-long horizons.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · SEMINAR PROBLEMS</span>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Closed-Form Forward Marginal of DDPM by Induction</h4></div><div class="ia-exercise-body"><p>Using the Markov transition $q(\mathbf{x}_t \mid \mathbf{x}_{t-1}) = \mathcal{N}(\sqrt{\alpha_t}\mathbf{x}_{t-1}, (1 - \alpha_t)\mathbf{I})$ where $\alpha_t = 1 - \beta_t$, prove by mathematical induction that for every $t \ge 1$:</p>
+<div class="ia-math-block">$$
+\mathbf{x}_t = \sqrt{\bar{\alpha}_t}\,\mathbf{x}_0 + \sqrt{1 - \bar{\alpha}_t}\,\bar{\boldsymbol{\epsilon}}_t, \qquad \bar{\boldsymbol{\epsilon}}_t \sim \mathcal{N}(\mathbf{0}, \mathbf{I}), \qquad \bar{\alpha}_t = \prod_{s=1}^{t} \alpha_s
+$$</div></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><p><strong>Base case ($t = 1$):</strong> By definition of the first transition, $\mathbf{x}_1 = \sqrt{\alpha_1}\,\mathbf{x}_0 + \sqrt{1 - \alpha_1}\,\boldsymbol{\epsilon}_1$ with $\boldsymbol{\epsilon}_1 \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ and $\bar{\alpha}_1 = \alpha_1$. The claim holds.</p>
+<p><strong>Inductive step:</strong> Assume the identity holds for $t - 1$: $\mathbf{x}_{t-1} = \sqrt{\bar{\alpha}_{t-1}}\,\mathbf{x}_0 + \sqrt{1 - \bar{\alpha}_{t-1}}\,\bar{\boldsymbol{\epsilon}}_{t-1}$ with $\bar{\boldsymbol{\epsilon}}_{t-1} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$. Applying the step-$t$ transition with fresh independent noise $\boldsymbol{\epsilon}_t \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$:</p>
+<div class="ia-math-block">$$
+\begin{aligned}
+\mathbf{x}_t &amp;= \sqrt{\alpha_t}\,\mathbf{x}_{t-1} + \sqrt{1 - \alpha_t}\,\boldsymbol{\epsilon}_t \\
+&amp;= \sqrt{\alpha_t \bar{\alpha}_{t-1}}\,\mathbf{x}_0 + \underbrace{\sqrt{\alpha_t(1 - \bar{\alpha}_{t-1})}\,\bar{\boldsymbol{\epsilon}}_{t-1} + \sqrt{1 - \alpha_t}\,\boldsymbol{\epsilon}_t}_{\mathbf{z}}
+\end{aligned}
+$$</div>
+<p>Because $\bar{\boldsymbol{\epsilon}}_{t-1}$ and $\boldsymbol{\epsilon}_t$ are independent zero-mean isotropic Gaussians, their linear combination $\mathbf{z}$ is a zero-mean Gaussian whose isotropic variance equals the sum of squared coefficients:</p>
+<div class="ia-math-block">$$
+\sigma_z^2 = \alpha_t(1 - \bar{\alpha}_{t-1}) + (1 - \alpha_t) = \alpha_t - \alpha_t \bar{\alpha}_{t-1} + 1 - \alpha_t = 1 - \bar{\alpha}_t
+$$</div>
+<p>Thus $\mathbf{z} \stackrel{d}{=} \sqrt{1 - \bar{\alpha}_t}\,\bar{\boldsymbol{\epsilon}}_t$ with $\bar{\boldsymbol{\epsilon}}_t \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$, and $\sqrt{\alpha_t \bar{\alpha}_{t-1}} = \sqrt{\bar{\alpha}_t}$, completing the induction.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Exact Gradient Equivalence of Conditional and Marginal Flow Matching</h4></div><div class="ia-exercise-body"><p>Let $v_t(\mathbf{x}) = \mathbb{E}[\mathbf{u}_t(\mathbf{x} \mid \mathbf{z}) \mid \mathbf{x}_t = \mathbf{x}]$ denote the intractable marginal velocity field induced by conditioning variable $\mathbf{z} = (\mathbf{x}_0, \mathbf{x}_1)$, and define the marginal objective $\mathcal{L}_{\text{FM}}(\theta) = \mathbb{E}_{t, \mathbf{x}_t}[\|v_\theta(\mathbf{x}_t, t) - v_t(\mathbf{x}_t)\|_2^2]$ and conditional objective $\mathcal{L}_{\text{CFM}}(\theta) = \mathbb{E}_{t, \mathbf{z}, \mathbf{x}_t \mid \mathbf{z}}[\|v_\theta(\mathbf{x}_t, t) - \mathbf{u}_t(\mathbf{x}_t \mid \mathbf{z})\|_2^2]$. Prove that $\nabla_\theta \mathcal{L}_{\text{CFM}}(\theta) = \nabla_\theta \mathcal{L}_{\text{FM}}(\theta)$ for all $\theta$.</p></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><p>Expand the squared Euclidean norm in $\mathcal{L}_{\text{CFM}}(\theta)$:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{CFM}}(\theta) = \mathbb{E}_{t, \mathbf{z}, \mathbf{x}_t} \Big[ \|v_\theta(\mathbf{x}_t, t)\|_2^2 - 2\langle v_\theta(\mathbf{x}_t, t),\, \mathbf{u}_t(\mathbf{x}_t \mid \mathbf{z})\rangle + \|\mathbf{u}_t(\mathbf{x}_t \mid \mathbf{z})\|_2^2 \Big]
+$$</div>
+<p>The third term does not depend on $\theta$. Applying the law of iterated expectations (tower property) to the cross-term by conditioning on $(t, \mathbf{x}_t)$:</p>
+<div class="ia-math-block">$$
+\begin{aligned}
+\mathbb{E}_{t, \mathbf{z}, \mathbf{x}_t} \big[ \langle v_\theta(\mathbf{x}_t, t),\, \mathbf{u}_t(\mathbf{x}_t \mid \mathbf{z})\rangle \big] &amp;= \mathbb{E}_{t, \mathbf{x}_t} \Big[ \big\langle v_\theta(\mathbf{x}_t, t),\; \mathbb{E}[\mathbf{u}_t(\mathbf{x}_t \mid \mathbf{z}) \mid \mathbf{x}_t] \big\rangle \Big] \\
+&amp;= \mathbb{E}_{t, \mathbf{x}_t} \big[ \langle v_\theta(\mathbf{x}_t, t),\, v_t(\mathbf{x}_t)\rangle \big]
+\end{aligned}
+$$</div>
+<p>Comparing with the expansion of $\mathcal{L}_{\text{FM}}(\theta) = \mathbb{E}_{t, \mathbf{x}_t}[\|v_\theta(\mathbf{x}_t, t)\|_2^2 - 2\langle v_\theta(\mathbf{x}_t, t), v_t(\mathbf{x}_t)\rangle + \|v_t(\mathbf{x}_t)\|_2^2]$, we see that $\mathcal{L}_{\text{CFM}}(\theta) = \mathcal{L}_{\text{FM}}(\theta) + C$, where $C = \mathbb{E}[\|\mathbf{u}_t\|_2^2] - \mathbb{E}[\|v_t\|_2^2]$ is strictly independent of $\theta$. Taking gradients with respect to $\theta$ gives $\nabla_\theta \mathcal{L}_{\text{CFM}}(\theta) = \nabla_\theta \mathcal{L}_{\text{FM}}(\theta)$ identically.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Latent Space Attention Compression and CFG Inference Overhead</h4></div><div class="ia-exercise-body"><p>A Diffusion Transformer (DiT) uses patch size $P = 2$ and hidden dimension $D = 1152$.</p>
+<ol>
+<li>Calculate the exact token count $N$ and the ratio of self-attention FLOPs ($\propto N^2 D$) when operating directly on a $512 \times 512$ pixel image versus an $8\times$-downsampled VAE latent tensor of spatial size $64 \times 64$.</li>
+<li>If sampling with a 2nd-order Heun ODE solver takes $S = 25$ steps with Classifier-Free Guidance ($w_{\text{cfg}} = 5.0$), how many total neural network forward evaluations (per single image) are executed?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Token count and attention FLOPs ratio:</strong></li>
+</ol>
+<ul>
+<li>Pixel-space $512 \times 512$ with $P = 2$: $N_{\text{pix}} = (512 / 2)^2 = 256^2 = 65{,}536$ tokens.</li>
+<li>Latent-space $64 \times 64$ with $P = 2$: $N_{\text{lat}} = (64 / 2)^2 = 32^2 = 1{,}024$ tokens.</li>
+<li>The token count drops by $65{,}536 / 1{,}024 = 64\times$. Because global self-attention scales as $O(N^2 D)$, the attention FLOPs ratio is:</li>
+</ul>
+<div class="ia-math-block">$$
+     \frac{N_{\text{pix}}^2}{N_{\text{lat}}^2} = 64^2 = 4{,}096\times
+$$</div>
+<p>Latent compression makes high-resolution DiT training and inference computationally feasible by reducing attention cost by more than three orders of magnitude.</p>
+<ol start="2">
+<li><strong>Total NFEs for Heun + CFG:</strong> A 2nd-order Heun solver evaluates the vector field twice per step (predictor + corrector), except on the final step where an Euler step suffices (1 evaluation), yielding $2(S - 1) + 1 = 2S - 1$ ODE vector-field evaluations. For $S = 25$, that is $49$ guided evaluations. Because Classifier-Free Guidance requires both a conditional and an unconditional pass per evaluation, the total number of single-image network forward passes is:</li>
+</ol>
+<div class="ia-math-block">$$
+   \text{Total NFEs} = 2 \times (2 \cdot 25 - 1) = 98 \text{ forward passes}
+$$</div>
+<p>In practice, conditional and unconditional branches are stacked into a batch of size $2$ to execute in parallel on GPU Tensor Cores.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · PRIMARY LITERATURE &amp; BIBLIOGRAPHY</span>
+<h2 id="6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</h2>
+<div class="ia-bib-group">
+<h3 id="foundational-seminal-works">Foundational &amp; Seminal Works</h3>
+<ol class="ia-references-list">
+<li><strong>Vincent, P. (2011).</strong> <em>A Connection Between Score Matching and Denoising Autoencoders.</em> Neural Computation, 23(7), 1661–1674. Proves that minimizing the denoising autoencoder objective is mathematically equivalent to matching the Stein score of a Parzen-smoothed data distribution. Essential theoretical bridge linking denoising neural networks to modern score-based generative modeling.</li>
+<li><strong>Sohl-Dickstein, J., Weiss, E. A., Maheswaranathan, N., &amp; Ganguli, S. (2015).</strong> <em>Deep Unsupervised Learning Using Nonequilibrium Thermodynamics.</em> Proceedings of the 32nd International Conference on Machine Learning (ICML), PMLR 37, 2256–2265. Introduces the forward-diffusion and learned reverse-denoising framework inspired by nonequilibrium statistical physics, deriving the variational lower bound on data log-likelihood. Required reading for the original thermodynamic formulation of diffusion probabilistic models.</li>
+<li><strong>Song, Y., &amp; Ermon, S. (2019).</strong> <em>Generative Modeling by Estimating Gradients of the Data Distribution.</em> Advances in Neural Information Processing Systems (NeurIPS), 32, 11895–11907. Proposes Noise Conditional Score Networks (NCSN) trained via multi-scale denoising score matching and sampled via annealed Langevin dynamics, overcoming score estimation collapse in low-density regions. Key paper uniting density-gradient estimation with iterative generative sampling.</li>
+<li><strong>Ho, J., Jain, A., &amp; Abbeel, P. (2020).</strong> <em>Denoising Diffusion Probabilistic Models.</em> Advances in Neural Information Processing Systems (NeurIPS), 33, 6840–6851, <a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener noreferrer">arXiv:2006.11239</a>. Introduces the simplified $\epsilon$-prediction objective (a reweighted ELBO) and demonstrates high-fidelity image synthesis competitive with GANs. Indispensable reference for discrete-time DDPM parameterization and variance schedule design.</li>
+<li><strong>Song, Y., Sohl-Dickstein, J., Kingma, D. P., Kumar, A., Ermon, S., &amp; Poole, B. (2021).</strong> <em>Score-Based Generative Modeling through Stochastic Differential Equations.</em> International Conference on Learning Representations (ICLR), <a href="https://arxiv.org/abs/2011.13456" target="_blank" rel="noopener noreferrer">arXiv:2011.13456</a>. Unifies DDPM and NCSN as discretizations of continuous-time forward/reverse SDEs and introduces the Probability Flow ODE for exact log-likelihood evaluation and deterministic sampling. Cornerstone mathematical reference for continuous-time diffusion theory.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="modern-architectures-clinical-physical-systems">Modern Architectures, Clinical &amp; Physical Systems</h3>
+<ol class="ia-references-list" start="6">
+<li><strong>Ho, J., &amp; Salimans, T. (2022).</strong> <em>Classifier-Free Diffusion Guidance.</em> NeurIPS 2021 Workshop on Deep Generative Models and Downstream Applications. Replaces external classifier gradients with joint conditional/unconditional training via label dropout, enabling tunable fidelity-versus-diversity trade-offs at inference. Standard conditioning mechanism across modern text-to-image, audio, and video diffusion models.</li>
+<li><strong>Rombach, R., Blattmann, A., Lorenz, D., Esser, P., &amp; Ommer, B. (2022).</strong> <em>High-Resolution Image Synthesis with Latent Diffusion Models.</em> Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 10684–10695, <a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener noreferrer">arXiv:2112.10752</a>. Moves diffusion from pixel space into a perceptually compressed autoencoder latent space with cross-attention conditioning, drastically lowering compute while preserving visual fidelity. Forms the architectural blueprint of Stable Diffusion and modern latent visual generators.</li>
+<li><strong>Peebles, W., &amp; Xie, S. (2023).</strong> <em>Scalable Diffusion Models with Transformers.</em> Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 4195–4205, <a href="https://arxiv.org/abs/2212.09748" target="_blank" rel="noopener noreferrer">arXiv:2212.09748</a>. Replaces convolutional U-Nets with patchified Vision Transformers conditioned via adaptive layer normalization (<code class="ia-inline-code">adaLN-Zero</code>), establishing clean scaling laws between Gflops and FID. Foundational backbone for frontier image and video diffusion systems.</li>
+<li><strong>Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M., &amp; Le, M. (2023).</strong> <em>Flow Matching for Generative Modeling.</em> International Conference on Learning Representations (ICLR), <a href="https://arxiv.org/abs/2210.02747" target="_blank" rel="noopener noreferrer">arXiv:2210.02747</a>. Formulates simulation-free training of Continuous Normalizing Flows by regressing vector fields along conditional optimal-transport probability paths. Yields straighter sampling trajectories requiring fewer function evaluations than curved VP-SDE paths.</li>
+<li><strong>Esser, P., Kulal, S., Blattmann, A., Entezari, R., Müller, J., Saini, H., et al. (2024).</strong> <em>Scaling Rectified Flow Transformers for High-Resolution Image Synthesis.</em> Proceedings of the 41st International Conference on Machine Learning (ICML), PMLR 235. Combines rectified flow training, logit-normal timestep sampling, and a Multimodal Diffusion Transformer (MMDiT) with separate modality weights for text and image tokens. Demonstrates state-of-the-art typography, prompt adherence, and scaling behavior in Stable Diffusion 3.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="textbooks-surveys-regulatory-standards">Textbooks, Surveys &amp; Regulatory Standards</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Karras, T., Aittala, M., Aila, T., &amp; Laine, S. (2022).</strong> <em>Elucidating the Design Space of Diffusion-Based Generative Models (EDM).</em> Advances in Neural Information Processing Systems (NeurIPS), 35, 26565–26577, <a href="https://arxiv.org/abs/2206.00364" target="_blank" rel="noopener noreferrer">arXiv:2206.00364</a>. Disentangles preconditioning, noise schedules, loss weighting, and second-order Heun ODE solvers into a modular engineering taxonomy. Serves as the definitive practical design guide for high-efficiency diffusion training and sampling.</li>
+<li><strong>Carlini, N., Hayes, J., Nasr, M., Jagielski, M., Sehwag, V., Tramèr, F., Balle, B., Ippolito, D., &amp; Wallace, E. (2023).</strong> <em>Extracting Training Data from Diffusion Models.</em> 32nd USENIX Security Symposium, 5253–5270. Demonstrates that large-scale diffusion models memorize and can verbatim reproduce duplicated training images under targeted prompting, raising privacy and copyright risks. Essential reading for auditing memorization, deduplication, and responsible deployment.</li>
+<li><strong>Yang, L., Zhang, Z., Song, Y., Hong, S., Xu, R., Zhao, Y., Zhang, W., Cui, B., &amp; Yang, M.-H. (2023).</strong> <em>Diffusion Models: A Comprehensive Survey of Methods and Applications.</em> ACM Computing Surveys, 56(4), Article 105, 1–39. Provides a systematic taxonomy of diffusion formulations, accelerated samplers, likelihood maximization, and cross-domain applications spanning vision, audio, molecules, and text. Ideal reference map for situating specialized papers within the broader literature.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">READY FOR FULL DEPTH?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Unlock Formal Math, Production Code & Annotated References</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">You completed the zero-math foundation. Switch back to Complete Mode to explore equations, implementations, seminar problems, and primary papers.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Unlock Full Research View</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="modelos-difusion" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Mark as Completed</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/courses/multimodal-ai.html" class="btn-editorial primary">Next: Lesson 20 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this lesson">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Lesson</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_diffusion_models,
+  author       = {{Ruichis Lab}},
+  title        = {{Diffusion Models &amp; Image Generation}},
+  year         = {2026},
+  howpublished = {Free AI Courses: From Zero to Research — Ruichis Lab (https://ruichislab.com/courses/diffusion-models.html)},
+  note         = {Lesson 19 (RL-401)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Diffusion Models &amp; Image Generation [Lesson 19, RL-401]. Free AI Courses: From Zero to Research. https://ruichislab.com/courses/diffusion-models.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Related Lessons</h3><div class="ia-related-grid"><a href="/courses/computer-vision.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
+          <div><strong>Computer Vision: From CNNs to ViT &amp; YOLO</strong><span>RL-205 - 14–17 min</span></div>
+        </a>
+                <a href="/courses/generative-video-simulation.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M8 4.5v15"/><path d="M16 4.5v15"/><path d="M3.5 9.5H8"/><path d="M3.5 14.5H8"/><path d="M16 9.5h4.5"/><path d="M16 14.5h4.5"/></svg></span>
+          <div><strong>Generative Video &amp; Temporal Simulation</strong><span>RL-404 - 15–18 min</span></div>
+        </a>
+                <a href="/courses/multimodal-ai.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+          <div><strong>Multimodal AI: Text, Image, Audio &amp; Action</strong><span>RL-402 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/courses/autonomous-agents-mcp.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lesson 18</span><strong>Autonomous Agents, Tools &amp; MCP</strong></a>
+                <a href="/courses/multimodal-ai.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lesson 20 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>Multimodal AI: Text, Image, Audio &amp; Action</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">KEEP EXPLORING</span>
+    <div class="retention-next-grid">
+      <a href="/games/free-online-sudoku.html" class="retention-next-card">
+        <span class="retention-next-kicker">3-MINUTE FOCUS RESET</span>
+        <h3>Play Free 9x9 Sudoku</h3>
+        <p>Clear attention residue after studying with one quick ad-free puzzle.</p>
+      </a>
+      <a href="/books/asymmetric-productivity-en.html" class="retention-next-card">
+        <span class="retention-next-kicker">FROM RUICHIS LAB PRESS</span>
+        <h3>Asymmetric Productivity</h3>
+        <p>Learn the 2-hour deep execution system on Amazon Kindle and paperback.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Independent studio publishing deep-focus books, large-print puzzle collections, ad-free web games, and offline Android apps designed to protect your attention.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Available on Amazon, Google Play & Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORE</h3>
+          <p><a href="/books/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Books Catalog (5 Titles)</a></p>
+          <p><a href="/games/free-online-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Free Online Sudoku</a></p>
+          <p><a href="/games/free-word-search.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Free Word Search</a></p>
+          <p><a href="/guides/how-to-play-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> How to Play Sudoku Guide</a></p>
+          <p><a href="/guides/offline-brain-training-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Offline Brain Games Guide</a></p>
+          <p><a href="/games/ruichis-lab-mental-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Mental Games Android App</a></p>
+          <p><a href="/courses/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Free AI Courses (30 Lessons)</a></p>
+          <p><a href="/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software & Privacy</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACT & STORES</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogota, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. All rights reserved. Bogota, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

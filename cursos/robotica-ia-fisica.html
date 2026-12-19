@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Robótica Inteligente e IA Física | Ruichis Lab</title>
+  <meta name="description" content="Cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/cursos/robotica-ia-fisica.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/robotics-physical-ai.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/robotica-ia-fisica.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/robotics-physical-ai.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Libros, Retos y Cursos Gratis de IA" href="https://ruichislab.com/es/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Robótica Inteligente e IA Física | Ruichis Lab">
+  <meta property="og:description" content="Cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides.">
+  <meta property="og:url" content="https://ruichislab.com/cursos/robotica-ia-fisica.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Robótica Inteligente e IA Física">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robótica Inteligente e IA Física | Ruichis Lab">
+  <meta name="twitter:description" content="Cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ruichislab.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursos Gratis de IA",
+          "item": "https://ruichislab.com/cursos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lección 23: Robótica Inteligente e IA Física",
+          "item": "https://ruichislab.com/cursos/robotica-ia-fisica.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Robótica Inteligente e IA Física",
+      "name": "Robótica Inteligente e IA Física",
+      "description": "Cuando el algoritmo tiene cuerpo: sensores, entrenamiento en simuladores virtuales (sim-to-real), almacenes autónomos y robots humanoides.",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "position": 23,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-es.jpg",
+      "wordCount": 5347,
+      "timeRequired": "PT15M",
+      "proficiencyLevel": "Research",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Cursos Gratis de IA: De Cero a Investigación",
+        "url": "https://ruichislab.com/cursos/"
+      },
+      "keywords": "Robótica, Sim-to-Real, Humanoides, Sensores, Control",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/cursos/robotica-ia-fisica.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Saltar al contenido principal</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTÁ, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Idioma">
+          <a href="/courses/robotics-physical-ai.html" class="lang-switch-btn" data-set-lang="en" hreflang="en">EN</a>
+          <a href="/cursos/robotica-ia-fisica.html" class="lang-switch-btn active" data-set-lang="es" hreflang="es" aria-current="true">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Alternar entre Modo Oscuro y Modo Claro">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Modo Claro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/es/" class="brand-identity" aria-label="Ruichis Lab Inicio">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">LIBROS - JUEGOS - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Navegación Principal">
+        <ul class="nav-list">
+          <li><a href="/es/" class="nav-link"><span class="nav-text">INICIO</span></a></li>
+          <li><a href="/libros/" class="nav-link"><span class="nav-text">LIBROS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/gimnasio-mental/" class="nav-link nav-pill-games"><span class="nav-text">GIMNASIO</span><span class="nav-free-badge">GRATIS</span></a></li>
+          <li><a href="/juegos/ruichis-lab-juegos-mentales.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/es/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/cursos/" class="nav-link active"><span class="nav-text">CURSOS</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/estudio/" class="nav-link"><span class="nav-text">ESTUDIO</span></a></li>
+          <li><a href="/contacto/" class="nav-link"><span class="nav-text">CONTACTO</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/es/">Inicio</a><span class="bc-sep" aria-hidden="true">/</span><a href="/cursos/">Cursos Gratis de IA</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lección 23: Robótica Inteligente e IA Física</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/cursos/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Todas las Lecciones</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lección 23 / 30</span>
+              <span class="stage-pill stage-builder">Práctico</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Guardar</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Enlace</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Modo de profundidad de lectura">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> NIVEL DE LECTURA</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Completo (Cero -&gt; Investigación)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Solo Desde Cero</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Investigación Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Metadatos curriculares de la lección">
+            <span class="ia-course-code">RL-405</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Ruta 04: Multimodal, Robótica y Medicina</span>
+            <span class="ia-math-depth-pill">Rigor: Investigación</span>
+            <span class="ia-meta-stat">~5,347 palabras</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 13 Referencias</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 15–18 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerrequisitos:</span><div class="ia-prereq-chips"><a href="/cursos/aprendizaje-por-refuerzo.html" class="ia-prereq-chip"><span>RL-204</span> Aprendizaje por Refuerzo, RLHF y DPO</a>
+                <a href="/cursos/ia-multimodal.html" class="ia-prereq-chip"><span>RL-402</span> IA Multimodal: Texto, Imagen, Audio y Acción</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Tabla de contenidos">
+              <div class="ia-toc-title">CONTENIDO</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#ejemplo-de-la-vida-real">Ejemplo de la Vida Real</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#tabla-de-notacion">Tabla de Notación</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#dinamica-de-manipuladores-de-cuerpos-rigidos-y-control-optimo-mpc">Dinámica de Manipuladores de Cuerpos Rígidos y Control Óptimo (MPC)</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#politica-de-difusion-visuomotora-y-bloques-de-accion-en-horizonte-deslizante">Política de Difusión Visuomotora y Bloques de Acción en Horizonte Deslizante</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#modelos-vision-lenguaje-accion-vla">Modelos Visión-Lenguaje-Acción (VLA)</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#transferencia-sim-to-real-y-aleatorizacion-de-dominio">Transferencia Sim-to-Real y Aleatorización de Dominio</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#complejidad-asintotica-y-restricciones-de-tiempo-real">Complejidad Asintótica y Restricciones de Tiempo Real</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</a></li>
+              <li class="toc-sub" data-depth="builder"><a href="#fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#arquitecturas-modernas-sistemas-clinicos-y-fisicos">Arquitecturas Modernas, Sistemas Clínicos y Físicos</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#libros-de-texto-revisiones-y-estandares">Libros de Texto, Revisiones y Estándares</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="robotica-ia-fisica" data-canonical-id="robotica-ia-fisica" data-lesson-num="23" data-path-id="4" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="robotica-inteligente-e-ia-fisica-control-visuomotor-politicas-de-difusion-y-modelos-fundacionales-corporeos">Robótica Inteligente e IA Física: Control Visuomotor, Políticas de Difusión y Modelos Fundacionales Corpóreos</h1>
+<p>Un chatbot puede cometer un error de escritura y simplemente presionar borrar, pero un robot físico vive en el mundo real: donde la gravedad jala, las tazas resbalan, los cables se enredan y cada movimiento tiene consecuencias reales. La <strong>robótica e IA física</strong> moderna conecta cámaras y lenguaje directamente con manos y piernas robóticas, enseñando a las máquinas a adaptarse al instante en vez de repetir rutinas rígidas de fábrica. En esta lección partimos de intuición cotidiana y clara —sin ecuaciones— antes de escalar hacia la física y la ingeniería de posgrado del control de cuerpos rígidos, las Políticas de Difusión Visuomotora, los modelos Visión-Lenguaje-Acción (VLA) y la transferencia <em>sim-to-real</em>.</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Idea clave</div><div class="ia-callout-body"><p>La manipulación robótica en el mundo real es intrínsecamente multimodal y de lazo cerrado: regresar estimaciones puntuales de acciones paso a paso falla catastróficamente al promediar trayectorias incompatibles, mientras que las políticas generativas condicionales que predicen bloques de acciones en horizonte deslizante preservan la multimodalidad y suprimen el error acumulado temporal.</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">NIVEL 01 · DESDE CERO (SIN MATEMÁTICAS)</span>
+<h2 id="0-desde-cero-explicado-facil-sin-matematicas">0. Desde Cero: Explicado Fácil (Sin Matemáticas)</h2>
+<p>Observa tu propia mano la próxima vez que tomes una taza llena de café sobre una mesa desordenada. No sacas una regla para medir la distancia exacta al asa, ni calculas el peso de la cerámica, ni escribes un programa paso a paso antes de mover el brazo. En cambio, tus ojos, las yemas de tus dedos y tus músculos conversan en un ciclo suave y constante: te acercas, sientes que la taza se inclina ligeramente, ajustas el agarre de forma automática y la levantas sin derramar una gota.</p>
+<p>Los robots tradicionales de fábrica jamás podían hacer eso. Trabajaban dentro de jaulas metálicas de seguridad repitiendo exactamente la misma soldadura sobre piezas atornilladas en el mismo milímetro: si un tornillo se corría dos centímetros, el robot soldaba el aire. La <strong>IA física</strong> libera a los robots de esas jaulas conectando cámaras, sensores de tacto e instrucciones humanas directamente a un control motor fluido, permitiéndoles aprender habilidades flexibles observando a personas y practicando en gimnasios virtuales seguros.</p>
+<h3 id="como-funciona-en-3-pasos-simples">Cómo Funciona en 3 Pasos Simples</h3>
+<ol>
+<li><strong>Aprender observando y practicando en un gimnasio virtual:</strong> En lugar de programar a mano un millón de reglas frágiles, los ingenieros enseñan a los robots de dos maneras. Para tareas delicadas con las manos —como doblar ropa o servir té—, una persona guía suavemente al robot con un control remoto unas decenas de veces para que la IA observe e imite. Para movimientos atléticos —como caminar sobre piedras o subir escaleras—, el robot practica miles de millones de caídas dentro de un simulador físico estilo videojuego donde cambian al azar la gravedad, la fricción del suelo y el peso para prepararlo ante sorpresas reales.</li>
+<li><strong>Planear ráfagas cortas de movimiento fluido, no clics bruscos:</strong> En vez de adivinar un diminuto giro de motor a la vez, las políticas robóticas modernas miran por sus cámaras y trazan un bloque breve y suave de movimiento próximo, como el siguiente medio segundo al estirarse y agarrar. Y algo vital: eligen un camino claro (rodear una botella por la izquierda O por la derecha) en vez de promediar ambos caminos y chocar de frente contra ella.</li>
+<li><strong>Volver a mirar y corregir al instante:</strong> Aunque el robot haya planeado un tramo breve de movimiento, nunca cierra los ojos. Cada fracción de segundo vuelve a observar, comprueba si la taza se deslizó o alguien movió la mesa, y actualiza con suavidad el siguiente bloque mientras sus controles de seguridad mantienen las articulaciones dóciles y seguras.</li>
+</ol>
+<h3 id="ejemplo-de-la-vida-real">Ejemplo de la Vida Real</h3>
+<p>Imagina pedirle a un robot asistente doméstico: &quot;Por favor recoge los platos del desayuno y pon la taza en el fregadero&quot;. Sobre la mesa hay una taza de cerámica medio escondida detrás de una caja de cereal y una cuchara resbaladiza. Un robot Visión-Lenguaje-Acción entiende tu frase, localiza la taza con sus cámaras en la cabeza y la muñeca, traza una curva suave alrededor de la caja de cereal, ajusta sus dedos en cuanto siente la forma del asa y deposita la taza con cuidado en el fregadero, aunque nunca antes haya visto tu mesa ni tu taza favorita.</p>
+<h3 id="lo-que-acabas-de-aprender">Lo Que Acabas de Aprender</h3>
+<ul>
+<li><strong>Los robots reales viven en un ciclo continuo de ajuste:</strong> A diferencia de un chat de texto, la IA física debe combinar vista, tacto y movimiento constantemente bajo gravedad y fricción reales.</li>
+<li><strong>Elegir un camino claro vence al promedio:</strong> Cuando existen dos maneras válidas de rodear un obstáculo, las políticas robóticas generativas escogen una trayectoria limpia en lugar de estrellarse por el medio.</li>
+<li><strong>La práctica virtual acelera la destreza real:</strong> Entrenar robots en mundos simulados variados —y con demostraciones humanas— les permite adaptarse a hogares y almacenes reales sin rieles fijos de fábrica.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">COMPROBACIÓN · SIN MATEMÁTICAS</span><h4 class="course-quickcheck-title">¿Por qué promediar dos buenas trayectorias robóticas provoca un choque?</h4></div><div class="course-quickcheck-body"><p>Supón que una persona enseña a un robot a tomar una manzana colocada detrás de un vaso alto de agua. La mitad de las veces la persona rodea el vaso por la izquierda y la otra mitad por la derecha. Si un robot sencillo intenta copiar el promedio de esos movimientos humanos, ¿qué sucede y cómo lo solucionan las políticas robóticas modernas?</p></div><details class="course-quickcheck-answer"><summary>Ver Respuesta</summary><div class="course-quickcheck-answer-body"><p>El promedio entre &quot;rodear el vaso por la izquierda&quot; y &quot;rodear el vaso por la derecha&quot; es &quot;ir en línea recta por el centro&quot;, lo que termina tirando el vaso de agua al suelo. Las políticas robóticas generativas modernas solucionan esto aprendiendo el conjunto completo de opciones válidas y comprometiéndose con suavidad a un solo camino completo (bien por la izquierda o bien por la derecha) en lugar de mezclar decisiones incompatibles.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">NIVEL 02 · PROFUNDIDAD DE INGENIERÍA E INVESTIGACIÓN</div><h3 class="course-bridge-title">De la Intuición Cotidiana a los Fundamentos Formales</h3><p class="course-bridge-desc">Ya tienes el modelo mental claro. A partir de aquí, esta lección avanza paso a paso hacia el contexto formal, las derivaciones matemáticas, código de producción, ejercicios y bibliografía anotada.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · CONTEXTO Y FORMULACIÓN</span>
+<h2 id="1-contexto-historico-y-formulacion-del-problema">1. Contexto Histórico y Formulación del Problema</h2>
+<p>La autonomía robótica evolucionó a través de cuatro eras metodológicas diferenciadas, sustituyendo gradualmente cadenas rígidas de percepción y planificación diseñadas manualmente por control visuomotor aprendido de extremo a extremo:</p>
+<ul>
+<li><strong>Cinemática analítica, dinámica y arquitectura Sentir-Planificar-Actuar (1960–2005):</strong> Los manipuladores industriales operaban en celdas estructuradas mediante cinemática directa e inversa exacta, parametrización Denavit-Hartenberg, control por par calculado y planificadores por muestreo (RRT, PRM). Aunque lograban repetibilidad submilimétrica en piezas rígidas conocidas, fallaban ante desorden no modelado, objetos deformables o fricción incierta.</li>
+<li><strong>Robótica probabilística y control basado en optimización (2005–2017):</strong> La Localización y Mapeo Simultáneos (SLAM), el filtrado bayesiano (EKF, filtros de partículas) y el Control Predictivo basado en Modelos (MPC) no lineal hicieron posibles vehículos autónomos y cuadrúpedos dinámicos (MIT Cheetah, Boston Dynamics Spot). Sin embargo, el MPC exige modelos analíticos precisos y dificulta especificar funciones de coste densas directamente desde píxeles RGB.</li>
+<li><strong>Aprendizaje por refuerzo profundo Sim-to-Real (2018–2022):</strong> Motores físicos masivamente paralelos en GPU (Isaac Gym, MuJoCo MJX) permitieron entrenar políticas de locomoción y manipulación diestra sobre miles de millones de pasos en horas. La aleatorización de dominio (<em>Domain Randomization</em>) y la destilación maestro-estudiante con información privilegiada (<em>Rapid Motor Adaptation</em>) cruzaron la brecha <em>sim-to-real</em> sin ajuste físico posterior.</li>
+<li><strong>Políticas visuomotoras generativas y modelos fundacionales VLA (2023–presente):</strong> Combinar hardware accesible de teleoperación (ALOHA) con arquitecturas generativas por bloques de acción (ACT, Diffusion Policy) resolvió tareas bimanuales ricas en contacto directamente desde cámaras. En paralelo, modelos Visión-Lenguaje-Acción (RT-2, OpenVLA y políticas VLA por <em>flow matching</em>) coentrenaron modelos visión-lenguaje sobre grandes colecciones robóticas multicuerpo (Open X-Embodiment), habilitando generalización física de vocabulario abierto.</li>
+</ul>
+<p>Formalmente, un robot corpóreo interactúa con el entorno físico modelado como un Proceso de Decisión de Markov Parcialmente Observable (POMDP) $\mathcal{M} = (\mathcal{S}, \mathcal{A}, \mathcal{O}, \mathcal{T}, \Omega, R, \gamma)$ acoplado a mecánica continua de cuerpos rígidos. Dada una historia de observaciones $\mathbf{O}_t = (\mathbf{o}_{t-T_o+1}, \dots, \mathbf{o}_t)$ compuesta por cuadros RGB-D multivista, propiocepción articular $\mathbf{q}_t$ y una instrucción opcional en lenguaje natural $\ell$, la política $\pi_\theta(\mathbf{A}_t \mid \mathbf{O}_t, \ell)$ emite un bloque de acciones $\mathbf{A}_t = (\mathbf{a}_t, \dots, \mathbf{a}_{t+T_a-1})$ que maximiza el retorno esperado respetando restricciones duras de cinemática, par motor y seguridad anticolisión.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · MATEMÁTICA FORMAL</span>
+<h2 id="2-fundamentos-matematicos-y-formalismo">2. Fundamentos Matemáticos y Formalismo</h2>
+<h3 id="tabla-de-notacion">Tabla de Notación</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Símbolo</th><th>Espacio / Forma</th><th>Interpretación</th></tr></thead><tbody><tr><td>$\mathbf{q}, \dot{\mathbf{q}}, \ddot{\mathbf{q}}$</td><td>$\mathbb{R}^{n_q}$</td><td>Posiciones, velocidades y aceleraciones articulares generalizadas ($n_q$ GDL)</td></tr><tr><td>$\boldsymbol{\tau}$</td><td>$\mathbb{R}^{n_q}$</td><td>Vector de pares motores aplicados en los actuadores</td></tr><tr><td>$\mathbf{M}(\mathbf{q}), \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}})$</td><td>$\mathbb{R}^{n_q \times n_q}$</td><td>Matriz de inercia simétrica definida positiva y matriz de Coriolis</td></tr><tr><td>$\mathbf{O}_t$</td><td>$\mathbb{R}^{T_o \times d_o}$</td><td>Ventana histórica de observaciones de longitud $T_o$ (visión + propiocepción)</td></tr><tr><td>$\mathbf{A}_t$</td><td>$\mathbb{R}^{T_a \times d_a}$</td><td>Bloque de acciones de horizonte de predicción $T_a$ (ejecutado $T_e \le T_a$ pasos)</td></tr><tr><td>$\boldsymbol{\epsilon}_\theta(\mathbf{A}_t^k, \mathbf{O}_t, k)$</td><td>$\mathbb{R}^{T_a \times d_a}$</td><td>Red condicional de desruido en la iteración de difusión $k \in \{1, \dots, K\}$</td></tr><tr><td>$\xi \sim p(\xi)$</td><td>$\mathbb{R}^{d_\xi}$</td><td>Vector de parámetros físicos aleatorizados (masa, fricción $\mu$, latencia)</td></tr><tr><td>$H$</td><td>$\mathbb{Z}_+$</td><td>Horizonte del episodio de tarea o horizonte predictivo MPC</td></tr></tbody></table></div>
+<h3 id="dinamica-de-manipuladores-de-cuerpos-rigidos-y-control-optimo-mpc">Dinámica de Manipuladores de Cuerpos Rígidos y Control Óptimo (MPC)</h3>
+<p>Las ecuaciones continuas de movimiento para un robot articulado de $n_q$ grados de libertad sometido a una llave de fuerzas externas de contacto $\mathbf{F}_{\text{ext}} \in \mathbb{R}^6$ obedecen la formulación de Euler-Lagrange:</p>
+<div class="ia-math-block">$$
+\mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}})\dot{\mathbf{q}} + \mathbf{g}(\mathbf{q}) = \boldsymbol{\tau} + \mathbf{J}(\mathbf{q})^\top \mathbf{F}_{\text{ext}}
+$$</div>
+<p>donde $\mathbf{g}(\mathbf{q}) \in \mathbb{R}^{n_q}$ es el vector gravitatorio y $\mathbf{J}(\mathbf{q}) \in \mathbb{R}^{6 \times n_q}$ es el jacobiano geométrico del efector final. Definiendo el estado $\mathbf{x}_t = [\mathbf{q}_t^\top, \dot{\mathbf{q}}_t^\top]^\top \in \mathbb{R}^{2 n_q}$ y la dinámica discreta $\mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t)$, el Control Predictivo basado en Modelos (MPC) de horizonte finito resuelve en cada ciclo de control:</p>
+<div class="ia-math-block">$$
+\min_{\mathbf{u}_{0:H-1}} \;\; \Phi(\mathbf{x}_H) + \sum_{t=0}^{H-1} \ell(\mathbf{x}_t, \mathbf{u}_t) \qquad \text{sujeto a} \quad \mathbf{x}_{t+1} = f(\mathbf{x}_t, \mathbf{u}_t), \quad \mathbf{u}_t \in \mathcal{U}_{\text{safe}}, \quad h(\mathbf{x}_t) \ge 0
+$$</div>
+<p>Para dinámicas linealizadas localmente $\mathbf{x}_{t+1} = \mathbf{A}_t \mathbf{x}_t + \mathbf{B}_t \mathbf{u}_t$ y coste cuadrático $\frac{1}{2}\mathbf{x}_t^\top \mathbf{Q} \mathbf{x}_t + \frac{1}{2}\mathbf{u}_t^\top \mathbf{R} \mathbf{u}_t$, la ganancia óptima de realimentación $\mathbf{K}_t$ satisface la recursión discreta hacia atrás de Riccati:</p>
+<div class="ia-math-block">$$
+\mathbf{K}_t = (\mathbf{R} + \mathbf{B}_t^\top \mathbf{P}_{t+1} \mathbf{B}_t)^{-1} \mathbf{B}_t^\top \mathbf{P}_{t+1} \mathbf{A}_t, \qquad \mathbf{u}_t^* = -\mathbf{K}_t \mathbf{x}_t
+$$</div>
+<p>El control de impedancia de bajo nivel traduce las consignas articulares aprendidas $\mathbf{q}_{\text{des}}$ en pares dóciles y seguros mediante realimentación proporcional-derivativa con compensación gravitatoria:</p>
+<div class="ia-math-block">$$
+\boldsymbol{\tau} = \mathbf{K}_p (\mathbf{q}_{\text{des}} - \mathbf{q}) + \mathbf{K}_d (\dot{\mathbf{q}}_{\text{des}} - \dot{\mathbf{q}}) + \mathbf{g}(\mathbf{q})
+$$</div>
+<h3 id="politica-de-difusion-visuomotora-y-bloques-de-accion-en-horizonte-deslizante">Política de Difusión Visuomotora y Bloques de Acción en Horizonte Deslizante</h3>
+<p>La Clonación de Comportamiento (BC) clásica ajusta una política determinista $\pi_\theta(\mathbf{O}_t)$ mediante Error Cuadrático Medio sobre demostraciones expertas $\mathcal{D} = \{(\mathbf{O}_t, \mathbf{A}_t)\}$. Sin embargo, cuando los operadores humanos resuelven una tarea por múltiples trayectorias válidas (p. ej. rodear un obstáculo por la izquierda o la derecha), la regresión MSE predice la media condicional $\mathbb{E}[\mathbf{A}_t \mid \mathbf{O}_t]$, dirigiendo el robot directamente contra el obstáculo.</p>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definición</div><div class="ia-callout-body"><p>Una <strong>Política de Difusión Visuomotora</strong> modela la distribución condicional completa de bloques de acción $p_\theta(\mathbf{A}_t \mid \mathbf{O}_t)$ como el proceso inverso de un corrompido gaussiano de $K$ pasos sobre un horizonte temporal de $T_a$ acciones futuras, ejecutando las primeras $T_e \le T_a$ acciones en horizonte deslizante antes de volver a observar y replanificar.</p></div></div>
+<p>Dado un bloque experto limpio $\mathbf{A}_t^0 \in \mathbb{R}^{T_a \times d_a}$ y una agenda de varianza $\bar{\alpha}_k = \prod_{s=1}^k (1 - \beta_s)$, el entrenamiento minimiza la pérdida simplificada de emparejamiento de <em>score</em> condicional:</p>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{DP}}(\theta) = \mathbb{E}_{(\mathbf{O}_t, \mathbf{A}_t^0) \sim \mathcal{D},\, k \sim \mathcal{U}\{1,\dots,K\},\, \boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})} \left[ \left\lVert \boldsymbol{\epsilon} - \boldsymbol{\epsilon}_\theta\!\left(\sqrt{\bar{\alpha}_k}\,\mathbf{A}_t^0 + \sqrt{1 - \bar{\alpha}_k}\,\boldsymbol{\epsilon},\, \mathbf{O}_t,\, k\right) \right\rVert_2^2 \right]
+$$</div>
+<p>En inferencia, partiendo de ruido isotrópico $\mathbf{A}_t^K \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$, la política desruida iterativamente mediante pasos DDPM/Langevin (o DDIM determinista en $10\text{–}16$ pasos para tiempo real):</p>
+<div class="ia-math-block">$$
+\mathbf{A}_t^{k-1} = \frac{1}{\sqrt{\alpha_k}} \left(\mathbf{A}_t^k - \frac{1 - \alpha_k}{\sqrt{1 - \bar{\alpha}_k}}\,\boldsymbol{\epsilon}_\theta(\mathbf{A}_t^k, \mathbf{O}_t, k)\right) + \sigma_k \mathbf{z}, \qquad \mathbf{z} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})
+$$</div>
+<p>Predecir bloques de horizonte $T_a$ en vez de pasos aislados elimina pausas muertas de las demostraciones, genera trayectorias temporalmente suaves y reduce el horizonte efectivo de decisión de $H$ a $H / T_e$.</p>
+<h3 id="modelos-vision-lenguaje-accion-vla">Modelos Visión-Lenguaje-Acción (VLA)</h3>
+<p>Los modelos fundacionales VLA unifican conocimiento semántico a escala web con control robótico expresando comandos motores continuos dentro del espacio de tokens o de <em>flow matching</em> de un Modelo Visión-Lenguaje (VLM):</p>
+<ul>
+<li><strong>VLAs Autorregresivos Discretos (RT-2, OpenVLA):</strong> Cada dimensión continua de acción $a_j \in [a_j^{\min}, a_j^{\max}]$ (típicamente 7 GDL: $\Delta x, \Delta y, \Delta z, \Delta \text{roll}, \Delta \text{pitch}, \Delta \text{yaw}, \text{pinza}$) se discretiza en $B = 256$ cuantiles asignados a los tokens menos frecuentes del vocabulario del LLM. El entrenamiento minimiza entropía cruzada estándar sobre los tokens de acción condicionados en parches visuales $\mathbf{V}_t$ e instrucción $\ell$:</li>
+</ul>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{VLA-AR}}(\theta) = -\sum_{j=1}^{d_a} \log P_\theta\!\left(b_j \mid b_{&lt;j},\, \operatorname{ViT}(\mathbf{I}_t),\, \ell,\, \mathbf{q}_t\right)
+$$</div>
+<ul>
+<li><strong>VLAs Continuos con Flow Matching (estilo $\pi_0$):</strong> Para eliminar el error de discretización y la lentitud autorregresiva a altas frecuencias de control ($50\,\text{Hz}$), los VLA modernos acoplan un <strong>Experto de Acción</strong> continuo entrenado con <em>Conditional Flow Matching</em> sobre bloques $\mathbf{A}_t \in \mathbb{R}^{T_a \times d_a}$, atendiendo directamente sobre la caché KV del tronco VLM.</li>
+</ul>
+<h3 id="transferencia-sim-to-real-y-aleatorizacion-de-dominio">Transferencia Sim-to-Real y Aleatorización de Dominio</h3>
+<p>Sea $J(\pi; \xi) = \mathbb{E}_{\tau \sim \pi, \mathcal{T}_\xi}\left[\sum_{t=0}^{H-1} \gamma^t r(\mathbf{s}_t, \mathbf{a}_t)\right]$ el retorno esperado de la política $\pi$ en un simulador parametrizado por $\xi \in \Xi$ (masas de eslabones, holguras de engranajes, fricción del terreno $\mu$, amortiguamiento y extrínsecos de cámara).</p>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Teorema</div><div class="ia-callout-body"><p>Bajo **Aleatorización de Dominio (<em>Domain Randomization</em>)**, maximizar el retorno esperado sobre una distribución suficientemente amplia de parámetros físicos $p(\xi)$ produce una política $\pi^*$ cuyo desempeño en los parámetros reales desconocidos $\xi_{\text{real}} \in \operatorname{supp}(p)$ queda acotado inferiormente por su riesgo en el peor caso cuando se combina con identificación en línea o adaptación condicionada al historial:</p></div></div>
+<div class="ia-math-block">$$
+\max_{\pi} \;\; \mathbb{E}_{\xi \sim p(\xi)} \left[ J(\pi; \xi) \right]
+$$</div>
+<p>En <strong>Rapid Motor Adaptation (RMA)</strong>, una política maestro privilegiada $\pi_{\text{priv}}(\mathbf{a}_t \mid \mathbf{s}_t, \mathbf{e}_t)$ aprende locomoción óptima usando factores físicos exactos $\mathbf{e}_t = E_{\text{priv}}(\xi)$. Luego un módulo estudiante $\hat{\mathbf{e}}_t = \phi(\mathbf{s}_{t-k:t}, \mathbf{a}_{t-k:t-1})$ se entrena por regresión supervisada $\min_\phi \mathbb{E}[\lVert \hat{\mathbf{e}}_t - \mathbf{e}_t \rVert_2^2]$ para inferir rigidez del suelo y masa cargada en milisegundos únicamente a partir del historial propioceptivo.</p>
+<h3 id="complejidad-asintotica-y-restricciones-de-tiempo-real">Complejidad Asintótica y Restricciones de Tiempo Real</h3>
+<ul>
+<li><strong>MPC Lineal-Cuadrático (iLQR / Riccati):</strong> $\mathcal{O}(H \cdot (n_x^3 + n_x^2 n_u))$ por iteración; opera a $100\text{–}500\,\text{Hz}$ para $n_x \le 36$ en CPUs embebidas.</li>
+<li><strong>Política de Difusión Visuomotora (U-Net Temporal 1D / Transformer):</strong> $\mathcal{O}(K_{\text{DDIM}} \cdot L \cdot T_a d^2)$ por bloque de acciones; con $K_{\text{DDIM}} = 10$ pasos en GPU de borde (Jetson Orin / RTX 4090), la inferencia toma $15\text{–}40\,\text{ms}$, sosteniendo control en horizonte deslizante a $10\text{–}50\,\text{Hz}$.</li>
+<li><strong>VLA Autorregresivo de 7B:</strong> Generar $7$ tokens discretos exige $7$ pasos secuenciales limitados por ancho de banda de memoria ($\sim 150\text{–}250\,\text{ms}$ en una GPU, limitando el lazo a $3\text{–}6\,\text{Hz}$ salvo que se acelere con cuantización, bloques de acción o expertos de <em>flow matching</em>).</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">PRÁCTICO · SISTEMAS Y CÓDIGO</span>
+<h2 id="3-arquitectura-de-sistemas-e-implementacion-en-produccion">3. Arquitectura de Sistemas e Implementación en Producción</h2>
+<p>Desplegar políticas neuronales en hardware físico exige una <strong>arquitectura jerárquica de doble frecuencia</strong> que desacopla el razonamiento semántico lento de los reflejos rápidos y la verificación formal de seguridad:</p>
+<ol>
+<li><strong>Sistema 2 (Planificador Semántico / VLM, $1\text{–}5\,\text{Hz}$):</strong> Interpreta instrucciones en lenguaje natural, descompone tareas multietapa en submetas y supervisa éxito o recuperación visual.</li>
+<li><strong>Sistema 1 (Política Visuomotora / Experto de Acción, $10\text{–}50\,\text{Hz}$):</strong> Consume cámaras sincronizadas de muñeca y tercera persona más propiocepción para emitir bloques $\mathbf{A}_t$ suaves de forma asíncrona mediante ensamblado temporal (promedio ponderado exponencial de bloques solapados).</li>
+<li><strong>Servocontrol de Bajo Nivel y Filtro de Seguridad ($500\text{–}1000\,\text{Hz}$):</strong> Un sistema operativo en tiempo real (Linux PREEMPT\_RT) ejecuta control de impedancia PD, saturación de pares/velocidades y filtros por Funciones Barrera de Control (CBF) mediante programación cuadrática ($\dot{h}(\mathbf{x}, \mathbf{u}) + \alpha h(\mathbf{x}) \ge 0$), garantizando prevención dura de colisiones incluso si la red neuronal emite un pico anómalo.</li>
+</ol>
+<p>La implementación de referencia en PyTorch muestra una Política de Difusión Visuomotora temporal 1D en horizonte deslizante (desruidador condicionado con FiLM e inferencia DDIM) acoplada a un controlador de par articular PD con compensación gravitatoria.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar</button></div><pre><code class="language-python">import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class ConditionalTemporalDenoiser(nn.Module):
+    &quot;&quot;&quot;Desruidador convolucional temporal 1D con modulacion FiLM para Diffusion Policy.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        action_dim: int = 7,
+        obs_dim: int = 128,
+        hidden_dim: int = 256,
+    ):
+        super().__init__()
+        self.time_mlp = nn.Sequential(
+            nn.Linear(1, hidden_dim), nn.SiLU(), nn.Linear(hidden_dim, hidden_dim)
+        )
+        self.obs_mlp = nn.Sequential(
+            nn.Linear(obs_dim, hidden_dim), nn.SiLU(), nn.Linear(hidden_dim, hidden_dim)
+        )
+        self.in_conv = nn.Conv1d(action_dim, hidden_dim, kernel_size=3, padding=1)
+        self.mid_conv = nn.Conv1d(hidden_dim, hidden_dim, kernel_size=3, padding=1)
+        self.out_conv = nn.Conv1d(hidden_dim, action_dim, kernel_size=3, padding=1)
+        # Escala y desplazamiento FiLM condicionados en (observacion, paso de difusion)
+        self.film = nn.Linear(hidden_dim, hidden_dim * 2)
+        self.norm1 = nn.GroupNorm(8, hidden_dim)
+        self.norm2 = nn.GroupNorm(8, hidden_dim)
+
+    def forward(
+        self, noisy_actions: torch.Tensor, obs_cond: torch.Tensor, timestep: torch.Tensor
+    ) -&gt; torch.Tensor:
+        # noisy_actions: [B, T_a, d_a], obs_cond: [B, obs_dim], timestep: [B, 1]
+        x = noisy_actions.transpose(1, 2)  # [B, d_a, T_a]
+        cond = self.time_mlp(timestep) + self.obs_mlp(obs_cond)  # [B, H]
+        gamma, beta = self.film(cond).chunk(2, dim=-1)  # cada uno [B, H]
+
+        h = F.silu(self.norm1(self.in_conv(x)))  # [B, H, T_a]
+        h = h * (1.0 + gamma.unsqueeze(-1)) + beta.unsqueeze(-1)
+        h = h + F.silu(self.norm2(self.mid_conv(h)))  # bloque temporal residual [B, H, T_a]
+        eps_pred = self.out_conv(h).transpose(1, 2)  # [B, T_a, d_a]
+        return eps_pred
+
+
+class VisuomotorDiffusionPolicy(nn.Module):
+    &quot;&quot;&quot;Perdida de entrenamiento y muestreador rapido DDIM en horizonte deslizante.&quot;&quot;&quot;
+
+    def __init__(
+        self,
+        action_dim: int = 7,
+        obs_dim: int = 128,
+        action_horizon: int = 16,
+        train_steps: int = 100,
+    ):
+        super().__init__()
+        self.action_dim = action_dim
+        self.action_horizon = action_horizon
+        self.train_steps = train_steps
+        self.denoiser = ConditionalTemporalDenoiser(action_dim, obs_dim)
+
+        # Agenda lineal de varianza beta
+        betas = torch.linspace(1e-4, 2e-2, train_steps)  # [K]
+        alphas = 1.0 - betas
+        self.register_buffer(&quot;alphas_cumprod&quot;, torch.cumprod(alphas, dim=0))  # [K]
+
+    def compute_loss(self, clean_actions: torch.Tensor, obs_cond: torch.Tensor) -&gt; torch.Tensor:
+        # clean_actions: [B, T_a, d_a], obs_cond: [B, obs_dim]
+        b = clean_actions.shape[0]
+        k = torch.randint(0, self.train_steps, (b,), device=clean_actions.device)  # [B]
+        noise = torch.randn_like(clean_actions)  # [B, T_a, d_a]
+        alpha_bar = self.alphas_cumprod[k].view(b, 1, 1)  # [B, 1, 1]
+        noisy_actions = torch.sqrt(alpha_bar) * clean_actions + torch.sqrt(1.0 - alpha_bar) * noise
+        t_norm = k.float().unsqueeze(-1) / self.train_steps  # [B, 1]
+        eps_pred = self.denoiser(noisy_actions, obs_cond, t_norm)
+        return F.mse_loss(eps_pred, noise)
+
+    @torch.no_grad()
+    def sample_ddim(
+        self, obs_cond: torch.Tensor, ddim_steps: int = 10, exec_horizon: int = 8
+    ) -&gt; torch.Tensor:
+        # Muestreo determinista DDIM para control de baja latencia en tiempo real
+        b = obs_cond.shape[0]
+        device = obs_cond.device
+        actions = torch.randn(b, self.action_horizon, self.action_dim, device=device)
+        step_indices = torch.linspace(self.train_steps - 1, 0, ddim_steps, device=device).long()
+
+        for i in range(ddim_steps):
+            k = step_indices[i]
+            t_norm = torch.full((b, 1), k.item() / self.train_steps, device=device)
+            eps = self.denoiser(actions, obs_cond, t_norm)  # [B, T_a, d_a]
+            ab_curr = self.alphas_cumprod[k]
+            ab_prev = self.alphas_cumprod[step_indices[i + 1]] if i + 1 &lt; ddim_steps else torch.tensor(1.0, device=device)
+            pred_x0 = (actions - torch.sqrt(1.0 - ab_curr) * eps) / torch.sqrt(ab_curr)
+            actions = torch.sqrt(ab_prev) * pred_x0 + torch.sqrt(1.0 - ab_prev) * eps
+
+        return actions[:, :exec_horizon, :]  # [B, T_e, d_a] rebanada en horizonte deslizante
+
+
+def pd_impedance_safety_controller(
+    q: torch.Tensor,
+    dq: torch.Tensor,
+    q_des: torch.Tensor,
+    gravity_torque: torch.Tensor,
+    kp: float = 120.0,
+    kd: float = 20.0,
+    tau_limit: float = 40.0,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Controlador docil de par articular a 1 kHz con saturacion dura de seguridad.&quot;&quot;&quot;
+    # q, dq, q_des, gravity_torque: [n_q]
+    tau = kp * (q_des - q) - kd * dq + gravity_torque
+    return torch.clamp(tau, min=-tau_limit, max=tau_limit)  # [n_q]</code></pre></div>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-benchmarks-empiricos-compromisos-y-modos-de-fallo">4. Benchmarks Empíricos, Compromisos y Modos de Fallo</h2>
+<p>Los paradigmas de control robótico se evalúan mediante tasas de éxito en bancos estándar de manipulación (RLBench, CALVIN, LIBERO, SIMPLER), destreza bimanual real (doblado textil, enrutado de cables), recuperación ante perturbaciones en locomoción y frecuencia de lazo cerrado.</p>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Paradigma de Control</th><th>Sistemas Representativos</th><th>Frecuencia de Control</th><th>Soporte Multimodal</th><th>Generalización Semántica Zero-Shot</th><th>Requerimiento de Datos / Cómputo</th><th>Cuello de Botella Principal</th></tr></thead><tbody><tr><td><strong>MPC / Cinemática Analítica</strong></td><td>Drake, Crocoddyl, Spot MPC</td><td>Muy alta ($200\text{–}1000\,\text{Hz}$)</td><td>No (óptimo local unimodal)</td><td>Nula (coste manual)</td><td>Cero datos de entrenamiento</td><td>Exige modelo exacto de geometría y contacto</td></tr><tr><td><strong>RL Sim-to-Real + Domain Rand.</strong></td><td>Isaac Gym PPO, RMA</td><td>Alta ($50\text{–}200\,\text{Hz}$)</td><td>Moderada (política estocástica)</td><td>Baja (tarea/morfología fija)</td><td>Miles de millones de pasos sim</td><td>Diseño de recompensas y brecha física</td></tr><tr><td><strong>Imitación por Bloques de Acción</strong></td><td>Diffusion Policy, ACT (ALOHA)</td><td>Alta ($10\text{–}50\,\text{Hz}$)</td><td>Distribución multimodal nativa</td><td>Baja-moderada (por tarea)</td><td>$50\text{–}300$ teleoperaciones/tarea</td><td>Esfuerzo de teleoperación y cambio covariable</td></tr><tr><td><strong>VLA Autorregresivo Discreto</strong></td><td>RT-2, OpenVLA (7B)</td><td>Baja ($3\text{–}8\,\text{Hz}$)</td><td>Alta vía distribución de tokens</td><td>Alta (prior VLM abierto)</td><td>Cientos de miles de episodios</td><td>Latencia autorregresiva y error de cuantización</td></tr><tr><td><strong>VLA Flow-Matching + Experto</strong></td><td>VLA Dual estilo $\pi_0$</td><td>Alta ($20\text{–}50\,\text{Hz}$)</td><td>Multimodal continuo nativo</td><td>Alta (semántica + destreza)</td><td>Multicuerpo + post-entrenamiento</td><td>Memoria GPU y calibración entre morfologías</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Desplazamiento Covariable y Error Cuadrático Acumulado en Clonación de Comportamiento.</strong> En imitación pura fuera de línea, una pequeña probabilidad de error por paso $\epsilon$ empuja al robot ligeramente fuera de la distribución de estados expertos $d_{\pi^*}$. Como la política nunca observó estados de recuperación, los errores se acumulan en un episodio de horizonte $H$, haciendo que el coste acumulado esperado crezca cuadráticamente como $\mathcal{O}(\epsilon H^2)$ (Ross, Gordon y Bagnell, 2011). Se mitiga mediante bloques de acción (reduciendo el horizonte efectivo a $H / T_e$), conjuntos correctivos interactivos con humano en el lazo (DAgger / HG-DAgger) e inyección de ruido propioceptivo durante las demostraciones.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Brecha de Realidad en Contacto Rico con Deformables y Fluidos.</strong> Aunque la locomoción de cuerpos rígidos transfiere con gran éxito desde simuladores Isaac/MuJoCo mediante <em>Domain Randomization</em>, la histéresis de fricción microscópica, el enredo de cables, el rasgado textil y los reflejos especulares en objetos translúcidos siguen mal aproximados por motores físicos en tiempo real, provocando fallos en ensamblaje fino o manipulación de telas.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Modo de fallo</div><div class="ia-callout-body"><p><strong>Latencia de Inferencia y Desfase en el Lazo de Control.</strong> Ejecutar un VLA de miles de millones de parámetros de manera síncrona dentro del lazo de realimentación introduce un retardo de transporte $\Delta t_{\text{inf}}$. En tareas de contacto rígido (inserción de clavijas), un desfase no compensado convierte la realimentación negativa estabilizadora en oscilación positiva inestable, con riesgo de daño mecánico si no se desacopla mediante bloques asíncronos y control de impedancia dócil.</p></div></div>
+<h3 id="fronteras-abiertas-de-investigacion">Fronteras Abiertas de Investigación</h3>
+<ol>
+<li><strong>Fusión Sensorial Visuotáctil:</strong> Integrar pieles táctiles ópticas de alta resolución (GelSight, Digit) con visión y sensores de fuerza-par para percibir microdeslizamientos y normales de contacto durante manipulaciones ocluidas.</li>
+<li><strong>Espacios de Acción Universales entre Morfologías:</strong> Diseñar representaciones motoras latentes agnósticas al cuerpo físico que transfieran destreza sin fricción entre pinzas paralelas, manos antropomórficas de cinco dedos y humanoides bimanuales.</li>
+<li><strong>Aprendizaje por Refuerzo en Línea Real y Modelos de Mundo:</strong> Combinar preentrenamiento VLA fuera de línea con ajuste fino seguro por RL eficiente en muestras en robots físicos para superar la velocidad y fiabilidad de la teleoperación humana.</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · EJERCICIOS DE SEMINARIO</span>
+<h2 id="5-autoevaluacion-de-nivel-posgrado">5. Autoevaluación de Nivel Posgrado</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Colapso Bimodal en Regresión MSE frente a Política de Difusión</h4></div><div class="ia-exercise-body"><p>Considere un robot plano que se aproxima a un obstáculo circular frente a él en el estado $o$. La mitad de las demostraciones humanas lo rodean por la izquierda con acción $a = -1$ y la otra mitad por la derecha con acción $a = +1$, de modo que la distribución experta real es $p^*(a \mid o) = \frac{1}{2}\delta(a + 1) + \frac{1}{2}\delta(a - 1)$.</p>
+<ol>
+<li>Deduzca el minimizador global único $\hat{a}_{\text{MSE}}$ del objetivo L2 estándar de Clonación de Comportamiento $\mathcal{L}_{\text{MSE}}(\hat{a}) = \mathbb{E}_{a \sim p^*(\cdot \mid o)}[(\hat{a} - a)^2]$ y explique su consecuencia física.</li>
+<li>Explique matemáticamente cómo una Política de Difusión condicional $\boldsymbol{\epsilon}_\theta(a_k, o, k)$ evita este fallo durante la inferencia.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>Derivando $\mathcal{L}_{\text{MSE}}(\hat{a})$ respecto a $\hat{a}$ e igualando a cero:</li>
+</ol>
+<div class="ia-math-block">$$
+\frac{d}{d\hat{a}} \left[\frac{1}{2}(\hat{a} + 1)^2 + \frac{1}{2}(\hat{a} - 1)^2\right] = (\hat{a} + 1) + (\hat{a} - 1) = 2\hat{a} = 0 \implies \hat{a}_{\text{MSE}} = 0
+$$</div>
+<p>Físicamente, la acción $\hat{a} = 0$ dirige el robot en línea recta contra el centro del obstáculo, una región con densidad de probabilidad nula bajo la distribución experta.</p>
+<ol start="2">
+<li>Una Política de Difusión estima el <em>score</em> dependiente del tiempo $\nabla_{a_k} \log p_k(a_k \mid o)$ de la mezcla suavizada $p_k(a_k \mid o) = \frac{1}{2}\mathcal{N}(-\sqrt{\bar{\alpha}_k}, 1 - \bar{\alpha}_k) + \frac{1}{2}\mathcal{N}(+\sqrt{\bar{\alpha}_k}, 1 - \bar{\alpha}_k)$. Partiendo de una muestra gaussiana $a_K \sim \mathcal{N}(0, 1)$, cualquier asimetría inicial ($a_K &gt; 0$ o $a_K &lt; 0$) sitúa la partícula en la cuenca de atracción de uno de los modos, y el campo <em>score</em> conduce la trayectoria limpiamente hacia $+1$ o $-1$ con probabilidad $1/2$ cada uno, sin colapsar jamás en el promedio inválido $0$.</li>
+</ol></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Cota de Error Acumulado en Clonación de Comportamiento</h4></div><div class="ia-exercise-body"><p>Suponga que un robot ejecuta una tarea de horizonte $H$ pasos donde el coste acotado $c(s, a) \in [0, 1]$ vale $0$ sobre la trayectoria experta y hasta $1$ siempre que el robot sale de distribución. Bajo una política determinista $\hat{\pi}$ cuya probabilidad de error en un paso sobre la distribución de estados expertos satisface $\Pr[\hat{\pi}(s) \neq \pi^*(s)] \le \epsilon$, deduzca la cota superior del coste acumulado esperado $J(\hat{\pi})$ y analice cómo los bloques de acción de longitud ejecutada $T_e$ modifican el factor de acumulación.</p></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><p>En el paso $t \in \{0, 1, \dots, H-1\}$, la probabilidad de cometer el <em>primer</em> error exactamente en $t$ (habiendo permanecido en la distribución experta en $0, \dots, t-1$) está acotada por $\epsilon$. Una vez ocurrido el error en $t$, el robot ingresa en estados no vistos y en el peor caso incurre en coste máximo $1$ durante todos los $H - t$ pasos restantes. Sumando sobre $t = 0, \dots, H-1$:</p>
+<div class="ia-math-block">$$
+J(\hat{\pi}) \le \sum_{t=0}^{H-1} \epsilon (H - t) = \epsilon \sum_{j=1}^{H} j = \epsilon \frac{H(H + 1)}{2} = \mathcal{O}(\epsilon H^2)
+$$</div>
+<p>En cambio, ejecutar bloques coherentes de longitud $T_e$ reduce las fronteras de decisión en lazo abierto de $H$ a $M = H / T_e$. Si cada bloque tiene probabilidad de desvío $\epsilon_{\text{chunk}}$ y coste restante máximo $(M - m) T_e$, la cota pasa a ser:</p>
+<div class="ia-math-block">$$
+J_{\text{chunk}} \le \epsilon_{\text{chunk}} T_e \frac{M(M+1)}{2} \approx \frac{\epsilon_{\text{chunk}}}{2 T_e} H^2
+$$</div>
+<p>Así, siempre que el generador por bloques mantenga $\epsilon_{\text{chunk}} \approx \epsilon$, el bloqueado reduce la deriva acumulada por un factor $T_e$, mientras que DAgger (recolectar correcciones interactivas sobre $d_{\hat{\pi}}$) reduce la dependencia asintótica de $\mathcal{O}(\epsilon H^2)$ a $\mathcal{O}(\epsilon H)$.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EJERCICIO</span><h4 class="ia-exercise-title">Latencia del Lazo en Tiempo Real y Presupuesto de Pasos DDIM</h4></div><div class="ia-exercise-body"><p>Un brazo robótico de 7 GDL opera una Política de Difusión en horizonte deslizante a $f_{\text{ctrl}} = 20\,\text{Hz}$ (cada ciclo dura $50\,\text{ms}$) con horizonte de ejecución $T_e = 4$ pasos por bloque. La captura de cámara más la codificación visual ViT toma $18\,\text{ms}$, y cada paso hacia adelante de desruido de la red de acción toma $6.5\,\text{ms}$ en la GPU embarcada.</p>
+<ol>
+<li>Si la política corre de modo síncrono (bloqueando al robot durante la inferencia), ¿cuántos pasos DDIM $K_{\text{sync}}$ caben en un único ciclo de $50\,\text{ms}$?</li>
+<li>Si el sistema corre asíncronamente en doble búfer (calculando el siguiente bloque mientras el controlador de bajo nivel ejecuta los $T_e = 4$ pasos actuales), ¿cuántos pasos DDIM $K_{\text{async}}$ son sostenibles sin detener el brazo?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Ver Solución Desarrollada</summary><div class="ia-exercise-solution-body"><ol>
+<li>En un ciclo síncrono de $50\,\text{ms}$, el presupuesto restante tras $18\,\text{ms}$ de percepción visual es $50 - 18 = 32\,\text{ms}$. Dividiendo por $6.5\,\text{ms}$ por paso:</li>
+</ol>
+<div class="ia-math-block">$$
+K_{\text{sync}} = \left\lfloor \frac{32}{6.5} \right\rfloor = 4 \text{ pasos DDIM}
+$$</div>
+<p>Cuatro pasos suelen resultar insuficientes para trayectorias precisas de contacto sin destilación previa.</p>
+<ol start="2">
+<li>En un esquema asíncrono de doble búfer, ejecutar $T_e = 4$ acciones a $20\,\text{Hz}$ concede una ventana completa de $4 \times 50\,\text{ms} = 200\,\text{ms}$ para calcular el bloque siguiente. Restando los $18\,\text{ms}$ de percepción quedan $182\,\text{ms}$:</li>
+</ol>
+<div class="ia-math-block">$$
+K_{\text{async}} = \left\lfloor \frac{182}{6.5} \right\rfloor = 28 \text{ pasos DDIM}
+$$</div>
+<p>Ejecutar $12\text{–}16$ pasos DDIM concluye cómodamente en $\sim 120\,\text{ms}$, dejando un margen de seguridad de $80\,\text{ms}$ contra variabilidad del sistema operativo mientras produce trayectorias suaves y precisas.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">INVESTIGACIÓN PRO · LITERATURA PRIMARIA Y BIBLIOGRAFÍA</span>
+<h2 id="6-literatura-primaria-y-bibliografia-profunda">6. Literatura Primaria y Bibliografía Profunda</h2>
+<div class="ia-bib-group">
+<h3 id="obras-fundacionales-y-articulos-seminales">Obras Fundacionales y Artículos Seminales</h3>
+<ol class="ia-references-list">
+<li><strong>Ross, S., Gordon, G. J., &amp; Bagnell, D. (2011).</strong> <em>A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning (DAgger).</em> Proceedings of the 14th International Conference on Artificial Intelligence and Statistics (AISTATS), PMLR 15, 627–635. Demuestra que la clonación de comportamiento ingenua sufre error acumulado cuadrático $O(\epsilon T^2)$ por desplazamiento de covariables y prueba que consultar iterativamente al experto reduce el arrepentimiento a lineal $O(\epsilon T)$. Artículo teórico fundacional del aprendizaje por imitación en robótica.</li>
+<li><strong>Levine, S., Finn, C., Darrell, T., &amp; Abbeel, P. (2016).</strong> <em>End-to-End Training of Deep Visuomotor Policies.</em> Journal of Machine Learning Research (JMLR), 17(39), 1–40. Demuestra búsqueda guiada de políticas que mapean píxeles crudos de cámara directamente a torques articulares para tareas de manipulación con contacto rico como enroscar tapas e insertar piezas. Trabajo histórico que inauguró el control visuomotor profundo de extremo a extremo.</li>
+<li><strong>Tobin, J., Fong, R., Ray, A., Schneider, J., Zaremba, W., &amp; Abbeel, P. (2017).</strong> <em>Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World.</em> IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 23–30. Demuestra que aleatorizar texturas no fotorrealistas, iluminación y parámetros de cámara durante el entrenamiento en simulación obliga a las políticas visuales a generalizar <em>zero-shot</em> al hardware físico real. Metodología central de transferencia <em>sim-to-real</em> vigente en locomoción y manipulación.</li>
+<li><strong>Kumar, A., Fu, Z., Pathak, D., &amp; Malik, J. (2021).</strong> <em>RMA: Rapid Motor Adaptation for Legged Robots.</em> Robotics: Science and Systems (RSS). Combina una política base de aprendizaje por refuerzo con un módulo de adaptación rápida en línea que infiere fricción del terreno, carga útil y desgaste motor desde el historial propioceptivo en tiempo real. Permite a cuadrúpedos atravesar superficies deformables y resbaladizas nunca vistas sin usar visión.</li>
+<li><strong>Chi, C., Feng, S., Du, Y., Xu, Z., Cousineau, E., Burchfiel, B., &amp; Song, S. (2023).</strong> <em>Diffusion Policy: Visuomotor Policy Learning via Action Diffusion.</em> Robotics: Science and Systems (RSS) / International Journal of Robotics Research (IJRR, 2024), <a href="https://arxiv.org/abs/2303.04137" target="_blank" rel="noopener noreferrer">arXiv:2303.04137</a>. Formula el control robótico como difusión condicional de eliminación de ruido sobre bloques de acciones en horizonte deslizante, capturando demostraciones humanas multimodales sin promediado destructivo de modos. Se ha consolidado como un paradigma principal para manipulación diestra.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="arquitecturas-modernas-sistemas-clinicos-y-fisicos">Arquitecturas Modernas, Sistemas Clínicos y Físicos</h3>
+<ol class="ia-references-list" start="6">
+<li><strong>Zhao, T. Z., Kumar, V., Levine, S., &amp; Finn, C. (2023).</strong> <em>Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ALOHA &amp; ACT).</em> Robotics: Science and Systems (RSS). Presenta <em>Action Chunking with Transformers</em> (ACT) entrenado como VAE condicional junto con un sistema abierto de teleoperación bimanual de bajo costo, resolviendo tareas de contacto fino con apenas 50 demostraciones. Muestra cómo predecir secuencias de acciones mitiga el error acumulado.</li>
+<li><strong>Brohan, A., Brown, N., Carbajal, J., Chebotar, Y., Chen, X., Choromanski, K., et al. (2023).</strong> <em>RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control.</em> Conference on Robot Learning (CoRL), PMLR 229, 2165–2183. Unifica preentrenamiento visión-lenguaje a escala web con acciones robóticas tokenizadas dentro de un mismo <em>transformer</em>, desbloqueando generalización semántica <em>zero-shot</em> ante objetos e instrucciones inéditas. Definió la clase moderna de modelos Visión-Lenguaje-Acción (VLA).</li>
+<li><strong>Open X-Embodiment Collaboration (O'Neill, A., Rehman, A., Maddukuri, A., Gupta, A., Padalkar, A., Lee, A., et al.) (2024).</strong> <em>Open X-Embodiment: Robotic Learning Datasets and RT-X Models.</em> IEEE International Conference on Robotics and Automation (ICRA), 6892–6903. Reúne más de un millón de trayectorias reales a través de 22 morfologías robóticas distintas y 527 habilidades, demostrando transferencia positiva entre cuerpos diferentes en políticas generalistas. Hito empírico que establece principios de escalamiento de datos en IA física.</li>
+<li><strong>Kim, M. J., Pertsch, K., Karamcheti, S., Xiao, T., Balakrishna, A., Nair, S., et al. (2024).</strong> <em>OpenVLA: An Open-Source Vision-Language-Action Model.</em> Conference on Robot Learning (CoRL). Entrena un modelo VLA abierto de 7B parámetros que fusiona representaciones visuales DINOv2 y SigLIP con una base Llama 2 sobre 970,000 trayectorias de Open X-Embodiment, superando a modelos cerrados mayores y admitiendo ajuste fino LoRA en GPUs de consumo. Línea base abierta esencial para investigación y despliegue de VLAs.</li>
+<li><strong>Black, K., Brown, N., Driess, D., Esmail, A., Equi, M., Finn, C., et al. (2024).</strong> <em>$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control.</em> Physical Intelligence Technical Report. Acopla un VLM preentrenado con un experto de acción continuo por <em>Flow Matching</em> capaz de generar trayectorias motoras suaves a 50 Hz para tareas bimanuales diestras como doblar ropa y recoger mesas. Demuestra cómo las cabezas de flujo continuo superan las limitaciones de cuantización de los tokens VLA discretos.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="libros-de-texto-revisiones-y-estandares">Libros de Texto, Revisiones y Estándares</h3>
+<ol class="ia-references-list" start="11">
+<li><strong>Lynch, K. M., &amp; Park, F. C. (2017).</strong> <em>Modern Robotics: Mechanics, Planning, and Control.</em> Cambridge University Press, Cambridge. Libro de texto de posgrado de referencia que presenta cinemática de cuerpos rígidos en $\mathrm{SE}(3)$, teoría de tornillos, dinámica lagrangiana, planificación de trayectorias y control de impedancia bajo un formalismo unificado de grupos de Lie. Base física indispensable para diseñar controladores robóticos aprendidos.</li>
+<li><strong>Tedrake, R. (2023).</strong> <em>Robotic Manipulation: Perception, Planning, and Control.</em> MIT Course Notes. Conecta la percepción geométrica clásica, la mecánica de contacto, la optimización de trayectorias y el aprendizaje visuomotor moderno mediante simulaciones ejecutables. Referencia fundamental que tiende un puente entre la teoría matemática de control y la manipulación aprendida contemporánea.</li>
+<li><strong>ISO 10218-1/2 &amp; ISO/TS 15066 (2011–2025).</strong> <em>Robotics — Safety Requirements for Industrial Robots and Collaborative Robots.</em> International Organization for Standardization, Geneva. Estándares internacionales de seguridad que especifican límites de fuerza y torque, monitoreo de velocidad y separación, y capas de parada de emergencia en hardware para colaboración humano-robot. Referencia obligatoria de ingeniería para desplegar políticas físicas aprendidas en entornos compartidos con personas.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">¿LISTO PARA PROFUNDIZAR?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Desbloquea Matemática Formal, Código y Bibliografía Anotada</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">Ya completaste la base sin matemáticas. Cambia al Modo Completo para explorar ecuaciones, código, ejercicios de seminario y literatura primaria.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Ver Lección Completa</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="robotica-ia-fisica" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Marcar como Completada</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/cursos/ia-en-medicina-salud.html" class="btn-editorial primary">Siguiente: Lección 24 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Citar esta lección">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Citar esta Lección</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_robotica_ia_fisica,
+  author       = {{Ruichis Lab}},
+  title        = {{Robótica Inteligente e IA Física}},
+  year         = {2026},
+  howpublished = {Cursos Gratis de IA: De Cero a Investigación — Ruichis Lab (https://ruichislab.com/cursos/robotica-ia-fisica.html)},
+  note         = {Lección 23 (RL-405)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Robótica Inteligente e IA Física [Lección 23, RL-405]. Cursos Gratis de IA: De Cero a Investigación. https://ruichislab.com/cursos/robotica-ia-fisica.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copiar Cita</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Lecciones Relacionadas</h3><div class="ia-related-grid"><a href="/cursos/aprendizaje-por-refuerzo.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <div><strong>Aprendizaje por Refuerzo, RLHF y DPO</strong><span>RL-204 - 15–19 min</span></div>
+        </a>
+                <a href="/cursos/ia-multimodal.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+          <div><strong>IA Multimodal: Texto, Imagen, Audio y Acción</strong><span>RL-402 - 14–17 min</span></div>
+        </a>
+                <a href="/cursos/historia-fronteras-agi.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3Z"/></svg></span>
+          <div><strong>Historia de la IA y Fronteras hacia la AGI</strong><span>RL-206 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/cursos/video-generativo-simulacion.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lección 22</span><strong>Video Generativo y Simulación Temporal</strong></a>
+                <a href="/cursos/ia-en-medicina-salud.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lección 24 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>IA en Medicina, Diagnóstico y Fármacos</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">SIGUE EXPLORANDO</span>
+    <div class="retention-next-grid">
+      <a href="/juegos/sudoku-online-gratis.html" class="retention-next-card">
+        <span class="retention-next-kicker">PAUSA COGNITIVA</span>
+        <h3>Jugar Sudoku 9x9 Gratis</h3>
+        <p>Despeja el residuo atencional tras estudiar con un tablero rápido sin anuncios.</p>
+      </a>
+      <a href="/libros/productividad-asimetrica-es.html" class="retention-next-card">
+        <span class="retention-next-kicker">EDITORIAL RUICHIS LAB</span>
+        <h3>Productividad Asimétrica</h3>
+        <p>Conoce el protocolo de ejecución profunda en bloques de 2 horas en Amazon.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Estudio independiente enfocado en libros de foco profundo, cuadernos de pasatiempos, juegos web sin anuncios y apps Android offline para proteger tu atención.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Disponible en Amazon, Google Play y Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORAR</h3>
+          <p><a href="/libros/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Catálogo de Libros (5 Títulos)</a></p>
+          <p><a href="/juegos/sudoku-online-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Sudoku Online Gratis</a></p>
+          <p><a href="/juegos/sopas-de-letras-gratis.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Sopas de Letras Gratis</a></p>
+          <p><a href="/guias/como-jugar-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> Guía: Cómo Jugar Sudoku</a></p>
+          <p><a href="/guias/juegos-mentales-sin-internet.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Juegos Mentales sin Internet</a></p>
+          <p><a href="/juegos/ruichis-lab-juegos-mentales.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> App Android: Juegos mentales</a></p>
+          <p><a href="/cursos/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Cursos Gratis de IA (30 Lecciones)</a></p>
+          <p><a href="/es/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software y Privacidad</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACTO Y TIENDAS</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogotá, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Enlaces legales y de privacidad">
+        <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a>
+        <a href="/legal/politica-de-cookies.html">Política de Cookies</a>
+        <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>
+        <a href="/juegosmentales/privacidad.html">Privacidad App Android</a>
+        <a href="/es/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Configurar Cookies</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. Todos los derechos reservados. Bogotá, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Volver arriba" title="Volver arriba"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

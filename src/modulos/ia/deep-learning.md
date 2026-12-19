@@ -1,8 +1,40 @@
 # Deep Learning: Cómo las Máquinas Aprenden por Capas
 
-El Aprendizaje Profundo (*Deep Learning*) es la subdisciplina del aprendizaje automático centrada en entrenar arquitecturas composicionales de gran profundidad ($L \gg 1$) capaces de extraer abstracciones jerárquicas directamente a partir de datos crudos de alta dimensión: píxeles, ondas acústicas, secuencias de tokens o grafos moleculares. Aunque las redes neuronales superficiales son aproximadores universales en teoría, las arquitecturas profundas logran una **ventaja exponencial en eficiencia representacional** al factorizar funciones complejas en cascadas de características intermedias reutilizables. A nivel de posgrado, el aprendizaje profundo se rige por cuatro principios fundamentales: la **expresividad por separación de profundidad**, la **propagación residual de señal y gradiente**, la **dinámica de normalización invariante a escala** y las **leyes empíricas de escalado** que vinculan parámetros, datos y presupuesto de cómputo.
+¿Cómo logra tu teléfono entender lo que dices en un lugar ruidoso, traducir un letrero en tiempo real o reconocer el rostro de un amigo con poca luz? El secreto es el **Aprendizaje Profundo (*Deep Learning*)**: apilar muchas capas sencillas de aprendizaje una encima de otra para que una máquina construya comprensión paso a paso, igual que pasamos de letras a palabras y de palabras a historias completas. Partiendo de una intuición cotidiana y avanzando de forma gradual hacia el rigor de posgrado, este módulo explica por qué apilar capas funciona tan bien y cómo la ingeniería moderna mantiene estables redes ultraprofundas. Formalmente, el aprendizaje profundo es la subdisciplina del aprendizaje automático centrada en entrenar arquitecturas composicionales de gran profundidad con decenas o cientos de capas capaces de extraer abstracciones jerárquicas directamente a partir de datos crudos de alta dimensión —píxeles, ondas acústicas, secuencias de tokens o grafos moleculares—, logrando una **ventaja exponencial en eficiencia representacional** regida por cuatro principios fundamentales: la **expresividad por separación de profundidad**, la **propagación residual de señal y gradiente**, la **dinámica de normalización invariante a escala** y las **leyes empíricas de escalado** que vinculan parámetros, datos y presupuesto de cómputo.
 
 > **Idea clave:** La profundidad no es simplemente capacidad apilada: es un sesgo inductivo hacia la **jerarquía composicional**. Entrenar modelos muy profundos funciona porque las autopistas de identidad residuales, la pre-normalización y la optimización adaptativa estabilizan el espectro de los jacobianos a través de cientos de capas.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Imagina intentar descifrar una fotografía llena de detalles dentro de una sola sala gigante con cientos de ayudantes gritando a la vez: el trabajo se vuelve caótico e ineficiente de inmediato. Ahora imagina una agencia de detectives en un edificio alto donde cada piso tiene una tarea sencilla y pasa sus notas al piso de arriba. El piso 1 solo detecta pistas básicas como bordes brillantes, sombras y líneas cortas. El piso 2 agrupa esas líneas en formas simples como círculos, arcos y franjas. El piso 3 combina esas formas en piezas reconocibles como ojos, pelaje o ruedas de bicicleta. Al llegar al último piso, el equipo reúne todas las piezas y anuncia: "Es un perro sentado junto a una bicicleta roja".
+
+Esa cadena de montaje piso por piso es el **Aprendizaje Profundo**. La palabra "profundo" simplemente significa que la red tiene muchas capas apiladas entre los datos crudos de la planta baja y la decisión final en la cima. En vez de obligar a una persona a inventar pistas complicadas a mano, cada capa descubre bloques reutilizables para el piso superior, igual que leer progresa naturalmente de trazos a letras, luego a palabras y finalmente a ideas completas.
+
+Sin embargo, aparece un obstáculo famoso: ¿qué sucede cuando el edificio crece hasta 100 pisos? Si cada corrección desde el último piso tuviera que susurrarse escalera por escalera hacia abajo —como en el juego del teléfono roto—, el mensaje se volvería puro ruido mucho antes de llegar a la entrada. El aprendizaje profundo moderno resuelve esto añadiendo un **ascensor exprés** junto a las escaleras. Ese atajo lleva una copia limpia de la señal directamente entre pisos, de modo que cada capa solo necesita sumar pequeños ajustes en lugar de cargar todo el mensaje desde cero.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Apilar especialistas sencillos en capas:** En lugar de pedirle a una sola capa plana que resuelva de golpe un problema complejo del mundo real, el aprendizaje profundo coloca muchas capas pequeñas en secuencia para que los primeros pisos aprendan piezas universales y los pisos superiores las combinen en conceptos completos.
+2. **Mantener las señales claras en cada piso:** Los atajos directos y los controles constantes de equilibrio evitan que las señales y las correcciones de error se desvanezcan o se desborden al viajar a través de decenas de capas.
+3. **Crecer con previsibilidad al sumar datos y práctica:** Una cualidad notable del aprendizaje profundo es su escalado constante: darle a un modelo profundo bien construido más ejemplos, más capas y más tiempo de entrenamiento mejora de forma continua sus habilidades en lugar de estancarse pronto.
+
+### Ejemplo de la Vida Real
+
+Piensa en tocar el micrófono de tu teléfono para dictar un mensaje dentro de una cafetería ruidosa. El audio crudo entra por los pisos inferiores como pequeñas vibraciones de sonido. Las primeras capas separan los tonos de voz humana del tintineo de tazas y las conversaciones de fondo; las capas intermedias agrupan esos tonos en sílabas y palabras cotidianas; las capas superiores analizan toda la frase para entender que dijiste "nos vemos en la casa" y no "nos vemos en la caza". Nadie programó a mano reglas de acentos ni filtros de cafetería: las capas apiladas aprendieron toda esa escalera de comprensión directamente a partir de miles de horas de habla grabada.
+
+### Lo Que Acabas de Aprender
+
+- **La profundidad construye comprensión paso a paso:** Apilar capas permite transformar píxeles o sonidos crudos en partes simples, luego en objetos y finalmente en significado completo.
+- **Los atajos hacen posibles modelos muy profundos:** Los caminos directos mantienen claras las señales y las correcciones incluso a través de cientos de pisos apilados.
+- **Las capas reutilizables superan la fuerza bruta:** Combinar bloques compartidos piso por piso resuelve problemas complejos con mucha mayor eficiencia que intentar memorizar cada caso en una sola capa plana.
+
+:::quickcheck Por Qué el Teléfono Roto Frena a los Equipos Largos
+Imagina una fila de 50 personas que intenta pasar una corrección desde la última persona hasta la primera susurrando de oído en oído, y cada susurro pierde claridad. Cuando el mensaje llega a la persona 1, ya no se entiende nada. ¿Cómo resuelve un "atajo exprés" este problema dentro de una red profunda?
+:::answer
+Un atajo exprés ofrece a la señal y a su corrección un carril directo y limpio junto a las capas apiladas, permitiendo que el mensaje llegue intacto a los primeros pisos sin distorsionarse tras cincuenta relevos. Así, cada piso solo tiene que añadir un ajuste pequeño y útil sobre esa señal clara.
+:::
 
 ---
 
@@ -313,15 +345,27 @@ En $k^* = \sqrt{L}$, el pico de memoria es $M(k^*) = 2 m \sqrt{L} = O(\sqrt{L})$
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. **Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012).** *ImageNet Classification with Deep Convolutional Neural Networks.* Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105.
-2. **Ioffe, S., & Szegedy, C. (2015).** *Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift.* Proceedings of ICML, PMLR 37, 448–456.
-3. **He, K., Zhang, X., Ren, S., & Sun, J. (2016).** *Deep Residual Learning for Image Recognition.* Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 770–778, [arXiv:1512.03385](https://arxiv.org/abs/1512.03385).
-4. **Ba, J. L., Kiros, J. R., & Hinton, G. E. (2016).** *Layer Normalization.* [arXiv:1607.06450](https://arxiv.org/abs/1607.06450).
-5. **Telgarsky, M. (2016).** *Benefits of Depth in Neural Networks.* Proceedings of COLT, PMLR 49, 1517–1539.
-6. **Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O. (2017).** *Understanding Deep Learning Requires Rethinking Generalization.* International Conference on Learning Representations (ICLR 2017).
-7. **Jacot, A., Gabriel, F., & Hongler, C. (2018).** *Neural Tangent Kernel: Convergence and Generalization in Neural Networks.* Advances in Neural Information Processing Systems (NeurIPS), 31.
-8. **Zhang, B., & Sennrich, R. (2019).** *Root Mean Square Layer Normalization.* Advances in Neural Information Processing Systems (NeurIPS), 32, [arXiv:1910.07467](https://arxiv.org/abs/1910.07467).
-9. **Kaplan, J., McCandlish, S., Henighan, T., et al. (2020).** *Scaling Laws for Neural Language Models.* [arXiv:2001.08361](https://arxiv.org/abs/2001.08361).
-10. **Hoffmann, J., Borgeaud, S., Mensch, A., et al. (2022).** *Training Compute-Optimal Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 35, [arXiv:2203.15556](https://arxiv.org/abs/2203.15556).
+### Obras Fundacionales y Artículos Seminales
+
+1. **Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012).** *ImageNet Classification with Deep Convolutional Neural Networks.* Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105. Demuestra mediante AlexNet que las redes convolucionales profundas aceleradas por GPU con ReLU y *dropout* reducen drásticamente el error en ImageNet, inaugurando la era moderna del aprendizaje profundo a gran escala.
+2. **Ioffe, S., & Szegedy, C. (2015).** *Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift.* Proceedings of the 32nd International Conference on Machine Learning (ICML), PMLR 37, 448–456. [arXiv:1502.03167](https://arxiv.org/abs/1502.03167). Introduce la normalización de activaciones por mini-lote con parámetros afines aprendibles, suavizando el paisaje de optimización y permitiendo tasas de aprendizaje significativamente mayores en redes profundas.
+3. **He, K., Zhang, X., Ren, S., & Sun, J. (2016).** *Deep Residual Learning for Image Recognition.* Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 770–778. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385). Formula las conexiones residuales $x + \mathcal{F}(x)$ que eliminan el problema de degradación en redes de cientos de capas al preservar una autopista de identidad para el flujo del gradiente; una de las ideas arquitectónicas más influyentes de la historia de la IA.
+4. **Ba, J. L., Kiros, J. R., & Hinton, G. E. (2016).** *Layer Normalization.* [arXiv:1607.06450](https://arxiv.org/abs/1607.06450). Normaliza las activaciones a lo largo de la dimensión de características por cada ejemplo individual, eliminando la dependencia del tamaño de lote y estabilizando redes recurrentes y Transformers profundos.
+5. **Telgarsky, M. (2016).** *Benefits of Depth in Neural Networks.* Proceedings of the 29th Annual Conference on Learning Theory (COLT), PMLR 49, 1517–1539. [arXiv:1602.04485](https://arxiv.org/abs/1602.04485). Demuestra un teorema formal de separación por profundidad: existen funciones composicionales representables por una red ReLU de profundidad $\Theta(k^3)$ que requieren anchura exponencial $\Omega(2^k)$ en redes menos profundas.
+
+### Arquitecturas Modernas, Teoría y Escalamiento Empírico
+
+6. **Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O. (2017).** *Understanding Deep Learning Requires Rethinking Generalization.* International Conference on Learning Representations (ICLR). [arXiv:1611.03530](https://arxiv.org/abs/1611.03530). Demuestra mediante pruebas de aleatorización que las redes profundas estándar memorizan fácilmente etiquetas completamente aleatorias con pérdida cero, desafiando las explicaciones clásicas basadas únicamente en capacidad uniforme y motivando el estudio de la regularización implícita.
+7. **Jacot, A., Gabriel, F., & Hongler, C. (2018).** *Neural Tangent Kernel: Convergence and Generalization in Neural Networks.* Advances in Neural Information Processing Systems (NeurIPS), 31, 8571–8580. [arXiv:1806.07572](https://arxiv.org/abs/1806.07572). Prueba que, en el límite de anchura infinita, el entrenamiento por flujo de gradiente sigue un descenso lineal respecto al Núcleo Tangente Neuronal (NTK) constante, proporcionando un marco analítico exacto para convergencia global y dinámica en régimen perezoso.
+8. **Frankle, J., & Carbin, M. (2019).** *The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks.* International Conference on Learning Representations (ICLR). [arXiv:1803.03635](https://arxiv.org/abs/1803.03635). Muestra empíricamente que las redes densas inicializadas aleatoriamente contienen subredes dispersas ("boletos ganadores") capaces de igualar el desempeño completo al entrenarse desde sus pesos iniciales; clave para entender la sobreparametrización y la poda estructurada.
+9. **Zhang, B., & Sennrich, R. (2019).** *Root Mean Square Layer Normalization.* Advances in Neural Information Processing Systems (NeurIPS), 32, 12381–12392. [arXiv:1910.07467](https://arxiv.org/abs/1910.07467). Propone RMSNorm, simplificando LayerNorm al prescindir del recentrado de media y conservar únicamente la invarianza de escala; reduce sobrecarga de memoria y latencia y es estándar en LLMs modernos.
+10. **Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., & Amodei, D. (2020).** *Scaling Laws for Neural Language Models.* [arXiv:2001.08361](https://arxiv.org/abs/2001.08361). Descubre leyes de potencia suaves que gobiernan la pérdida de entropía cruzada en función del tamaño del modelo, volumen de datos y presupuesto de cómputo a lo largo de varios órdenes de magnitud.
+11. **Hoffmann, J., Borgeaud, S., Mensch, A., Buchatskaya, E., Cai, T., Rutherford, E., et al. (2022).** *Training Compute-Optimal Large Language Models.* Advances in Neural Information Processing Systems (NeurIPS), 35, 30016–30030. [arXiv:2203.15556](https://arxiv.org/abs/2203.15556). Establece las leyes de escala de Chinchilla, demostrando que bajo presupuesto fijo de FLOPs los parámetros y los tokens de entrenamiento deben escalar proporcionalmente ($\approx 20$ tokens por parámetro) para minimizar la pérdida.
+
+### Libros de Texto, Revisiones y Monografías de Referencia
+
+12. **LeCun, Y., Bengio, Y., & Hinton, G. (2015).** *Deep Learning.* Nature, 521(7553), 436–444. Síntesis histórica y conceptual de los tres pioneros del área que articula el aprendizaje de representaciones distribuidas, redes convolucionales y modelos secuenciales para audiencias científicas amplias.
+13. **Goodfellow, I., Bengio, Y., & Courville, A. (2016).** *Deep Learning.* MIT Press. Monografía clásica de nivel posgrado que cubre teoría de optimización, regularización profunda, convoluciones, modelado de secuencias y modelos generativos profundos con rigor matemático sistemático.
+14. **Prince, S. J. D. (2023).** *Understanding Deep Learning.* MIT Press. Texto contemporáneo excepcionalmente claro que integra redes residuales, normalización, Transformers, teoría del paisaje de pérdida, difusión y aprendizaje por refuerzo con derivaciones visuales y analíticas actualizadas.

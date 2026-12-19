@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem('ruichis_theme_pref');if(t==='light'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.add('theme-light');}}catch(e){}})();</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});</script>
+  <title>Computer Vision: From CNNs to ViT &amp; YOLO | Ruichis Lab</title>
+  <meta name="description" content="How machines recognize objects, scenes, and medical scans using convolutions, Vision Transformers, real-time YOLO detection, and segmentation.">
+  <meta name="author" content="Ruichis Lab">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://ruichislab.com/courses/computer-vision.html">
+  <link rel="alternate" hreflang="en" href="https://ruichislab.com/courses/computer-vision.html">
+  <link rel="alternate" hreflang="es" href="https://ruichislab.com/cursos/vision-computacional.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruichislab.com/courses/computer-vision.html">
+  <link rel="alternate" type="application/rss+xml" title="Ruichis Lab — Books, Puzzles &amp; Free AI Courses" href="https://ruichislab.com/feed.xml">
+
+  <meta property="og:site_name" content="Ruichis Lab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Computer Vision: From CNNs to ViT &amp; YOLO | Ruichis Lab">
+  <meta property="og:description" content="How machines recognize objects, scenes, and medical scans using convolutions, Vision Transformers, real-time YOLO detection, and segmentation.">
+  <meta property="og:url" content="https://ruichislab.com/courses/computer-vision.html">
+  <meta property="og:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Computer Vision: From CNNs to ViT &amp; YOLO">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Computer Vision: From CNNs to ViT &amp; YOLO | Ruichis Lab">
+  <meta name="twitter:description" content="How machines recognize objects, scenes, and medical scans using convolutions, Vision Transformers, real-time YOLO detection, and segmentation.">
+  <meta name="twitter:image" content="https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg">
+  <meta name="theme-color" content="#09090B">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2309090B' stroke='%233B82F6' stroke-width='6'/><text x='50' y='68' font-family='Georgia,serif' font-size='52' font-weight='bold' fill='%23F4F4F5' text-anchor='middle'>R</text></svg>">
+
+  <link rel="stylesheet" href="/src/estilos/bundle.min.css?v=d0b0aeab">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruichislab.com/#organization",
+      "name": "Ruichis Lab",
+      "url": "https://ruichislab.com/",
+      "email": "contacto@ruichislab.com",
+      "logo": "https://ruichislab.com/assets/icons/icon-512.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bogota",
+        "addressCountry": "CO"
+      },
+      "sameAs": [
+        "https://github.com/ruichislab/",
+        "https://www.amazon.com/s?k=Ruichis+Lab",
+        "https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ruichislab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free AI Courses",
+          "item": "https://ruichislab.com/courses/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lesson 11: Computer Vision: From CNNs to ViT & YOLO",
+          "item": "https://ruichislab.com/courses/computer-vision.html"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "LearningResource",
+        "TechArticle"
+      ],
+      "headline": "Computer Vision: From CNNs to ViT & YOLO",
+      "name": "Computer Vision: From CNNs to ViT & YOLO",
+      "description": "How machines recognize objects, scenes, and medical scans using convolutions, Vision Transformers, real-time YOLO detection, and segmentation.",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "position": 11,
+      "image": "https://ruichislab.com/assets/og/ruichis-lab-og-en.jpg",
+      "wordCount": 5165,
+      "timeRequired": "PT14M",
+      "proficiencyLevel": "Graduate",
+      "educationalLevel": "Beginner to Graduate",
+      "learningResourceType": "Lesson",
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free AI Courses: From Zero to Research",
+        "url": "https://ruichislab.com/courses/"
+      },
+      "keywords": "CNN, ViT, YOLO, Segmentation, Images",
+      "datePublished": "2026-10-01",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://ruichislab.com/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://ruichislab.com/courses/computer-vision.html"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div id="reading-progress-bar" class="reading-progress-bar" aria-hidden="true"></div>
+  <a href="#main" class="skip-to-content">Skip to main content</a>
+
+  <div class="editorial-topbar">
+    <div class="container">
+      <div class="topbar-left">
+        <span class="topbar-colophon">RUICHIS LAB — BOGOTA, COLOMBIA</span>
+      </div>
+      <div class="topbar-right">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <a href="/courses/computer-vision.html" class="lang-switch-btn active" data-set-lang="en" hreflang="en" aria-current="true">EN</a>
+          <a href="/cursos/vision-computacional.html" class="lang-switch-btn" data-set-lang="es" hreflang="es">ES</a>
+        </div>
+        <button type="button" id="theme-reader-toggle" class="theme-toggle-btn" title="Switch between Dark and Light mode">
+          <span id="theme-toggle-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.2M12 19v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.8 12H5M19 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
+          <span id="theme-toggle-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="header-cyber">
+    <div class="container header-editorial-inner">
+      <a href="/" class="brand-identity" aria-label="Ruichis Lab Home">
+        <div class="brand-monogram">RL</div>
+        <div class="brand-titles">
+          <span class="logo-text">RUICHIS LAB</span>
+          <p class="logo-subtitle">BOOKS - PUZZLES - APPS</p>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav-drawer">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <nav id="main-nav-drawer" class="nav-cyber nav-editorial" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="/" class="nav-link"><span class="nav-text">HOME</span></a></li>
+          <li><a href="/books/" class="nav-link"><span class="nav-text">BOOKS</span><span class="nav-count-badge">5</span></a></li>
+          <li><a href="/mental-gym/" class="nav-link nav-pill-games"><span class="nav-text">MENTAL GYM</span><span class="nav-free-badge">FREE</span></a></li>
+          <li><a href="/games/ruichis-lab-mental-games.html" class="nav-link"><span class="nav-text">ANDROID</span></a></li>
+          <li><a href="/software/" class="nav-link"><span class="nav-text">SOFTWARE</span></a></li>
+          <li><a href="/courses/" class="nav-link active"><span class="nav-text">COURSES</span><span class="nav-count-badge">30</span></a></li>
+          <li><a href="/about/" class="nav-link"><span class="nav-text">STUDIO</span></a></li>
+          <li><a href="/contact/" class="nav-link"><span class="nav-text">CONTACT</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main-editorial">
+    
+      <div class="container"><nav class="editorial-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="bc-sep" aria-hidden="true">/</span><a href="/courses/">Free AI Courses</a><span class="bc-sep" aria-hidden="true">/</span><span aria-current="page">Lesson 11: Computer Vision: From CNNs to ViT &amp; YOLO</span></nav></div>
+      <section class="editorial-section ia-encyclopedia-section" style="padding-top:1.75rem;border-bottom:none;">
+        <div class="container">
+          <div class="ia-reader-topbar" style="margin-bottom:1rem;">
+            <a href="/courses/" class="btn-puzzle-tool" style="text-decoration:none;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> All 30 Lessons</a>
+            <div class="ia-reader-badges">
+              <span class="course-num-badge">Lesson 11 / 30</span>
+              <span class="stage-pill stage-builder">Builder</span>
+              <span class="ia-time-badge"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+            </div>
+            <div class="ia-reader-actions">
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-toggle-bookmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 4.5A2 2 0 0 1 8.5 2.5h7a2 2 0 0 1 2 2v17l-5.5-3.8-5.5 3.8v-17Z"/></svg> Save</button>
+              <button type="button" class="btn-puzzle-tool" id="btn-ia-share-article"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Link</button>
+            </div>
+          </div>
+
+          <div id="course-depth-switcher" class="course-depth-switcher" role="group" aria-label="Reading depth mode">
+            <span class="course-depth-label"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> READING DEPTH</span>
+            <div class="course-depth-buttons">
+              <button type="button" class="course-depth-btn active" data-depth-mode="all" aria-pressed="true">Complete (Zero -&gt; Research)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="zero" aria-pressed="false">Start Simple (No Math)</button>
+              <button type="button" class="course-depth-btn" data-depth-mode="research" aria-pressed="false">Research Pro</button>
+            </div>
+          </div>
+
+          <div class="ia-course-meta-bar" aria-label="Lesson curriculum metadata">
+            <span class="ia-course-code">RL-205</span>
+            <span class="ia-track-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Path 02: Core ML &amp; Deep Learning</span>
+            <span class="ia-math-depth-pill">Depth: Graduate</span>
+            <span class="ia-meta-stat">~5,165 words</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> 14 References</span>
+            <span class="ia-meta-stat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></svg> 14–17 min</span>
+          </div>
+          <div class="ia-prereq-strip"><span class="ia-prereq-label">Prerequisites:</span><div class="ia-prereq-chips"><a href="/courses/neural-networks.html" class="ia-prereq-chip"><span>RL-202</span> Neural Networks &amp; Backpropagation</a>
+                <a href="/courses/transformers-attention.html" class="ia-prereq-chip"><span>RL-301</span> Transformer Architecture &amp; Self-Attention</a></div></div>
+
+          <div class="ia-reader-layout">
+            <nav class="ia-reader-toc-card" aria-label="Table of Contents">
+              <div class="ia-toc-title">LESSON OUTLINE</div>
+              <ul id="ia-reader-toc" class="ia-toc-list">
+                <li class="toc-main" data-depth="zero"><a href="#0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#real-life-everyday-example">Real-Life Everyday Example</a></li>
+              <li class="toc-sub" data-depth="zero"><a href="#what-you-just-learned">What You Just Learned</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</a></li>
+              <li class="toc-main" data-depth="research"><a href="#2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#notation-table">Notation Table</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#2d-discrete-convolution-equivariance-and-receptive-fields">2D Discrete Convolution, Equivariance, and Receptive Fields</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#vision-transformer-vit-patch-projection-and-self-attention">Vision Transformer (ViT) Patch Projection and Self-Attention</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#object-detection-losses-bipartite-matching-and-evaluation-metrics">Object Detection Losses, Bipartite Matching, and Evaluation Metrics</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#asymptotic-complexity">Asymptotic Complexity</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</a></li>
+              <li class="toc-main" data-depth="builder"><a href="#4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</a></li>
+              <li class="toc-main" data-depth="research"><a href="#5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</a></li>
+              <li class="toc-main" data-depth="research"><a href="#6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#foundational-seminal-works">Foundational &amp; Seminal Works</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#modern-architectures-theory-empirical-scaling">Modern Architectures, Theory &amp; Empirical Scaling</a></li>
+              <li class="toc-sub" data-depth="research"><a href="#textbooks-surveys-reference-monographs">Textbooks, Surveys &amp; Reference Monographs</a></li>
+              </ul>
+            </nav>
+
+            <article id="ia-static-article" data-article-id="computer-vision" data-canonical-id="vision-computacional" data-lesson-num="11" data-path-id="2" class="ia-reader-article">
+              <div class="ia-markdown-body">
+                <div class="course-lesson-intro">
+<h1 id="computer-vision-from-convolutional-networks-to-vision-transformers-and-real-time-detection">Computer Vision: From Convolutional Networks to Vision Transformers and Real-Time Detection</h1>
+<p>When you glance at a photograph of a dog sprinting across a park, your brain recognizes the dog, the ball, and the grass in less than a blink—yet to a computer, that exact same photo is nothing more than a massive spreadsheet filled with millions of numbers recording the brightness of tiny colored dots. <strong>Computer Vision</strong> is the field that teaches machines to turn raw grids of color numbers into real visual understanding: recognizing what is in a scene, locating every object, and tracing exact boundaries in real time. Starting from everyday intuition and climbing smoothly to graduate-level rigor, this module formalizes visual perception as a high-dimensional inverse inference problem: recovering structured semantic, geometric, and physical representations from raw photon-intensity arrays captured by optical sensors. Because natural images live on low-dimensional manifolds embedded within million-dimensional pixel spaces while exhibiting severe nuisance variability across illumination, pose, scale, and occlusion, architectural inductive biases govern both sample efficiency and asymptotic performance. Over the past decade, the field has progressed from hand-engineered local descriptors to hierarchically equivariant Convolutional Neural Networks (CNNs), globally attentive Vision Transformers (ViTs), anchor-free single-stage detectors (YOLO), set-prediction transformers (DETR), and promptable foundation segmentation models (SAM).</p>
+<div class="ia-callout ia-callout-insight"><div class="ia-callout-title">Key Insight</div><div class="ia-callout-body"><p>The central architectural axis in modern computer vision is the trade-off between <strong>built-in geometric inductive bias</strong> (spatial locality and translation equivariance in convolutions, optimal in low-to-medium data regimes) and <strong>content-adaptive global routing</strong> (self-attention over image patches, which scales superiorly with massive pretraining datasets and multimodal alignment).</p></div></div>
+</div>
+<section class="course-layer course-layer-zero" data-depth="zero">
+<span class="course-tier-badge tier-zero">LEVEL 01 · FROM ZERO (NO MATH)</span>
+<h2 id="0-from-zero-explained-simply-no-math-required">0. From Zero: Explained Simply (No Math Required)</h2>
+<p>Imagine a friend hands you a giant paint-by-numbers sheet containing millions of tiny numbered squares and asks you to name what the picture shows without stepping back from the page. Staring at individual squares one by one looks like meaningless noise. The moment you step back, however, your eyes group neighboring dots into light and dark edges, those edges combine into pointed ears and a snout, and suddenly you effortlessly see a dog playing on a lawn.</p>
+<p>That is the core magic of <strong>Computer Vision</strong>. Inside a digital camera, a photograph does not contain &quot;people,&quot; &quot;traffic lights,&quot; or &quot;bicycles&quot;—it contains only an ordered grid of tiny colored dots called <strong>pixels</strong>, each storing how much red, green, and blue light hit the sensor. Computer vision builds systems capable of taking that &quot;step back&quot; automatically, moving from raw pixels to shapes, objects, and entire scenes—even when lighting changes, the camera tilts, or part of an object is hidden behind something else.</p>
+<h3 id="how-it-works-in-3-simple-steps">How It Works in 3 Simple Steps</h3>
+<ol>
+<li><strong>Read the pixel grid:</strong> The camera converts light from the world into a vast table of color and brightness values. Small clusters of neighboring pixels carry local clues about contrast, lines, and surface textures.</li>
+<li><strong>Build meaning from simple clues to full scenes:</strong> Classic vision models slide small magnifying glasses called filters across the image—early stages detect edges and corners, middle stages recognize parts like wheels or windows, and deeper stages recognize a complete car. Newer architectures can also slice the photo into square tiles and compare every tile with every other tile at once to grasp the global context of the entire scene.</li>
+<li><strong>Answer what is there and where it is:</strong> Depending on the job, the system produces different outputs: a single label for the whole photo (classification), boxes drawn around every object with its name (object detection), or a precise pixel-by-pixel outline separating every object from the background (segmentation).</li>
+</ol>
+<h3 id="real-life-everyday-example">Real-Life Everyday Example</h3>
+<p>Think about your smartphone camera when you snap a portrait photo. In a fraction of a second, a computer vision model scans the raw pixel grid, locates the person's face and silhouette—even around stray strands of hair or warm sunset shadows—carefully marks every pixel belonging to the person versus the background, and applies a smooth blur only behind them. The exact same family of techniques helps driver-assistance cameras spot pedestrians and lane markings in real time, assists radiologists in flagging subtle lesions on medical scans, and lets mobile apps read documents and street signs from almost any angle.</p>
+<h3 id="what-you-just-learned">What You Just Learned</h3>
+<ul>
+<li><strong>Computers see numbers, not objects:</strong> Every digital image is a grid of color pixels; computer vision translates those raw numbers into visual meaning.</li>
+<li><strong>Vision builds from local clues to global context:</strong> Models combine fine details like edges and textures with broad scene relationships so they still recognize objects across changes in lighting or angle.</li>
+<li><strong>Three core visual tasks:</strong> Classification names <em>what</em> is in an image, detection locates <em>where</em> each object sits inside a box, and segmentation traces exact pixel-level boundaries.</li>
+</ul>
+<div class="course-quickcheck"><div class="course-quickcheck-header"><span class="course-quickcheck-label">QUICK CHECK · NO MATH</span><h4 class="course-quickcheck-title">Classification vs. Detection vs. Segmentation</h4></div><div class="course-quickcheck-body"><p>A driver-assistance system monitors the front camera of a car. It needs to know how many cyclists are ahead, exactly where each cyclist is positioned, and precisely which stretch of pavement is clear and drivable. Would a simple image classification model be enough? Why or why not?</p></div><details class="course-quickcheck-answer"><summary>Check Answer</summary><div class="course-quickcheck-answer-body"><p>No, classification alone would not be enough. An <strong>image classification</strong> model only outputs a single overall label for the whole frame (such as &quot;cyclist present&quot;) without telling the car how many cyclists exist or where they are. Safe driving requires <strong>object detection</strong> to place a real-time bounding box around every cyclist and <strong>segmentation</strong> to trace the exact pixel-by-pixel boundaries of the open road surface.</p></div></details></div>
+</section>
+<div id="course-depth-bridge" class="course-depth-bridge"><div class="course-bridge-kicker">LEVEL 02 · ENGINEERING &amp; RESEARCH DEPTH</div><h3 class="course-bridge-title">From Everyday Intuition to Formal Foundations</h3><p class="course-bridge-desc">You now have the clear mental model. From here onward, this lesson climbs smoothly into formal history, mathematical derivations, production code, seminar exercises, and annotated research literature.</p></div>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · CONTEXT &amp; FORMULATION</span>
+<h2 id="1-historical-context-formal-problem-statement">1. Historical Context &amp; Formal Problem Statement</h2>
+<p>Early computational vision relied on hand-crafted multi-scale edge and gradient histograms such as SIFT (Lowe, 2004) and HOG (Dalal &amp; Triggs, 2005) paired with linear support vector machines. Inspired by Hubel and Wiesel's (1959) discovery of simple and complex orientation-selective cells in the mammalian visual cortex, Fukushima's Neocognitron (1980) and LeCun et al.'s LeNet-5 (1998) introduced weight-shared convolutional filters trained end-to-end via backpropagation.</p>
+<p>The deep learning inflection arrived when Krizhevsky et al. (2012) trained AlexNet on GPUs over the ImageNet benchmark (1.2 million labeled images across 1,000 classes), cutting top-5 error by over 10 percentage points. Residual connections in ResNet (He et al., 2016) resolved optimization degradation in ultra-deep networks by enabling unobstructed gradient highways across hundreds of layers. In parallel, object detection shifted from multi-stage region proposals (R-CNN family) to single-pass dense regression in YOLO (Redmon et al., 2016) and end-to-end bipartite set matching in DETR (Carion et al., 2020). Dosovitskiy et al. (2021) then demonstrated that pure Vision Transformers (ViTs) operating on $16 \times 16$ image patches outperform CNNs when pretrained at scale, unifying vision backbones with large language models and enabling self-supervised foundation models such as DINOv2 and promptable segmentation models such as SAM (Kirillov et al., 2023).</p>
+<p>Formally, given an input image tensor $I \in \mathbb{R}^{C \times H \times W}$, core visual inference tasks are specified as:</p>
+<ol>
+<li><strong>Image Classification:</strong> Learn $f_\theta: \mathbb{R}^{C \times H \times W} \to \Delta(\{1, \dots, K\})$ minimizing cross-entropy over class posteriors.</li>
+<li><strong>Object Detection:</strong> Predict a variable-cardinality set $\hat{\mathcal{Y}} = \{(\hat{\mathbf{b}}_m, \hat{c}_m, \hat{s}_m)\}_{m=1}^M$, where $\hat{\mathbf{b}}_m = (x_c, y_c, w, h) \in [0, 1]^4$ parameterizes an axis-aligned bounding box, $\hat{c}_m$ is the semantic category, and $\hat{s}_m \in [0, 1]$ is the confidence score.</li>
+<li><strong>Dense Segmentation:</strong> Produce a per-pixel label map $M \in \{1, \dots, K\}^{H \times W}$ (semantic segmentation) or a set of binary instance masks $\{M_m \in \{0, 1\}^{H \times W}\}_{m=1}^M$ (instance and panoptic segmentation).</li>
+</ol>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · FORMAL MATH &amp; COMPLEXITY</span>
+<h2 id="2-mathematical-foundations-formalism">2. Mathematical Foundations &amp; Formalism</h2>
+<h3 id="notation-table">Notation Table</h3>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Symbol</th><th>Space / Shape</th><th>Interpretation</th></tr></thead><tbody><tr><td>$I$</td><td>$\mathbb{R}^{C_{\text{in}} \times H \times W}$</td><td>Input image or intermediate spatial feature map</td></tr><tr><td>$K$</td><td>$\mathbb{R}^{C_{\text{out}} \times C_{\text{in}} \times k_h \times k_w}$</td><td>2D convolutional filter bank</td></tr><tr><td>$s, p, d$</td><td>$\mathbb{Z}_{\ge 0}$</td><td>Stride, zero-padding, and dilation rate</td></tr><tr><td>$H_{\text{out}}, W_{\text{out}}$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Output spatial height and width after convolution</td></tr><tr><td>$P$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Square patch side length in ViT (e.g., $P \in \{14, 16\}$)</td></tr><tr><td>$N$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Number of visual patch tokens, $N = HW / P^2$</td></tr><tr><td>$D$</td><td>$\mathbb{Z}_{&gt;0}$</td><td>Embedding width of Transformer residual stream</td></tr><tr><td>$\mathbf{E}, \mathbf{E}_{\text{pos}}$</td><td>$\mathbb{R}^{(P^2 C) \times D},\, \mathbb{R}^{(N+1) \times D}$</td><td>Patch linear projection and positional encoding matrices</td></tr><tr><td>$B, B^*$</td><td>$[0, W] \times [0, H]$</td><td>Predicted and ground-truth bounding box regions</td></tr><tr><td>$\text{IoU}(B, B^*)$</td><td>$[0, 1]$</td><td>Intersection-over-Union geometric overlap ratio</td></tr></tbody></table></div>
+<h3 id="2d-discrete-convolution-equivariance-and-receptive-fields">2D Discrete Convolution, Equivariance, and Receptive Fields</h3>
+<div class="ia-callout ia-callout-def"><div class="ia-callout-title">Definition</div><div class="ia-callout-body"><p>Given an input feature tensor $I \in \mathbb{R}^{C_{\text{in}} \times H \times W}$ and kernel tensor $K \in \mathbb{R}^{C_{\text{out}} \times C_{\text{in}} \times k_h \times k_w}$ with stride $s$, padding $p$, and dilation $d$, the <strong>2D discrete cross-correlation</strong> (termed convolution in deep learning libraries) produces $Y = I * K \in \mathbb{R}^{C_{\text{out}} \times H_{\text{out}} \times W_{\text{out}}}$:</p>
+<div class="ia-math-block">$$
+Y[c_{\text{out}}, i, j] = b_{c_{\text{out}}} + \sum_{c=0}^{C_{\text{in}}-1} \sum_{u=0}^{k_h-1} \sum_{v=0}^{k_w-1} K[c_{\text{out}}, c, u, v] \, I\big[c,\; s\cdot i + d\cdot u - p,\; s\cdot j + d\cdot v - p\big]
+$$</div>
+<p>with output spatial dimensions:</p>
+<div class="ia-math-block">$$
+H_{\text{out}} = \left\lfloor \frac{H + 2p - d(k_h - 1) - 1}{s} \right\rfloor + 1, \qquad W_{\text{out}} = \left\lfloor \frac{W + 2p - d(k_w - 1) - 1}{s} \right\rfloor + 1
+$$</div></div></div>
+<div class="ia-callout ia-callout-theorem"><div class="ia-callout-title">Theorem (Translation Equivariance and Receptive Field Growth)</div><div class="ia-callout-body"><p>Let $(T_{\Delta} I)[c, y, x] = I[c, y - \Delta_y, x - \Delta_x]$ denote spatial translation by $\Delta = (\Delta_y, \Delta_x) \in \mathbb{Z}^2$ on an unbounded discrete grid. For unit stride ($s = 1$), 2D convolution is strictly translation-equivariant:</p>
+<div class="ia-math-block">$$
+(T_{\Delta} I) * K = T_{\Delta}(I * K)
+$$</div>
+<p>Furthermore, stacking $L$ convolutional layers with kernel sizes $k_l$ and strides $s_l$ yields a theoretical receptive field $r_L$ obeying the exact recurrence:</p>
+<div class="ia-math-block">$$
+r_l = r_{l-1} + (k_l - 1) \prod_{m=1}^{l-1} s_m, \qquad r_0 = 1
+$$</div></div></div>
+<p><em>Derivation.</em> Substituting $(T_{\Delta} I)$ into the unit-stride convolution sum gives:</p>
+<div class="ia-math-block">$$
+((T_{\Delta} I) * K)[c_{\text{out}}, i, j] = b_{c_{\text{out}}} + \sum_{c, u, v} K[c_{\text{out}}, c, u, v] \, I[c, (i - \Delta_y) + d u, (j - \Delta_x) + d v] = (I * K)[c_{\text{out}}, i - \Delta_y, j - \Delta_x]
+$$</div>
+<p>which equals $T_{\Delta}(I * K)$. Note that stride $s &gt; 1$ breaks full integer equivariance down to a sub-lattice subgroup $s\mathbb{Z}^2$, while finite zero-padding introduces boundary artifacts that let deep CNNs encode implicit absolute position.</p>
+<h3 id="vision-transformer-vit-patch-projection-and-self-attention">Vision Transformer (ViT) Patch Projection and Self-Attention</h3>
+<p>A Vision Transformer dispenses with local convolutional kernels in favor of global pairwise interactions. First, an image $I \in \mathbb{R}^{C \times H \times W}$ is partitioned into $N = HW / P^2$ non-overlapping patches $\mathbf{x}_p^n \in \mathbb{R}^{P^2 C}$ for $n = 1, \dots, N$. A single linear projection $\mathbf{E} \in \mathbb{R}^{(P^2 C) \times D}$ (equivalently implemented as a 2D convolution with kernel size $P$ and stride $P$) maps each patch into the Transformer width $D$, prepends a learnable class token $\mathbf{x}_{\text{cls}} \in \mathbb{R}^{1 \times D}$, and injects positional structure $\mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}$:</p>
+<div class="ia-math-block">$$
+\mathbf{Z}_0 = \big[\, \mathbf{x}_{\text{cls}};\; \mathbf{x}_p^1 \mathbf{E};\; \mathbf{x}_p^2 \mathbf{E};\; \dots;\; \mathbf{x}_p^N \mathbf{E} \,\big] + \mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}
+$$</div>
+<p>Each of the $L$ Pre-Norm Transformer blocks updates $\mathbf{Z}_{\ell-1}$ via Multi-Head Self-Attention (MHSA) with $h$ heads ($d_h = D/h$) and a pointwise GELU MLP:</p>
+<div class="ia-math-block">$$
+\mathbf{Z}'_\ell = \mathbf{Z}_{\ell-1} + \operatorname{MHSA}\big(\operatorname{LN}(\mathbf{Z}_{\ell-1})\big), \qquad \mathbf{Z}_\ell = \mathbf{Z}'_\ell + \operatorname{MLP}\big(\operatorname{LN}(\mathbf{Z}'_\ell)\big)
+$$</div>
+<div class="ia-math-block">$$
+\operatorname{Attn}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_h}}\right)\mathbf{V}
+$$</div>
+<p>Because every token attends directly to all $N$ other tokens from layer $\ell = 1$, ViTs achieve a global receptive field immediately. Modern ViTs replace fixed learned 1D positional embeddings with <strong>2D Rotary Position Embeddings (2D-RoPE)</strong>, enabling graceful extrapolation to arbitrary aspect ratios and resolutions at inference time.</p>
+<h3 id="object-detection-losses-bipartite-matching-and-evaluation-metrics">Object Detection Losses, Bipartite Matching, and Evaluation Metrics</h3>
+<p>Dense object detectors optimize a composite loss combining bounding-box geometry and extreme class-imbalance classification:</p>
+<ol>
+<li><strong>Complete IoU (CIoU) Regression Loss:</strong> Standard $\ell_1/\ell_2$ coordinate losses are scale-sensitive and decoupled from spatial overlap. Given predicted box $B = (x_c, y_c, w, h)$ and target $B^* = (x_c^*, y_c^*, w^*, h^*)$, define Intersection-over-Union $\text{IoU}(B, B^*) = \frac{|B \cap B^*|}{|B \cup B^*|}$. CIoU augments $1 - \text{IoU}$ with normalized center-distance and aspect-ratio consistency penalties:</li>
+</ol>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{CIoU}}(B, B^*) = 1 - \text{IoU}(B, B^*) + \frac{\rho^2(\mathbf{c}, \mathbf{c}^*)}{c_{\text{diag}}^2} + \alpha v
+$$</div>
+<p>where $\rho(\mathbf{c}, \mathbf{c}^*)$ is the Euclidean distance between box centers, $c_{\text{diag}}$ is the diagonal length of the smallest enclosing box covering $B \cup B^*$, $v = \frac{4}{\pi^2}\big(\arctan\frac{w^*}{h^*} - \arctan\frac{w}{h}\big)^2$, and $\alpha = \frac{v}{(1 - \text{IoU}) + v}$ (treated as a non-differentiated weighting coefficient).</p>
+<ol start="2">
+<li><strong>Focal Loss:</strong> Single-stage detectors evaluate $10^4$–$10^5$ spatial locations per image, nearly all background. Focal Loss down-weights easy negatives with a modulating factor $(1 - p_t)^\gamma$ ($\gamma \ge 0$):</li>
+</ol>
+<div class="ia-math-block">$$
+\mathcal{L}_{\text{FL}}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t), \qquad p_t = \begin{cases} p &amp; \text{if } y = 1 \\ 1 - p &amp; \text{if } y = 0 \end{cases}
+$$</div>
+<ol start="3">
+<li><strong>Hungarian Bipartite Matching (DETR):</strong> To eliminate hand-crafted anchors and greedy Non-Maximum Suppression (NMS), DETR predicts a fixed set of $M$ slots and finds the optimal permutation $\hat{\sigma} \in \mathfrak{S}_M$ aligning ground truth $y$ (padded with $\varnothing$ &quot;no object&quot;) to predictions $\hat{y}$ via the Hungarian algorithm in $O(M^3)$ time:</li>
+</ol>
+<div class="ia-math-block">$$
+\hat{\sigma} = \arg\min_{\sigma \in \mathfrak{S}_M} \sum_{i=1}^{M} \mathcal{L}_{\text{match}}\big(y_i, \hat{y}_{\sigma(i)}\big)
+$$</div>
+<ol start="4">
+<li><strong>Mean Average Precision (mAP):</strong> For class $c$ and IoU threshold $\tau$, predictions are sorted by confidence to trace Precision $P(r)$ against Recall $r \in [0, 1]$. Average Precision integrates the monotonically interpolated precision envelope $\text{AP}_c(\tau) = \int_0^1 \max_{r' \ge r} P(r') \, dr$. Standard COCO evaluation averages across all classes and 10 IoU thresholds $\tau \in \{0.50, 0.55, \dots, 0.95\}$:</li>
+</ol>
+<div class="ia-math-block">$$
+\text{mAP}_{@[.50:.95]} = \frac{1}{10 \, |\mathcal{C}|} \sum_{c \in \mathcal{C}} \sum_{\tau \in \{0.50, \dots, 0.95\}} \text{AP}_c(\tau)
+$$</div>
+<h3 id="asymptotic-complexity">Asymptotic Complexity</h3>
+<ul>
+<li><strong>Standard 2D Convolution:</strong> $O(H_{\text{out}} W_{\text{out}} C_{\text{in}} C_{\text{out}} k_h k_w)$ MACs (multiply-accumulate operations) and $O(C_{\text{in}} C_{\text{out}} k_h k_w)$ parameters. <strong>Depthwise-separable convolution</strong> (MobileNet/ConvNeXt) factorizes spatial and channel mixing into $O(H_{\text{out}} W_{\text{out}} C_{\text{in}} (k_h k_w + C_{\text{out}}))$, slashing FLOPs by a factor of $\frac{1}{C_{\text{out}}} + \frac{1}{k_h k_w}$.</li>
+<li><strong>Vision Transformer Block:</strong> Projections and MLP cost $O(N D^2)$, while self-attention costs $O(N^2 D)$ with $N = HW / P^2$. Consequently, global attention scales quadratically in image pixel area, i.e., $O((HW)^2 D / P^4)$. Hierarchical windowed architectures (Swin Transformer) restrict attention to local $W_s \times W_s$ windows, restoring linear scaling $O(N W_s^2 D)$ in pixel count.</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<span class="course-tier-badge tier-builder">BUILDER · SYSTEMS &amp; PRODUCTION CODE</span>
+<h2 id="3-systems-architecture-production-implementation">3. Systems Architecture &amp; Production Implementation</h2>
+<p>High-throughput vision deployment exploits hardware-level data layout and kernel fusion. Modern GPU libraries (cuDNN, TensorRT) transform convolutions via either <strong>implicit GEMM (<code class="ia-inline-code">im2col</code>)</strong> to saturate Tensor Cores or <strong>Winograd minimal filtering</strong> $F(2\times 2, 3\times 3)$, which reduces multiplications for $3 \times 3$ kernels by $2.25\times$ at the cost of slight numerical precision loss in FP16. Switching tensor memory layout from NCHW to <strong>NHWC (<code class="ia-inline-code">torch.channels_last</code>)</strong> ensures contiguous channel vectors for vectorized loads. For ViTs, FlashAttention fuses $\mathbf{Q}\mathbf{K}^\top$ and softmax in SRAM to avoid materializing the $O(B h N^2)$ attention matrix in HBM.</p>
+<p>Below is a production-grade PyTorch implementation of a Vision Transformer patch encoder block alongside vectorized CIoU and Focal Loss modules used in anchor-free detectors.</p>
+<div class="ia-code-block"><div class="ia-code-header"><span>PYTHON</span><button type="button" class="btn-ia-copy-code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy</button></div><pre><code class="language-python">import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class ViTEncoderBlock(nn.Module):
+    &quot;&quot;&quot;Pre-Norm Vision Transformer block leveraging FlashAttention via SDPA.&quot;&quot;&quot;
+
+    def __init__(self, embed_dim: int = 768, num_heads: int = 12, mlp_ratio: float = 4.0):
+        super().__init__()
+        assert embed_dim % num_heads == 0
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+
+        self.norm1 = nn.LayerNorm(embed_dim)
+        self.qkv = nn.Linear(embed_dim, 3 * embed_dim, bias=True)
+        self.proj = nn.Linear(embed_dim, embed_dim)
+
+        self.norm2 = nn.LayerNorm(embed_dim)
+        hidden = int(embed_dim * mlp_ratio)
+        self.mlp = nn.Sequential(
+            nn.Linear(embed_dim, hidden),
+            nn.GELU(),
+            nn.Linear(hidden, embed_dim),
+        )
+
+    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
+        # x: [B, N, D]
+        B, N, D = x.shape
+        qkv = self.qkv(self.norm1(x))                                # [B, N, 3*D]
+        qkv = qkv.reshape(B, N, 3, self.num_heads, self.head_dim)    # [B, N, 3, H, d_h]
+        q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(dim=0)           # each [B, H, N, d_h]
+
+        attn_out = F.scaled_dot_product_attention(q, k, v)           # [B, H, N, d_h]
+        attn_out = attn_out.transpose(1, 2).reshape(B, N, D)         # [B, N, D]
+        x = x + self.proj(attn_out)
+        x = x + self.mlp(self.norm2(x))
+        return x
+
+
+class PatchEmbed(nn.Module):
+    &quot;&quot;&quot;Convert [B, C, H, W] image tensors into [B, N + 1, D] patch tokens.&quot;&quot;&quot;
+
+    def __init__(self, img_size: int = 224, patch_size: int = 16, in_chans: int = 3, embed_dim: int = 768):
+        super().__init__()
+        assert img_size % patch_size == 0
+        num_patches = (img_size // patch_size) ** 2
+        self.proj = nn.Conv2d(in_chans, embed_dim, kernel_size=patch_size, stride=patch_size)
+        self.cls_token = nn.Parameter(torch.zeros(1, 1, embed_dim))
+        self.pos_embed = nn.Parameter(torch.randn(1, num_patches + 1, embed_dim) * 0.02)
+
+    def forward(self, img: torch.Tensor) -&gt; torch.Tensor:
+        # img: [B, C, H, W]
+        tokens = self.proj(img).flatten(2).transpose(1, 2)           # [B, N, D]
+        cls = self.cls_token.expand(img.shape[0], -1, -1)            # [B, 1, D]
+        return torch.cat([cls, tokens], dim=1) + self.pos_embed      # [B, N + 1, D]
+
+
+def ciou_loss(
+    pred_xyxy: torch.Tensor,    # [M, 4] (x1, y1, x2, y2)
+    target_xyxy: torch.Tensor,  # [M, 4] (x1, y1, x2, y2)
+    eps: float = 1e-7,
+) -&gt; torch.Tensor:
+    &quot;&quot;&quot;Vectorized Complete IoU (CIoU) bounding-box regression loss.&quot;&quot;&quot;
+    px1, py1, px2, py2 = pred_xyxy.unbind(dim=-1)
+    tx1, ty1, tx2, ty2 = target_xyxy.unbind(dim=-1)
+
+    inter_w = (torch.minimum(px2, tx2) - torch.maximum(px1, tx1)).clamp_min(0.0)
+    inter_h = (torch.minimum(py2, ty2) - torch.maximum(py1, ty1)).clamp_min(0.0)
+    inter = inter_w * inter_h                                        # [M]
+
+    pw, ph = (px2 - px1).clamp_min(eps), (py2 - py1).clamp_min(eps)
+    tw, th = (tx2 - tx1).clamp_min(eps), (ty2 - ty1).clamp_min(eps)
+    union = pw * ph + tw * th - inter + eps
+    iou = inter / union                                              # [M]
+
+    # Smallest enclosing box diagonal squared
+    cw = (torch.maximum(px2, tx2) - torch.minimum(px1, tx1)).clamp_min(eps)
+    ch = (torch.maximum(py2, ty2) - torch.minimum(py1, ty1)).clamp_min(eps)
+    c2 = cw.pow(2) + ch.pow(2) + eps
+
+    # Center distance squared
+    rho2 = ((px1 + px2 - tx1 - tx2).pow(2) + (py1 + py2 - ty1 - ty2).pow(2)) * 0.25
+
+    # Aspect-ratio consistency term
+    v = (4.0 / (math.pi ** 2)) * (torch.atan(tw / th) - torch.atan(pw / ph)).pow(2)
+    with torch.no_grad():
+        alpha = v / ((1.0 - iou) + v + eps)
+
+    return (1.0 - iou + rho2 / c2 + alpha * v).mean()</code></pre></div>
+<p><strong>Systems &amp; Numerical Stability Notes:</strong></p>
+<ul>
+<li><strong>Gradient Detachment of $\alpha$ in CIoU:</strong> Notice <code class="ia-inline-code">with torch.no_grad(): alpha = ...</code>. Treating $\alpha$ as a constant priority weight prevents explosive second-order aspect-ratio gradients when predicted boxes are nearly degenerate ($w \to 0$ or $h \to 0$).</li>
+<li><strong>Edge Quantization (INT8):</strong> ConvNets quantize cleanly to INT8 via post-training calibration because BatchNorm folds algebraically into convolution weights ($W' = \frac{\gamma}{\sqrt{\sigma^2 + \epsilon}} W$). ViTs often exhibit high-magnitude outlier channels in LayerNorm/MLP activations, requiring per-channel activation scaling or quantization-aware training (QAT).</li>
+</ul>
+</section>
+<section class="course-layer course-layer-builder" data-depth="builder">
+<h2 id="4-empirical-benchmarks-trade-offs-failure-modes">4. Empirical Benchmarks, Trade-offs &amp; Failure Modes</h2>
+<div class="ia-table-wrap"><table class="ia-table"><thead><tr><th>Architecture Family</th><th>Spatial Mixing</th><th>Receptive Field</th><th>Complexity (Resolution $H\times W$)</th><th>Typical Latency (T4/A100)</th><th>Primary Strength</th><th>Core Limitation</th></tr></thead><tbody><tr><td><strong>ResNet-50 / ConvNeXt</strong></td><td>$3\times 3$ / $7\times 7$ Conv</td><td>Local, grows with depth</td><td>$O(HW)$</td><td>Very fast (1–3 ms)</td><td>Strong small-data sample efficiency; easy INT8 deployment</td><td>Limited long-range context without deep downsampling</td></tr><tr><td><strong>ViT (B/16, L/14)</strong></td><td>Global MHSA</td><td>Global from Layer 1</td><td>$O((HW)^2 / P^4)$</td><td>Medium (scales quadratically)</td><td>Unmatched scaling laws; native multimodal fusion (CLIP, VLM)</td><td>Data-hungry; misses tiny objects under coarse patch sizes</td></tr><tr><td><strong>Swin Transformer</strong></td><td>Shifted-window MHSA</td><td>Hierarchical pyramid</td><td>$O(HW \cdot W_s^2)$</td><td>Fast-Medium</td><td>Drop-in multi-scale backbone for dense detection/segmentation</td><td>Complex shifted-window indexing kernels on edge NPUs</td></tr><tr><td><strong>YOLO (v8 / v11)</strong></td><td>CSPDarknet + FPN + Anchor-free</td><td>Multi-scale FPN</td><td>$O(HW)$</td><td>Ultra-fast (&gt;100 FPS)</td><td>Real-time edge object detection with high mAP/latency ratio</td><td>Relies on NMS (except NMS-free dual-head variants); struggles on extreme occlusion</td></tr><tr><td><strong>DETR / RT-DETR</strong></td><td>CNN/Hybrid + Transformer Decoder</td><td>Global + cross-attention</td><td>$O(N^2 + M N)$</td><td>Fast (RT-DETR &gt;70 FPS)</td><td>End-to-end Hungarian matching; eliminates NMS heuristics</td><td>Slower convergence without deformable attention &amp; denoising queries</td></tr><tr><td><strong>SAM (ViT-H + Mask Dec.)</strong></td><td>High-res ViT + prompt cross-attn</td><td>Global + fine mask head</td><td>Heavy encoder, lightweight decoder</td><td>Encoder ~50 ms; decoder &lt;5 ms</td><td>Zero-shot promptable segmentation across arbitrary domains</td><td>Heavy image encoder; ambiguous boundaries require multi-mask disambiguation</td></tr></tbody></table></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Texture Bias and Adversarial Fragility.</strong> Geirhos et al. (2019) showed that ImageNet-trained CNNs heavily prioritize local high-frequency texture over global object silhouette (classifying a cat silhouette filled with elephant skin texture as an elephant). Closely related, neural classifiers remain vulnerable to imperceptible norm-bounded adversarial perturbations $\delta$ ($\|\delta\|_\infty \le 8/255$) constructed via Projected Gradient Descent (PGD), exploiting non-robust high-frequency directions aligned with class boundaries. ViTs exhibit measurably stronger shape bias than CNNs, yet still require adversarial training or randomized smoothing for formal certified robustness.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Aliasing and Broken Shift Invariance.</strong> Although continuous convolution is translation-equivariant, strided convolutions and max-pooling ($s = 2$) violate the Nyquist-Shannon sampling theorem whenever feature maps contain spatial frequencies above half the sampling rate. Zhang (2019) demonstrated that shifting an input image by a single pixel can flip the top-1 class prediction in standard ResNets up to 10% of the time. Inserting anti-aliasing low-pass BlurPool kernels prior to downsampling restores shift consistency.</p></div></div>
+<div class="ia-callout ia-callout-warn"><div class="ia-callout-title">Failure Mode</div><div class="ia-callout-body"><p><strong>Patchification Resolution Bottleneck for Small Objects.</strong> In a standard ViT with $P = 16$, an object occupying $12 \times 12$ pixels in a $1024 \times 1024$ aerial or medical image collapses into a fraction of a single patch token, destroying fine-grained localization. Production vision-language and medical pipelines mitigate this via dynamic high-resolution tiling (splitting images into overlapping crops plus a global thumbnail) or hybrid convolutional stems feeding multi-scale Feature Pyramid Networks (FPNs).</p></div></div>
+<p><strong>Open Research Frontiers:</strong> The frontier of computer vision is converging around <strong>self-supervised world representations</strong> (DINOv2, I-JEPA) that learn dense geometric and semantic features without text supervision, <strong>native-resolution architectures</strong> (NaViT with 2D-RoPE) that eliminate destructive resizing and aspect-ratio distortion, and <strong>feed-forward 3D spatial reconstruction</strong> (unifying 3D Gaussian Splatting and transformer depth/pose estimation) to bridge 2D perception with embodied physical interaction.</p>
+</section>
+<section class="course-layer course-layer-research" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · SEMINAR PROBLEMS</span>
+<h2 id="5-graduate-seminar-self-check">5. Graduate Seminar Self-Check</h2>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Receptive Field and Compute Efficiency of Stacked Small Kernels</h4></div><div class="ia-exercise-body"><p>Compare a single $5 \times 5$ standard 2D convolution against two stacked $3 \times 3$ standard 2D convolutions (both with stride $s = 1$, dilation $d = 1$, same-padding, and $C_{\text{in}} = C_{\text{out}} = C$ channels):</p>
+<ol>
+<li>Verify using the receptive field recurrence that both achieve the exact same spatial receptive field.</li>
+<li>Compute the exact ratio of parameters and FLOPs between the two designs.</li>
+<li>If the two $3 \times 3$ layers are replaced by depthwise-separable $3 \times 3$ blocks for $C = 256$, what fraction of the single $5 \times 5$ convolution's parameters remain?</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Receptive field verification:</strong></li>
+</ol>
+<ul>
+<li>Single $5 \times 5$ layer ($k_1 = 5, s_1 = 1$): $r_1 = 1 + (5 - 1) \cdot 1 = 5$.</li>
+<li>Two stacked $3 \times 3$ layers ($k_1 = k_2 = 3, s_1 = s_2 = 1$):</li>
+</ul>
+<div class="ia-math-block">$$
+     r_1 = 1 + (3 - 1) \cdot 1 = 3, \qquad r_2 = 3 + (3 - 1) \cdot (1) = 5
+$$</div>
+<p>Both attain an identical $5 \times 5$ spatial receptive field, while the stacked version injects an extra nonlinearity between layers.</p>
+<ol start="2">
+<li><strong>Parameter and FLOPs ratio:</strong> Ignoring biases, a single $5 \times 5$ layer has $25 C^2$ parameters and $25 H W C^2$ MACs. Two $3 \times 3$ layers have $2 \times 9 C^2 = 18 C^2$ parameters and $18 H W C^2$ MACs. The ratio is:</li>
+</ol>
+<div class="ia-math-block">$$
+   \frac{18 C^2}{25 C^2} = 0.72
+$$</div>
+<p>Stacking two $3 \times 3$ kernels reduces both parameter count and compute by <strong>28%</strong> while increasing representational expressivity.</p>
+<ol start="3">
+<li><strong>Depthwise-separable reduction at $C = 256$:</strong> Each depthwise-separable $3 \times 3$ block requires $9 C$ (depthwise) $+ C^2$ (pointwise $1 \times 1$) parameters. Two blocks require $2(9C + C^2)$ parameters. Relative to $25 C^2$:</li>
+</ol>
+<div class="ia-math-block">$$
+   \frac{2(9 C + C^2)}{25 C^2} = \frac{2}{25}\left(\frac{9}{256} + 1\right) \approx 0.0828
+$$</div>
+<p>Only <strong>8.28%</strong> of the original $5 \times 5$ parameter budget remains—an over $12\times$ reduction.</p></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Quadratic Resolution Scaling in Vision Transformers</h4></div><div class="ia-exercise-body"><p>Consider a ViT-Base encoder ($D = 768$, patch size $P = 16$, ignoring the single <code class="ia-inline-code">[CLS]</code> token for simplicity) processing an image whose height and width are doubled from $224 \times 224$ to $448 \times 448$.</p>
+<ol>
+<li>By what factor does the token count $N$ increase?</li>
+<li>Compute the scaling factor for (a) the linear projection/MLP FLOPs ($O(N D^2)$) and (b) the attention score matrix $\mathbf{Q}\mathbf{K}^\top$ FLOPs ($O(N^2 D)$).</li>
+<li>Calculate the exact attention-matrix memory footprint (in MB, FP16, batch size $B = 1$, $h = 12$ heads) if materialized naively without FlashAttention at $448 \times 448$ versus $1024 \times 1024$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Token count scaling:</strong> At $224 \times 224$: $N_1 = (224 / 16)^2 = 14^2 = 196$. At $448 \times 448$: $N_2 = (448 / 16)^2 = 28^2 = 784$. Doubling both spatial dimensions increases $N$ by a factor of $4\times$.</li>
+</ol>
+<ol start="2">
+<li><strong>FLOPs scaling:</strong></li>
+</ol>
+<ul>
+<li>Linear/MLP projections scale linearly in $N$: <strong>$4\times$ increase</strong>.</li>
+<li>Pairwise self-attention ($\mathbf{Q}\mathbf{K}^\top$ and $\mathbf{A}\mathbf{V}$) scales as $N^2$: <strong>$4^2 = 16\times$ increase</strong>.</li>
+</ul>
+<ol start="3">
+<li><strong>Naive attention matrix memory (FP16 = 2 bytes/element):</strong> The materialized attention tensor has shape $[B, h, N, N]$, occupying $2 B h N^2$ bytes.</li>
+</ol>
+<ul>
+<li>At $448 \times 448$ ($N = 784$): $2 \times 1 \times 12 \times 784^2 \approx 1.475 \times 10^7\text{ bytes} \approx 14.07\text{ MB}$ per layer.</li>
+<li>At $1024 \times 1024$ ($N = 64^2 = 4096$): $2 \times 1 \times 12 \times 4096^2 = 4.0265 \times 10^8\text{ bytes} \approx 384.0\text{ MB}$ per layer (over $4.6\text{ GB}$ across 12 layers for $B = 1$ alone). This illustrates why IO-aware tiled FlashAttention (which reduces attention memory from $O(N^2)$ to $O(N)$) is mandatory for high-resolution ViTs.</li>
+</ul></div></details></div>
+<div class="ia-exercise"><div class="ia-exercise-header"><span class="ia-exercise-badge">EXERCISE</span><h4 class="ia-exercise-title">Vanishing Gradients of Plain IoU Loss on Disjoint Boxes</h4></div><div class="ia-exercise-body"><p>Consider a predicted bounding box $B = [0, 0, 2, 2]$ and ground-truth box $B^* = [4, 0, 6, 2]$ (given in $(x_1, y_1, x_2, y_2)$ coordinates).</p>
+<ol>
+<li>Compute $\mathcal{L}_{\text{IoU}}(B, B^*) = 1 - \text{IoU}(B, B^*)$ and its gradient $\nabla_B \mathcal{L}_{\text{IoU}}$. Why does optimization stall?</li>
+<li>Compute the exact value of $\mathcal{L}_{\text{CIoU}}(B, B^*)$ and show explicitly why it produces a non-zero restorative gradient pulling $B$ toward $B^*$.</li>
+</ol></div><details class="ia-exercise-solution"><summary>Show Worked Solution</summary><div class="ia-exercise-solution-body"><ol>
+<li><strong>Plain IoU Loss:</strong> Because $x_2 = 2 &lt; x_1^* = 4$, the intersection $|B \cap B^*| = 0$, so $\text{IoU}(B, B^*) = 0$ and $\mathcal{L}_{\text{IoU}} = 1$. Moreover, for any infinitesimal perturbation of $B$ that remains disjoint from $B^*$, the intersection stays identically zero, yielding:</li>
+</ol>
+<div class="ia-math-block">$$
+   \nabla_B \mathcal{L}_{\text{IoU}} = \mathbf{0}
+$$</div>
+<p>Thus, standard IoU loss gives zero directional signal whenever boxes do not overlap, stalling localization of early-stage predictions.</p>
+<ol start="2">
+<li><strong>CIoU Loss:</strong></li>
+</ol>
+<ul>
+<li>Centers: $\mathbf{c} = (1, 1)$ and $\mathbf{c}^* = (5, 1)$, so $\rho^2(\mathbf{c}, \mathbf{c}^*) = (5 - 1)^2 + (1 - 1)^2 = 16$.</li>
+<li>Smallest enclosing box: $[0, 0, 6, 2]$, with width $c_w = 6$ and height $c_h = 2$, so $c_{\text{diag}}^2 = 6^2 + 2^2 = 40$.</li>
+<li>Aspect ratios: both boxes are $2 \times 2$ squares, so $w/h = w^*/h^* = 1 \implies v = 0$ and $\alpha v = 0$.</li>
+<li>Therefore:</li>
+</ul>
+<div class="ia-math-block">$$
+     \mathcal{L}_{\text{CIoU}}(B, B^*) = 1 - 0 + \frac{16}{40} + 0 = 1.4
+$$</div>
+<p>Differentiating the distance ratio $\frac{\rho^2(\mathbf{c}, \mathbf{c}^*)}{c_{\text{diag}}^2}$ with respect to $x_c$ (holding $c_{\text{diag}}$ or including its variation as $B$ moves right) produces a strictly negative derivative $\frac{\partial \mathcal{L}_{\text{CIoU}}}{\partial x_c} &lt; 0$, so gradient descent immediately shifts $B$ rightward toward $B^*$ until overlap is established.</p></div></details></div>
+</section>
+<section class="course-layer course-layer-research ia-bibliography-section" data-depth="research">
+<span class="course-tier-badge tier-research">RESEARCH PRO · PRIMARY LITERATURE &amp; BIBLIOGRAPHY</span>
+<h2 id="6-primary-literature-deep-bibliography">6. Primary Literature &amp; Deep Bibliography</h2>
+<div class="ia-bib-group">
+<h3 id="foundational-seminal-works">Foundational &amp; Seminal Works</h3>
+<ol class="ia-references-list">
+<li><strong>Hubel, D. H., &amp; Wiesel, T. N. (1959).</strong> <em>Receptive Fields of Single Neurones in the Cat's Striate Cortex.</em> Journal of Physiology, 148(3), 574–591. Discovers orientation- and position-selective simple and complex cells in mammalian visual cortex, directly inspiring local receptive field hierarchies and spatial pooling in convolutional networks.</li>
+<li><strong>LeCun, Y., Bottou, L., Bengio, Y., &amp; Haffner, P. (1998).</strong> <em>Gradient-Based Learning Applied to Document Recognition.</em> Proceedings of the IEEE, 86(11), 2278–2324. Formalizes LeNet-5 and demonstrates that weight-shared convolutions, subsampling, and end-to-end backpropagation learn translation-equivariant visual features superior to hand-engineered pipelines.</li>
+<li><strong>Lowe, D. G. (2004).</strong> <em>Distinctive Image Features from Scale-Invariant Keypoints.</em> International Journal of Computer Vision (IJCV), 60(2), 91–110. Introduces SIFT for detecting and matching local image descriptors invariant to scale, rotation, and illumination shifts; the pinnacle of classical geometric vision and essential for 3D correspondence.</li>
+<li><strong>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012).</strong> <em>ImageNet Classification with Deep Convolutional Neural Networks.</em> Advances in Neural Information Processing Systems (NeurIPS), 25, 1097–1105. Shows with AlexNet that GPU-trained deep CNNs on over one million labeled images dramatically slash visual classification error, triggering the decisive deep learning revolution in computer vision.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="modern-architectures-theory-empirical-scaling">Modern Architectures, Theory &amp; Empirical Scaling</h3>
+<ol class="ia-references-list" start="5">
+<li><strong>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016).</strong> <em>Deep Residual Learning for Image Recognition.</em> Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 770–778. <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">arXiv:1512.03385</a>. Introduces identity skip connections in ResNet, eliminating gradient degradation in ultra-deep CNNs and establishing the standard visual backbone for classification, detection, and segmentation.</li>
+<li><strong>Redmon, J., Divvala, S., Girshick, R., &amp; Farhadi, A. (2016).</strong> <em>You Only Look Once: Unified, Real-Time Object Detection.</em> Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 779–788. <a href="https://arxiv.org/abs/1506.02640" target="_blank" rel="noopener noreferrer">arXiv:1506.02640</a>. Reframes object detection as a single-pass dense regression over bounding boxes and class probabilities, enabling real-time inference for robotics and edge vision systems.</li>
+<li><strong>Lin, T.-Y., Goyal, P., Girshick, R., He, K., &amp; Dollár, P. (2017).</strong> <em>Focal Loss for Dense Object Detection.</em> Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 2980–2988. <a href="https://arxiv.org/abs/1708.02002" target="_blank" rel="noopener noreferrer">arXiv:1708.02002</a>. Diagnoses extreme foreground–background class imbalance in one-stage detectors and introduces Focal Loss $(1 - p_t)^\gamma$, allowing dense single-stage detectors like RetinaNet to match or surpass two-stage architectures.</li>
+<li><strong>Carion, N., Massa, F., Synnaeve, G., Usunier, N., Kirillov, A., &amp; Zagoruyko, S. (2020).</strong> <em>End-to-End Object Detection with Transformers.</em> European Conference on Computer Vision (ECCV), 213–229. <a href="https://arxiv.org/abs/2005.12872" target="_blank" rel="noopener noreferrer">arXiv:2005.12872</a>. Formulates DETR as direct set prediction via Hungarian bipartite matching and learned object queries, eliminating hand-tuned anchor boxes and non-maximum suppression (NMS).</li>
+<li><strong>Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., et al. (2021).</strong> <em>An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.</em> International Conference on Learning Representations (ICLR). <a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener noreferrer">arXiv:2010.11929</a>. Demonstrates that a pure Transformer operating on sequences of flattened image patches surpasses CNNs when pretrained at scale, unifying vision and language backbones.</li>
+<li><strong>Kirillov, A., Mintun, E., Ravi, N., Mao, H., Rolland, C., Gustafson, L., et al. (2023).</strong> <em>Segment Anything.</em> Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), 4015–4026. <a href="https://arxiv.org/abs/2304.02643" target="_blank" rel="noopener noreferrer">arXiv:2304.02643</a>. Introduces the promptable Segment Anything Model (SAM) and the SA-1B data engine of over one billion masks, enabling general-purpose zero-shot interactive segmentation.</li>
+<li><strong>Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec, M., Khalidov, V., et al. (2024).</strong> <em>DINOv2: Learning Robust Visual Features without Supervision.</em> Transactions on Machine Learning Research (TMLR). <a href="https://arxiv.org/abs/2304.07193" target="_blank" rel="noopener noreferrer">arXiv:2304.07193</a>. Demonstrates that large-scale discriminative self-distillation on curated image data yields general-purpose ViT representations excelling at depth estimation, segmentation, and dense correspondence without manual labels.</li>
+</ol>
+</div>
+<div class="ia-bib-group">
+<h3 id="textbooks-surveys-reference-monographs">Textbooks, Surveys &amp; Reference Monographs</h3>
+<ol class="ia-references-list" start="12">
+<li><strong>Hartley, R., &amp; Zisserman, A. (2004).</strong> <em>Multiple View Geometry in Computer Vision</em> (2nd ed.). Cambridge University Press. The definitive mathematical treatise on projective geometry, camera calibration, epipolar geometry, and 3D reconstruction, indispensable for geometric and spatial vision.</li>
+<li><strong>Forsyth, D. A., &amp; Ponce, J. (2011).</strong> <em>Computer Vision: A Modern Approach</em> (2nd ed.). Pearson. Classic graduate textbook rigorously covering image formation, linear filtering, stereopsis, optical flow, and statistical visual recognition.</li>
+<li><strong>Szeliski, R. (2022).</strong> <em>Computer Vision: Algorithms and Applications</em> (2nd ed.). Springer. Comprehensive modern reference bridging classical image processing, multi-view geometry, and deep visual architectures with a strong algorithmic and systems perspective.</li>
+</ol>
+</div>
+</section>
+              </div>
+
+              <div id="course-unlock-research-banner" hidden>
+                <div style="flex:1 1 280px;min-width:0;">
+                  <span class="course-tier-badge tier-research">READY FOR FULL DEPTH?</span>
+                  <h3 style="margin:0 0 0.35rem;font-size:1.2rem;">Unlock Formal Math, Production Code & Annotated References</h3>
+                  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.55;">You completed the zero-math foundation. Switch back to Complete Mode to explore equations, implementations, seminar problems, and primary papers.</p>
+                </div>
+                <button type="button" id="btn-unlock-research" class="btn-editorial primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M13 2.5L4.8 13.2h6L10.8 21.5 19.2 10.8h-6L13 2.5Z"/></svg> Unlock Full Research View</button>
+              </div>
+
+              <div class="course-complete-bar">
+                <div class="course-complete-left">
+                  <button type="button" id="btn-mark-lesson-complete" data-canonical-id="vision-computacional" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.4l2.5 2.5 5-5"/></svg> Mark as Completed</button>
+                  <span id="lesson-progress-mini">0 / 30</span>
+                </div>
+                <div class="course-complete-right">
+                  <a href="/courses/ai-history-agi-frontiers.html" class="btn-editorial primary">Next: Lesson 12 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></a>
+                </div>
+              </div>
+
+              <section id="ia-cite-box" class="ia-cite-box" aria-label="Cite this lesson">
+                <div class="ia-cite-header">
+                  <h3><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8l-5.5-5.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg> Cite This Lesson</h3>
+                  <div class="ia-cite-tabs" role="tablist">
+                    <button type="button" class="ia-cite-tab active" data-cite-tab="bibtex" role="tab" aria-selected="true">BibTeX</button>
+                    <button type="button" class="ia-cite-tab" data-cite-tab="apa" role="tab" aria-selected="false">APA</button>
+                  </div>
+                </div>
+                <pre class="ia-cite-pre active" data-cite-panel="bibtex"><code>@misc{ruichislab2026_computer_vision,
+  author       = {{Ruichis Lab}},
+  title        = {{Computer Vision: From CNNs to ViT &amp; YOLO}},
+  year         = {2026},
+  howpublished = {Free AI Courses: From Zero to Research — Ruichis Lab (https://ruichislab.com/courses/computer-vision.html)},
+  note         = {Lesson 11 (RL-205)}
+}</code></pre>
+                <pre class="ia-cite-pre" data-cite-panel="apa" hidden><code>Ruichis Lab. (2026). Computer Vision: From CNNs to ViT &amp; YOLO [Lesson 11, RL-205]. Free AI Courses: From Zero to Research. https://ruichislab.com/courses/computer-vision.html</code></pre>
+                <div class="ia-cite-actions">
+                  <button type="button" id="btn-copy-citation" class="btn-puzzle-tool"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.8"/><path d="M5 15H4.8A1.8 1.8 0 0 1 3 13.2V4.8A1.8 1.8 0 0 1 4.8 3h8.4A1.8 1.8 0 0 1 15 4.8V5"/></svg> Copy Citation</button>
+                </div>
+              </section>
+
+              <div class="ia-related-section"><h3>Related Lessons</h3><div class="ia-related-grid"><a href="/courses/diffusion-models.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3Z"/><path d="M19 15l.7 2.2L22 18l-2.3.8L19 21l-.7-2.2L16 18l2.3-.8L19 15Z"/></svg></span>
+          <div><strong>Diffusion Models &amp; Image Generation</strong><span>RL-401 - 15–19 min</span></div>
+        </a>
+                <a href="/courses/multimodal-ai.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg></span>
+          <div><strong>Multimodal AI: Text, Image, Audio &amp; Action</strong><span>RL-402 - 14–17 min</span></div>
+        </a>
+                <a href="/courses/ai-in-medicine-healthcare.html" class="ia-related-card" style="text-decoration:none;color:inherit;">
+          <span class="ia-rel-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-md" aria-hidden="true"><path d="M3 12h3.5l2.4-6.5 4.2 13 2.4-6.5H21"/></svg></span>
+          <div><strong>AI in Medicine, Diagnostics &amp; Drug Discovery</strong><span>RL-406 - 14–17 min</span></div>
+        </a></div></div>
+
+              <div class="ia-prev-next-nav">
+                <a href="/courses/reinforcement-learning.html" class="ia-pn-btn" style="text-decoration:none;color:inherit;"><span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M19.5 12H4.8"/><path d="M10.5 6.2L4.8 12l5.7 5.8"/></svg> Lesson 10</span><strong>Reinforcement Learning, RLHF &amp; DPO</strong></a>
+                <a href="/courses/ai-history-agi-frontiers.html" class="ia-pn-btn next" style="text-decoration:none;color:inherit;"><span>Lesson 12 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 12h14.7"/><path d="M13.5 6.2l5.7 5.8-5.7 5.8"/></svg></span><strong>History of AI &amp; Frontiers Toward AGI</strong></a>
+              </div>
+            </article>
+          </div>
+          <section class="retention-next-strip reveal-on-scroll">
+    <span class="editorial-section-num">KEEP EXPLORING</span>
+    <div class="retention-next-grid">
+      <a href="/games/free-online-sudoku.html" class="retention-next-card">
+        <span class="retention-next-kicker">3-MINUTE FOCUS RESET</span>
+        <h3>Play Free 9x9 Sudoku</h3>
+        <p>Clear attention residue after studying with one quick ad-free puzzle.</p>
+      </a>
+      <a href="/books/asymmetric-productivity-en.html" class="retention-next-card">
+        <span class="retention-next-kicker">FROM RUICHIS LAB PRESS</span>
+        <h3>Asymmetric Productivity</h3>
+        <p>Learn the 2-hour deep execution system on Amazon Kindle and paperback.</p>
+      </a>
+    </div>
+  </section>
+        </div>
+      </section>
+  </main>
+
+  <footer class="footer-cyber">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>RUICHIS LAB</h3>
+          <p>Independent studio publishing deep-focus books, large-print puzzle collections, ad-free web games, and offline Android apps designed to protect your attention.</p>
+          <p style="color:var(--primary-color);font-family:var(--font-mono);font-size:0.78rem;">Available on Amazon, Google Play & Microsoft Store</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>EXPLORE</h3>
+          <p><a href="/books/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 5.5v13"/><path d="M8 4v16"/><path d="M12 6.5l3.5 13"/><rect x="15.5" y="4.5" width="4.5" height="15" rx="0.8"/></svg> Books Catalog (5 Titles)</a></p>
+          <p><a href="/games/free-online-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg> Free Online Sudoku</a></p>
+          <p><a href="/games/free-word-search.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2"/><path d="M8 3.5v13"/><path d="M12 3.5v13"/><path d="M3.5 8h13"/><path d="M3.5 12h13"/><path d="M15.2 15.2L20.5 20.5"/></svg> Free Word Search</a></p>
+          <p><a href="/guides/how-to-play-sudoku.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4.5 19.5A2.5 2.5 0 0 1 7 17h12.5"/><path d="M7 2.5h12.5v19H7a2.5 2.5 0 0 1-2.5-2.5V5A2.5 2.5 0 0 1 7 2.5Z"/></svg> How to Play Sudoku Guide</a></p>
+          <p><a href="/guides/offline-brain-training-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M3.5 3.5l17 17"/><path d="M16.7 11.5A8 8 0 0 0 12 10c-.6 0-1.3.1-1.9.2"/><path d="M5 10.5a11.5 11.5 0 0 1 2.2-1.6"/><path d="M2 8.2a15.2 15.2 0 0 1 4.2-2.6"/><path d="M10.5 5a15.2 15.2 0 0 1 11.5 3.2"/><path d="M8.8 14.8a4.7 4.7 0 0 1 5.8-.5"/><path d="M12 18.5h.01"/></svg> Offline Brain Games Guide</a></p>
+          <p><a href="/games/ruichis-lab-mental-games.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6.5 11.5h11v6.2a2.3 2.3 0 0 1-2.3 2.3H8.8a2.3 2.3 0 0 1-2.3-2.3v-6.2Z"/><path d="M7.5 11.5a4.5 4.5 0 0 1 9 0"/><path d="M9.4 6.6L8 4.5"/><path d="M14.6 6.6L16 4.5"/><path d="M3.8 12.2v4.5"/><path d="M20.2 12.2v4.5"/></svg> Mental Games Android App</a></p>
+          <p><a href="/courses/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M2.5 9.5L12 4.8l9.5 4.7-9.5 4.7L2.5 9.5Z"/><path d="M6.5 11.7v4.6c0 1.4 2.5 2.7 5.5 2.7s5.5-1.3 5.5-2.7v-4.6"/><path d="M20.5 10.5v5.5"/></svg> Free AI Courses (30 Lessons)</a></p>
+          <p><a href="/software/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 2.8l7.5 3.1v5.8c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V5.9L12 2.8Z"/><rect x="9.5" y="11" width="5" height="4" rx="0.8"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg> Software & Privacy</a></p>
+        </div>
+
+        <div class="footer-section">
+          <h3>CONTACT & STORES</h3>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 6.5l8.4 6.2 8.4-6.2"/></svg> <a href="mailto:contacto@ruichislab.com" style="color:var(--primary-color);text-decoration:none;">contacto@ruichislab.com</a></p>
+          <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Bogota, D.C., Colombia</p>
+          <div class="social-links" style="margin-top:0.85rem;flex-wrap:wrap;gap:0.5rem;">
+            <a href="https://www.amazon.com/s?k=Ruichis+Lab" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M4 17.5c4.6 3.1 10.6 3.1 15.2 0"/><path d="M17.5 16l2.5 1.1-.8 2.6"/><path d="M9.5 11.2c0-1.9 1.4-3.2 3.2-3.2 1.6 0 2.8 1 2.8 2.8V15"/><path d="M15.5 12c-1.8-.1-4.8.2-4.8 2 0 1 .9 1.6 2 1.6 1.5 0 2.8-.9 2.8-2.3"/></svg> Amazon</a>
+            <a href="https://play.google.com/store/apps/details?id=com.ruichislab.juegosmentales" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M5 3.6v16.8a1 1 0 0 0 1.5.86l13.2-8.4a1 1 0 0 0 0-1.72L6.5 2.74A1 1 0 0 0 5 3.6Z"/><path d="M5.4 3.4l9.8 11.9"/><path d="M5.4 20.6l9.8-11.9"/></svg> Google Play</a>
+            <a href="https://github.com/ruichislab/" class="btn-editorial outline" style="padding:0.45rem 0.85rem;font-size:0.78rem;" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8"/><path d="M15 21v-3.3a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.3 5.4 2.6 5.4 2.6a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.2c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-legal-row" aria-label="Legal and compliance links">
+        <a href="/legal/privacy-policy.html">Privacy Policy</a>
+        <a href="/legal/cookies.html">Cookie Policy</a>
+        <a href="/legal/terms.html">Terms of Use</a>
+        <a href="/juegosmentales/privacy.html">Android App Privacy</a>
+        <a href="/feed.xml">RSS</a>
+        <button type="button" class="footer-legal-btn" data-open-cookie-settings><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-xs" aria-hidden="true"><path d="M6 4v10M6 18v2"/><circle cx="6" cy="16" r="2"/><path d="M12 4v4M12 12v8"/><circle cx="12" cy="10" r="2"/><path d="M18 4v12M18 20v0"/><circle cx="18" cy="18" r="2"/></svg> Cookie Settings</button>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruichis Lab. All rights reserved. Bogota, Colombia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="rl-icon rl-icon-sm" aria-hidden="true"><path d="M12 19.5V4.8"/><path d="M6.2 10.5L12 4.8l5.8 5.7"/></svg></button>
+
+  <script defer src="/src/js/icons.js"></script>
+  <script defer src="/src/js/enciclopedia-datos.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      var done=false;
+      function renderKatex(){
+        if(done) return;
+        var el=document.getElementById('ia-static-article');
+        if(el && typeof window.renderMathInElement==='function'){
+          done=true;
+          window.renderMathInElement(el,{
+            delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+            ignoredTags:['script','noscript','style','textarea','pre','code'],
+            throwOnError:false
+          });
+        }
+      }
+      document.addEventListener('DOMContentLoaded',renderKatex);
+      window.addEventListener('load',renderKatex);
+    })();
+  </script>
+  <script defer src="/src/js/consent-analytics.js"></script>
+  <script defer src="/src/js/retention.js"></script>
+  <script defer src="/src/js/site.js"></script>
+</body>
+</html>

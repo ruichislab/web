@@ -43,7 +43,7 @@ const pages = [
       bodyHtml: `<article class="legal-doc-shell ia-reader-article ia-markdown-body editorial-prose">
   <span class="section-kicker">LEGAL &amp; PRIVACY GOVERNANCE</span>
   <h1>Privacy Policy</h1>
-  <p>This Privacy Policy explains how <strong>Ruichis Lab</strong> collects, processes, protects, and limits information when you visit <a href="https://ruichislab.com/">ruichislab.com</a> and interact with our web publications, interactive puzzles, and technical encyclopedia. Ruichis Lab is engineered on a privacy-by-design architecture: no user accounts, no advertising networks, no behavioral tracking, and zero analytics cookies prior to explicit opt-in consent.</p>
+  <p>This Privacy Policy explains how <strong>Ruichis Lab</strong> collects, processes, protects, and limits information when you visit <a href="https://ruichislab.com/">ruichislab.com</a> and interact with our web publications, interactive puzzles, and Free AI Courses academy. Ruichis Lab is engineered on a privacy-by-design architecture: no user accounts, no advertising networks, no behavioral tracking, and zero analytics cookies prior to explicit opt-in consent.</p>
   ${metaStrip([
     { label: 'Effective Date', value: EFFECTIVE_DATE_EN },
     { label: 'Data Controller', value: 'Ruichis Lab (Bogotá D.C., Colombia)' },
@@ -55,7 +55,7 @@ const pages = [
   <p>The Data Controller responsible for personal data processed through this website is <strong>Ruichis Lab</strong>, an independent digital publishing and software studio domiciled in <strong>Bogotá D.C., Republic of Colombia</strong>. All privacy inquiries, data-subject rights requests, and legal notices may be directed to <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>.</p>
 
   <h2>2. Scope of This Policy &amp; Dedicated Product Policies</h2>
-  <p>This Privacy Policy applies to the public website <code>ruichislab.com</code> (including its English and Spanish editions), our Books Catalog pages, the ad-free web Mental Gym (Sudoku, Word Search, and Daily Ritual), the AI Encyclopedia, and direct correspondence sent to Ruichis Lab.</p>
+  <p>This Privacy Policy applies to the public website <code>ruichislab.com</code> (including its English and Spanish editions), our Books Catalog pages, the ad-free web Mental Gym (Sudoku, Word Search, and Daily Ritual), our Free AI Courses (<a href="/courses/">/courses/</a>), and direct correspondence sent to Ruichis Lab.</p>
   <p>Certain standalone Ruichis Lab software products operate under stricter offline architectures with dedicated privacy notices:</p>
   <ul>
     <li><strong>Ruichis Lab: Mental Games (Android Application):</strong> Operates 100% offline with zero network permissions and zero data collection. Review the dedicated <a href="/juegosmentales/privacy.html">Android App Privacy Policy</a>.</li>
@@ -65,7 +65,7 @@ const pages = [
 
   <h2>3. Categories of Information &amp; How They Are Processed</h2>
   <h3>3.1 Strictly Local Browser Storage (Essential Functionality)</h3>
-  <p>To deliver a responsive, distraction-free experience without requiring registration or server-side accounts, <code>ruichislab.com</code> stores functional preferences solely inside your browser's local storage (<code>localStorage</code>). This includes your Dark/Light theme choice, preferred language, Mental Gym puzzle autosaves and personal statistics, daily streak progress, AI Encyclopedia bookmarks and reading progress, and your privacy consent record. <strong>These local records remain exclusively on your device and are never transmitted to Ruichis Lab servers.</strong></p>
+  <p>To deliver a responsive, distraction-free experience without requiring registration or server-side accounts, <code>ruichislab.com</code> stores functional preferences solely inside your browser's local storage (<code>localStorage</code>). This includes your Dark/Light theme choice, preferred language, Mental Gym puzzle autosaves and personal statistics, daily streak progress, Free AI Courses bookmarks, reading depth mode, and lesson completion progress, and your privacy consent record. <strong>These local records remain exclusively on your device and are never transmitted to Ruichis Lab servers.</strong></p>
 
   <h3>3.2 Optional Aggregated Analytics (Google Analytics 4 &amp; Consent Mode v2)</h3>
   <p>By default, all analytics and advertising storage signals are set to <code>denied</code> through <strong>Google Consent Mode v2</strong>. The Google Analytics 4 script is <strong>never downloaded or executed</strong> unless you actively opt in through our Cookie Banner or Preferences Center. If you explicitly grant analytics consent (and a live measurement container is enabled), Google Analytics 4 collects aggregated, pseudonymized usage metrics (such as page views, referral source, general country/region, device class, and page performance) with IP anonymization enabled, <code>SameSite=Lax;Secure</code> cookie flags, and Google Signals / ad personalization disabled. Advertising signals (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) remain permanently <code>denied</code>.</p>
@@ -141,7 +141,7 @@ const pages = [
       bodyHtml: `<article class="legal-doc-shell ia-reader-article ia-markdown-body editorial-prose">
   <span class="section-kicker">GOBERNANZA LEGAL Y PRIVACIDAD</span>
   <h1>Política de Privacidad</h1>
-  <p>Esta Política de Privacidad describe cómo <strong>Ruichis Lab</strong> trata, protege y limita la información cuando visitas <a href="https://ruichislab.com/es/">ruichislab.com</a> y utilizas nuestras publicaciones, juegos mentales web y enciclopedia técnica. Ruichis Lab adopta una arquitectura de privacidad desde el diseño: sin cuentas de usuario, sin redes publicitarias, sin perfilamiento conductual y cero cookies de analítica antes de obtener tu consentimiento explícito.</p>
+  <p>Esta Política de Privacidad describe cómo <strong>Ruichis Lab</strong> trata, protege y limita la información cuando visitas <a href="https://ruichislab.com/es/">ruichislab.com</a> y utilizas nuestras publicaciones, juegos mentales web y cursos gratis de IA. Ruichis Lab adopta una arquitectura de privacidad desde el diseño: sin cuentas de usuario, sin redes publicitarias, sin perfilamiento conductual y cero cookies de analítica antes de obtener tu consentimiento explícito.</p>
   ${metaStrip([
     { label: 'Fecha de Vigencia', value: EFFECTIVE_DATE_ES },
     { label: 'Responsable del Tratamiento', value: 'Ruichis Lab (Bogotá D.C., Colombia)' },
@@ -153,7 +153,7 @@ const pages = [
   <p>El Responsable del Tratamiento de los datos personales tratados en este sitio web es <strong>Ruichis Lab</strong>, estudio independiente de publicación editorial y software domiciliado en <strong>Bogotá D.C., República de Colombia</strong>. Toda consulta, petición o reclamo relacionado con privacidad y protección de datos puede enviarse al correo electrónico <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>.</p>
 
   <h2>2. Alcance y Políticas Específicas de Productos</h2>
-  <p>Esta Política aplica al sitio web <code>ruichislab.com</code> (en sus versiones en inglés y español), al catálogo editorial de libros, al Gimnasio Mental web sin anuncios (Sudoku, Sopa de Letras y Ritual Diario), a la Enciclopedia IA y a las comunicaciones directas remitidas a Ruichis Lab.</p>
+  <p>Esta Política aplica al sitio web <code>ruichislab.com</code> (en sus versiones en inglés y español), al catálogo editorial de libros, al Gimnasio Mental web sin anuncios (Sudoku, Sopa de Letras y Ritual Diario), a nuestros Cursos Gratis de IA (<a href="/cursos/">/cursos/</a>) y a las comunicaciones directas remitidas a Ruichis Lab.</p>
   <p>Nuestros productos de software independientes cuentan con arquitecturas locales y políticas dedicadas:</p>
   <ul>
     <li><strong>Ruichis Lab: Juegos mentales (Aplicación Android):</strong> Opera 100% sin conexión a internet, no solicita permisos de red y realiza cero recolección de datos. Consulta su <a href="/juegosmentales/privacidad.html">Política de Privacidad de la App Android</a>.</li>
@@ -163,7 +163,7 @@ const pages = [
 
   <h2>3. Información Tratada y Arquitectura de Minimización</h2>
   <h3>3.1 Almacenamiento Local del Navegador (Funcionalidad Esencial)</h3>
-  <p>Para ofrecer una experiencia ágil sin cuentas ni servidores de sesión, <code>ruichislab.com</code> almacena preferencias funcionales estrictamente en el almacenamiento local de tu navegador (<code>localStorage</code>): modo visual Claro/Oscuro, idioma preferido, partidas guardadas y estadísticas del Gimnasio Mental, racha del Ritual Diario, marcadores y progreso de lectura de la Enciclopedia IA, y tu registro de consentimiento de cookies. <strong>Estos datos permanecen exclusivamente en tu dispositivo y nunca se transmiten a servidores de Ruichis Lab.</strong></p>
+  <p>Para ofrecer una experiencia ágil sin cuentas ni servidores de sesión, <code>ruichislab.com</code> almacena preferencias funcionales estrictamente en el almacenamiento local de tu navegador (<code>localStorage</code>): modo visual Claro/Oscuro, idioma preferido, partidas guardadas y estadísticas del Gimnasio Mental, racha del Ritual Diario, marcadores, modo de profundidad y progreso de lecciones en los Cursos Gratis de IA, y tu registro de consentimiento de cookies. <strong>Estos datos permanecen exclusivamente en tu dispositivo y nunca se transmiten a servidores de Ruichis Lab.</strong></p>
 
   <h3>3.2 Analítica Agregada Opcional (Google Analytics 4 y Consent Mode v2)</h3>
   <p>Por defecto, todas las señales de almacenamiento analítico y publicitario permanecen en estado <code>denied</code> mediante <strong>Google Consent Mode v2</strong>. El script de Google Analytics 4 <strong>nunca se descarga ni se ejecuta</strong> hasta que otorgues consentimiento explícito desde nuestro banner o panel de preferencias. Si aceptas la analítica opcional (y existe un identificador GA4 activo), Google Analytics 4 recopila métricas agregadas y seudonimizadas (páginas vistas, origen de visita, país/región aproximada, tipo de dispositivo y rendimiento) con anonimización de IP, banderas <code>SameSite=Lax;Secure</code> y desactivación de Google Signals y personalización de anuncios. Las señales publicitarias (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) se mantienen siempre en <code>denied</code>.</p>
@@ -318,14 +318,14 @@ const pages = [
           <td data-label="Key / Name"><code>ruichis_ia_bookmarks_v1</code></td>
           <td data-label="Category">Essential / Functional</td>
           <td data-label="Mechanism &amp; Provider"><code>localStorage</code> (Ruichis Lab, local only)</td>
-          <td data-label="Purpose">Saves your bookmarked AI Encyclopedia monographs locally for quick study access.</td>
+          <td data-label="Purpose">Saves your bookmarked Free AI Courses lessons locally for quick study access.</td>
           <td data-label="Duration">Persistent until cleared</td>
         </tr>
         <tr>
           <td data-label="Key / Name"><code>ruichis_ia_read_v1</code></td>
           <td data-label="Category">Essential / Functional</td>
           <td data-label="Mechanism &amp; Provider"><code>localStorage</code> (Ruichis Lab, local only)</td>
-          <td data-label="Purpose">Tracks which AI Encyclopedia monographs you have completed across English and Spanish editions (alongside <code>ruichis_ia_last_read_v1</code>).</td>
+          <td data-label="Purpose">Tracks which Free AI Courses lessons you have completed across English and Spanish editions (alongside <code>ruichis_ia_last_read_v1</code> and <code>ruichis_course_depth_pref</code>).</td>
           <td data-label="Duration">Persistent until cleared</td>
         </tr>
         <tr>
@@ -361,7 +361,7 @@ const pages = [
   </div>
 
   <h2>4. Managing or Revoking Your Preferences</h2>
-  <p>You can change or withdraw your consent at any time without impacting access to any book preview, puzzle, or monograph. Use the button below or click <strong>Cookie Settings</strong> in the footer of any page:</p>
+  <p>You can change or withdraw your consent at any time without impacting access to any book preview, puzzle, or course lesson. Use the button below or click <strong>Cookie Settings</strong> in the footer of any page:</p>
   <p class="legal-doc-actions">
     <button type="button" class="btn-editorial primary" data-open-cookie-settings>Open Cookie Settings</button>
   </p>
@@ -374,7 +374,7 @@ const pages = [
     <li><strong>Apple Safari:</strong> On macOS open <em>Safari &rarr; Settings &rarr; Privacy &rarr; Manage Website Data</em>; on iOS open <em>Settings &rarr; Safari &rarr; Advanced &rarr; Website Data</em>.</li>
     <li><strong>Microsoft Edge:</strong> Open <em>Settings &rarr; Cookies and site permissions &rarr; Manage and delete cookies and site data &rarr; See all cookies and site data</em>.</li>
   </ul>
-  <p>Note that clearing local browser storage will reset your local Sudoku/Word Search autosaves, daily streaks, theme override, and Encyclopedia bookmarks stored on that device.</p>
+  <p>Note that clearing local browser storage will reset your local Sudoku/Word Search autosaves, daily streaks, theme override, and Free AI Courses progress and bookmarks stored on that device.</p>
 
   <h2>6. Questions &amp; Related Legal Documents</h2>
   <p>For questions about cookies or data protection, email <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>. You may also review our <a href="/legal/privacy-policy.html">Privacy Policy</a> and <a href="/legal/terms.html">Terms of Use</a>.</p>
@@ -461,14 +461,14 @@ const pages = [
           <td data-label="Clave / Nombre"><code>ruichis_ia_bookmarks_v1</code></td>
           <td data-label="Categoría">Esencial / Funcional</td>
           <td data-label="Mecanismo y Proveedor"><code>localStorage</code> (Ruichis Lab, solo local)</td>
-          <td data-label="Finalidad">Almacena localmente tus monografías guardadas de la Enciclopedia IA para consulta rápida.</td>
+          <td data-label="Finalidad">Almacena localmente tus lecciones guardadas de los Cursos Gratis de IA para consulta rápida.</td>
           <td data-label="Duración">Persistente hasta borrado</td>
         </tr>
         <tr>
           <td data-label="Clave / Nombre"><code>ruichis_ia_read_v1</code></td>
           <td data-label="Categoría">Esencial / Funcional</td>
           <td data-label="Mecanismo y Proveedor"><code>localStorage</code> (Ruichis Lab, solo local)</td>
-          <td data-label="Finalidad">Registra tu progreso de lectura en la Enciclopedia IA sincronizado entre inglés y español (junto con <code>ruichis_ia_last_read_v1</code>).</td>
+          <td data-label="Finalidad">Registra tu progreso de lecciones en los Cursos Gratis de IA sincronizado entre inglés y español (junto con <code>ruichis_ia_last_read_v1</code> y <code>ruichis_course_depth_pref</code>).</td>
           <td data-label="Duración">Persistente hasta borrado</td>
         </tr>
         <tr>
@@ -504,7 +504,7 @@ const pages = [
   </div>
 
   <h2>4. Cómo Cambiar o Revocar tus Preferencias</h2>
-  <p>Puedes modificar o revocar tu decisión en cualquier momento sin perder acceso a ningún libro, juego ni monografía. Usa el botón siguiente o el enlace <strong>Configurar Cookies</strong> en el pie de página de todo el sitio:</p>
+  <p>Puedes modificar o revocar tu decisión en cualquier momento sin perder acceso a ningún libro, juego ni lección de curso. Usa el botón siguiente o el enlace <strong>Configurar Cookies</strong> en el pie de página de todo el sitio:</p>
   <p class="legal-doc-actions">
     <button type="button" class="btn-editorial primary" data-open-cookie-settings>Abrir Configuración de Cookies</button>
   </p>
@@ -517,7 +517,7 @@ const pages = [
     <li><strong>Apple Safari:</strong> En macOS ve a <em>Safari &rarr; Ajustes &rarr; Privacidad &rarr; Gestionar datos de sitios web</em>; en iOS ve a <em>Ajustes &rarr; Safari &rarr; Avanzado &rarr; Datos de sitios web</em>.</li>
     <li><strong>Microsoft Edge:</strong> Abre <em>Configuración &rarr; Cookies y permisos del sitio &rarr; Administrar y eliminar cookies y datos del sitio &rarr; Ver todas las cookies y datos del sitio</em>.</li>
   </ul>
-  <p>Ten en cuenta que borrar el almacenamiento local eliminará las partidas guardadas de Sudoku/Sopa de Letras, tus rachas locales, tu preferencia manual de tema y tus marcadores de la Enciclopedia IA en ese dispositivo.</p>
+  <p>Ten en cuenta que borrar el almacenamiento local eliminará las partidas guardadas de Sudoku/Sopa de Letras, tus rachas locales, tu preferencia manual de tema y tu progreso y marcadores de los Cursos Gratis de IA en ese dispositivo.</p>
 
   <h2>6. Consultas y Documentación Legal Relacionada</h2>
   <p>Si tienes dudas sobre cookies o privacidad, escribe a <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>. También puedes consultar nuestra <a href="/legal/politica-de-privacidad.html">Política de Privacidad</a> y los <a href="/legal/terminos-y-condiciones.html">Términos de Uso</a>.</p>
@@ -536,7 +536,7 @@ const pages = [
     en: {
       title: 'Terms of Use & Legal Notice | Ruichis Lab',
       description:
-        'Terms of Use, Intellectual Property, AI Encyclopedia educational disclaimer, and third-party store disclosures for Ruichis Lab (Bogotá, Colombia).',
+        'Terms of Use, Intellectual Property, Free AI Courses educational disclaimer, and third-party store disclosures for Ruichis Lab (Bogotá, Colombia).',
       breadcrumbLabel: 'Terms of Use',
       kicker: 'TERMS OF USE & LEGAL NOTICE',
       h1: 'Terms of Use & Legal Notice',
@@ -545,7 +545,7 @@ const pages = [
       bodyHtml: `<article class="legal-doc-shell ia-reader-article ia-markdown-body editorial-prose">
   <span class="section-kicker">TERMS OF USE &amp; LEGAL NOTICE</span>
   <h1>Terms of Use &amp; Legal Notice</h1>
-  <p>By accessing or using <a href="https://ruichislab.com/">ruichislab.com</a> (the "Site"), including its Books Catalog, Mental Gym web games, software pages, and AI Encyclopedia, you agree to these Terms of Use and Legal Notice. If you do not agree with these terms, please discontinue use of the Site.</p>
+  <p>By accessing or using <a href="https://ruichislab.com/">ruichislab.com</a> (the "Site"), including its Books Catalog, Mental Gym web games, software pages, and Free AI Courses (<a href="/courses/">/courses/</a>), you agree to these Terms of Use and Legal Notice. If you do not agree with these terms, please discontinue use of the Site.</p>
   ${metaStrip([
     { label: 'Effective Date', value: EFFECTIVE_DATE_EN },
     { label: 'Publisher', value: 'Ruichis Lab — Independent Studio' },
@@ -560,15 +560,15 @@ const pages = [
   <p>You may browse, read, study, and play the interactive tools on this Site for lawful personal, educational, and non-commercial research purposes. You agree not to:</p>
   <ul>
     <li>Disrupt, overload, or attempt unauthorized access to the Site's hosting infrastructure or source delivery;</li>
-    <li>Use automated mass-scraping tools to mirror or commercially resell full books, monographs, puzzle generators, or artwork without prior written permission;</li>
+    <li>Use automated mass-scraping tools to mirror or commercially resell full books, course lessons, puzzle generators, or artwork without prior written permission;</li>
     <li>Misrepresent affiliation with Ruichis Lab or strip copyright, attribution, or authorship notices from cited materials;</li>
     <li>Use the Site for any unlawful, fraudulent, or malicious purpose.</li>
   </ul>
 
   <h2>3. Intellectual Property &amp; Academic Citation Terms</h2>
-  <p>Unless explicitly stated otherwise (for example, in specific open-source repositories published under their own license on GitHub), all original content on this Site — including books (<em>The Big Book of Sudoku</em>, <em>Asymmetric Productivity</em>, <em>Productividad Asimétrica</em>, <em>Herramientas Asimétricas</em>, and <em>100 Sopas de Letras</em> collections), cover designs, typography layouts, bespoke SVG iconography, Mental Gym game engines, software documentation, and the 30 bilingual monographs of the <strong>AI Encyclopedia</strong> — is the exclusive intellectual property of <strong>Ruichis Lab</strong>, protected under Colombian copyright law (Ley 23 de 1982 and Andean Decision 351) and international treaties including the Berne Convention.</p>
+  <p>Unless explicitly stated otherwise (for example, in specific open-source repositories published under their own license on GitHub), all original content on this Site — including books (<em>The Big Book of Sudoku</em>, <em>Asymmetric Productivity</em>, <em>Productividad Asimétrica</em>, <em>Herramientas Asimétricas</em>, and <em>100 Sopas de Letras</em> collections), cover designs, typography layouts, bespoke SVG iconography, Mental Gym game engines, software documentation, and the 30 bilingual lessons of <strong>Free AI Courses: From Zero to Research</strong> — is the exclusive intellectual property of <strong>Ruichis Lab</strong>, protected under Colombian copyright law (Ley 23 de 1982 and Andean Decision 351) and international treaties including the Berne Convention.</p>
   <h3>3.1 Educational &amp; Academic Citation Permission</h3>
-  <p>Students, educators, researchers, and engineers are warmly permitted to quote reasonable excerpts, reference equations, and cite AI Encyclopedia monographs in lectures, papers, syllabi, and technical notes, <strong>provided clear attribution is included</strong> (author: Ruichis Lab, monograph title, publication year, and canonical URL — facilitated by the built-in BibTeX and APA citation tool on each monograph). Reproducing complete monographs, translating them for commercial distribution, or bundling them into paid courses or datasets requires prior written consent from <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>.</p>
+  <p>Students, educators, researchers, and engineers are warmly permitted to quote reasonable excerpts, reference equations, and cite Free AI Courses lessons in lectures, papers, syllabi, and technical notes, <strong>provided clear attribution is included</strong> (author: Ruichis Lab, lesson title, publication year, and canonical URL — facilitated by the built-in BibTeX and APA citation tool on each lesson). Reproducing complete lessons, translating them for commercial distribution, or bundling them into paid courses or datasets requires prior written consent from <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>.</p>
 
   <h2>4. External Third-Party Stores &amp; Platforms Disclosure</h2>
   <p>Ruichis Lab distributes print/eBook editions, mobile applications, desktop utilities, and open-source tools through independent third-party marketplaces and platforms, including <strong>Amazon Kindle Direct Publishing (Amazon KDP)</strong>, <strong>Google Play</strong>, <strong>Microsoft Store</strong>, <strong>itch.io</strong>, and <strong>GitHub</strong>.</p>
@@ -579,10 +579,10 @@ const pages = [
   </ul>
 
   <h2>5. Educational &amp; Technical Disclaimer</h2>
-  <p>All content in the <strong>AI Encyclopedia</strong>, strategy guides, software notes, mathematical derivations, and reference code snippets is published strictly for <strong>educational, scholarly, and informational purposes</strong>:</p>
+  <p>All content in <strong>Free AI Courses</strong>, strategy guides, software notes, mathematical derivations, and reference code snippets is published strictly for <strong>educational, scholarly, and informational purposes</strong>:</p>
   <ul>
     <li><strong>No Professional Advice:</strong> Nothing on this Site constitutes medical, clinical, diagnostic, legal, regulatory, tax, investment, or financial advice. Always consult qualified licensed professionals before making decisions in regulated domains.</li>
-    <li><strong>Reference Code "As Is":</strong> Algorithmic implementations and PyTorch/NumPy examples are written for conceptual clarity and graduate-level pedagogy; you are solely responsible for auditing, testing, and securing any code adapted for production or safety-critical systems.</li>
+    <li><strong>Reference Code "As Is":</strong> Algorithmic implementations and PyTorch/NumPy examples are written for conceptual clarity and progressive pedagogy; you are solely responsible for auditing, testing, and securing any code adapted for production or safety-critical systems.</li>
   </ul>
 
   <h2>6. Availability &amp; Limitation of Liability</h2>
@@ -605,7 +605,7 @@ const pages = [
     es: {
       title: 'Términos de Uso y Aviso Legal | Ruichis Lab',
       description:
-        'Términos de Uso, propiedad intelectual, descargo educativo de la Enciclopedia IA y avisos de tiendas externas de Ruichis Lab (Bogotá, Colombia).',
+        'Términos de Uso, propiedad intelectual, descargo educativo de Cursos Gratis de IA y avisos de tiendas externas de Ruichis Lab (Bogotá, Colombia).',
       breadcrumbLabel: 'Términos de Uso',
       kicker: 'TÉRMINOS DE USO Y AVISO LEGAL',
       h1: 'Términos de Uso y Aviso Legal',
@@ -614,7 +614,7 @@ const pages = [
       bodyHtml: `<article class="legal-doc-shell ia-reader-article ia-markdown-body editorial-prose">
   <span class="section-kicker">TÉRMINOS DE USO Y AVISO LEGAL</span>
   <h1>Términos de Uso y Aviso Legal</h1>
-  <p>Al acceder o utilizar <a href="https://ruichislab.com/es/">ruichislab.com</a> (el «Sitio»), incluyendo su catálogo de libros, el Gimnasio Mental web, las páginas de software y la Enciclopedia IA, aceptas estos Términos de Uso y Aviso Legal. Si no estás de acuerdo con alguna disposición, te solicitamos abstenerte de utilizar el Sitio.</p>
+  <p>Al acceder o utilizar <a href="https://ruichislab.com/es/">ruichislab.com</a> (el «Sitio»), incluyendo su catálogo de libros, el Gimnasio Mental web, las páginas de software y los Cursos Gratis de IA (<a href="/cursos/">/cursos/</a>), aceptas estos Términos de Uso y Aviso Legal. Si no estás de acuerdo con alguna disposición, te solicitamos abstenerte de utilizar el Sitio.</p>
   ${metaStrip([
     { label: 'Fecha de Vigencia', value: EFFECTIVE_DATE_ES },
     { label: 'Editor', value: 'Ruichis Lab — Estudio Independiente' },
@@ -629,15 +629,15 @@ const pages = [
   <p>Puedes consultar, leer, estudiar y disfrutar las herramientas interactivas del Sitio para fines personales, educativos y de investigación lícitos. Te comprometes a no:</p>
   <ul>
     <li>Interferir, sobrecargar o intentar accesos no autorizados sobre la infraestructura de alojamiento o entrega del Sitio;</li>
-    <li>Emplear sistemas automatizados de extracción masiva (<em>scraping</em>) para replicar o comercializar libros, monografías completas, motores de juego o material gráfico sin autorización previa y por escrito;</li>
+    <li>Emplear sistemas automatizados de extracción masiva (<em>scraping</em>) para replicar o comercializar libros, lecciones completas, motores de juego o material gráfico sin autorización previa y por escrito;</li>
     <li>Suplantar representación de Ruichis Lab o eliminar avisos de autoría, derechos de autor o atribución;</li>
     <li>Utilizar el Sitio para fines ilícitos, fraudulentos o perjudiciales para terceros.</li>
   </ul>
 
   <h2>3. Propiedad Intelectual y Citación Académica</h2>
-  <p>Salvo indicación expresa en contrario (como repositorios de código abierto publicados bajo su propia licencia en GitHub), todos los contenidos originales del Sitio —incluyendo libros (<em>The Big Book of Sudoku</em>, <em>Asymmetric Productivity</em>, <em>Productividad Asimétrica</em>, <em>Herramientas Asimétricas</em> y la colección <em>100 Sopas de Letras</em>), portadas, diseño editorial, iconografía SVG, motores del Gimnasio Mental, documentación de software y las 30 monografías bilingües de la <strong>Enciclopedia IA</strong>— son propiedad intelectual de <strong>Ruichis Lab</strong>, protegidos por la Ley 23 de 1982 de Colombia, la Decisión Andina 351 y convenios internacionales como el Convenio de Berna.</p>
+  <p>Salvo indicación expresa en contrario (como repositorios de código abierto publicados bajo su propia licencia en GitHub), todos los contenidos originales del Sitio —incluyendo libros (<em>The Big Book of Sudoku</em>, <em>Asymmetric Productivity</em>, <em>Productividad Asimétrica</em>, <em>Herramientas Asimétricas</em> y la colección <em>100 Sopas de Letras</em>), portadas, diseño editorial, iconografía SVG, motores del Gimnasio Mental, documentación de software y las 30 lecciones bilingües de <strong>Cursos Gratis de IA: De Cero a Investigación</strong>— son propiedad intelectual de <strong>Ruichis Lab</strong>, protegidos por la Ley 23 de 1982 de Colombia, la Decisión Andina 351 y convenios internacionales como el Convenio de Berna.</p>
   <h3>3.1 Permiso de Citación Educativa y Académica</h3>
-  <p>Estudiantes, docentes, investigadores e ingenieros pueden citar extractos breves, fórmulas y referencias de la Enciclopedia IA en clases, artículos, programas académicos y notas técnicas <strong>siempre que se incluya atribución clara</strong> (autor: Ruichis Lab, título de la monografía, año y URL canónica, disponible en un clic mediante nuestra herramienta de citación BibTeX y APA). La reproducción íntegra de monografías, su redistribución comercial o incorporación en cursos de pago requiere autorización escrita previa de <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>.</p>
+  <p>Estudiantes, docentes, investigadores e ingenieros pueden citar extractos breves, fórmulas y referencias de los Cursos Gratis de IA en clases, artículos, programas académicos y notas técnicas <strong>siempre que se incluya atribución clara</strong> (autor: Ruichis Lab, título de la lección, año y URL canónica, disponible en un clic mediante nuestra herramienta de citación BibTeX y APA). La reproducción íntegra de lecciones, su redistribución comercial o incorporación en cursos de pago requiere autorización escrita previa de <a href="mailto:contacto@ruichislab.com">contacto@ruichislab.com</a>.</p>
 
   <h2>4. Aviso sobre Tiendas y Plataformas de Terceros</h2>
   <p>Ruichis Lab distribuye sus libros impresos y digitales, aplicaciones móviles, utilidades de escritorio y proyectos abiertos mediante plataformas independientes de terceros: <strong>Amazon Kindle Direct Publishing (Amazon KDP)</strong>, <strong>Google Play</strong>, <strong>Microsoft Store</strong>, <strong>itch.io</strong> y <strong>GitHub</strong>.</p>
@@ -648,7 +648,7 @@ const pages = [
   </ul>
 
   <h2>5. Descargo Educativo y Técnico</h2>
-  <p>El contenido de la <strong>Enciclopedia IA</strong>, guías de estrategia, notas de software, derivaciones matemáticas y fragmentos de código se publica exclusivamente con fines <strong>educativos, académicos e informativos</strong>:</p>
+  <p>El contenido de <strong>Cursos Gratis de IA</strong>, guías de estrategia, notas de software, derivaciones matemáticas y fragmentos de código se publica exclusivamente con fines <strong>educativos, académicos e informativos</strong>:</p>
   <ul>
     <li><strong>No Constituye Asesoría Profesional:</strong> Ningún texto del Sitio constituye asesoría médica, clínica, jurídica, regulatoria, tributaria ni financiera. Consulta siempre a profesionales habilitados antes de tomar decisiones en ámbitos regulados.</li>
     <li><strong>Código de Referencia «Tal Cual»:</strong> Los ejemplos en PyTorch o NumPy buscan claridad pedagógica; cualquier adaptación a entornos productivos o críticos de seguridad requiere auditoría, validación y pruebas independientes bajo tu exclusiva responsabilidad.</li>

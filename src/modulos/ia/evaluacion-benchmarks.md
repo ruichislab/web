@@ -1,8 +1,42 @@
 # Evaluación de Modelos, Psicometría Estadística y Teoría de Benchmarks
 
-Medir las capacidades reales de los modelos fundacionales es uno de los principales cuellos de botella científicos de la inteligencia artificial moderna. A diferencia de los clasificadores supervisados clásicos evaluados sobre particiones limpias i.i.d., los modelos generativos de frontera producen salidas abiertas, absorben vastas porciones de internet durante el preentrenamiento (invalidando exámenes estáticos mediante **contaminación de datos**) y exhiben brechas sistemáticas entre la fluidez superficial y la fiabilidad factual. Evaluar con rigor exige teoría estadística de la medición: estimadores insesgados de mínima varianza para síntesis estocástica de código ($\text{pass@}k$), modelos psicométricos de rasgo latente (**Bradley-Terry** por máxima verosimilitud y arenas controladas por estilo), reglas de puntuación propias para calibración probabilística (**ECE** y **puntuación de Brier**) y pruebas pareadas con auditorías de contaminación.
+Cuando un modelo nuevo anuncia un "95 por ciento" en una tabla de clasificación famosa, ¿significa realmente que es más inteligente —o simplemente que ya había visto las respuestas en internet antes del examen? Saber medir si una inteligencia artificial de verdad razona, si se equivoca con exceso de confianza o si solo escribe respuestas largas y vistosas es uno de los retos centrales de la IA moderna. Una vez construida esta intuición desde cero, esta lección profundiza en la teoría estadística de la medición de modelos fundacionales: estimadores insesgados de mínima varianza para código ($\text{pass@}k$), modelos psicométricos de rasgo latente (**Bradley-Terry** por máxima verosimilitud y arenas controladas por estilo), reglas de puntuación propias para calibración probabilística (**ECE** y **puntuación de Brier**) y auditorías estadísticas de contaminación.
 
 > **Idea clave:** La puntuación en un benchmark no es una propiedad intrínseca del modelo, sino un estimador estadístico ruidoso cuya validez de constructo depende simultáneamente de ítems libres de contaminación, un agregador insesgado, intervalos de incertidumbre calibrados e inmunidad frente a factores de confusión superficiales como la verbosidad o el formato del prompt.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Antes de entrar en modelos psicométricos, puntuaciones propias y pruebas estadísticas, entendamos por qué evaluar a una inteligencia artificial es sorprendentemente parecido a examinar a un futuro médico o piloto.
+
+Imagina que debes calificar a dos estudiantes de medicina. Uno de ellos encontró en internet el examen exacto del año pasado y memorizó todas las respuestas palabra por palabra; el otro realmente comprende la medicina y además sabe reconocer cuándo debe pedir un análisis adicional antes de diagnosticar. Si les entregas el mismo examen reciclado de opción múltiple, el memorizador saca casi nota perfecta y luce brillante sobre el papel. Sin embargo, al enfrentarse a un paciente real en el hospital, comete errores graves hablando con total seguridad.
+
+Evaluar modelos de IA modernos cae exactamente en las mismas trampas. Como los modelos leen buena parte de internet durante su entrenamiento, pueden absorber sin querer exámenes públicos antiguos (**contaminación de datos**). Además, cuando jueces humanos o automáticos comparan respuestas abiertas, suelen dejarse impresionar por respuestas largas, amables y llenas de viñetas aunque contengan errores sutiles (**sesgo de estilo**). Y por último, muchos modelos expresan con enorme seguridad afirmaciones completamente inventadas (**mala calibración**).
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Crear pruebas nuevas y realistas que no estén memorizadas.** En lugar de depender únicamente de cuestionarios públicos antiguos, las evaluaciones serias emplean preguntas privadas ocultas, retos renovados periódicamente o verificadores objetivos —como ejecutar suites reales de pruebas de software— donde memorizar respuestas no funciona.
+2. **Comparar modelos a ciegas y controlar los trucos de estilo.** Cuando no existe una única respuesta exacta, los evaluadores leen dos respuestas sin saber qué modelo escribió cada una y eligen la mejor. Luego aplican controles estadísticos para separar la calidad real de trucos superficiales como alargar innecesariamente la respuesta o usar formato llamativo.
+3. **Medir tanto el margen de error como la honestidad de la confianza.** Un solo porcentaje sin barra de error no revela si dos puntos de ventaja son una mejora genuina o simple azar. Una buena evaluación incluye intervalos de confianza y revisa la calibración: si un modelo afirma estar seguro en un ochenta por ciento, debería acertar aproximadamente ocho de cada diez veces.
+
+### Ejemplo de la Vida Real
+
+Imagina una empresa de comercio electrónico que desea elegir entre dos modelos de IA para redactar respuestas de soporte sobre facturación y reembolsos. En un tablero público muy conocido, el Modelo A supera al Modelo B por tres puntos.
+
+Antes de firmar un contrato anual, el equipo reúne doscientos casos reales de clientes que nunca se han publicado en internet y organiza una prueba ciega lado a lado. Pronto descubren la trampa: el Modelo A escribe párrafos extensos y corteses que impresionan a primera vista, pero inventa políticas de devolución cuando no está seguro. El Modelo B es un poco más conciso, respeta las reglas de la empresa con mayor precisión y señala claramente los casos ambiguos para que intervenga una persona. Evaluar con datos privados y medir la calibración evitó un error muy costoso.
+
+### Lo Que Acabas de Aprender
+
+- **Un puntaje alto en un examen público puede ocultar memorización:** Si las preguntas ya aparecían en internet durante el entrenamiento, el puntaje mide memoria y no razonamiento genuino.
+- **El estilo vistoso puede engañar a los jueces:** Sin comparaciones ciegas ni controles de longitud y formato, las tablas de clasificación premian respuestas largas y adornadas sobre respuestas breves y exactas.
+- **Confiar en un modelo exige barras de error y calibración:** Un buen evaluador pregunta no solo cuánto acierta el modelo, sino cuán estable es esa ventaja y si el modelo sabe distinguir cuándo está adivinando.
+
+:::quickcheck ¿Por qué un modelo con 95 por ciento en un examen público puede fallar en las tareas diarias de tu empresa?
+Supón que un modelo de IA alcanza 95 por ciento en un cuestionario famoso publicado hace cuatro años en internet, pero al probarlo en documentos internos nuevos de tu equipo comete errores frecuentes. ¿Cuál es la explicación más probable?
+:::answer
+El modelo probablemente vio esas preguntas públicas —o versiones muy parecidas— dentro de sus datos de entrenamiento, logrando una nota alta por memorización (contaminación de datos) en lugar de verdadera comprensión. Además, los exámenes estáticos de opción múltiple rara vez capturan el contexto ambiguo y las reglas específicas del trabajo real.
+:::
 
 ---
 
@@ -10,7 +44,7 @@ Medir las capacidades reales de los modelos fundacionales es uno de los principa
 
 La metodología de evaluación en IA atravesó cuatro cambios de paradigma impulsados por la rápida saturación de benchmarks:
 1. **Métricas de Solapamiento Superficial y Conjuntos Discriminativos (2002–2020):** Las métricas iniciales medían coincidencia de $n$-gramas frente a referencias (BLEU, ROUGE), mientras GLUE y SuperGLUE agregaban tareas de clasificación. Ambos colapsaron en cuanto los Transformers preentrenados superaron las marcas humanas explotando artefactos estadísticos de los conjuntos de datos.
-2. **Conocimiento Amplio y Evaluación Holística Multimétrica (2021–2023):** **MMLU** (Hendrycks et al., 2021) abarcó 57 disciplinas académicas en formato de opción múltiple, mientras **HELM** en Stanford (Liang et al., 2023) estableció que la precisión aislada resulta insuficiente y exigió reportar simultáneamente calibración, robustez, equidad, eficiencia y toxicidad.
+2. **Conocimiento Amplio y Evaluación Holística Multimétrica (2021–2023):** **MMLU** (Hendrycks et al., 2021) abarcó 57 disciplinas académicas en formato de opción múltiple, mientras **HELM** (Liang et al., 2023) estableció que la precisión aislada resulta insuficiente y exigió reportar simultáneamente calibración, robustez, equidad, eficiencia y toxicidad.
 3. **Verificación Basada en Ejecución (2021–2024):** Para erradicar la calificación subjetiva en programación, **HumanEval** (Chen et al., 2021) evaluó funciones sintetizadas frente a pruebas unitarias ocultas mediante el estimador insesgado $\text{pass@}k$, escalado luego a resolución de incidentes reales en repositorios GitHub con **SWE-bench** (Jimenez et al., 2024).
 4. **Arenas Ciegas de Preferencia Humana y Benchmarks Dinámicos (2023–presente):** Al comprobar que la opción múltiple estática no refleja la utilidad conversacional real, **Chatbot Arena** (Chiang et al., 2024) recopiló millones de duelos humanos ciegos agregados con el modelo de Bradley-Terry, mientras **GPQA** (Rein et al., 2024) y **LiveBench** combatieron la contaminación mediante preguntas de posgrado a prueba de búsqueda web e ítems renovados continuamente.
 
@@ -234,7 +268,7 @@ def calibration_metrics(
 | Código con Ejecución | HumanEval, LiveCodeBench, SWE-bench | Pruebas unitarias en sandbox ($\text{pass@}k$) | Bajo (continuo / privado) | Alto (repositorios reales) | Pruebas inestables, sobreajuste a suite |
 | Arena Humana Ciega | Chatbot Arena (LMSYS) | MLE Bradley-Terry masivo | Muy Bajo (prompts vivos) | Alto en chat general | Sesgo de estilo/longitud, jueces no expertos |
 | Juez LLM Automatizado | MT-Bench, AlpacaEval 2.0 (LC) | Juez frontera + control longitud | Moderado | Moderado | Fallos del juez en lógica/matemática dura |
-| Suites Holísticas Multimétricas | Stanford HELM | Precisión + ECE + Equidad + Costo | Moderado | Perfil integral | Alto costo de cómputo por modelo |
+| Suites Holísticas Multimétricas | HELM (Liang et al., 2023) | Precisión + ECE + Equidad + Costo | Moderado | Perfil integral | Alto costo de cómputo por modelo |
 
 > **Modo de fallo:** **Contaminación Silenciosa e Ilusión de Generalización.** Los corpus de preentrenamiento de más de 15 billones de tokens absorben inevitablemente repositorios públicos de benchmarks y soluciones parafraseadas. Un modelo puede superar el $85\%$ en un benchmark contaminado y desplomarse entre 15 y 65 puntos porcentuales ante reformulaciones isomórficas triviales donde solo cambian los valores numéricos o se agrega una cláusula irrelevante (GSM-Symbolic, Mirzadeh et al., 2024).
 
@@ -329,15 +363,27 @@ Calcule Precisión, ECE y Puntuación de Brier para ambos modelos e interprete e
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... & Zaremba, W. (2021). Evaluating Large Language Models Trained on Code. *OpenAI Technical Report*. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374)
-2. Bradley, R. A., & Terry, M. E. (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. *Biometrika*, 39(3/4), 324–345.
-3. Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M., Gonzalez, J. E., & Stoica, I. (2024). Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference. *International Conference on Machine Learning (ICML)*.
-4. Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023). Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems (NeurIPS)*, 36.
-5. Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., ... & Koreeda, Y. (2023). Holistic Evaluation of Language Models. *Transactions on Machine Learning Research (TMLR)*.
-6. Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024). SWE-bench: Can Language Models Resolve Real-World GitHub Issues? *International Conference on Learning Representations (ICLR)*.
-7. Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., & Steinhardt, J. (2021). Measuring Massive Multitask Language Understanding. *International Conference on Learning Representations (ICLR)*.
-8. Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. *International Conference on Machine Learning (ICML)*, 1321–1330.
-9. Oren, Y., Meister, N., Chatterji, N., Ladhak, F., & Hashimoto, T. B. (2024). Proving Test Set Contamination in Black-Box Language Models. *International Conference on Learning Representations (ICLR)*.
-10. Miller, E. (2024). Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations. *Anthropic Technical Note*.
+### Obras Fundacionales y Artículos Seminales
+
+1. **Brier, G. W. (1950).** *Verification of Forecasts Expressed in Terms of Probability.* Monthly Weather Review, 78(1), 1–3. Introduce la puntuación de Brier como regla de puntuación estrictamente propia para pronósticos probabilísticos, estableciendo la base matemática para verificar si las confianzas reportadas coinciden con las frecuencias reales.
+2. **Bradley, R. A., & Terry, M. E. (1952).** *Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons.* Biometrika, 39(3/4), 324–345. Formula el modelo probabilístico de habilidad latente por comparaciones pareadas que sustenta las arenas modernas de preferencia humana y la estimación por máxima verosimilitud de puntuaciones Elo.
+3. **Guo, C., Pleiss, G., Sun, Y., & Weinberger, K. Q. (2017).** *On Calibration of Modern Neural Networks.* Proceedings of the 34th International Conference on Machine Learning (ICML), PMLR 70, pp. 1321–1330. [arXiv:1706.04599](https://arxiv.org/abs/1706.04599). Demuestra el sobreajuste sistemático de confianza en redes profundas modernas, populariza el Error Esperado de Calibración (ECE) e introduce el escalado por temperatura posterior al entrenamiento.
+4. **Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., & Steinhardt, J. (2021).** *Measuring Massive Multitask Language Understanding.* International Conference on Learning Representations (ICLR). [arXiv:2009.03300](https://arxiv.org/abs/2009.03300). Presenta MMLU a lo largo de 57 disciplinas académicas y profesionales, convirtiéndose en el estándar histórico de conocimiento amplio y motivando evaluaciones sucesoras más resistentes a la saturación.
+
+### Sistemas Modernos, Escalamiento e Investigación en Seguridad
+
+5. **Chen, M., Tworek, J., Jun, H., Yuan, Q., Pinto, H. P. d. O., Kaplan, J., ... & Zaremba, W. (2021).** *Evaluating Large Language Models Trained on Code.* OpenAI Technical Report. [arXiv:2107.03374](https://arxiv.org/abs/2107.03374). Deriva el estimador hipergeométrico insesgado pass@k y consagra la evaluación basada en ejecución determinista para modelos generativos estocásticos.
+6. **Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga, M., ... & Koreeda, Y. (2023).** *Holistic Evaluation of Language Models.* Transactions on Machine Learning Research (TMLR). [arXiv:2211.09110](https://arxiv.org/abs/2211.09110). Formaliza la evaluación holística multimétrica mediante HELM, demostrando que reportar exactitud de manera aislada oculta compromisos críticos en calibración, robustez, equidad, eficiencia y toxicidad.
+7. **Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E. P., Zhang, H., Gonzalez, J. E., & Stoica, I. (2023).** *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* Advances in Neural Information Processing Systems (NeurIPS), 36. [arXiv:2306.05685](https://arxiv.org/abs/2306.05685). Cuantifica el acuerdo entre jueces LLM y evaluadores humanos y documenta sesgos sistemáticos de posición, verbosidad y autofavoritismo que deben mitigarse en evaluación automatizada.
+8. **Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N., Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M., Gonzalez, J. E., & Stoica, I. (2024).** *Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference.* Proceedings of the 41st International Conference on Machine Learning (ICML). [arXiv:2403.04132](https://arxiv.org/abs/2403.04132). Escala los duelos humanos ciegos a millones de comparaciones mediante estimación Bradley-Terry, intervalos de confianza *bootstrap* y covariables de control de estilo.
+9. **Oren, Y., Meister, N., Chatterji, N., Ladhak, F., & Hashimoto, T. B. (2024).** *Proving Test Set Contamination in Black-Box Language Models.* International Conference on Learning Representations (ICLR). Desarrolla pruebas estadísticas de permutación sobre benchmarks intercambiables con control formal de falsos positivos para auditar contaminación en modelos de caja negra.
+10. **Kadavath, S., Conerly, T., Askell, A., Henighan, T., Drain, D., Perez, E., ... & Kaplan, J. (2022).** *Language Models (Mostly) Know What They Know.* Anthropic Technical Report. Examina la calibración verbalizada y por probabilidades logarítmicas en LLMs de frontera, mostrando cómo el preentrenamiento calibra bien mientras el posentrenamiento RLHF suele deformar la confianza.
+
+### Libros de Texto, Benchmarks y Referencias de Ingeniería
+
+11. **Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K., Press, O., & Narasimhan, K. (2024).** *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* International Conference on Learning Representations (ICLR). [arXiv:2310.06770](https://arxiv.org/abs/2310.06770). Ejemplifica la evaluación realista verificada por ejecución sobre incidencias reales de ingeniería de software donde el emparejamiento de texto falla por completo.
+12. **Rein, D., Hou, B. L., Stickland, A. C., Petty, J., Pang, R. Y., Dirani, J., Michael, J., & Bowman, S. R. (2024).** *GPQA: A Graduate-Level Google-Proof Q&A Benchmark.* Conference on Language Modeling (COLM). Construye preguntas científicas de nivel doctoral resistentes a búsquedas rápidas en la web, combatiendo la saturación de benchmarks y sirviendo de banco de pruebas para supervisión escalable.
+13. **Miller, E. (2024).** *Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations.* Anthropic Technical Note. Guía práctica de ingeniería estadística sobre errores estándar agrupados, pruebas pareadas y análisis de potencia para evitar optimizar sobre ruido en suites pequeñas.
+

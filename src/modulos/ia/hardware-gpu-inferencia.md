@@ -1,8 +1,44 @@
 # Hardware de IA, Microarquitectura GPU y Sistemas de Inferencia Eficiente
 
-Desplegar modelos autorregresivos de frontera a escala global está limitado fundamentalmente no por la aritmética de punto flotante cruda, sino por el **ancho de banda de memoria, la jerarquía de SRAM en chip y la latencia de interconexión**. Mientras el preentrenamiento amortiza cada lectura de pesos entre enormes lotes de tokens saturando los Tensor Cores de la GPU, la decodificación autorregresiva procesa un token por secuencia en cada paso —empujando a los aceleradores modernos hacia el régimen limitado por ancho de banda de memoria del modelo Roofline. La ingeniería moderna de inferencia supera este cuello de botella de von Neumann mediante un codiseño integral que abarca microarquitectura sistólica y Tensor Cores, teselado consciente de E/S (*FlashAttention*), cuantización de baja precisión (FP8, INT4/AWQ), memoria virtual *PagedAttention* y decodificación especulativa matemáticamente exacta.
+Cuando un asistente de IA responde a tu mensaje palabra por palabra, podrías imaginar que el chip está sudando al máximo resolviendo millones de operaciones matemáticas difíciles; sin embargo, en realidad pasa la mayor parte del tiempo esperando quieto a que los datos lleguen desde la memoria. Comprender por qué mover información importa más que la velocidad bruta de cálculo es el secreto detrás de una IA rápida y económica a escala global. Tras construir esta intuición desde cero, esta lección profundiza en el codiseño completo de la ingeniería moderna de inferencia: microarquitectura sistólica y Tensor Cores, el modelo Roofline, teselado consciente de E/S (*FlashAttention*), cuantización de baja precisión (FP8, INT4/AWQ), memoria virtual *PagedAttention* y decodificación especulativa matemáticamente exacta.
 
 > **Idea clave:** La inferencia autorregresiva de LLMs se divide en dos regímenes físicamente opuestos: el *prefill* (procesar el prompt en paralelo) está limitado por cómputo con alta intensidad aritmética, mientras que el *decode* (emitir tokens secuencialmente) está severamente limitado por el ancho de banda HBM porque cada token generado debe leer todos los $P$ parámetros del modelo salvo que se amortice en lotes concurrentes grandes.
+
+---
+
+## 0. Desde Cero: Explicado Fácil (Sin Matemáticas)
+
+Antes de explorar diagramas de chips y límites de rendimiento, visualicemos por qué servir un modelo de IA con rapidez se parece mucho a gestionar el tráfico en hora pico.
+
+Imagina una fábrica ultramoderna capaz de ensamblar diez mil juguetes por minuto: ese es el **cerebro calculador de un chip gráfico (GPU)**. Justo al lado hay una bodega gigantesca que guarda los millones de números donde vive el conocimiento de la IA: esa es la **memoria de la GPU**. Conectando la bodega con la fábrica existe una **carretera**.
+
+Si esa conexión es una **autopista ancha de varios carriles** por donde circulan camiones llenos hasta el tope, la fábrica trabaja sin pausa a toda velocidad. Eso ocurre cuando la IA lee tu pregunta completa de golpe: cada camión llega repleto de trabajo útil y mantiene ocupados todos los carriles y todas las máquinas.
+
+Ahora imagina qué pasa cuando la IA empieza a redactar su respuesta **una palabra a la vez**. Para elegir una sola palabra nueva, el chip debe transportar todo el manual completo del modelo desde la bodega por la carretera, hacer un breve cálculo, emitir una palabra y volver a cargar todo el manual otra vez para la siguiente palabra. De pronto, la fábrica ultrarrápida se queda esperando como autos atascados en un **camino de un solo carril**. El límite ya no es qué tan rápido calcula la fábrica, sino qué tan rápido puede entregar los datos la carretera de memoria.
+
+### Cómo Funciona en 3 Pasos Simples
+
+1. **Leer tu mensaje es una carrera por autopista despejada.** Al enviar tu pregunta, el chip procesa todas sus palabras en paralelo. Como reutiliza los mismos números cargados para cientos de palabras a la vez, los motores de cálculo trabajan casi a máxima potencia.
+2. **Escribir la respuesta crea un atasco de memoria.** Como cada palabra nueva depende de la palabra inmediatamente anterior, el chip las produce en fila. Traer miles de millones de números desde la memoria solo para producir una sola palabra deja a las calculadoras rápidas esperando entregas.
+3. **Los ingenieros vencen el atasco con tres trucos ingeniosos.** Primero, **empacan los números en versiones más compactas** (guardando valores redondeados en lugar de decimales larguísimos) para que cada camión transporte el doble o el cuádruple de conocimiento. Segundo, **organizan la memoria corta de la conversación en páginas ordenadas y reutilizables** en vez de reservar estantes gigantes medio vacíos. Tercero, **usan un ayudante pequeño y veloz que adelanta varias palabras probables a la vez**, permitiendo que el modelo principal verifique todas juntas en un único viaje por la carretera.
+
+### Ejemplo de la Vida Real
+
+Piensa en usar un asistente de IA popular a las ocho de la noche, cuando miles de personas conversan al mismo tiempo. Primero notas una breve pausa antes de que aparezca la primera palabra: esa es la fase rápida de lectura en paralelo que digiere tu mensaje. Luego las palabras fluyen en tu pantalla a ritmo constante: esa es la fase de escritura limitada por la carretera de memoria.
+
+En lugar de atender a una sola persona por un camino de un solo carril, los servidores modernos de IA **agrupan a decenas de usuarios en el mismo viaje compartido**. Cada vez que el chip trae los números del modelo desde la memoria, genera la siguiente palabra para treinta conversaciones simultáneas. Todos reciben respuestas fluidas mientras el proveedor reduce drásticamente el consumo eléctrico y el costo de hardware.
+
+### Lo Que Acabas de Aprender
+
+- **La velocidad de memoria suele importar más que la velocidad de cálculo:** Los chips modernos calculan mucho más rápido de lo que la memoria logra alimentarlos, convirtiendo el transporte de datos —y no la aritmética— en el límite principal al chatear.
+- **Leer y escribir se comportan como tareas opuestas:** Procesar tu pregunta en paralelo aprovecha al máximo el chip, mientras que generar palabras una por una satura el tráfico de memoria.
+- **Empacar mejor y compartir viajes multiplica la rapidez:** Reducir el tamaño de los números almacenados, evitar desperdicio en la memoria de conversación, atender varios usuarios por viaje y verificar varias palabras adelantadas juntas acelera enormemente la respuesta sin perder calidad.
+
+:::quickcheck ¿Por qué actualizar a un chip con calculadora más rápida casi no acelera un chat individual?
+Imagina que compras un chip nuevo capaz de hacer el doble de cálculos por segundo que tu chip anterior, pero su autopista de memoria transfiere datos exactamente a la misma velocidad. Cuando una sola persona conversa palabra por palabra con un modelo grande, ¿las respuestas llegarán de repente el doble de rápido?
+:::answer
+No: las respuestas llegarán casi a la misma velocidad. Al generar una palabra a la vez para un solo usuario, el chip pasa casi todo el tiempo esperando que los números del modelo viajen desde la memoria por la carretera. Mientras no se ensanche el camino de memoria, se reduzcan los datos transportados o se agrupe más trabajo en cada viaje, una calculadora más rápida solo termina antes su breve trabajo y vuelve a esperar.
+:::
 
 ---
 
@@ -336,14 +372,27 @@ $$
 
 ---
 
-## 6. Literatura Primaria y Referencias
+## 6. Literatura Primaria y Bibliografía Profunda
 
-1. Williams, S., Waterman, A., & Patterson, D. (2009). Roofline: An Insightful Visual Performance Model for Multicore Architectures. *Communications of the ACM*, 52(4), 65–76.
-2. Jouppi, N. P., Young, C., Patil, N., Patterson, D., et al. (2017). In-Datacenter Performance Analysis of a Tensor Processing Unit. *Proceedings of the 44th Annual International Symposium on Computer Architecture (ISCA)*, 1–12.
-3. Dao, T., Fu, D. Y., Ermon, S., Rudra, A., & Ré, C. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 16344–16359. [arXiv:2205.14135](https://arxiv.org/abs/2205.14135)
-4. Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., & Stoica, I. (2023). Efficient Memory Management for Large Language Model Serving with PagedAttention. *Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)*, 611–626. [arXiv:2309.06180](https://arxiv.org/abs/2309.06180)
-5. Leviathan, Y., Kalman, M., & Matias, Y. (2023). Fast Inference from Transformers via Speculative Decoding. *International Conference on Machine Learning (ICML)*, 19274–19286. [arXiv:2211.17192](https://arxiv.org/abs/2211.17192)
-6. Dettmers, T., Lewis, M., Belkada, Y., & Zettlemoyer, L. (2022). LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 30318–30332.
-7. Lin, J., Tang, J., Tang, H., Yang, S., Chen, W.-M., Wang, W.-C., Xiao, G., Dang, X., Gan, C., & Han, S. (2024). AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration. *Proceedings of Machine Learning and Systems (MLSys)*.
-8. Frantar, E., Ashkboos, S., Hoefler, T., & Alistarh, D. (2023). GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers. *International Conference on Learning Representations (ICLR)*.
-9. Zhong, Y., Liu, S., Chen, J., Hu, J., Zhu, Y., Liu, X., Jin, X., & Zhang, H. (2024). DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized Large Language Model Serving. *USENIX Symposium on Operating Systems Design and Implementation (OSDI)*.
+### Obras Fundacionales y Artículos Seminales
+
+1. **Williams, S., Waterman, A., & Patterson, D. (2009).** *Roofline: An Insightful Visual Performance Model for Multicore Architectures.* Communications of the ACM, 52(4), 65–76. Introduce el modelo visual Roofline y el concepto de intensidad aritmética para diagnosticar si un núcleo está limitado por cómputo o por ancho de banda de memoria; constituye la herramienta analítica central para explicar la asimetría entre *prefill* y *decode*.
+2. **Jouppi, N. P., Young, C., Patil, N., Patterson, D., Agrawal, G., Bajwa, R., ... & Yoon, D. H. (2017).** *In-Datacenter Performance Analysis of a Tensor Processing Unit.* Proceedings of the 44th Annual International Symposium on Computer Architecture (ISCA), pp. 1–12. Presenta la microarquitectura de arreglos sistólicos de la primera TPU de Google y cuantifica ganancias de un orden de magnitud en rendimiento por vatio frente a CPUs y GPUs contemporáneas en inferencia neuronal.
+3. **Dao, T., Fu, D. Y., Ermon, S., Rudra, A., & Ré, C. (2022).** *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness.* Advances in Neural Information Processing Systems (NeurIPS), 35, 16344–16359. [arXiv:2205.14135](https://arxiv.org/abs/2205.14135). Diseña un algoritmo exacto de atención teselada dentro de la SRAM en chip mediante *softmax* en línea, evitando materializar matrices cuadráticas en HBM y multiplicando la velocidad en contextos largos.
+4. **Yu, G.-I., Jeong, J. S., Kim, G.-W., Kim, S., & Chun, B.-G. (2022).** *Orca: A Distributed Serving System for Transformer-Based Generative Models.* Proceedings of the 16th USENIX Symposium on Operating Systems Design and Implementation (OSDI), pp. 521–538. Propone el loteo continuo a nivel de iteración (*iteration-level scheduling*), permitiendo insertar nuevas peticiones y retirar secuencias terminadas en cada paso de decodificación sin esperar al prompt más largo del lote.
+
+### Sistemas Modernos, Escalamiento e Investigación en Seguridad
+
+5. **Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., & Stoica, I. (2023).** *Efficient Memory Management for Large Language Model Serving with PagedAttention.* Proceedings of the 29th Symposium on Operating Systems Principles (SOSP), pp. 611–626. [arXiv:2309.06180](https://arxiv.org/abs/2309.06180). Traslada la paginación de memoria virtual de sistemas operativos a la caché KV en vLLM, reduciendo el desperdicio por fragmentación por debajo del 4 % y elevando el caudal multiusuario entre 2x y 4x.
+6. **Leviathan, Y., Kalman, M., & Matias, Y. (2023).** *Fast Inference from Transformers via Speculative Decoding.* Proceedings of the 40th International Conference on Machine Learning (ICML), PMLR 202, pp. 19274–19286. [arXiv:2211.17192](https://arxiv.org/abs/2211.17192). Demuestra matemáticamente que generar tokens candidatos con un modelo borrador ligero y verificarlos en paralelo mediante muestreo por rechazo acelera la inferencia 2x–3x preservando de forma exacta la distribución objetivo.
+7. **Dettmers, T., Lewis, M., Belkada, Y., & Zettlemoyer, L. (2022).** *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale.* Advances in Neural Information Processing Systems (NeurIPS), 35, 30318–30332. [arXiv:2208.07339](https://arxiv.org/abs/2208.07339). Descubre la aparición de canales atípicos de gran magnitud por encima de 6.7B parámetros y propone descomposición en precisión mixta para reducir a la mitad la memoria de inferencia sin pérdida de exactitud.
+8. **Frantar, E., Ashkboos, S., Hoefler, T., & Alistarh, D. (2023).** *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers.* International Conference on Learning Representations (ICLR). [arXiv:2210.17323](https://arxiv.org/abs/2210.17323). Adapta la cuantización de segundo orden basada en la inversa del Hessiano para comprimir modelos de 175B parámetros a 3–4 bits en pocas horas de GPU con degradación mínima de perplejidad.
+9. **Lin, J., Tang, J., Tang, H., Yang, S., Chen, W.-M., Wang, W.-C., Xiao, G., Dang, X., Gan, C., & Han, S. (2024).** *AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration.* Proceedings of Machine Learning and Systems (MLSys), 6. [arXiv:2306.00978](https://arxiv.org/abs/2306.00978). Demuestra que proteger cerca del 1 % de pesos alineados con activaciones salientes mediante escalado por canal permite cuantización INT4 rápida en hardware sin sobreajustarse al conjunto de calibración.
+10. **Zhong, Y., Liu, S., Chen, J., Hu, J., Zhu, Y., Liu, X., Jin, X., & Zhang, H. (2024).** *DistServe: Disaggregating Prefill and Decoding for Goodput-Optimized Large Language Model Serving.* Proceedings of the 18th USENIX Symposium on Operating Systems Design and Implementation (OSDI). Elimina la interferencia mutua entre fases al asignar *prefill* (limitado por cómputo) y *decode* (limitado por ancho de banda) a conjuntos separados de GPUs, maximizando el *goodput* bajo SLOs estrictos de TTFT y TPOT.
+
+### Libros de Texto, Benchmarks y Referencias de Ingeniería
+
+11. **Dao, T. (2024).** *FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning.* International Conference on Learning Representations (ICLR). [arXiv:2307.08691](https://arxiv.org/abs/2307.08691). Reduce las operaciones fuera de multiplicaciones matriciales y mejora el reparto de trabajo entre *warps* dentro de los multiprocesadores GPU, alcanzando entre 50 % y 73 % de la utilización pico teórica de Tensor Cores.
+12. **Gholami, A., Yao, Z., Kim, S., Hooper, C., Mahoney, M. W., & Keutzer, K. (2024).** *AI and Memory Wall.* IEEE Micro, 44(3), 33–39. Cuantifica la brecha creciente entre el escalamiento histórico de FLOPs y el ancho de banda DRAM/HBM, enmarcando el movimiento de datos como el principal límite físico del hardware para LLMs.
+13. **Hennessy, J. L., & Patterson, D. A. (2019).** *Computer Architecture: A Quantitative Approach* (6th ed.). Morgan Kaufmann. Obra de referencia indispensable sobre jerarquías de memoria, microarquitectura SIMT de GPUs, aceleradores específicos de dominio y modelado cuantitativo Roofline para ingeniería de sistemas de IA.
+
