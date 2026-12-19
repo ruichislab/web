@@ -8177,3 +8177,346 @@ body.theme-paper .ia-exercise-badge {
   gap: 0.75rem;
   margin: 1.35rem 0 1.75rem;
 }
+
+/* ==========================================================================
+   19. MOBILE & RESPONSIVE ARCHITECTURE POLISH (320px - 960px, ZERO CLIPPING)
+   ========================================================================== */
+
+/* Bulletproof containment on direct children of all major grid containers */
+.hero-editorial-grid > *,
+.daily-ritual-card > *,
+.daily-read-card > *,
+.books-grid > *,
+.book-card-columns > *,
+.home-app-banner > *,
+.app-hero-grid > *,
+.digital-lab-grid > *,
+.retention-next-grid > *,
+.editorial-contact-grid > *,
+.book-detail-grid > *,
+.ia-reader-layout > *,
+.ia-articles-grid > *,
+.gym-hub-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Safe wrapping on all display/body headings and copy */
+.hero-kicker,
+.hero-headline,
+.hero-lead,
+.section-heading,
+.section-sub,
+.subpage-lead,
+.book-title,
+.book-subtitle,
+.book-synopsis,
+.showcase-desc {
+  overflow-wrap: break-word;
+}
+
+/* Keep sticky header strictly horizontal across all tablet & phone widths */
+.header-cyber .header-editorial-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .hero-editorial-grid,
+  .daily-ritual-card,
+  .daily-read-card,
+  .retention-next-grid,
+  .home-app-banner,
+  .app-hero-grid,
+  .book-detail-grid,
+  .editorial-contact-grid,
+  .ia-reader-layout,
+  .books-grid,
+  .home-books-grid,
+  .strategy-steps-grid,
+  .error-404-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Compact single-row mobile topbar: EN|ES left, Light/Dark toggle right */
+  .editorial-topbar {
+    padding: 0.42rem 0;
+  }
+
+  .editorial-topbar .topbar-left {
+    display: none;
+  }
+
+  .editorial-topbar .topbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  /* Sleek single-row sticky mobile header */
+  .header-cyber {
+    padding: 0.55rem 0;
+  }
+
+  .header-cyber .header-editorial-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .brand-identity {
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .brand-monogram {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: 1.02rem;
+    line-height: 1.1;
+  }
+
+  .logo-subtitle {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+  }
+
+  .mobile-nav-toggle {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  /* Refined mobile hero rhythm & typography */
+  .hero-editorial {
+    padding: 1.6rem 0 2.25rem;
+  }
+
+  .hero-editorial-grid {
+    gap: 1.75rem;
+  }
+
+  .hero-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    margin-bottom: 0.85rem;
+    max-width: 100%;
+  }
+
+  .hero-headline {
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-lead {
+    font-size: 0.95rem;
+    line-height: 1.62;
+    margin-bottom: 1.35rem;
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    gap: 0.65rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-actions .btn-editorial {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.78rem 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Crisp 2x2 mobile proof badge grid */
+  .hero-proof-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 0.65rem;
+    padding-top: 1.1rem;
+    font-size: 0.69rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-proof-item {
+    align-items: flex-start;
+    line-height: 1.35;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-subtle);
+    min-width: 0;
+  }
+
+  html.theme-light .hero-proof-item,
+  body.theme-light .hero-proof-item,
+  body.theme-paper .hero-proof-item {
+    background: rgba(9, 9, 11, 0.03);
+  }
+
+  /* Showcase box strictly contained on 320px-640px */
+  .hero-showcase-box {
+    padding: 1.15rem;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .showcase-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .showcase-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .showcase-thumbs {
+    display: flex;
+    gap: 0.45rem;
+    justify-content: flex-start;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .showcase-thumb {
+    width: 44px;
+    height: 66px;
+  }
+
+  /* Cards & section headers cleanly stacked on phones */
+  .book-card,
+  .book-card.is-featured-wide,
+  .daily-ritual-card,
+  .daily-read-card,
+  .home-app-banner {
+    padding: 1.25rem;
+    max-width: 100%;
+  }
+
+  .book-card-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .book-cover-col {
+    max-width: 190px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .section-header-editorial {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  /* Cookie consent banner centered & compact on 360px phones */
+  .rl-cookie-banner {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    padding: 1rem 1.05rem;
+    transform: translateY(140%);
+  }
+
+  .rl-cookie-banner.is-visible {
+    transform: translateY(0);
+  }
+
+  .rl-cookie-banner-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .rl-cookie-banner-copy,
+  .rl-cookie-banner-text {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .rl-cookie-banner-head {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .rl-cookie-banner-head .rl-cookie-title {
+    flex-basis: 100%;
+    font-size: 1.05rem;
+  }
+
+  .rl-cookie-category {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.95rem 1rem;
+  }
+
+  .rl-cookie-category-info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rl-cookie-category-info p {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .rl-cookie-modal-card {
+    padding: 1.15rem;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+  }
+
+  .rl-cookie-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .rl-cookie-actions .rl-cookie-btn,
+  .rl-cookie-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-back-to-top {
+    width: 38px;
+    height: 38px;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+

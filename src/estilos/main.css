@@ -246,8 +246,10 @@ a:hover, a:focus {
 /* --- RESPONSIVE DESIGN --- */
 @media (max-width: 768px) {
   .header-cyber .container {
-    flex-direction: column;
-    gap: var(--spacing-md);
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
   }
 
   .nav-list {

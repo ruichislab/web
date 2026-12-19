@@ -1,5 +1,5 @@
 // sw.js — Service Worker for Ruichis Lab (Network-first with offline cache)
-const CACHE_NAME = 'ruichis-lab-v13';
+const CACHE_NAME = 'ruichis-lab-v14';
 
 const CORE_ASSETS = [
   '/',
